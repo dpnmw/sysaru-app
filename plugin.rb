@@ -22,13 +22,6 @@ require_relative "lib/sysaru_app"
 after_initialize do
   Discourse::Application.routes.append { mount ::SysaruApp::Engine, at: "/sysaru-app" }
 
-  # Mask the license key in Rails request logs, Sentry breadcrumbs, and any
-  # APM tool that reads filtered params. Without this, activating a key via
-  # the admin UI writes the raw value to production.log under
-  # `Parameters: {"license_key"=>"..."}`. The plugin store is the only place
-  # the key should ever appear in plaintext.
-  Rails.application.config.filter_parameters += [:license_key]
-
   # Auto-register this site's auth redirect URL so mobile app users can log in
   # without the admin having to add <base_url>/auth_redirect by hand.
   # Idempotent — no-op if already present. Only fires when plugin is enabled.

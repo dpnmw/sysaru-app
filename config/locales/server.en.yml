@@ -7,7 +7,6 @@ en:
     errors:
       not_enabled: "The Sysaru Mobile App plugin is not enabled."
       not_authorized: "You are not authorized to perform this action."
-      not_licensed: "This feature requires a valid license."
       invalid_platform: "Platform must be ios or android."
       push_disabled: "Push notifications are not enabled."
       invalid_locale: "Invalid locale identifier."

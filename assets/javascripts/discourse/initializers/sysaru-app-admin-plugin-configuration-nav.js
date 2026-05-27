@@ -19,20 +19,8 @@ export default {
           route: "adminPlugins.show.sa-overview",
         },
         {
-          label: "sysaru_app.admin.mode.title",
-          route: "adminPlugins.show.sa-mode",
-        },
-        {
           label: "sysaru_app.admin.authentication.title",
           route: "adminPlugins.show.sa-authentication",
-        },
-        {
-          label: "sysaru_app.admin.branding.title",
-          route: "adminPlugins.show.sa-branding",
-        },
-        {
-          label: "sysaru_app.admin.drawer.title",
-          route: "adminPlugins.show.sa-drawer",
         },
         {
           label: "sysaru_app.admin.features.title",
@@ -41,14 +29,6 @@ export default {
         {
           label: "sysaru_app.admin.notifications.title",
           route: "adminPlugins.show.sa-notifications",
-        },
-        {
-          label: "sysaru_app.admin.language.title",
-          route: "adminPlugins.show.sa-language",
-        },
-        {
-          label: "sysaru_app.admin.licensing.title",
-          route: "adminPlugins.show.sa-premium",
         },
       ]);
     });

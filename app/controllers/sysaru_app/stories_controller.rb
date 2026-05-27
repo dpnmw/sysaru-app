@@ -10,9 +10,7 @@ module SysaruApp
   # Guardian allows.
   #
   # Not gated on any forum feature — Hot is core to Discourse 3.2+, so the
-  # endpoint is always available. The drawer entry remains user-toggleable
-  # via the sidebar control (storyModeTop10Enabled), so users who don't want
-  # the bar can still hide it.
+  # endpoint is always available.
   #
   # Response is cached server-side for 15 minutes — Hot churns on the order
   # of an hour, so the cache stays fresh enough for a discovery surface

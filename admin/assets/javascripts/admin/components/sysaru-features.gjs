@@ -2,8 +2,6 @@ import Component from "@glimmer/component";
 import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
 import SaPageLayout from "./sa-page-layout";
-import SaLicenseLock from "./sa-license-lock";
-import SaStaticModeBanner from "./sa-static-mode-banner";
 
 const FLAG_META = {
   showPostParticipants: {
@@ -54,10 +52,8 @@ export default class SysaruFeatures extends Component {
       </:icon>
       <:content>
 
-      <SaStaticModeBanner />
-
       {{! ── Feature Flags Card ── }}
-      <div class="sa-card sa-card--features {{if @controller.isLocked 'sa-card--locked'}}">
+      <div class="sa-card sa-card--features">
         <div class="sa-card__body">
           <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M446.67-120v-280L249.33-202.33l-47-47L400-446.67H120v-66.66h280.67l-198.34-198 47-47 197.34 197.66V-840h66.66v280l198-198.33 47 47-198.33 198h280v66.66H560.67l197.66 197.34-47 47-198-198.34V-120h-66.66Z"/></svg></span>Feature Flags</h3>
           <p class="sa-card__description">Control app behavior and UI layout options. Changes take effect on the next app launch.</p>
@@ -101,11 +97,10 @@ export default class SysaruFeatures extends Component {
             </div>
           {{/each}}
         </div>
-        {{#if @controller.isLocked}}<SaLicenseLock />{{/if}}
       </div>
 
       {{! ── Video Thumbnails Card ── }}
-      <div class="sa-card sa-card--branding {{if @controller.isLocked 'sa-card--locked'}}">
+      <div class="sa-card sa-card--branding">
         <div class="sa-card__body">
           <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Z"/></svg></span>Video Thumbnails</h3>
           <p class="sa-card__description">Automatically set video poster thumbnails as topic images for mobile app video uploads.</p>
@@ -180,7 +175,6 @@ export default class SysaruFeatures extends Component {
             </div>
           </div>
         </div>
-        {{#if @controller.isLocked}}<SaLicenseLock />{{/if}}
       </div>
 
       </:content>

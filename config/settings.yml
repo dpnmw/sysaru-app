@@ -31,25 +31,3 @@ plugins:
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true
-  # Mode controls whether the mobile app fetches admin-managed config from this
-  # plugin (`dynamic`) or ignores plugin updates entirely and renders from its
-  # build-time `brand.json` (`static`). Static minimizes API traffic for
-  # white-label deployments that don't need admin tweakability — the app
-  # checks this value at most once per 24h, so flips propagate slowly by
-  # design. Pair with `sysaru_app_clear_cache_token` to force-refresh
-  # devices when needed.
-  sysaru_app_default_mode:
-    default: "dynamic"
-    hidden: true
-    type: enum
-    choices:
-      - dynamic
-      - static
-  # Opaque rotation token. Admin clicks "Send clear cache to all devices" in
-  # the Mode tab → backend writes a fresh value here. The mobile app stores
-  # the last token it observed; on its daily state check, a mismatch triggers
-  # a full local cache wipe (brand config, license, top contributors, pending
-  # posts, etc). Empty string = no clear has ever been requested.
-  sysaru_app_clear_cache_token:
-    default: ""
-    hidden: true

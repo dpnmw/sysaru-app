@@ -6,7 +6,6 @@ import avatar from "discourse/helpers/avatar";
 import formatDate from "discourse/helpers/format-date";
 import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
-import SaLicenseLock from "./sa-license-lock";
 
 export default class SysaruNotifications extends Component {
   <template>
@@ -48,7 +47,7 @@ export default class SysaruNotifications extends Component {
         </div>
 
         {{! Stats }}
-        <div class="sa-card sa-card--community {{if @controller.isLocked 'sa-card--locked'}}">
+        <div class="sa-card sa-card--community">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">Registered Devices</h3>
             <div class="sa-device-stats">
@@ -83,11 +82,10 @@ export default class SysaruNotifications extends Component {
               />
             </div>
           </div>
-          {{#if @controller.isLocked}}<SaLicenseLock />{{/if}}
         </div>
 
         {{! Device search }}
-        <div class="sa-card sa-card--community {{if @controller.isLocked 'sa-card--locked'}}">
+        <div class="sa-card sa-card--community">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">Find User Devices</h3>
             <p class="sa-card__description">Search by username to view and manage a user's registered devices.</p>
@@ -155,7 +153,6 @@ export default class SysaruNotifications extends Component {
               {{/if}}
             {{/if}}
           </div>
-          {{#if @controller.isLocked}}<SaLicenseLock />{{/if}}
         </div>
 
       </:content>

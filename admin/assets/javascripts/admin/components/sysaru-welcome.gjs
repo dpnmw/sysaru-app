@@ -32,9 +32,9 @@ export default class SysaruWelcome extends Component {
       {{! ── What is this ── }}
       <div class="sa-welcome__intro">
         <p class="sa-welcome__intro-text">
-          This plugin connects your Discourse forum to the DOMNiQ mobile app — a fully native
-          iOS and Android experience. Manage push notifications, app drawer layout, feature flags,
-          branding, onboarding content, and translations directly from this admin panel.
+          This plugin connects your Discourse forum to the Sysaru mobile app — a fully native
+          iOS and Android experience. Manage authentication, push notifications, feature flags,
+          and your premium licence directly from this admin panel.
         </p>
       </div>
 
@@ -42,23 +42,13 @@ export default class SysaruWelcome extends Component {
       <div class="sa-welcome__grid">
 
         <div class="sa-welcome__feature">
-          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--blue">
-            <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
-              <path d="M186.67-120q-27 0-46.84-19.83Q120-159.67 120-186.67v-586.66q0-27 19.83-46.84Q159.67-840 186.67-840h586.66q27 0 46.84 19.83Q840-800.33 840-773.33v586.66q0 27-19.83 46.84Q800.33-120 773.33-120H186.67Zm0-66.67h586.66v-586.66H186.67v586.66ZM480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-160 0q17 0 28.5-11.5T360-320q0-17-11.5-28.5T320-360q-17 0-28.5 11.5T280-320q0 17 11.5 28.5T320-280Zm320 0q17 0 28.5-11.5T680-320q0-17-11.5-28.5T640-360q-17 0-28.5 11.5T600-320q0 17 11.5 28.5T640-280Z" />
-            </svg>
-          </div>
-          <h3 class="sa-welcome__feature-title">App Drawer</h3>
-          <p class="sa-welcome__feature-desc">Control which menu items appear in the app's sidebar. Toggle visibility, reorder, and manage feature gates.</p>
-        </div>
-
-        <div class="sa-welcome__feature">
           <div class="sa-welcome__feature-icon sa-welcome__feature-icon--teal">
             <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
               <path d="M479.99-689.33q15.01 0 25.18-10.16 10.16-10.15 10.16-25.17 0-15.01-10.15-25.17Q495.02-760 480.01-760q-15.01 0-25.18 10.15-10.16 10.16-10.16 25.17 0 15.01 10.15 25.18 10.16 10.17 25.17 10.17Zm-33.32 324.66h66.66V-612h-66.66v247.33ZM80-80v-733.33q0-27 19.83-46.84Q119.67-880 146.67-880h666.66q27 0 46.84 19.83Q880-840.33 880-813.33v506.66q0 27-19.83 46.84Q840.33-240 813.33-240H240L80-80Z" />
             </svg>
           </div>
-          <h3 class="sa-welcome__feature-title">Configuration</h3>
-          <p class="sa-welcome__feature-desc">Set app branding, color palette, onboarding slides, about screen behavior, and legal links.</p>
+          <h3 class="sa-welcome__feature-title">Authentication</h3>
+          <p class="sa-welcome__feature-desc">Review the native login configuration and the auth providers exposed to the app.</p>
         </div>
 
         <div class="sa-welcome__feature">
@@ -79,16 +69,6 @@ export default class SysaruWelcome extends Component {
           </div>
           <h3 class="sa-welcome__feature-title">Notifications</h3>
           <p class="sa-welcome__feature-desc">Push notifications via Expo. View registered devices, send test notifications, and manage delivery.</p>
-        </div>
-
-        <div class="sa-welcome__feature">
-          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--purple">
-            <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
-              <path d="M240-289.33 49.33-480 240-670.67 286.67-624l-143 144 143 144L240-289.33Zm174 132.66-64-20 196.67-626.66L610-784 414-156.67Zm306-132.66L673.33-336l143-144-143-144L720-670.67 910.67-480 720-289.33Z" />
-            </svg>
-          </div>
-          <h3 class="sa-welcome__feature-title">Language</h3>
-          <p class="sa-welcome__feature-desc">Export English defaults as PO files, import translations, and let users switch languages in the app.</p>
         </div>
 
         <div class="sa-welcome__feature">

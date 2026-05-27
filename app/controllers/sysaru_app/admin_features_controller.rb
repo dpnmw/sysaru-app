@@ -27,7 +27,6 @@ module SysaruApp
 
     def update
       brand_key = params[:brand] || "sysaru"
-      licensed = !(defined?(SysaruApp::LicenseChecker) && !SysaruApp::LicenseChecker.licensed?)
 
       if params[:flags].present?
         flags_data = params[:flags]
@@ -35,9 +34,6 @@ module SysaruApp
 
         flags_data.each do |flag|
           flag = flag.to_unsafe_h if flag.respond_to?(:to_unsafe_h)
-          # Silently skip all feature flags if locked
-          next if defined?(SysaruApp::LicenseChecker) &&
-                  SysaruApp::LicenseChecker.config_locked?("feature_flags", flag["config_key"])
           record = AppConfig.find_or_initialize_by(
             brand_key: brand_key,
             config_type: "feature_flags",
@@ -49,48 +45,35 @@ module SysaruApp
       end
 
       if params.key?(:video_thumbnails_enabled)
-        # Silently skip if locked
-        unless defined?(SysaruApp::LicenseChecker) &&
-               SysaruApp::LicenseChecker.site_setting_locked?("sysaru_app_video_thumbnails_enabled")
-          SiteSetting.sysaru_app_video_thumbnails_enabled =
-            ActiveModel::Type::Boolean.new.cast(params[:video_thumbnails_enabled])
-        end
+        SiteSetting.sysaru_app_video_thumbnails_enabled =
+          ActiveModel::Type::Boolean.new.cast(params[:video_thumbnails_enabled])
       end
 
       if params.key?(:video_min_role)
-        unless defined?(SysaruApp::LicenseChecker) &&
-               SysaruApp::LicenseChecker.site_setting_locked?("sysaru_app_video_min_role")
-          val = params[:video_min_role].to_s
-          # Validate against the enum to avoid InvalidParameters from SiteSetting.
-          allowed = %w[staff tl4 tl3 tl2 tl1 tl0]
-          SiteSetting.sysaru_app_video_min_role = val if allowed.include?(val)
-        end
+        val = params[:video_min_role].to_s
+        # Validate against the enum to avoid InvalidParameters from SiteSetting.
+        allowed = %w[staff tl4 tl3 tl2 tl1 tl0]
+        SiteSetting.sysaru_app_video_min_role = val if allowed.include?(val)
       end
 
       if params.key?(:video_max_size_mb)
-        unless defined?(SysaruApp::LicenseChecker) &&
-               SysaruApp::LicenseChecker.site_setting_locked?("sysaru_app_video_max_size_mb")
-          mb = params[:video_max_size_mb].to_i
-          # Clamp to the bounds declared in settings.yml so a bad client value
-          # doesn't surface as a validation error to the admin.
-          mb = 1 if mb < 1
-          mb = 4096 if mb > 4096
-          SiteSetting.sysaru_app_video_max_size_mb = mb
-        end
+        mb = params[:video_max_size_mb].to_i
+        # Clamp to the bounds declared in settings.yml so a bad client value
+        # doesn't surface as a validation error to the admin.
+        mb = 1 if mb < 1
+        mb = 4096 if mb > 4096
+        SiteSetting.sysaru_app_video_max_size_mb = mb
       end
 
       if params.key?(:video_allowed_extensions)
-        unless defined?(SysaruApp::LicenseChecker) &&
-               SysaruApp::LicenseChecker.site_setting_locked?("sysaru_app_video_allowed_extensions")
-          # Normalize: lowercase, strip leading dots, drop empties, dedupe,
-          # rejoin with a single comma. Defaults back to "mp4" if everything
-          # the admin entered was rejected.
-          raw = params[:video_allowed_extensions].to_s
-          cleaned = raw.split(",").map { |e| e.strip.downcase.sub(/\A\./, "") }
-                       .reject(&:blank?).uniq.join(",")
-          cleaned = "mp4" if cleaned.blank?
-          SiteSetting.sysaru_app_video_allowed_extensions = cleaned
-        end
+        # Normalize: lowercase, strip leading dots, drop empties, dedupe,
+        # rejoin with a single comma. Defaults back to "mp4" if everything
+        # the admin entered was rejected.
+        raw = params[:video_allowed_extensions].to_s
+        cleaned = raw.split(",").map { |e| e.strip.downcase.sub(/\A\./, "") }
+                     .reject(&:blank?).uniq.join(",")
+        cleaned = "mp4" if cleaned.blank?
+        SiteSetting.sysaru_app_video_allowed_extensions = cleaned
       end
 
       bump_config_version(brand_key)

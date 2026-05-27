@@ -16,8 +16,6 @@ module Jobs
         plugin_version: plugin_version,
         platform: "discourse",
         platform_version: Discourse::VERSION::STRING,
-        license_key: license_key,
-        licensed: SysaruApp::LicenseChecker.licensed?,
       }
 
       begin
@@ -43,10 +41,6 @@ module Jobs
     def plugin_version
       plugin = Discourse.plugins.find { |p| p.metadata.name == "sysaru-app" }
       plugin&.metadata&.version || "unknown"
-    end
-
-    def license_key
-      PluginStore.get("sysaru_app", "license_key") || ""
     end
   end
 end

@@ -13,21 +13,6 @@ export default class SaFeaturesController extends Controller {
   @tracked _videoMinRole = null;
   @tracked _videoMaxSizeMb = null;
   @tracked _videoAllowedExtensions = null;
-  @tracked isLocked = true;
-
-  constructor() {
-    super(...arguments);
-    this._fetchLicense();
-  }
-
-  async _fetchLicense() {
-    try {
-      const result = await ajax("/admin/plugins/sysaru-app/license/status.json");
-      this.isLocked = !result.licensed;
-    } catch {
-      this.isLocked = true;
-    }
-  }
 
   get computedFlags() {
     return this.flags ?? this.model?.flags ?? [];
