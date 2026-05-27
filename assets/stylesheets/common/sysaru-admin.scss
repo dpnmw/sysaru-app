@@ -7,7 +7,8 @@
   // Match the admin tab bar width — the Discourse plugin admin layout already
   // constrains its container, so letting the page fill that container removes
   // the dead space on the right that the previous 860px cap created.
-  width: 100%;
+  //width: 100%;
+  max-width: 860px;
   padding-top: 10px;
 }
 
