@@ -12,6 +12,7 @@ module SysaruApp
         push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
         push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
         push_relay_token_set:       SiteSetting.sysaru_app_push_relay_token.present?,
+        push_relay_token_masked:    mask_relay_token(SiteSetting.sysaru_app_push_relay_token),
         stats: {
           total:   model.count,
           ios:     model.where(platform: "ios").count,
@@ -74,9 +75,11 @@ module SysaruApp
         SiteSetting.sysaru_app_push_relay_custom_url = params[:push_relay_custom_url].to_s.strip
       end
 
-      # Write-only secret: only update when a non-blank value is submitted, so
-      # saving the form with an empty token field never wipes the stored token.
-      if params[:push_relay_token].present?
+      # Write-only secret. An explicit clear wins; otherwise only update when a
+      # non-blank value is submitted (so saving with an empty field never wipes it).
+      if ActiveModel::Type::Boolean.new.cast(params[:push_relay_token_clear])
+        SiteSetting.sysaru_app_push_relay_token = ""
+      elsif params[:push_relay_token].present?
         SiteSetting.sysaru_app_push_relay_token = params[:push_relay_token].to_s.strip
       end
 
@@ -146,6 +149,14 @@ module SysaruApp
     def mask_token(token)
       return token if token.length <= 16
       "#{token[0..11]}...#{token[-4..]}"
+    end
+
+    # Masked preview for the relay bearer token: first 4 + last 4, like a
+    # licence-key display. Reveals nothing usable about a long random secret.
+    def mask_relay_token(token)
+      return nil if token.blank?
+      return "*" * 8 if token.length <= 8
+      "#{token[0..3]}#{"*" * 24}#{token[-4..]}"
     end
   end
 end

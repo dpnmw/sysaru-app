@@ -135,15 +135,24 @@ export default class SysaruNotifications extends Component {
                 <div class="sa-row">
                   <div class="sa-row__label">
                     <span class="sa-row__title">Relay Token</span>
-                    <span class="sa-row__desc">
-                      Shared secret — must match the relay's RELAY_BEARER_TOKEN.{{#if @controller.relayTokenSet}} (currently set){{/if}}
-                    </span>
+                    <span class="sa-row__desc">Shared secret — must match the relay's RELAY_BEARER_TOKEN.</span>
                   </div>
-                  <div class="sa-row__control">
+                  <div class="sa-row__control" style="flex-direction: column; align-items: stretch; gap: 6px;">
+                    {{#if @controller.relayTokenSet}}
+                      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px;">
+                        <span style="font-family: monospace; opacity: 0.75;">{{@controller.relayTokenMasked}}</span>
+                        <DButton
+                          @label="sysaru_app.admin.notifications.clear_token"
+                          @icon="trash-can"
+                          {{on "click" @controller.clearRelayToken}}
+                          class="btn-small btn-danger"
+                        />
+                      </div>
+                    {{/if}}
                     <input
                       type="password"
                       class="sa-input"
-                      placeholder="Enter token to set or replace"
+                      placeholder={{if @controller.relayTokenSet "Enter new token to replace" "Enter token"}}
                       value={{@controller.relayToken}}
                       {{on "input" @controller.updateRelayToken}}
                     />

@@ -18,6 +18,8 @@ export default class SaNotificationsController extends Controller {
   @tracked _relayMode = null;
   @tracked _customUrl = null;
   @tracked _relayToken = null;
+  @tracked _maskedOverride = null;
+  @tracked _cleared = false;
 
   get pushNotificationsEnabled() {
     return this._pushEnabled ?? this.model?.push_notifications_enabled ?? false;
@@ -56,7 +58,17 @@ export default class SaNotificationsController extends Controller {
   }
 
   get relayTokenSet() {
-    return this.model?.push_relay_token_set ?? false;
+    if (this._cleared) {
+      return false;
+    }
+    return this._maskedOverride != null || (this.model?.push_relay_token_set ?? false);
+  }
+
+  get relayTokenMasked() {
+    if (this._cleared) {
+      return "";
+    }
+    return this._maskedOverride ?? this.model?.push_relay_token_masked ?? "";
   }
 
   @action
@@ -85,9 +97,33 @@ export default class SaNotificationsController extends Controller {
           push_relay_token: this.relayToken,
         },
       });
+      const t = this._relayToken;
+      if (t && t.length > 8) {
+        this._maskedOverride = `${t.slice(0, 4)}${"*".repeat(24)}${t.slice(-4)}`;
+        this._cleared = false;
+      }
       this._relayToken = null;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.relay_saved") },
+        duration: 2000,
+      });
+    } catch (e) {
+      popupAjaxError(e);
+    }
+  }
+
+  @action
+  async clearRelayToken() {
+    try {
+      await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
+        type: "PUT",
+        data: { push_relay_token_clear: true },
+      });
+      this._cleared = true;
+      this._maskedOverride = null;
+      this._relayToken = null;
+      this.toasts.success({
+        data: { message: i18n("sysaru_app.admin.notifications.token_cleared") },
         duration: 2000,
       });
     } catch (e) {

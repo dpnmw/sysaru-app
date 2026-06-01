@@ -42,6 +42,8 @@ en:
           setting_saved: "Notification settings updated."
           save_relay: "Save Relay"
           relay_saved: "Relay settings saved."
+          clear_token: "Clear"
+          token_cleared: "Relay token cleared."
           search: "Search"
           search_placeholder: "Enter username"
           no_devices_for_user: "No registered devices found for this user."
