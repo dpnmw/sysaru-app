@@ -48,11 +48,10 @@ module SysaruApp
     end
 
     def cleanup
-      deleted = subscription_model
-        .where(
-          "user_auth_token_id IS NULL OR user_auth_token_id NOT IN (SELECT id FROM user_auth_tokens)"
-        )
-        .delete_all
+      # Prune subscriptions whose anchoring user-api-key has been revoked or
+      # deleted (e.g. the user removed the app authorization). Same prune the
+      # daily SysaruPruneOrphanedSubscriptions job runs — see the model method.
+      deleted = subscription_model.prune_orphaned_by_user_api_key
 
       render json: { deleted: deleted }
     end
@@ -120,7 +119,7 @@ module SysaruApp
 
       push_sender.notify_user(
         user,
-        title: SiteSetting.title,
+        title: sub.application_name.presence || SiteSetting.title,
         body:  I18n.t("sysaru_app.push.test_body"),
         data:  { notification_type: "test" },
       )

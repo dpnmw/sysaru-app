@@ -19,7 +19,7 @@ module SysaruApp
                       status: :unprocessable_entity
       end
 
-      application_name = params[:application_name].presence || "DOMNiQ"
+      application_name = params[:application_name].presence || "Sysaru"
 
       if fcm_provider?
         # Token belongs to exactly one user. Remove any prior registration.
@@ -31,7 +31,7 @@ module SysaruApp
           platform:           platform,
           application_name:   application_name,
           brand_key:          "sysaru",
-          user_auth_token_id: current_user.user_auth_tokens&.last&.id,
+          user_api_key_id:    current_user_api_key_id,
         )
 
         render json: { fcm_token: subscription.fcm_token,
@@ -48,7 +48,7 @@ module SysaruApp
           application_name:   application_name,
           experience_id:      experience_id,
           brand_key:          "sysaru",
-          user_auth_token_id: current_user.user_auth_tokens&.last&.id,
+          user_api_key_id:    current_user_api_key_id,
         )
 
         render json: { expo_pn_token: subscription.expo_pn_token,
@@ -76,6 +76,21 @@ module SysaruApp
 
     def fcm_provider?
       SiteSetting.sysaru_app_push_provider == "fcm"
+    end
+
+    # The mobile app authenticates with a User-Api-Key, so anchor the push
+    # subscription on that key — the credential that belongs to this device.
+    # Web sessions (user_auth_tokens) are a separate table entirely, so a
+    # browser login/logout no longer disturbs the registration. Returns nil
+    # for any caller not using a user-api-key (e.g. a cookie session); such a
+    # subscription simply carries no anchor and is pruned by delivery failures.
+    def current_user_api_key_id
+      raw = request.env[Auth::DefaultCurrentUserProvider::USER_API_KEY]
+      return nil if raw.blank?
+
+      UserApiKey.with_key(raw).pick(:id)
+    rescue StandardError
+      nil
     end
   end
 end

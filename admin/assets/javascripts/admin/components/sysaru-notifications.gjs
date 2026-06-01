@@ -54,7 +54,7 @@ export default class SysaruNotifications extends Component {
             <div class="sa-fields">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">FCM (Firebase / APNs)</span>
+                  <span class="sa-row__title">Google FCM (Firebase / APNs)</span>
                   <span class="sa-row__desc">Active. Delivered through the Sysaru relay.</span>
                 </div>
                 <div class="sa-row__control">
@@ -66,7 +66,7 @@ export default class SysaruNotifications extends Component {
               </div>
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Expo</span>
+                  <span class="sa-row__title">Expo Push Notifications</span>
                   <span class="sa-row__desc">Requires a white-label license — disabled.</span>
                 </div>
                 <div class="sa-row__control">
@@ -132,15 +132,15 @@ export default class SysaruNotifications extends Component {
                     </div>
                   </div>
                 {{/if}}
-                <div class="sa-row">
+                <div class="sa-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
                   <div class="sa-row__label">
                     <span class="sa-row__title">Relay Token</span>
                     <span class="sa-row__desc">Shared secret — must match the relay's RELAY_BEARER_TOKEN.</span>
                   </div>
-                  <div class="sa-row__control" style="flex-direction: column; align-items: stretch; gap: 6px;">
+                  <div class="sa-row__control" style="flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px;">
                     {{#if @controller.relayTokenSet}}
-                      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px;">
-                        <span style="font-family: monospace; opacity: 0.75;">{{@controller.relayTokenMasked}}</span>
+                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span style="font-family: monospace; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{@controller.relayTokenMasked}}</span>
                         <DButton
                           @label="sysaru_app.admin.notifications.clear_token"
                           @icon="trash-can"
@@ -148,14 +148,16 @@ export default class SysaruNotifications extends Component {
                           class="btn-small btn-danger"
                         />
                       </div>
+                    {{else}}
+                      <input
+                        type="password"
+                        class="sa-input"
+                        style="width: 100%; flex: 0 0 auto;"
+                        placeholder="Enter relay token"
+                        value={{@controller.relayToken}}
+                        {{on "input" @controller.updateRelayToken}}
+                      />
                     {{/if}}
-                    <input
-                      type="password"
-                      class="sa-input"
-                      placeholder={{if @controller.relayTokenSet "Enter new token to replace" "Enter token"}}
-                      value={{@controller.relayToken}}
-                      {{on "input" @controller.updateRelayToken}}
-                    />
                   </div>
                 </div>
               </div>
