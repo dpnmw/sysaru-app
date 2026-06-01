@@ -15,6 +15,8 @@ export default class SaNotificationsController extends Controller {
   @tracked searchResults = [];
   @tracked isSearching = false;
   @tracked hasSearched = false;
+  @tracked _relayMode = null;
+  @tracked _customUrl = null;
 
   get pushNotificationsEnabled() {
     return this._pushEnabled ?? this.model?.push_notifications_enabled ?? false;
@@ -22,6 +24,59 @@ export default class SaNotificationsController extends Controller {
 
   get computedStats() {
     return this.stats ?? this.model?.stats ?? { total: 0, ios: 0, android: 0 };
+  }
+
+  get pushProvider() {
+    return this.model?.push_provider ?? "fcm";
+  }
+
+  get isFcmProvider() {
+    return this.pushProvider === "fcm";
+  }
+
+  get relayMode() {
+    return this._relayMode ?? this.model?.push_relay_mode ?? "sysaru";
+  }
+
+  get isSysaruRelay() {
+    return this.relayMode === "sysaru";
+  }
+
+  get isCustomRelay() {
+    return this.relayMode === "custom";
+  }
+
+  get customUrl() {
+    return this._customUrl ?? this.model?.push_relay_custom_url ?? "";
+  }
+
+  @action
+  selectRelayMode(mode) {
+    this._relayMode = mode;
+  }
+
+  @action
+  updateCustomUrl(event) {
+    this._customUrl = event.target.value;
+  }
+
+  @action
+  async saveRelay() {
+    try {
+      await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
+        type: "PUT",
+        data: {
+          push_relay_mode: this.relayMode,
+          push_relay_custom_url: this.customUrl,
+        },
+      });
+      this.toasts.success({
+        data: { message: i18n("sysaru_app.admin.notifications.relay_saved") },
+        duration: 2000,
+      });
+    } catch (e) {
+      popupAjaxError(e);
+    }
   }
 
   @action

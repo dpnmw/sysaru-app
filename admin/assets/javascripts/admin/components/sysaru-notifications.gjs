@@ -24,7 +24,7 @@ export default class SysaruNotifications extends Component {
         <div class="sa-card sa-card--features">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">Push Notifications</h3>
-            <p class="sa-card__description">Enable or disable push notifications for the mobile app via Expo.</p>
+            <p class="sa-card__description">Enable or disable push notifications for the mobile app.</p>
             <div class="sa-fields">
               <div class="sa-row">
                 <div class="sa-row__label">
@@ -45,6 +45,105 @@ export default class SysaruNotifications extends Component {
             </div>
           </div>
         </div>
+
+        {{! Provider }}
+        <div class="sa-card sa-card--features">
+          <div class="sa-card__body">
+            <h3 class="sa-card__heading">Push Provider</h3>
+            <p class="sa-card__description">How notifications are delivered to devices.</p>
+            <div class="sa-fields">
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">FCM (Firebase / APNs)</span>
+                  <span class="sa-row__desc">Active. Delivered through the Sysaru relay.</span>
+                </div>
+                <div class="sa-row__control">
+                  <label class="sa-toggle">
+                    <input type="checkbox" checked={{@controller.isFcmProvider}} disabled />
+                    <span class="sa-toggle__track"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Expo</span>
+                  <span class="sa-row__desc">Requires a white-label license — disabled.</span>
+                </div>
+                <div class="sa-row__control">
+                  <label class="sa-toggle">
+                    <input type="checkbox" checked={{false}} disabled />
+                    <span class="sa-toggle__track"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{! Relay (FCM only) }}
+        {{#if @controller.isFcmProvider}}
+          <div class="sa-card sa-card--features">
+            <div class="sa-card__body">
+              <h3 class="sa-card__heading">Relay</h3>
+              <p class="sa-card__description">Where push payloads are sent for delivery.</p>
+              <div class="sa-fields">
+                <div class="sa-row">
+                  <div class="sa-row__label">
+                    <span class="sa-row__title">Sysaru Relay</span>
+                    <span class="sa-row__desc">Use the Sysaru-hosted relay (recommended).</span>
+                  </div>
+                  <div class="sa-row__control">
+                    <input
+                      type="radio"
+                      name="sa-relay-mode"
+                      checked={{@controller.isSysaruRelay}}
+                      {{on "change" (fn @controller.selectRelayMode "sysaru")}}
+                    />
+                  </div>
+                </div>
+                <div class="sa-row">
+                  <div class="sa-row__label">
+                    <span class="sa-row__title">Custom Relay</span>
+                    <span class="sa-row__desc">Use your own relay URL.</span>
+                  </div>
+                  <div class="sa-row__control">
+                    <input
+                      type="radio"
+                      name="sa-relay-mode"
+                      checked={{@controller.isCustomRelay}}
+                      {{on "change" (fn @controller.selectRelayMode "custom")}}
+                    />
+                  </div>
+                </div>
+                {{#if @controller.isCustomRelay}}
+                  <div class="sa-row">
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Custom Relay URL</span>
+                      <span class="sa-row__desc">e.g. https://push.example.com</span>
+                    </div>
+                    <div class="sa-row__control">
+                      <input
+                        type="text"
+                        class="sa-input"
+                        placeholder="https://push.example.com"
+                        value={{@controller.customUrl}}
+                        {{on "input" @controller.updateCustomUrl}}
+                      />
+                    </div>
+                  </div>
+                {{/if}}
+              </div>
+              <div class="sa-cleanup-row">
+                <DButton
+                  @label="sysaru_app.admin.notifications.save_relay"
+                  @icon="check"
+                  {{on "click" @controller.saveRelay}}
+                  class="btn-primary btn-small"
+                />
+              </div>
+            </div>
+          </div>
+        {{/if}}
 
         {{! Stats }}
         <div class="sa-card sa-card--community">

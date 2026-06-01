@@ -8,6 +8,9 @@ module SysaruApp
       model = subscription_model
       render json: {
         push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
+        push_provider:              SiteSetting.sysaru_app_push_provider,
+        push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
+        push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
         stats: {
           total:   model.count,
           ios:     model.where(platform: "ios").count,
@@ -57,6 +60,19 @@ module SysaruApp
         SiteSetting.sysaru_app_push_notifications_enabled =
           ActiveModel::Type::Boolean.new.cast(params[:push_notifications_enabled])
       end
+
+      if params.key?(:push_provider) && %w[fcm expo].include?(params[:push_provider])
+        SiteSetting.sysaru_app_push_provider = params[:push_provider]
+      end
+
+      if params.key?(:push_relay_mode) && %w[sysaru custom].include?(params[:push_relay_mode])
+        SiteSetting.sysaru_app_push_relay_mode = params[:push_relay_mode]
+      end
+
+      if params.key?(:push_relay_custom_url)
+        SiteSetting.sysaru_app_push_relay_custom_url = params[:push_relay_custom_url].to_s.strip
+      end
+
       render json: success_json
     end
 

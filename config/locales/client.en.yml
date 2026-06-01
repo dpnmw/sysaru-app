@@ -40,6 +40,8 @@ en:
           test_push: "Send Test"
           test_sent: "Test notification sent."
           setting_saved: "Notification settings updated."
+          save_relay: "Save Relay"
+          relay_saved: "Relay settings saved."
           search: "Search"
           search_placeholder: "Enter username"
           no_devices_for_user: "No registered devices found for this user."
