@@ -6,6 +6,27 @@ plugins:
     default: false
     client: true
     hidden: true
+  sysaru_app_push_provider:
+    default: "fcm"
+    hidden: true
+    type: enum
+    choices:
+      - fcm
+      - expo
+  sysaru_app_push_relay_mode:
+    default: "sysaru"
+    hidden: true
+    type: enum
+    choices:
+      - sysaru
+      - custom
+  sysaru_app_push_relay_custom_url:
+    default: ""
+    hidden: true
+  sysaru_app_push_relay_token:
+    default: ""
+    hidden: true
+    secret: true
   sysaru_app_video_thumbnails_enabled:
     default: true
     hidden: true

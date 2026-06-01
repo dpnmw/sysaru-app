@@ -41,6 +41,7 @@ after_initialize do
   # Force-load push models and controller so they are available
   # regardless of whether push is currently enabled.
   load File.expand_path("app/models/sysaru_app/expo_subscription.rb", __dir__)
+  load File.expand_path("app/models/sysaru_app/fcm_subscription.rb", __dir__)
   load File.expand_path("app/models/sysaru_app/push_receipt.rb", __dir__)
   load File.expand_path("app/controllers/sysaru_app/push_controller.rb", __dir__)
 
@@ -58,6 +59,21 @@ after_initialize do
     next unless user
     # Skip if user has already seen this notification
     next if user.seen_notification_id.to_i >= notification.id
+
+    # Privacy gate: private content (PMs, group messages, private-category
+    # replies, private chat) never carries a payload — only a generic title
+    # plus a bare id for routing. Public content returns nil and falls through
+    # to the full title/body/deeplink construction below, unchanged.
+    if (private_push = SysaruApp::PushClassifier.private_push(notification))
+      Jobs.enqueue(
+        :sysaru_send_push_notification,
+        user_id: user.id,
+        title:   private_push[:title],
+        body:    "",
+        data:    private_push[:data],
+      )
+      next
+    end
 
     topic = notification.topic
     title = topic&.title.presence || SiteSetting.title
