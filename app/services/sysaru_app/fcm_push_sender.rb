@@ -24,10 +24,23 @@ module SysaruApp
       base = relay_base_url
       return if base.blank?
       relay_token = SiteSetting.sysaru_app_push_relay_token.to_s
+      image = forum_icon_url
 
       subscriptions.each do |sub|
-        post_to_relay(base, relay_token, sub.fcm_token, sub.platform, title, body, data)
+        post_to_relay(base, relay_token, sub.fcm_token, sub.platform, title, body, data, image)
       end
+    end
+
+    # The forum's apple-touch icon — the same square logo the app's forums
+    # screen shows, sourced identically to /site/basic-info
+    # (site_controller#basic_info). Rendered as the notification's large icon
+    # so each push is branded with the forum it came from. Safe on every
+    # notification (public branding, leaks nothing), so no privacy gate.
+    def self.forum_icon_url
+      url = SiteSetting.site_apple_touch_icon_url
+      url.present? ? UrlHelper.absolute(url) : nil
+    rescue StandardError
+      nil
     end
 
     # Sysaru relay (URL hidden) or the admin's custom relay URL.
@@ -41,7 +54,7 @@ module SysaruApp
       url.chomp("/")
     end
 
-    def self.post_to_relay(base, relay_token, fcm_token, platform, title, body, data)
+    def self.post_to_relay(base, relay_token, fcm_token, platform, title, body, data, image = nil)
       uri  = URI.parse("#{base}/send")
       http = Net::HTTP.new(uri.host, uri.port)
       http.use_ssl      = uri.scheme == "https"
@@ -56,6 +69,7 @@ module SysaruApp
         title:    title,
         body:     body,
         data:     data,
+        image:    image,
       }.to_json
 
       response = http.request(request)
