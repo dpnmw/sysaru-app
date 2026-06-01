@@ -11,6 +11,7 @@ module SysaruApp
         push_provider:              SiteSetting.sysaru_app_push_provider,
         push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
         push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
+        push_relay_token_set:       SiteSetting.sysaru_app_push_relay_token.present?,
         stats: {
           total:   model.count,
           ios:     model.where(platform: "ios").count,
@@ -71,6 +72,12 @@ module SysaruApp
 
       if params.key?(:push_relay_custom_url)
         SiteSetting.sysaru_app_push_relay_custom_url = params[:push_relay_custom_url].to_s.strip
+      end
+
+      # Write-only secret: only update when a non-blank value is submitted, so
+      # saving the form with an empty token field never wipes the stored token.
+      if params[:push_relay_token].present?
+        SiteSetting.sysaru_app_push_relay_token = params[:push_relay_token].to_s.strip
       end
 
       render json: success_json

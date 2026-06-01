@@ -17,6 +17,7 @@ export default class SaNotificationsController extends Controller {
   @tracked hasSearched = false;
   @tracked _relayMode = null;
   @tracked _customUrl = null;
+  @tracked _relayToken = null;
 
   get pushNotificationsEnabled() {
     return this._pushEnabled ?? this.model?.push_notifications_enabled ?? false;
@@ -50,6 +51,14 @@ export default class SaNotificationsController extends Controller {
     return this._customUrl ?? this.model?.push_relay_custom_url ?? "";
   }
 
+  get relayToken() {
+    return this._relayToken ?? "";
+  }
+
+  get relayTokenSet() {
+    return this.model?.push_relay_token_set ?? false;
+  }
+
   @action
   selectRelayMode(mode) {
     this._relayMode = mode;
@@ -61,6 +70,11 @@ export default class SaNotificationsController extends Controller {
   }
 
   @action
+  updateRelayToken(event) {
+    this._relayToken = event.target.value;
+  }
+
+  @action
   async saveRelay() {
     try {
       await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
@@ -68,8 +82,10 @@ export default class SaNotificationsController extends Controller {
         data: {
           push_relay_mode: this.relayMode,
           push_relay_custom_url: this.customUrl,
+          push_relay_token: this.relayToken,
         },
       });
+      this._relayToken = null;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.relay_saved") },
         duration: 2000,
