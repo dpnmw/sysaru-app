@@ -26,7 +26,10 @@ export default class SaNotificationsController extends Controller {
   }
 
   get computedStats() {
-    return this.stats ?? this.model?.stats ?? { total: 0, ios: 0, android: 0 };
+    return (
+      this.stats ??
+      this.model?.stats ?? { total: 0, ios: 0, android: 0, macos: 0 }
+    );
   }
 
   get pushProvider() {

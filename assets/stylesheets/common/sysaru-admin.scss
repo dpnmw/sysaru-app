@@ -1301,6 +1301,10 @@
     &--android {
       background: linear-gradient(135deg, #3ddc84, #2ea76a);
     }
+
+    &--macos {
+      background: linear-gradient(135deg, #0a84ff, #0060df);
+    }
   }
 
   &__value {

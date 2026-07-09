@@ -17,6 +17,7 @@ module SysaruApp
           total:   model.count,
           ios:     model.where(platform: "ios").count,
           android: model.where(platform: "android").count,
+          macos:   model.where(platform: "macos").count,
         },
       }
     end
