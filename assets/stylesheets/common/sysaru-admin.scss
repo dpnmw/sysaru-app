@@ -1440,3 +1440,72 @@
   }
 }
 
+// ── Team Access tab ──
+
+.sa-team__card {
+  background: var(--secondary);
+  border: 1px solid var(--primary-low);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+
+  h3 {
+    margin-top: 0;
+  }
+}
+
+.sa-team__id-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sa-team__id {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 8px 14px;
+  background: var(--primary-very-low);
+  border-radius: 8px;
+  user-select: all;
+}
+
+.sa-team__hint {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+  margin: 8px 0 0;
+}
+
+.sa-team__error {
+  color: var(--danger);
+}
+
+.sa-team__meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+  color: var(--primary-medium);
+}
+
+.sa-team__table {
+  width: 100%;
+  margin-bottom: 12px;
+
+  td,
+  th {
+    padding: 8px 10px;
+  }
+}
+
+.sa-team__add-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+
+  input {
+    flex: 1;
+    max-width: 380px;
+    margin-bottom: 0;
+  }
+}
+

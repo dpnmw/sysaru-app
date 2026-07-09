@@ -9,7 +9,7 @@ module SysaruApp
     belongs_to :user_api_key, optional: true
 
     validates :fcm_token, presence: true, uniqueness: true
-    validates :platform, presence: true, inclusion: { in: %w[ios android] }
+    validates :platform, presence: true, inclusion: { in: %w[ios android macos] }
     validates :application_name, presence: true
 
     # Remove subscriptions whose anchoring user-api-key has been revoked or

@@ -30,6 +30,10 @@ export default {
           label: "sysaru_app.admin.notifications.title",
           route: "adminPlugins.show.sa-notifications",
         },
+        {
+          label: "sysaru_app.admin.team_access.title",
+          route: "adminPlugins.show.sa-team-access",
+        },
       ]);
     });
   },

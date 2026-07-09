@@ -14,7 +14,7 @@ module SysaruApp
       token    = params.require(:push_notifications_token)
       platform = params.require(:platform)
 
-      unless %w[ios android].include?(platform)
+      unless %w[ios android macos].include?(platform)
         return render json: { error: I18n.t("sysaru_app.errors.invalid_platform") },
                       status: :unprocessable_entity
       end

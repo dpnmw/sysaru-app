@@ -43,6 +43,7 @@ Discourse::Application.routes.draw do
       get "/sa-authentication" => "sysaru_app/admin#index"
       get "/sa-features" => "sysaru_app/admin#index"
       get "/sa-notifications" => "sysaru_app/admin#index"
+      get "/sa-team-access" => "sysaru_app/admin#index"
     end
 
     # Admin JSON API
@@ -61,6 +62,16 @@ Discourse::Application.routes.draw do
       post   "/notifications/test"              => "sysaru_app/admin_notifications#test_push"
       get  "/notifications/search"  => "sysaru_app/admin_notifications#search"
       post "/notifications/cleanup" => "sysaru_app/admin_notifications#cleanup"
+
+      # Team Access — mobile-app team seats purchased via acmanager. The
+      # plugin server proxies everything to acmanager; the license key stays
+      # server-side. :email is constrained so dots aren't eaten by format
+      # matching.
+      get    "/team/status"         => "sysaru_app/admin_team_access#status"
+      post   "/team/activate"       => "sysaru_app/admin_team_access#activate"
+      post   "/team/members"        => "sysaru_app/admin_team_access#add_member"
+      delete "/team/members/:email" => "sysaru_app/admin_team_access#remove_member",
+             constraints: { email: /[^\/]+/ }
 
     end
   end

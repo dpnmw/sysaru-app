@@ -9,7 +9,7 @@ module SysaruApp
     belongs_to :user_api_key, optional: true
 
     validates :expo_pn_token, presence: true, uniqueness: true
-    validates :platform, presence: true, inclusion: { in: %w[ios android] }
+    validates :platform, presence: true, inclusion: { in: %w[ios android macos] }
     validates :application_name, presence: true
     # experience_id is intentionally not validated for presence —
     # Expo SDK 54 apps may omit it; default is empty string in the DB.

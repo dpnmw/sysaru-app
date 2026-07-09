@@ -52,3 +52,12 @@ plugins:
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true
+  sysaru_app_team_access_enabled:
+    default: true
+    hidden: true
+  sysaru_app_acmanager_url:
+    default: "https://api.dpnmw.com"
+    hidden: true
+  sysaru_app_team_product_slug:
+    default: "sysaru-team-access"
+    hidden: true
