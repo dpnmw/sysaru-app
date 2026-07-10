@@ -38,6 +38,17 @@ module SysaruApp
         end
       end
 
+      # Derived, opaque admin-dashboard entitlement flag. The app gates its Admin
+      # Dashboard on this. Never expose "license"/"premium" wording to the app.
+      # Set last so it is authoritative (an admin-toggled flag can't override it).
+      # Fail-closed: any error → "adl" (locked).
+      result[:feature_flags]["AdminDashboard"] =
+        begin
+          SysaruApp::LicenseChecker.licensed? ? "adu" : "adl"
+        rescue StandardError
+          "adl"
+        end
+
       result
     end
 
