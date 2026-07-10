@@ -2,7 +2,7 @@ en:
   js:
     sysaru_app:
       admin:
-        title: "Sysaru Mobile App"
+        title: "Sysaru App"
         overview:
           title: "Overview"
           description: "Native iOS & Android companion for your Discourse community"
