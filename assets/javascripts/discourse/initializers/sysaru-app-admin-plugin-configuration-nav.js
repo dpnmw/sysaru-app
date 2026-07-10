@@ -23,12 +23,12 @@ export default {
           route: "adminPlugins.show.sa-authentication",
         },
         {
-          label: "sysaru_app.admin.features.title",
-          route: "adminPlugins.show.sa-features",
-        },
-        {
           label: "sysaru_app.admin.notifications.title",
           route: "adminPlugins.show.sa-notifications",
+        },
+        {
+          label: "sysaru_app.admin.features.title",
+          route: "adminPlugins.show.sa-features",
         },
         {
           label: "sysaru_app.admin.licensed.title",
