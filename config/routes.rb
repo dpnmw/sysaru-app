@@ -44,6 +44,7 @@ Discourse::Application.routes.draw do
       get "/sa-features" => "sysaru_app/admin#index"
       get "/sa-notifications" => "sysaru_app/admin#index"
       get "/sa-team-access" => "sysaru_app/admin#index"
+      get "/sa-licensed" => "sysaru_app/admin#index"
     end
 
     # Admin JSON API
@@ -62,6 +63,13 @@ Discourse::Application.routes.draw do
       post   "/notifications/test"              => "sysaru_app/admin_notifications#test_push"
       get  "/notifications/search"  => "sysaru_app/admin_notifications#search"
       post "/notifications/cleanup" => "sysaru_app/admin_notifications#cleanup"
+
+      # Licensed tab — per-forum admin-dashboard license, validated against
+      # acmanager. Drives the app's opaque AdminDashboard flag. Server-side only.
+      get  "/license/status"   => "sysaru_app/admin_license#status"
+      post "/license/activate" => "sysaru_app/admin_license#activate"
+      post "/license/check"    => "sysaru_app/admin_license#check"
+      post "/license/reset"    => "sysaru_app/admin_license#reset"
 
       # Team Access — mobile-app team seats purchased via acmanager. The
       # plugin server proxies everything to acmanager; the license key stays
