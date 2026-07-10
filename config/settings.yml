@@ -52,11 +52,12 @@ plugins:
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true
-  # acmanager base URL + product slug, reused by the per-forum licence check
+  # acmanager base URL + licence product slug for the per-forum licence check
   # (LicenseChecker → /api/check) that drives the app's AdminDashboard flag.
+  # The slug must match the licence's `plugin_slug` in acmanager.
   sysaru_app_acmanager_url:
     default: "https://portal.dpnmediaworks.com"
     hidden: true
-  sysaru_app_team_product_slug:
+  sysaru_app_license_product_slug:
     default: "sysaru-app-lic"
     hidden: true

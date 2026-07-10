@@ -90,7 +90,7 @@ module SysaruApp
 
     def remote_check(key, domain)
       url   = check_url
-      slug  = SiteSetting.sysaru_app_team_product_slug
+      slug  = SiteSetting.sysaru_app_license_product_slug
       nonce = SecureRandom.hex(16)
       body  = { license_key: key, domain: domain, product: slug, nonce: nonce }.to_json
 
