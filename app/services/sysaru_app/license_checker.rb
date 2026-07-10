@@ -115,6 +115,7 @@ module SysaruApp
         "status" => data["status"].to_s,
         "tier" => data["tier"],
         "expires_at" => data["expires_at"],
+        "error" => data["error"],
         "checked_at" => Time.now.utc.iso8601,
         "license_key_masked" => mask(key),
       }

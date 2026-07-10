@@ -34,6 +34,7 @@ module SysaruApp
         status: s["status"],
         tier: s["tier"],
         expires_at: s["expires_at"],
+        error: s["error"],
         license_key_masked: s["license_key_masked"],
       }
     end

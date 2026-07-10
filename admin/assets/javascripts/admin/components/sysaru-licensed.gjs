@@ -84,8 +84,13 @@ export default class SysaruLicensed extends Component {
   }
 
   get stateMessage() {
-    if (!this.license || !this.hasLicenseKey) {
+    if (!this.license || !this.hasLicenseKey || this.isLicensed) {
       return null;
+    }
+    // Prefer acmanager's exact reason (domain mismatch, wrong plugin, expired,
+    // deactivated, …) so the admin knows precisely why it's not active.
+    if (this.license.error) {
+      return this.license.error;
     }
     switch (this.license.status) {
       case "inactive":
@@ -97,7 +102,7 @@ export default class SysaruLicensed extends Component {
       case "expired":
         return "This forum's licence has expired. Renew to restore the Admin Dashboard.";
       default:
-        return null;
+        return "This forum's licence is not active. Check the licence key and the domain it is registered to.";
     }
   }
 
