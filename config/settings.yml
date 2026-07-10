@@ -52,9 +52,8 @@ plugins:
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true
-  sysaru_app_team_access_enabled:
-    default: true
-    hidden: true
+  # acmanager base URL + product slug, reused by the per-forum licence check
+  # (LicenseChecker → /api/check) that drives the app's AdminDashboard flag.
   sysaru_app_acmanager_url:
     default: "https://api.dpnmw.com"
     hidden: true
