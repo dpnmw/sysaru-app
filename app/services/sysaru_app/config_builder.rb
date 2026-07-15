@@ -38,15 +38,23 @@ module SysaruApp
         end
       end
 
-      # Derived, opaque admin-dashboard entitlement flag. The app gates its Admin
-      # Dashboard on this. Never expose "license"/"premium" wording to the app.
-      # Set last so it is authoritative (an admin-toggled flag can't override it).
-      # Fail-closed: any error → "adl" (locked).
-      result[:feature_flags]["AdminDashboard"] =
+      # Derived, opaque tenant capability flag. The app gates several features on
+      # it — the Admin Dashboard, and the native (in-app) login flow, which falls
+      # back to browser sign-in when this is not "syslic".
+      #
+      # Never expose "license"/"premium" wording to the app: the KEY and the two
+      # VALUES are all the app ever sees, and none of them say what they mean.
+      # Everything license-related stays server-side, in LicenseChecker.
+      #
+      # Set last so it is authoritative — an admin-toggled feature flag of the
+      # same name cannot override it.
+      #
+      # Fail-closed: any error → "sysunl" (locked).
+      result[:feature_flags]["SysaruAppEngine"] =
         begin
-          SysaruApp::LicenseChecker.licensed? ? "adu" : "adl"
+          SysaruApp::LicenseChecker.licensed? ? "syslic" : "sysunl"
         rescue StandardError
-          "adl"
+          "sysunl"
         end
 
       result

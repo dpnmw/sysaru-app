@@ -80,95 +80,124 @@ export default class SysaruNotifications extends Component {
           </div>
         </div>
 
-        {{! Relay (FCM only) }}
+        {{! Sysaru Relay (FCM only) — license-locked }}
         {{#if @controller.isFcmProvider}}
           <div class="sa-card sa-card--features">
             <div class="sa-card__body">
-              <h3 class="sa-card__heading">Relay</h3>
-              <p class="sa-card__description">Where push payloads are sent for delivery.</p>
-              <div class="sa-fields">
-                <div class="sa-row">
-                  <div class="sa-row__label">
-                    <span class="sa-row__title">Sysaru Relay</span>
-                    <span class="sa-row__desc">Use the Sysaru-hosted relay (recommended).</span>
-                  </div>
-                  <div class="sa-row__control">
-                    <input
-                      type="radio"
-                      name="sa-relay-mode"
-                      checked={{@controller.isSysaruRelay}}
-                      {{on "change" (fn @controller.selectRelayMode "sysaru")}}
-                    />
-                  </div>
-                </div>
-                <div class="sa-row">
-                  <div class="sa-row__label">
-                    <span class="sa-row__title">Custom Relay</span>
-                    <span class="sa-row__desc">Use your own relay URL.</span>
-                  </div>
-                  <div class="sa-row__control">
-                    <input
-                      type="radio"
-                      name="sa-relay-mode"
-                      checked={{@controller.isCustomRelay}}
-                      {{on "change" (fn @controller.selectRelayMode "custom")}}
-                    />
-                  </div>
-                </div>
-                {{#if @controller.isCustomRelay}}
+              <h3 class="sa-card__heading">Sysaru Relay</h3>
+              <p class="sa-card__description">Push notifications are delivered through your dedicated Sysaru relay.</p>
+
+              {{#unless @controller.pushActivated}}
+                {{! LOCKED — requires the push add-on }}
+                <div class="sa-fields">
                   <div class="sa-row">
                     <div class="sa-row__label">
-                      <span class="sa-row__title">Custom Relay URL</span>
-                      <span class="sa-row__desc">e.g. https://push.example.com</span>
+                      <span class="sa-row__title">🔒 Push add-on required</span>
+                      <span class="sa-row__desc">Send notifications to your members through Sysaru's push service. Purchase the add-on, then enter your push license key to unlock.</span>
+                    </div>
+                  </div>
+                  <div class="sa-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Push license key</span>
+                      <span class="sa-row__desc">From your Sysaru push add-on purchase.</span>
+                    </div>
+                    <div class="sa-row__control" style="align-items: stretch;">
+                      <input
+                        type="text"
+                        class="sa-input"
+                        style="width: 100%;"
+                        placeholder="Enter push license key"
+                        value={{@controller.licenseKey}}
+                        {{on "input" @controller.updateLicenseKey}}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="sa-cleanup-row" style="gap: 8px;">
+                  <a
+                    class="btn btn-default btn-small"
+                    href="https://sysaru.app/push"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Get Push</a>
+                  <DButton
+                    @label="sysaru_app.admin.notifications.validate_activate"
+                    @icon="unlock"
+                    @disabled={{@controller.isActivating}}
+                    {{on "click" @controller.activateRelay}}
+                    class="btn-primary btn-small"
+                  />
+                </div>
+              {{else}}
+                {{! ACTIVE — auto-populated on activation; manual edit/clear }}
+                <div class="sa-fields">
+                  <div class="sa-row">
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Status</span>
+                      <span class="sa-row__desc">Active — delivering through your Sysaru relay.</span>
+                    </div>
+                    <div class="sa-row__control">
+                      <DButton
+                        @label="sysaru_app.admin.notifications.clear_relay"
+                        @icon="trash-can"
+                        {{on "click" @controller.clearRelay}}
+                        class="btn-small btn-danger"
+                      />
+                    </div>
+                  </div>
+                  <div class="sa-row">
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Sysaru Relay URL</span>
+                      <span class="sa-row__desc">Auto-filled on activation; edit only if instructed.</span>
                     </div>
                     <div class="sa-row__control">
                       <input
                         type="text"
                         class="sa-input"
-                        placeholder="https://push.example.com"
+                        placeholder="https://push001.sysaru.app"
                         value={{@controller.customUrl}}
                         {{on "input" @controller.updateCustomUrl}}
                       />
                     </div>
                   </div>
-                {{/if}}
-                <div class="sa-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
-                  <div class="sa-row__label">
-                    <span class="sa-row__title">Relay Token</span>
-                    <span class="sa-row__desc">Shared secret — must match the relay's RELAY_BEARER_TOKEN.</span>
-                  </div>
-                  <div class="sa-row__control" style="flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px;">
-                    {{#if @controller.relayTokenSet}}
-                      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                        <span style="font-family: monospace; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{@controller.relayTokenMasked}}</span>
-                        <DButton
-                          @label="sysaru_app.admin.notifications.clear_token"
-                          @icon="trash-can"
-                          {{on "click" @controller.clearRelayToken}}
-                          class="btn-small btn-danger"
+                  <div class="sa-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Sysaru Relay Token</span>
+                      <span class="sa-row__desc">Auto-filled on activation. Must match the relay's RELAY_BEARER_TOKEN.</span>
+                    </div>
+                    <div class="sa-row__control" style="flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px;">
+                      {{#if @controller.relayTokenSet}}
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                          <span style="font-family: monospace; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{@controller.relayTokenMasked}}</span>
+                          <DButton
+                            @label="sysaru_app.admin.notifications.clear_token"
+                            @icon="trash-can"
+                            {{on "click" @controller.clearRelayToken}}
+                            class="btn-small btn-danger"
+                          />
+                        </div>
+                      {{else}}
+                        <input
+                          type="password"
+                          class="sa-input"
+                          style="width: 100%; flex: 0 0 auto;"
+                          placeholder="Enter relay token"
+                          value={{@controller.relayToken}}
+                          {{on "input" @controller.updateRelayToken}}
                         />
-                      </div>
-                    {{else}}
-                      <input
-                        type="password"
-                        class="sa-input"
-                        style="width: 100%; flex: 0 0 auto;"
-                        placeholder="Enter relay token"
-                        value={{@controller.relayToken}}
-                        {{on "input" @controller.updateRelayToken}}
-                      />
-                    {{/if}}
+                      {{/if}}
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="sa-cleanup-row">
-                <DButton
-                  @label="sysaru_app.admin.notifications.save_relay"
-                  @icon="check"
-                  {{on "click" @controller.saveRelay}}
-                  class="btn-primary btn-small"
-                />
-              </div>
+                <div class="sa-cleanup-row">
+                  <DButton
+                    @label="sysaru_app.admin.notifications.save_relay"
+                    @icon="check"
+                    {{on "click" @controller.saveRelay}}
+                    class="btn-primary btn-small"
+                  />
+                </div>
+              {{/unless}}
             </div>
           </div>
         {{/if}}

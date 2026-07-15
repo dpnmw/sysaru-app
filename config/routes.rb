@@ -58,13 +58,15 @@ Discourse::Application.routes.draw do
       # Notifications
       get "/notifications/settings" => "sysaru_app/admin_notifications#settings"
       put "/notifications/settings" => "sysaru_app/admin_notifications#update_settings"
+      post "/notifications/relay/activate" => "sysaru_app/admin_notifications#activate_relay"
+      post "/notifications/relay/clear"    => "sysaru_app/admin_notifications#clear_relay"
       delete "/notifications/subscriptions/:id" => "sysaru_app/admin_notifications#remove_subscription"
       post   "/notifications/test"              => "sysaru_app/admin_notifications#test_push"
       get  "/notifications/search"  => "sysaru_app/admin_notifications#search"
       post "/notifications/cleanup" => "sysaru_app/admin_notifications#cleanup"
 
       # Licensed tab — per-forum admin-dashboard license, validated against
-      # acmanager. Drives the app's opaque AdminDashboard flag. Server-side only.
+      # acmanager. Drives the app's opaque SysaruAppEngine flag. Server-side only.
       get  "/license/status"   => "sysaru_app/admin_license#status"
       post "/license/activate" => "sysaru_app/admin_license#activate"
       post "/license/check"    => "sysaru_app/admin_license#check"

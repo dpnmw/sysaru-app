@@ -15,7 +15,9 @@ export default class SaNotificationsController extends Controller {
   @tracked searchResults = [];
   @tracked isSearching = false;
   @tracked hasSearched = false;
-  @tracked _relayMode = null;
+  @tracked _activated = null;
+  @tracked _licenseKey = "";
+  @tracked isActivating = false;
   @tracked _customUrl = null;
   @tracked _relayToken = null;
   @tracked _maskedOverride = null;
@@ -40,16 +42,17 @@ export default class SaNotificationsController extends Controller {
     return this.pushProvider === "fcm";
   }
 
-  get relayMode() {
-    return this._relayMode ?? this.model?.push_relay_mode ?? "sysaru";
+  // Push add-on activation state — drives the license-lock on the relay section.
+  get pushActivated() {
+    return this._activated ?? this.model?.push_activated ?? false;
   }
 
-  get isSysaruRelay() {
-    return this.relayMode === "sysaru";
+  get pushStatus() {
+    return this.model?.push_status ?? {};
   }
 
-  get isCustomRelay() {
-    return this.relayMode === "custom";
+  get licenseKey() {
+    return this._licenseKey;
   }
 
   get customUrl() {
@@ -75,8 +78,72 @@ export default class SaNotificationsController extends Controller {
   }
 
   @action
-  selectRelayMode(mode) {
-    this._relayMode = mode;
+  updateLicenseKey(event) {
+    this._licenseKey = event.target.value;
+  }
+
+  // Unlock: send the push license key to the plugin, which activates against
+  // acmanager (capturing this forum's egress IP) and auto-populates the relay
+  // URL + token on success.
+  @action
+  async activateRelay() {
+    const key = (this._licenseKey || "").trim();
+    if (!key) {
+      return;
+    }
+    this.isActivating = true;
+    try {
+      const res = await ajax(
+        `/admin/plugins/sysaru-app/notifications/relay/activate.json`,
+        { type: "POST", data: { license_key: key } }
+      );
+      if (res.active) {
+        this._activated = true;
+        this._customUrl = res.status?.relay_url ?? this._customUrl;
+        this._maskedOverride = "••••••••••••"; // token now set server-side
+        this._cleared = false;
+        this._licenseKey = "";
+        this.toasts.success({
+          data: { message: i18n("sysaru_app.admin.notifications.push_activated") },
+          duration: 2500,
+        });
+      }
+    } catch (e) {
+      const err = e?.jqXHR?.responseJSON?.error;
+      const key2 = `sysaru_app.admin.notifications.activate_error.${err ?? "generic"}`;
+      this.toasts.error({
+        data: {
+          message: i18n(key2, {
+            defaultValue: i18n("sysaru_app.admin.notifications.activate_error.generic"),
+          }),
+        },
+        duration: 4000,
+      });
+    } finally {
+      this.isActivating = false;
+    }
+  }
+
+  // Clear the add-on locally (drops the stored relay URL + token). Re-locks the
+  // section. Does not revoke the license at acmanager.
+  @action
+  async clearRelay() {
+    try {
+      await ajax(
+        `/admin/plugins/sysaru-app/notifications/relay/clear.json`,
+        { type: "POST" }
+      );
+      this._activated = false;
+      this._customUrl = "";
+      this._maskedOverride = null;
+      this._cleared = true;
+      this.toasts.success({
+        data: { message: i18n("sysaru_app.admin.notifications.push_cleared") },
+        duration: 2000,
+      });
+    } catch (e) {
+      popupAjaxError(e);
+    }
   }
 
   @action
@@ -95,7 +162,6 @@ export default class SaNotificationsController extends Controller {
       await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
         type: "PUT",
         data: {
-          push_relay_mode: this.relayMode,
           push_relay_custom_url: this.customUrl,
           push_relay_token: this.relayToken,
         },

@@ -2,7 +2,7 @@
 
 module SysaruApp
   # Server-side, per-forum license validation against acmanager's /api/check.
-  # The APP never calls this — it only ever sees the derived AdminDashboard flag.
+  # The APP never calls this — it only ever sees the derived SysaruAppEngine flag.
   # Fail-closed: any uncertainty resolves to "not licensed".
   module LicenseChecker
     NAMESPACE    = "sysaru_app"

@@ -12,9 +12,6 @@ module SysaruApp
   # Private content is already reduced to a generic title upstream by
   # PushClassifier, so only public content (or a generic title) reaches here.
   class FcmPushSender
-    # Built-in Sysaru-hosted relay. Used when relay_mode is "sysaru"; the URL
-    # is intentionally NOT exposed as a site setting.
-    SYSARU_RELAY_URL = "https://push.sysaru.app"
     SEND_TIMEOUT = 10
 
     def self.notify_user(user, title:, body:, data: {})
@@ -43,15 +40,14 @@ module SysaruApp
       nil
     end
 
-    # Sysaru relay (URL hidden) or the admin's custom relay URL.
+    # The configured Sysaru Relay URL. NO hardcoded fallback — the relay is
+    # provisioned per forum and its URL is set only after the push add-on is
+    # activated (see AdminNotifications#activate_relay). Blank until then, which
+    # makes notify_user a no-op — push simply doesn't send without a relay.
+    # Deliberately no path in source, so the open-source plugin exposes no relay
+    # to abuse.
     def self.relay_base_url
-      url =
-        if SiteSetting.sysaru_app_push_relay_mode == "custom"
-          SiteSetting.sysaru_app_push_relay_custom_url.to_s.strip
-        else
-          SYSARU_RELAY_URL
-        end
-      url.chomp("/")
+      SiteSetting.sysaru_app_push_relay_custom_url.to_s.strip.chomp("/")
     end
 
     def self.post_to_relay(base, relay_token, fcm_token, platform, title, body, data, image = nil)
