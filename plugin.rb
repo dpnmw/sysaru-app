@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 # name: sysaru-app
-# about: Sysaru Mobile App — video thumbnails, remote app configuration, translations, and licensing
+# about: Sysaru App — Connects you to the forums you love in a fast, fluid, quality app interface.
 # version: 1.0.0
 # authors: DPN Media Works
-# url: https://dpnmediaworks.com
+# url: https://sysaru.app
 
 enabled_site_setting :sysaru_app_enabled
 

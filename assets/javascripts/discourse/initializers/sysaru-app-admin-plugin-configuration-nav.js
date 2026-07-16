@@ -19,7 +19,7 @@ export default {
           route: "adminPlugins.show.sa-overview",
         },
         {
-          label: "sysaru_app.admin.authentication.title",
+          label: "sysaru_app.admin.authentication.tab",
           route: "adminPlugins.show.sa-authentication",
         },
         {

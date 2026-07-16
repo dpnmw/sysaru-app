@@ -8,10 +8,11 @@ en:
           description: "A Social App For Online Communities"
         authentication:
           title: "Authentication"
+          tab: "Auth"
           description: "Native login configuration and status for the Sysaru mobile app."
         connect:
           title: "Connect"
-          description: "List this community in the Sysaru app's forum directory."
+          description: "List this community in the Sysaru app's directory."
           status_listed: "This forum is listed in the Sysaru directory."
           status_not_listed: "This forum is not listed."
           list_button: "List this forum"
@@ -78,7 +79,7 @@ en:
           subscription_missing: "That subscription no longer exists — the device may have re-registered. The list has been refreshed."
         licensed:
           title: "Team Access"
-          description: "This forum's Sysaru licence and the admin operations it unlocks for your team in the mobile app."
+          description: "Pro License for team seats with in app admin operations unlocked."
         support:
           title: "Support"
           description: "Documentation, plugin details, and resources for the Sysaru app."

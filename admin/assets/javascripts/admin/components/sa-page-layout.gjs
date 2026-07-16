@@ -36,7 +36,7 @@ export default class SaPageLayout extends Component {
       <div class="sa-page__footer">
         <div class="sa-page__footer-divider"></div>
         <p class="sa-page__footer-text">
-          Powered by <a href="https://sysaru.app" target="_blank" rel="noopener noreferrer">Sysaru</a> — A Native Discourse Mobile App
+          Powered by <a href="https://sysaru.app" target="_blank" rel="noopener noreferrer">Sysaru</a> — A Social App for Online Communities
         </p>
         <p class="sa-page__footer-copy">
           &copy; {{this.currentYear}} <a href="https://dpnmediaworks.com" target="_blank" rel="noopener noreferrer">DPN MEDIA WORKS</a>. All rights reserved.
