@@ -23,8 +23,11 @@ module SysaruApp
   # verbatim so the client's StoryViewer continues to play videos and
   # YouTube embeds without behavior changes.
   class StoriesBuilder
-    LIMIT_AUTHORS = 10
-    HOT_TOPIC_FETCH_LIMIT = 60
+    # Number of stories (contributors) to surface — admin-set in the Features
+    # tab via the storyCount flag. Anything outside the allowed set falls back
+    # to the default.
+    STORY_COUNT_OPTIONS = [15, 30, 50].freeze
+    DEFAULT_STORY_COUNT = 15
     # Stories window — topics surface in the bar based on recent activity
     # (bumped_at), not creation date. An old topic with a fresh reply burst
     # shows up; a quiet topic created yesterday with no engagement does not.
@@ -57,7 +60,7 @@ module SysaruApp
       # Group hot topics by author, preserving hot-rank order. The first
       # appearance of an author keeps that author's slot in the rank.
       grouped = hot_topics.group_by(&:user_id)
-      ordered_user_ids = hot_topics.map(&:user_id).uniq.first(LIMIT_AUTHORS)
+      ordered_user_ids = hot_topics.map(&:user_id).uniq.first(story_count)
 
       contributors = ordered_user_ids.map.with_index do |user_id, index|
         user_topics = grouped[user_id]
@@ -94,9 +97,25 @@ module SysaruApp
       WINDOW_LOOKBACK_HOURS.fetch(window)
     end
 
-    # Pull more than LIMIT_AUTHORS hot topics so we have enough material to
-    # dedupe by author and still end up with the full bar. 60 is generous
-    # for typical communities.
+    # Admin-configured story count (Features tab → storyCount). Defaults to 15;
+    # anything outside the allowed options falls back to the default.
+    def story_count
+      raw =
+        AppConfig
+          .where(brand_key: "sysaru", config_type: "feature_flags", config_key: "storyCount")
+          .pick(:config_value)
+      n = raw.to_i
+      STORY_COUNT_OPTIONS.include?(n) ? n : DEFAULT_STORY_COUNT
+    end
+
+    # Over-fetch so author-dedup still fills the bar. ~4x the target, capped so
+    # the query stays bounded (topic_hot_scores holds up to ~1000 rows).
+    def fetch_limit
+      [story_count * 4, 200].min
+    end
+
+    # Pull more hot topics than the story count so author-dedup still yields a
+    # full bar (see fetch_limit).
     def fetch_hot_topics
       scope =
         Topic
@@ -107,7 +126,7 @@ module SysaruApp
           .where("topics.bumped_at >= ?", lookback_hours.hours.ago)
           .includes(:first_post, :user, :category)
           .order("topic_hot_scores.score DESC")
-          .limit(HOT_TOPIC_FETCH_LIMIT)
+          .limit(fetch_limit)
 
       scope = guardian.filter_allowed_categories(scope) if guardian
       scope.to_a

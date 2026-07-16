@@ -9,11 +9,11 @@ const FLAG_META = {
     desc: "Display participant avatars at the bottom of posts on the home feed",
     type: "boolean",
   },
-  storyLayout: {
-    label: "Story Layout",
-    desc: "Story bar style: 'card' for tall image cards, 'avatar' for circular avatar strip",
+  storyCount: {
+    label: "Stories to Show",
+    desc: "How many contributor stories the app displays in the story bar.",
     type: "select",
-    options: ["card", "avatar"],
+    options: ["15", "30", "50"],
   },
 };
 

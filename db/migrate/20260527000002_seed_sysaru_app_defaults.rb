@@ -8,7 +8,7 @@ class SeedSysaruAppDefaults < ActiveRecord::Migration[7.0]
     # --- Feature Flags ---
     flags = [
       { config_key: "showPostParticipants", config_value: "false", position: 0 },
-      { config_key: "storyLayout", config_value: "card", position: 1 },
+      { config_key: "storyCount", config_value: "15", position: 1 },
     ]
 
     flags.each do |item|
