@@ -36,7 +36,7 @@ SysaruApp::Engine.routes.draw do
 
   # Public directory-verify — the sysaru-connect Worker calls this during an
   # opt-in/opt-out to prove the request originated from this forum.
-  get "directory/verify" => "directory#verify"
+  get "directory/verify" => "directory_verify#verify"
 end
 
 Discourse::Application.routes.draw do
