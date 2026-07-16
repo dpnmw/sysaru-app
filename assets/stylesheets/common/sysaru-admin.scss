@@ -1444,6 +1444,64 @@
   }
 }
 
+// Native-login explainer: "How it's secured" detail grid. Responsive —
+// two columns on wide screens, single column on narrow.
+.sa-auth-subhead {
+  margin: 22px 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary-medium);
+}
+
+.sa-auth-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__item {
+    padding: 12px 14px;
+    background: var(--primary-very-low);
+    border-radius: 8px;
+    border: 1px solid var(--primary-low);
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--primary);
+    line-height: 1.3;
+    margin-bottom: 4px;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #ef5350; // matches the .sa-card--admin accent
+    }
+  }
+
+  &__desc {
+    font-size: 0.75rem;
+    color: var(--primary-medium);
+    line-height: 1.45;
+
+    code {
+      font-size: 0.72rem;
+    }
+  }
+}
+
 // ── Team Access tab ──
 
 .sa-team__card {

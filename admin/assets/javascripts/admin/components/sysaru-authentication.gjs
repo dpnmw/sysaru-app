@@ -51,12 +51,14 @@ export default class SysaruAuthentication extends Component {
               Native Login
             </h3>
             <p class="sa-card__description">
-              The Sysaru plugin handles login natively — no browser approval screen required.
-              Users log in directly inside the app. A
+              The Sysaru plugin logs users in directly inside the app — no browser
+              approval screen. It reuses Discourse's own internal login flow, so a
               <strong>UserApiKey</strong>
-              is created using the same internal Discourse flow the browser approval screen uses, so it appears in each user's Security settings and can be revoked at any time.
+              is minted exactly as the browser approval screen would, appears in each
+              user's Security settings, and can be revoked at any time.
             </p>
 
+            {{! Responsive step flow — horizontal on wide screens, stacked on narrow }}
             <div class="sa-auth-flow">
               <div class="sa-auth-flow__step">
                 <span class="sa-auth-flow__num">1</span>
@@ -70,12 +72,12 @@ export default class SysaruAuthentication extends Component {
               <div class="sa-auth-flow__arrow">↓</div>
               <div class="sa-auth-flow__step">
                 <span class="sa-auth-flow__num">3</span>
-                <span>UserApiKey created — visible in Security settings</span>
+                <span>UserApiKey minted — visible in Security settings</span>
               </div>
               <div class="sa-auth-flow__arrow">↓</div>
               <div class="sa-auth-flow__step">
                 <span class="sa-auth-flow__num">4</span>
-                <span>Key returned to app — used for all API calls</span>
+                <span>Key returned to the app for all API calls</span>
               </div>
               <div class="sa-auth-flow__arrow">↓</div>
               <div class="sa-auth-flow__step">
@@ -83,10 +85,58 @@ export default class SysaruAuthentication extends Component {
                 <span>Key deleted automatically on logout</span>
               </div>
             </div>
+
+            {{! Detailed, responsive breakdown of how the flow is secured }}
+            <h4 class="sa-auth-subhead">How it's secured</h4>
+            <div class="sa-auth-detail">
+              <div class="sa-auth-detail__item">
+                <div class="sa-auth-detail__title">Session-scoped keys</div>
+                <div class="sa-auth-detail__desc">
+                  A key is minted on login and deleted on logout. Each new login
+                  replaces the previous key for this client, so only one live key
+                  exists per device.
+                </div>
+              </div>
+              <div class="sa-auth-detail__item">
+                <div class="sa-auth-detail__title">User-visible &amp; revocable</div>
+                <div class="sa-auth-detail__desc">
+                  Every key shows up under Profile → Security → Active Apps. Users
+                  can revoke app access themselves at any time.
+                </div>
+              </div>
+              <div class="sa-auth-detail__item">
+                <div class="sa-auth-detail__title">Brute-force protected</div>
+                <div class="sa-auth-detail__desc">
+                  Honors core <code>max_logins_per_ip_per_hour</code> /
+                  <code>per_minute</code> plus 10 attempts per username per hour.
+                </div>
+              </div>
+              <div class="sa-auth-detail__item">
+                <div class="sa-auth-detail__title">Account gates enforced</div>
+                <div class="sa-auth-detail__desc">
+                  Suspended, unapproved, unactivated, or unconfirmed-email accounts
+                  cannot mint a key — the same gates as the browser flow.
+                </div>
+              </div>
+              <div class="sa-auth-detail__item">
+                <div class="sa-auth-detail__title">Credentials never logged</div>
+                <div class="sa-auth-detail__desc">
+                  Passwords and tokens are never written to logs. Failed attempts are
+                  recorded as <code>UserHistory#failed_log_in</code>.
+                </div>
+              </div>
+              <div class="sa-auth-detail__item">
+                <div class="sa-auth-detail__title">Native two-factor</div>
+                <div class="sa-auth-detail__desc">
+                  TOTP apps and single-use backup codes are verified natively in-app.
+                  Hardware security keys (WebAuthn) fall back to the browser.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {{! ── Site Login Methods ── }}
+        {{! ── Site Login Methods (live site settings) ── }}
         <div class="sa-card sa-card--settings">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
@@ -96,7 +146,8 @@ export default class SysaruAuthentication extends Component {
               Login Methods Detected
             </h3>
             <p class="sa-card__description">
-              Read directly from your Discourse site settings. The app's login screen renders only the methods that are enabled.
+              Read live from your Discourse site settings. The app's login screen
+              renders only the methods that are enabled here.
             </p>
 
             <div class="sa-fields">
@@ -175,58 +226,27 @@ export default class SysaruAuthentication extends Component {
           </div>
         </div>
 
-        {{! ── 2FA Support ── }}
+        {{! ── Access & Two-Factor (live site settings) ── }}
         <div class="sa-card sa-card--features">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
               <span class="sa-card__heading-icon">
                 <svg viewBox="0 -960 960 960"><path d="M280-280h160v-160H280v160Zm0-240h160v-160H280v160Zm240 240h160v-160H520v160Zm0-240h160v-160H520v160ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Z" /></svg>
               </span>
-              Two-Factor Authentication
+              Access &amp; Two-Factor
             </h3>
             <p class="sa-card__description">
-              The plugin handles 2FA natively for TOTP and backup codes via Discourse's own
-              <code>authenticate_second_factor</code>
-              path — backup codes are consumed on use. Hardware security keys gracefully fall back to the browser.
+              Live values from your site settings — these gate who can sign in to the
+              app and whether 2FA is required.
             </p>
 
             <div class="sa-fields">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">TOTP (Authenticator App)</span>
-                  <span class="sa-row__desc">Google Authenticator, Authy, 1Password — fully native, no browser.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">✓ Supported</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Backup Codes</span>
-                  <span class="sa-row__desc">One-time recovery codes — fully native, single-use enforced.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">✓ Supported</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Security Keys (YubiKey, WebAuthn)</span>
-                  <span class="sa-row__desc">Requires browser — app falls back gracefully with a clear message.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--off">⚠ Browser fallback</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
                   <span class="sa-row__title">Site-wide 2FA Enforcement</span>
                   <span class="sa-row__desc">Mirrors
-                    <code>enforce_second_factor</code>
-                    site setting. Users without 2FA are sent to the browser to enroll.</span>
+                    <code>enforce_second_factor</code>. Users without 2FA are sent to
+                    the browser to enroll before an app key is minted.</span>
                 </div>
                 <div class="sa-row__control">
                   <span class={{enforceClass @model.enforce_second_factor}}>{{enforceLabel
@@ -234,11 +254,26 @@ export default class SysaruAuthentication extends Component {
                     }}</span>
                 </div>
               </div>
+
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">App Login Allowed Groups</span>
+                  <span class="sa-row__desc">The same gate as the browser approval flow
+                    (<code>user_api_key_allowed_groups</code>). Staff always bypass.</span>
+                </div>
+                <div class="sa-row__control">
+                  <span class="sa-auth-badge sa-auth-badge--on">{{if
+                      @model.user_api_key_allowed_groups
+                      "✓ Configured"
+                      "Default (all)"
+                    }}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {{! ── Active Sessions ── }}
+        {{! ── Active Sessions (live count) ── }}
         <div class="sa-card sa-card--community">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
@@ -248,92 +283,13 @@ export default class SysaruAuthentication extends Component {
               Active App Sessions
             </h3>
             <p class="sa-card__description">
-              Users currently logged into the mobile app via native login. Each session is a
+              Users currently logged into the mobile app via native login. Each is a
               <code>UserApiKey</code>
               visible in that user's Security settings and revocable at any time.
             </p>
             <div class="sa-auth-stat">
               <span class="sa-auth-stat__num">{{@model.active_mobile_keys_count}}</span>
               <span class="sa-auth-stat__label">active sessions</span>
-            </div>
-          </div>
-        </div>
-
-        {{! ── Security Notes ── }}
-        <div class="sa-card sa-card--legal">
-          <div class="sa-card__body">
-            <h3 class="sa-card__heading">
-              <span class="sa-card__heading-icon">
-                <svg viewBox="0 -960 960 960"><path d="M479.99-689.33q15.01 0 25.18-10.16 10.16-10.15 10.16-25.17 0-15.01-10.15-25.17Q495.02-760 480.01-760q-15.01 0-25.18 10.15-10.16 10.16-10.16 25.17 0 15.01 10.15 25.18 10.16 10.17 25.17 10.17ZM446.67-364.67h66.66V-612h-66.66v247.33ZM80-80v-733.33q0-27 19.83-46.84Q119.67-880 146.67-880h666.66q27 0 46.84 19.83Q880-840.33 880-813.33v506.66q0 27-19.83 46.84Q840.33-240 813.33-240H240L80-80Z" /></svg>
-              </span>
-              Security Notes
-            </h3>
-            <div class="sa-fields">
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Rate Limiting</span>
-                  <span class="sa-row__desc">Honors core
-                    <code>max_logins_per_ip_per_hour</code>
-                    /
-                    <code>per_minute</code>
-                    plus 10 attempts per username per hour. Brute-force protected.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">✓ Active</span>
-                </div>
-              </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Allowed Groups</span>
-                  <span class="sa-row__desc">Same gate as the browser approval flow
-                    (<code>user_api_key_allowed_groups</code>). Staff bypass.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">{{if
-                      @model.user_api_key_allowed_groups
-                      "✓ Configured"
-                      "Default"
-                    }}</span>
-                </div>
-              </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Approval &amp; Activation Gates</span>
-                  <span class="sa-row__desc">Suspended, unapproved, unactivated, or unconfirmed-email accounts cannot mint a key.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">✓ Enforced</span>
-                </div>
-              </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Key Lifetime</span>
-                  <span class="sa-row__desc">Keys are deleted on logout. A fresh key replaces any prior key for this client on each login.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">✓ Session-scoped</span>
-                </div>
-              </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">User Visibility</span>
-                  <span class="sa-row__desc">Every key appears in Profile → Security → Active Apps. Users can revoke at any time.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">✓ Transparent</span>
-                </div>
-              </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Credential Logging</span>
-                  <span class="sa-row__desc">Passwords and tokens are never logged. Failed logins are recorded as
-                    <code>UserHistory#failed_log_in</code>
-                    against the targeted account.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">✓ Safe</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>

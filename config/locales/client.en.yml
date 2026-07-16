@@ -42,7 +42,7 @@ en:
           saved: "Feature settings saved successfully."
           discard: "Discard Changes"
         notifications:
-          title: "Notifications"
+          title: "Push Service"
           description: "Manage push notification settings and view registered devices."
           registered_devices: "Registered Devices"
           user: "User"
