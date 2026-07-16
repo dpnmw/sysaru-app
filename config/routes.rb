@@ -49,6 +49,7 @@ Discourse::Application.routes.draw do
       get "/sa-features" => "sysaru_app/admin#index"
       get "/sa-notifications" => "sysaru_app/admin#index"
       get "/sa-licensed" => "sysaru_app/admin#index"
+      get "/sa-support" => "sysaru_app/admin#index"
     end
 
     # Admin JSON API

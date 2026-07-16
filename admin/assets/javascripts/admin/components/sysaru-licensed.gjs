@@ -5,17 +5,14 @@ import { on } from "@ember/modifier";
 import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
-import APP_VERSION from "./sa-version";
 import SaPageLayout from "./sa-page-layout";
 
 const BASE = "/admin/plugins/sysaru-app/license";
-const REPO = "https://github.com/dpnmw/sysaru-app";
 
 const ICONS = {
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>',
-  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-  about:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  shield:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
 };
 
 function iconHtml(name) {
@@ -138,18 +135,6 @@ export default class SysaruLicensed extends Component {
 
   get showCheckButton() {
     return this.hasLicenseKey;
-  }
-
-  get safeModeUrl() {
-    return `${window.location.origin}/?safe_mode=no_plugins`;
-  }
-
-  get readmeUrl() {
-    return REPO;
-  }
-
-  get changelogUrl() {
-    return `${REPO}/releases`;
   }
 
   // ── Actions ──
@@ -419,55 +404,35 @@ export default class SysaruLicensed extends Component {
           </div>
         </div>
 
-        {{! ── Documentation ── }}
+        {{! ── Admin Operations unlocked in the app ── }}
         <div class="sa-pcard sa-pcard--community">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "list"}}</span>Documentation</h3>
-            <div class="sa-licensed__links">
-              <a
-                href={{this.readmeUrl}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-licensed__link"
-              >
-                <span>README</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
-              </a>
-              <a
-                href={{this.changelogUrl}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-licensed__link"
-              >
-                <span>Changelog</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
+              >{{iconHtml "shield"}}</span>Admin Operations</h3>
+            <p class="sa-pcard__desc">The admin areas your team can reach in the
+              Sysaru mobile app's Admin Dashboard once access is active.</p>
 
-        {{! ── Plugin Info ── }}
-        <div class="sa-pcard sa-pcard--support">
-          <div class="sa-pcard__body">
-            <h3 class="sa-pcard__heading"><span
-                class="sa-pcard__heading-icon"
-              >{{iconHtml "about"}}</span>Plugin Info</h3>
             <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">Version</span></div>
-              <div class="sa-prow__control"><span>{{APP_VERSION}}</span></div>
+              <div class="sa-prow__label">
+                <span class="sa-prow__title">Site Stats</span>
+                <span class="sa-prow__desc">Analytics &amp; metrics — the key numbers
+                  for your community at a glance.</span>
+              </div>
             </div>
             <div class="sa-prow">
-              <div class="sa-prow__label"><span
-                  class="sa-prow__title"
-                >Identifier</span></div>
-              <div class="sa-prow__control"><span>sysaru-app</span></div>
+              <div class="sa-prow__label">
+                <span class="sa-prow__title">Users</span>
+                <span class="sa-prow__desc">Look up members and suspend / unsuspend or
+                  silence / unsilence, right from your phone.</span>
+              </div>
             </div>
             <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">Safe Mode
-                  URL</span></div>
-              <div class="sa-prow__control"><code>{{this.safeModeUrl}}</code></div>
+              <div class="sa-prow__label">
+                <span class="sa-prow__title">Review Queue</span>
+                <span class="sa-prow__desc">Work through flagged content and approvals
+                  on the go.</span>
+              </div>
             </div>
           </div>
         </div>

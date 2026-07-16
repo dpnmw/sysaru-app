@@ -77,5 +77,8 @@ en:
           removed: "Device removed."
           subscription_missing: "That subscription no longer exists — the device may have re-registered. The list has been refreshed."
         licensed:
-          title: "Licensed"
-          description: "Activate this forum's licence to unlock the Admin Dashboard in the Sysaru mobile app."
+          title: "Team Access"
+          description: "This forum's Sysaru licence and the admin operations it unlocks for your team in the mobile app."
+        support:
+          title: "Support"
+          description: "Documentation, plugin details, and resources for the Sysaru app."

@@ -38,6 +38,10 @@ export default {
           label: "sysaru_app.admin.licensed.title",
           route: "adminPlugins.show.sa-licensed",
         },
+        {
+          label: "sysaru_app.admin.support.title",
+          route: "adminPlugins.show.sa-support",
+        },
       ]);
     });
   },
