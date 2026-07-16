@@ -8,12 +8,7 @@ module Jobs
       user = User.find_by(id: args[:user_id])
       return unless user
 
-      sender =
-        if SiteSetting.sysaru_app_push_provider == "fcm"
-          SysaruApp::FcmPushSender
-        else
-          SysaruApp::PushSender
-        end
+      sender = SysaruApp::FcmPushSender
 
       sender.notify_user(
         user,

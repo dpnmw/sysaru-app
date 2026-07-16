@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# Parallel subscriptions table for the FCM provider. Mirrors
-# sysaru_app_expo_subscriptions structure (token column is fcm_token; the
-# Expo-only experience_id is omitted). Used when sysaru_app_push_provider is
-# "fcm"; the Expo table is left intact and unused in that mode.
+# Device push-subscription table (token column is push_token, stored as
+# fcm_token). One row per registered device.
 class CreateSysaruAppFcmSubscriptions < ActiveRecord::Migration[7.0]
   def up
     create_table :sysaru_app_fcm_subscriptions do |t|

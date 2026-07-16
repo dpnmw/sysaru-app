@@ -34,12 +34,10 @@ export default class SaNotificationsController extends Controller {
     );
   }
 
-  get pushProvider() {
-    return this.model?.push_provider ?? "fcm";
-  }
-
-  get isFcmProvider() {
-    return this.pushProvider === "fcm";
+  // The relay is always the delivery path — kept as a getter so the template
+  // gate stays declarative.
+  get relaySupported() {
+    return true;
   }
 
   // Push add-on activation state — drives the license-lock on the relay section.

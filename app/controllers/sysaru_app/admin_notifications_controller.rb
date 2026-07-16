@@ -8,7 +8,6 @@ module SysaruApp
       model = subscription_model
       render json: {
         push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
-        push_provider:              SiteSetting.sysaru_app_push_provider,
         push_activated:             SysaruApp::PushLicense.activated?,
         push_status:                SysaruApp::PushLicense.status,
         push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
@@ -62,10 +61,6 @@ module SysaruApp
       if params.key?(:push_notifications_enabled)
         SiteSetting.sysaru_app_push_notifications_enabled =
           ActiveModel::Type::Boolean.new.cast(params[:push_notifications_enabled])
-      end
-
-      if params.key?(:push_provider) && %w[fcm expo].include?(params[:push_provider])
-        SiteSetting.sysaru_app_push_provider = params[:push_provider]
       end
 
       if params.key?(:push_relay_custom_url)
@@ -147,20 +142,16 @@ module SysaruApp
 
     private
 
-    def fcm_provider?
-      SiteSetting.sysaru_app_push_provider == "fcm"
-    end
-
     def subscription_model
-      fcm_provider? ? FcmSubscription : ExpoSubscription
+      FcmSubscription
     end
 
     def token_column
-      fcm_provider? ? :fcm_token : :expo_pn_token
+      :fcm_token
     end
 
     def push_sender
-      fcm_provider? ? SysaruApp::FcmPushSender : SysaruApp::PushSender
+      SysaruApp::FcmPushSender
     end
 
     def mask_token(token)

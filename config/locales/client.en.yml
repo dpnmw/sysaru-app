@@ -9,6 +9,20 @@ en:
         authentication:
           title: "Authentication"
           description: "Native login configuration and status for the Sysaru mobile app."
+        connect:
+          title: "Connect"
+          description: "List this community in the Sysaru app's forum directory."
+          status_listed: "This forum is listed in the Sysaru directory."
+          status_not_listed: "This forum is not listed."
+          list_button: "List this forum"
+          remove_button: "Remove from Directory"
+          listed_toast: "Forum listed in the directory."
+          removed_toast: "Forum removed from the directory."
+          error:
+            generic: "Something went wrong. Please try again."
+            local_domain: "The directory can't list a local or test domain."
+            unreachable: "Couldn't reach the directory service. Try again."
+            verification_failed: "The directory service couldn't verify this forum."
         features:
           title: "Features"
           description: "Manage feature flags and video thumbnail settings."

@@ -46,42 +46,8 @@ export default class SysaruNotifications extends Component {
           </div>
         </div>
 
-        {{! Provider }}
-        <div class="sa-card sa-card--features">
-          <div class="sa-card__body">
-            <h3 class="sa-card__heading">Push Provider</h3>
-            <p class="sa-card__description">How notifications are delivered to devices.</p>
-            <div class="sa-fields">
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Google FCM (Firebase / APNs)</span>
-                  <span class="sa-row__desc">Active. Delivered through the Sysaru relay.</span>
-                </div>
-                <div class="sa-row__control">
-                  <label class="sa-toggle">
-                    <input type="checkbox" checked={{@controller.isFcmProvider}} disabled />
-                    <span class="sa-toggle__track"></span>
-                  </label>
-                </div>
-              </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Expo Push Notifications</span>
-                  <span class="sa-row__desc">Requires a white-label license — disabled.</span>
-                </div>
-                <div class="sa-row__control">
-                  <label class="sa-toggle">
-                    <input type="checkbox" checked={{false}} disabled />
-                    <span class="sa-toggle__track"></span>
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {{! Sysaru Relay (FCM only) — license-locked }}
-        {{#if @controller.isFcmProvider}}
+        {{! Sysaru Relay — license-locked }}
+        {{#if @controller.relaySupported}}
           <div class="sa-card sa-card--features">
             <div class="sa-card__body">
               <h3 class="sa-card__heading">Sysaru Relay</h3>

@@ -33,6 +33,10 @@ SysaruApp::Engine.routes.draw do
   post "auth/validate"        => "native_auth#validate"
   post "auth/login"           => "native_auth#login"
   post "auth/forgot-password" => "native_auth#forgot_password"
+
+  # Public directory-verify — the sysaru-connect Worker calls this during an
+  # opt-in/opt-out to prove the request originated from this forum.
+  get "directory/verify" => "directory#verify"
 end
 
 Discourse::Application.routes.draw do
@@ -41,6 +45,7 @@ Discourse::Application.routes.draw do
     scope format: false do
       get "/sa-overview" => "sysaru_app/admin#index"
       get "/sa-authentication" => "sysaru_app/admin#index"
+      get "/sa-connect" => "sysaru_app/admin#index"
       get "/sa-features" => "sysaru_app/admin#index"
       get "/sa-notifications" => "sysaru_app/admin#index"
       get "/sa-licensed" => "sysaru_app/admin#index"
@@ -64,6 +69,10 @@ Discourse::Application.routes.draw do
       post   "/notifications/test"              => "sysaru_app/admin_notifications#test_push"
       get  "/notifications/search"  => "sysaru_app/admin_notifications#search"
       post "/notifications/cleanup" => "sysaru_app/admin_notifications#cleanup"
+
+      # Connect tab — self-service directory listing
+      get  "/directory/status" => "sysaru_app/directory#status"
+      post "/directory/opt"    => "sysaru_app/directory#opt"
 
       # Licensed tab — per-forum admin-dashboard license, validated against
       # acmanager. Drives the app's opaque SysaruAppEngine flag. Server-side only.

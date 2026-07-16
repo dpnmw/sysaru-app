@@ -68,7 +68,7 @@ export default class SysaruWelcome extends Component {
             </svg>
           </div>
           <h3 class="sa-welcome__feature-title">Notifications</h3>
-          <p class="sa-welcome__feature-desc">Push notifications via Expo. View registered devices, send test notifications, and manage delivery.</p>
+          <p class="sa-welcome__feature-desc">Push notifications. View registered devices, send test notifications, and manage delivery.</p>
         </div>
 
         <div class="sa-welcome__feature">
