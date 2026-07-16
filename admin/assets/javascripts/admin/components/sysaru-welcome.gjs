@@ -2,6 +2,7 @@ import Component from "@glimmer/component";
 import DPageSubheader from "discourse/components/d-page-subheader";
 import { i18n } from "discourse-i18n";
 import APP_VERSION from "./sa-version";
+
 export default class SysaruWelcome extends Component {
   get currentYear() {
     return new Date().getFullYear();
@@ -29,26 +30,58 @@ export default class SysaruWelcome extends Component {
         </div>
       </div>
 
+      {{! ── Native platforms ── }}
+      <div class="sa-welcome__platforms">
+        <span class="sa-welcome__platforms-lead">100% Native</span>
+        <span class="sa-welcome__platform">
+          <svg viewBox="0 0 24 24"><path d="M17.6 11.48l1.74-3c.17-.3.07-.68-.22-.85-.3-.17-.68-.07-.85.22l-1.76 3.06c-1.33-.6-2.81-.95-4.41-.95s-3.09.35-4.42.95L5.87 7.85c-.17-.29-.55-.39-.85-.22-.29.17-.39.55-.22.85l1.74 3C3.69 13.21 1.72 16 1.5 19.5h21c-.22-3.5-2.19-6.29-4.9-8.02zM7 17.25c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z" /></svg>
+          Android · Phone &amp; Tablet
+        </span>
+        <span class="sa-welcome__platform">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" /></svg>
+          iOS
+        </span>
+        <span class="sa-welcome__platform">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" /></svg>
+          iPad
+        </span>
+        <span class="sa-welcome__platform">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" /></svg>
+          macOS
+        </span>
+      </div>
+
       {{! ── What is this ── }}
       <div class="sa-welcome__intro">
         <p class="sa-welcome__intro-text">
-          This plugin connects your Discourse forum to the Sysaru mobile app — a fully native
-          iOS and Android experience. Manage authentication, push notifications, feature flags,
-          and your premium licence directly from this admin panel.
+          This plugin connects your Discourse forum to Sysaru — a fully native app
+          for online communities across Android (phone &amp; tablet), iOS, iPad, and
+          macOS. Manage authentication, directory listing, features, push, team
+          access, and support right from this panel.
         </p>
       </div>
 
-      {{! ── Feature Grid ── }}
+      {{! ── Feature Grid — one card per admin tab ── }}
       <div class="sa-welcome__grid">
 
         <div class="sa-welcome__feature">
           <div class="sa-welcome__feature-icon sa-welcome__feature-icon--teal">
             <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
-              <path d="M479.99-689.33q15.01 0 25.18-10.16 10.16-10.15 10.16-25.17 0-15.01-10.15-25.17Q495.02-760 480.01-760q-15.01 0-25.18 10.15-10.16 10.16-10.16 25.17 0 15.01 10.15 25.18 10.16 10.17 25.17 10.17Zm-33.32 324.66h66.66V-612h-66.66v247.33ZM80-80v-733.33q0-27 19.83-46.84Q119.67-880 146.67-880h666.66q27 0 46.84 19.83Q880-840.33 880-813.33v506.66q0 27-19.83 46.84Q840.33-240 813.33-240H240L80-80Z" />
+              <path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z" />
             </svg>
           </div>
           <h3 class="sa-welcome__feature-title">Authentication</h3>
-          <p class="sa-welcome__feature-desc">Review the native login configuration and the auth providers exposed to the app.</p>
+          <p class="sa-welcome__feature-desc">Native login setup and the sign-in methods exposed to the app.</p>
+        </div>
+
+        <div class="sa-welcome__feature">
+          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--blue">
+            <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
+              <path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z" />
+            </svg>
+          </div>
+          <h3 class="sa-welcome__feature-title">Connect</h3>
+          <p class="sa-welcome__feature-desc">List your community in the app's Explore directory to reach new members.</p>
         </div>
 
         <div class="sa-welcome__feature">
@@ -58,17 +91,17 @@ export default class SysaruWelcome extends Component {
             </svg>
           </div>
           <h3 class="sa-welcome__feature-title">Features</h3>
-          <p class="sa-welcome__feature-desc">Toggle feature flags like post participants, story layout, and video thumbnails.</p>
+          <p class="sa-welcome__feature-desc">Toggle feature flags like story layout and video thumbnails.</p>
         </div>
 
         <div class="sa-welcome__feature">
           <div class="sa-welcome__feature-icon sa-welcome__feature-icon--pink">
             <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
-              <path d="M518.33-501.33ZM480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM160-200v-66.67h80v-296q0-83.66 49.67-149.5Q339.33-778 420-796v-24q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v24q31 7 57.5 21.83 26.5 14.84 48.17 35.5l-48.34 49q-23-21-53.33-33.66Q513.67-736 480-736q-72 0-122.67 50.67-50.66 50.66-50.66 122.66v296H800V-200H160Z" />
+              <path d="M160-200v-66.67h80v-296q0-83.66 49.67-149.5Q339.33-778 420-796v-24q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v24q80.67 18 130.33 83.83Q720-646.33 720-562.67v296h80V-200H160Zm320 120q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80Z" />
             </svg>
           </div>
-          <h3 class="sa-welcome__feature-title">Notifications</h3>
-          <p class="sa-welcome__feature-desc">Push notifications. View registered devices, send test notifications, and manage delivery.</p>
+          <h3 class="sa-welcome__feature-title">Push Service</h3>
+          <p class="sa-welcome__feature-desc">Activate push notifications and manage registered devices.</p>
         </div>
 
         <div class="sa-welcome__feature">
@@ -77,8 +110,18 @@ export default class SysaruWelcome extends Component {
               <path d="M480-80.67q-139.67-35-229.83-161.5Q160-368.67 160-520.67v-240l320-120 320 120v240q0 152-90.17 278.5Q619.67-115.67 480-80.67Zm0-69.33q111.33-36.33 182.33-139.67 71-103.33 71-231v-193.66L480-809.67l-253.33 95.34v193.66q0 127.67 71 231Q368.67-186.33 480-150Z" />
             </svg>
           </div>
-          <h3 class="sa-welcome__feature-title">Premium</h3>
-          <p class="sa-welcome__feature-desc">Activate your licence for advanced configuration controls. Managed through DPN Media Works.</p>
+          <h3 class="sa-welcome__feature-title">Team Access</h3>
+          <p class="sa-welcome__feature-desc">Your licence and the admin operations it unlocks in the app.</p>
+        </div>
+
+        <div class="sa-welcome__feature">
+          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--purple">
+            <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
+              <path d="M478-240q21 0 35.5-14.5T528-290q0-21-14.5-35.5T478-340q-21 0-35.5 14.5T428-290q0 21 14.5 35.5T478-240Zm-36-154h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z" />
+            </svg>
+          </div>
+          <h3 class="sa-welcome__feature-title">Support</h3>
+          <p class="sa-welcome__feature-desc">Documentation, plugin details, and resources.</p>
         </div>
 
       </div>

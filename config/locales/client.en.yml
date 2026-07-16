@@ -5,7 +5,7 @@ en:
         title: "Sysaru App"
         overview:
           title: "Overview"
-          description: "Native iOS & Android companion for your Discourse community"
+          description: "A Social App For Online Communities"
         authentication:
           title: "Authentication"
           description: "Native login configuration and status for the Sysaru mobile app."

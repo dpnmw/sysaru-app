@@ -298,6 +298,48 @@
   color: var(--primary-medium);
 }
 
+// Native platforms strip
+.sa-welcome__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.sa-welcome__platforms-lead {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00a651, #7f3f98);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sa-welcome__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--primary-very-low);
+  border: 1px solid var(--primary-low);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: var(--primary-medium);
+  }
+}
+
 // Feature grid
 .sa-welcome__grid {
   display: grid;
