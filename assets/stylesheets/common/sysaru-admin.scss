@@ -1364,67 +1364,6 @@
   }
 }
 
-.sa-auth-flow {
-  margin: 16px 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 8px;
-
-  &__step {
-    flex: 1 1 180px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    background: var(--primary-very-low);
-    border-radius: 8px;
-    font-size: 14px;
-    min-width: 0;
-  }
-
-  &__num {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--tertiary);
-    color: white;
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  &__arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary-medium);
-    font-size: 18px;
-    flex: 0 0 auto;
-    align-self: center;
-
-    // Show "→" on wide screens, "↓" on narrow when the row wraps.
-    // The literal arrow in the template is "↓"; rotate it so we don't need
-    // to touch the markup.
-    @media (min-width: 900px) {
-      transform: rotate(-90deg);
-    }
-  }
-
-  // On narrow screens fall back to the original stacked column.
-  @media (max-width: 899px) {
-    flex-direction: column;
-    gap: 0;
-
-    &__step {
-      flex: 1 1 auto;
-    }
-  }
-}
-
 .sa-auth-stat {
   display: flex;
   align-items: baseline;
@@ -1444,9 +1383,10 @@
   }
 }
 
-// Native-login explainer: "How it's secured" detail grid. Responsive —
-// two columns on wide screens, single column on narrow.
-.sa-auth-subhead {
+// Reusable detail grid (uppercase subhead + responsive tile grid).
+// Two columns on wide screens, single column on narrow. Used by the
+// Native Auth "How it's secured" and Connect "Why get listed" sections.
+.sa-detail-subhead {
   margin: 22px 0 10px;
   font-size: 0.8rem;
   font-weight: 700;
@@ -1455,7 +1395,7 @@
   color: var(--primary-medium);
 }
 
-.sa-auth-detail {
+.sa-detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 14px;
@@ -1487,7 +1427,7 @@
       height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #ef5350; // matches the .sa-card--admin accent
+      background: var(--tertiary);
     }
   }
 
@@ -1500,6 +1440,162 @@
       font-size: 0.72rem;
     }
   }
+
+  // A tile flagged as an upcoming perk — muted with a dashed accent.
+  &__item--soon {
+    border-style: dashed;
+
+    .sa-detail-grid__title {
+      color: var(--primary-medium);
+
+      &::before {
+        background: var(--primary-medium);
+      }
+    }
+  }
+}
+
+.sa-detail-soon-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--primary-low);
+  color: var(--primary-medium);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+// ── Connect tab ──
+
+.sa-connect__status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+
+.sa-connect__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--on {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  &--off {
+    background: var(--primary-low);
+    color: var(--primary-medium);
+  }
+}
+
+.sa-connect__status-text {
+  font-size: 0.8rem;
+  color: var(--primary-medium);
+}
+
+.sa-connect__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+// ── License / activation lock overlay (ported from dwp-license-lock) ──
+// Wrap gated content in `.sa-locked-body`; drop a <SaLicenseLock /> inside it.
+.sa-locked-body {
+  position: relative;
+  min-height: 120px;
+
+  > *:not(.sa-license-lock) {
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.sa-license-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--secondary) 45%, transparent);
+  border-radius: inherit;
+}
+
+.sa-license-lock__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.sa-license-lock__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-very-low);
+  border: 1px solid var(--primary-low);
+
+  svg {
+    fill: var(--primary-medium);
+  }
+}
+
+.sa-license-lock__text {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sa-license-lock__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.25rem;
+  border-radius: 8px;
+  background: var(--tertiary);
+  color: var(--secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+}
+
+// "Activation Required" pill next to a locked card heading.
+.sa-lock-badge {
+  display: inline-flex;
+  padding: 0.12rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  color: var(--tertiary);
+  margin-left: 0.5rem;
+  vertical-align: middle;
 }
 
 // ── Team Access tab ──

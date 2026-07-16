@@ -58,76 +58,48 @@ export default class SysaruAuthentication extends Component {
               user's Security settings, and can be revoked at any time.
             </p>
 
-            {{! Responsive step flow — horizontal on wide screens, stacked on narrow }}
-            <div class="sa-auth-flow">
-              <div class="sa-auth-flow__step">
-                <span class="sa-auth-flow__num">1</span>
-                <span>User enters credentials in the app</span>
-              </div>
-              <div class="sa-auth-flow__arrow">↓</div>
-              <div class="sa-auth-flow__step">
-                <span class="sa-auth-flow__num">2</span>
-                <span>Plugin validates credentials &amp; 2FA server-side</span>
-              </div>
-              <div class="sa-auth-flow__arrow">↓</div>
-              <div class="sa-auth-flow__step">
-                <span class="sa-auth-flow__num">3</span>
-                <span>UserApiKey minted — visible in Security settings</span>
-              </div>
-              <div class="sa-auth-flow__arrow">↓</div>
-              <div class="sa-auth-flow__step">
-                <span class="sa-auth-flow__num">4</span>
-                <span>Key returned to the app for all API calls</span>
-              </div>
-              <div class="sa-auth-flow__arrow">↓</div>
-              <div class="sa-auth-flow__step">
-                <span class="sa-auth-flow__num">5</span>
-                <span>Key deleted automatically on logout</span>
-              </div>
-            </div>
-
-            {{! Detailed, responsive breakdown of how the flow is secured }}
-            <h4 class="sa-auth-subhead">How it's secured</h4>
-            <div class="sa-auth-detail">
-              <div class="sa-auth-detail__item">
-                <div class="sa-auth-detail__title">Session-scoped keys</div>
-                <div class="sa-auth-detail__desc">
+            {{! Detailed, responsive breakdown of how native login is secured }}
+            <h4 class="sa-detail-subhead">How it's secured</h4>
+            <div class="sa-detail-grid">
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Session-scoped keys</div>
+                <div class="sa-detail-grid__desc">
                   A key is minted on login and deleted on logout. Each new login
                   replaces the previous key for this client, so only one live key
                   exists per device.
                 </div>
               </div>
-              <div class="sa-auth-detail__item">
-                <div class="sa-auth-detail__title">User-visible &amp; revocable</div>
-                <div class="sa-auth-detail__desc">
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">User-visible &amp; revocable</div>
+                <div class="sa-detail-grid__desc">
                   Every key shows up under Profile → Security → Active Apps. Users
                   can revoke app access themselves at any time.
                 </div>
               </div>
-              <div class="sa-auth-detail__item">
-                <div class="sa-auth-detail__title">Brute-force protected</div>
-                <div class="sa-auth-detail__desc">
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Brute-force protected</div>
+                <div class="sa-detail-grid__desc">
                   Honors core <code>max_logins_per_ip_per_hour</code> /
                   <code>per_minute</code> plus 10 attempts per username per hour.
                 </div>
               </div>
-              <div class="sa-auth-detail__item">
-                <div class="sa-auth-detail__title">Account gates enforced</div>
-                <div class="sa-auth-detail__desc">
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Account gates enforced</div>
+                <div class="sa-detail-grid__desc">
                   Suspended, unapproved, unactivated, or unconfirmed-email accounts
                   cannot mint a key — the same gates as the browser flow.
                 </div>
               </div>
-              <div class="sa-auth-detail__item">
-                <div class="sa-auth-detail__title">Credentials never logged</div>
-                <div class="sa-auth-detail__desc">
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Credentials never logged</div>
+                <div class="sa-detail-grid__desc">
                   Passwords and tokens are never written to logs. Failed attempts are
                   recorded as <code>UserHistory#failed_log_in</code>.
                 </div>
               </div>
-              <div class="sa-auth-detail__item">
-                <div class="sa-auth-detail__title">Native two-factor</div>
-                <div class="sa-auth-detail__desc">
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Native two-factor</div>
+                <div class="sa-detail-grid__desc">
                   TOTP apps and single-use backup codes are verified natively in-app.
                   Hardware security keys (WebAuthn) fall back to the browser.
                 </div>

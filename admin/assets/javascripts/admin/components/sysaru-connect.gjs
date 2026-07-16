@@ -24,16 +24,43 @@ export default class SysaruConnect extends Component {
         </svg>
       </:icon>
       <:content>
-        <div class="sa-card sa-card--features">
+
+        {{! ── Listing action + live status ── }}
+        <div class="sa-card sa-card--community">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">Forum Directory</h3>
+            <h3 class="sa-card__heading">
+              <span class="sa-card__heading-icon">
+                <svg viewBox="0 -960 960 960"><path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z" /></svg>
+              </span>
+              Forum Directory
+            </h3>
             <p class="sa-card__description">
-              {{#if this.listed}}
-                {{i18n "sysaru_app.admin.connect.status_listed"}}
-              {{else}}
-                {{i18n "sysaru_app.admin.connect.status_not_listed"}}
-              {{/if}}
+              List this community in the Sysaru app's Explore directory, where app
+              users browse and join forums. Listing is one click and self-served —
+              your forum is verified automatically via its own domain, with no manual
+              review. You can remove it again at any time.
             </p>
+
+            <div class="sa-connect__status-row">
+              <span
+                class="sa-connect__badge
+                  {{if this.listed 'sa-connect__badge--on' 'sa-connect__badge--off'}}"
+              >
+                {{#if this.listed}}
+                  ✓ Listed &amp; verified
+                {{else}}
+                  Not listed
+                {{/if}}
+              </span>
+              <span class="sa-connect__status-text">
+                {{#if this.listed}}
+                  {{i18n "sysaru_app.admin.connect.status_listed"}}
+                {{else}}
+                  {{i18n "sysaru_app.admin.connect.status_not_listed"}}
+                {{/if}}
+              </span>
+            </div>
+
             <div class="sa-connect__actions">
               {{#if this.listed}}
                 <DButton
@@ -53,6 +80,61 @@ export default class SysaruConnect extends Component {
             </div>
           </div>
         </div>
+
+        {{! ── Why get listed (enticement) ── }}
+        <div class="sa-card sa-card--premium">
+          <div class="sa-card__body">
+            <h3 class="sa-card__heading">
+              <span class="sa-card__heading-icon">
+                <svg viewBox="0 -960 960 960"><path d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143ZM233-120l65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" /></svg>
+              </span>
+              Why get listed
+            </h3>
+            <p class="sa-card__description">
+              Getting listed puts your community in front of every Sysaru app user and
+              signals that it's the real, official forum.
+            </p>
+
+            <h4 class="sa-detail-subhead">What you get</h4>
+            <div class="sa-detail-grid">
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Discovered in Explore</div>
+                <div class="sa-detail-grid__desc">
+                  Your forum appears in the app's Explore directory, where users browse
+                  communities to join — a steady source of new members you don't have
+                  to chase.
+                </div>
+              </div>
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Verified badge</div>
+                <div class="sa-detail-grid__desc">
+                  Listed forums carry a verified badge in the directory list and in the
+                  in-app forum switcher dropdown, so users can tell your official
+                  community from look-alikes at a glance.
+                </div>
+              </div>
+              <div class="sa-detail-grid__item">
+                <div class="sa-detail-grid__title">Instant &amp; reversible</div>
+                <div class="sa-detail-grid__desc">
+                  One click lists or delists your forum, verified through your own
+                  domain — no forms, no waiting, no manual approval. Changes sync to
+                  the app automatically.
+                </div>
+              </div>
+              <div class="sa-detail-grid__item sa-detail-grid__item--soon">
+                <div class="sa-detail-grid__title">
+                  Plugin discount
+                  <span class="sa-detail-soon-tag">Soon</span>
+                </div>
+                <div class="sa-detail-grid__desc">
+                  Opt-in forums will receive a discount code, redeemable in your
+                  DPN Media Works account toward other Sysaru plugins.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </:content>
     </SaPageLayout>
   </template>

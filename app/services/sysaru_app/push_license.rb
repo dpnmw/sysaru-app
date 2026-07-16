@@ -69,6 +69,8 @@ module SysaruApp
       store.remove(NAMESPACE, KEY_STORE)
       SiteSetting.sysaru_app_push_relay_custom_url = ""
       SiteSetting.sysaru_app_push_relay_token = ""
+      # Re-lock cleanly: with no relay behind it, push must be off.
+      SiteSetting.sysaru_app_push_notifications_enabled = false
       { "active" => false }
     end
 

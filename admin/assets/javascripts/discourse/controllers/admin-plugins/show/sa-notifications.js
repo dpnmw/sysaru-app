@@ -40,9 +40,15 @@ export default class SaNotificationsController extends Controller {
     return true;
   }
 
-  // Push add-on activation state — drives the license-lock on the relay section.
+  // Push add-on activation state — the master unlock for this tab (toggle,
+  // devices, and user search are all gated on it).
   get pushActivated() {
     return this._activated ?? this.model?.push_activated ?? false;
+  }
+
+  // Convenience inverse for disabling the push toggle while unactivated.
+  get pushLocked() {
+    return !this.pushActivated;
   }
 
   get pushStatus() {
@@ -200,6 +206,10 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async togglePushNotifications() {
+    // Hard gate — push can only be enabled once the service is activated.
+    if (!this.pushActivated) {
+      return;
+    }
     const newValue = !this.pushNotificationsEnabled;
     try {
       await ajax(

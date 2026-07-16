@@ -59,8 +59,12 @@ module SysaruApp
 
     def update_settings
       if params.key?(:push_notifications_enabled)
-        SiteSetting.sysaru_app_push_notifications_enabled =
+        requested =
           ActiveModel::Type::Boolean.new.cast(params[:push_notifications_enabled])
+        # Push can only be ENABLED once the service is activated; disabling is
+        # always allowed. Prevents turning push on with no relay behind it.
+        SiteSetting.sysaru_app_push_notifications_enabled =
+          requested && SysaruApp::PushLicense.activated?
       end
 
       if params.key?(:push_relay_custom_url)
