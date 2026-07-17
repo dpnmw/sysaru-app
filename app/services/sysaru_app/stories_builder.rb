@@ -1,41 +1,12 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Builds the Trending Stories bar payload for the mobile app.
-  #
-  # Sources hot topics from Discourse core's `topic_hot_scores` table (the
-  # same join that powers `/hot.json`), groups them by author, and returns
-  # a contributor-shaped JSON the mobile story bar already understands.
-  # Replaces the previous weekly-leaderboard implementation — same response
-  # shape, different selection signal.
-  #
-  # Why this shape:
-  # - `topic_hot_scores` is the authoritative ranking; we ride Discourse's
-  #   tuned algorithm without reimplementing it.
-  # - Grouping by author preserves the existing story-bar UX (one circle
-  #   per person, multiple stories inside if they authored multiple hot
-  #   topics). No client-side reshape needed.
-  # - Each author's stories are exactly the hot topics they wrote, in
-  #   hot-rank order. No backfill — the bar honestly represents "what's
-  #   hot," not "look how much these people post."
-  #
-  # Video extraction is the same regex set the previous builder used — kept
-  # verbatim so the client's StoryViewer continues to play videos and
-  # YouTube embeds without behavior changes.
   class StoriesBuilder
-    # Number of stories (contributors) to surface — admin-set in the Features
-    # tab via the storyCount flag. Anything outside the allowed set falls back
-    # to the default.
     STORY_COUNT_OPTIONS = [15, 30].freeze
     DEFAULT_STORY_COUNT = 15
-    # Stories window — topics surface in the bar based on recent activity
-    # (bumped_at), not creation date. An old topic with a fresh reply burst
-    # shows up; a quiet topic created yesterday with no engagement does not.
-    # Two windows are exposed: `today` (24h, default) and `week` (7d).
     WINDOW_LOOKBACK_HOURS = { "today" => 24, "week" => 24 * 7 }.freeze
     DEFAULT_WINDOW = "today"
 
-    # mp4/mov/webm in <video src=...> or markdown ![](...).
     VIDEO_URL_REGEX = /(?:src=["']|!\[.*?\]\()([^"'\s)]+\.(?:mp4|mov|webm)(?:\?[^"'\s)]*)?)/i
 
     YOUTUBE_PATTERNS = [
@@ -57,8 +28,6 @@ module SysaruApp
 
       category_names = Category.pluck(:id, :name).to_h
 
-      # Group hot topics by author, preserving hot-rank order. The first
-      # appearance of an author keeps that author's slot in the rank.
       grouped = hot_topics.group_by(&:user_id)
       ordered_user_ids = hot_topics.map(&:user_id).uniq.first(story_count)
 
@@ -75,11 +44,6 @@ module SysaruApp
           name: user.name,
           avatar_template: user.avatar_template,
           rank: index + 1,
-          # `likes_received` and `topic_count` were leaderboard-era stats. We
-          # keep the keys so the client shape stays stable, but populate them
-          # from what we can compute over the user's hot topics in this
-          # payload. Useful as engagement signal even though they're no
-          # longer per-week leaderboard totals.
           likes_received: user_topics.sum { |t| t.like_count.to_i },
           topic_count: user_topics.size,
           posts: user_topics.map { |t| serialize_topic(t, category_names) },
@@ -97,8 +61,6 @@ module SysaruApp
       WINDOW_LOOKBACK_HOURS.fetch(window)
     end
 
-    # Admin-configured story count (Features tab → storyCount). Defaults to 15;
-    # anything outside the allowed options falls back to the default.
     def story_count
       raw =
         AppConfig
@@ -108,14 +70,10 @@ module SysaruApp
       STORY_COUNT_OPTIONS.include?(n) ? n : DEFAULT_STORY_COUNT
     end
 
-    # Over-fetch so author-dedup still fills the bar. ~4x the target, capped so
-    # the query stays bounded (topic_hot_scores holds up to ~1000 rows).
     def fetch_limit
       [story_count * 4, 200].min
     end
 
-    # Pull more hot topics than the story count so author-dedup still yields a
-    # full bar (see fetch_limit).
     def fetch_hot_topics
       scope =
         Topic
@@ -146,9 +104,6 @@ module SysaruApp
         video_url: video_info[:video_url],
         youtube_id: video_info[:youtube_id],
         created_at: topic.created_at.iso8601,
-        # bumped_at = last activity timestamp (new post, OP edit, etc.).
-        # Used by the client to show "Updated <time>" alongside the original
-        # posting date when the topic has had activity since creation.
         bumped_at: topic.bumped_at&.iso8601,
         like_count: topic.like_count.to_i,
         reply_count: topic.posts_count.to_i - 1,

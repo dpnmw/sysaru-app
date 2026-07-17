@@ -4,14 +4,11 @@ module SysaruApp
   class AdminAuthenticationController < ::Admin::AdminController
     requires_plugin "sysaru-app"
 
-    # GET /admin/plugins/sysaru-app/auth/status.json
     def status
       render json: {
                local_login: SiteSetting.enable_local_logins,
                google: SiteSetting.enable_google_oauth2_logins,
                facebook: SiteSetting.enable_facebook_logins,
-               # Apple is plugin-supplied (discourse-apple-auth) — guard so we
-               # don't 500 when the plugin isn't installed.
                apple:
                  SiteSetting.respond_to?(:sign_in_with_apple_enabled) &&
                    SiteSetting.sign_in_with_apple_enabled,

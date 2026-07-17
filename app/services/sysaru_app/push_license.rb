@@ -1,17 +1,6 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Push add-on activation against acmanager's /api/push/activate.
-  #
-  # Push is its own paid entitlement (a per-forum hosted relay), separate from
-  # the plugin's general license. Activating it does two things at once:
-  #   1. the forum SERVER contacts acmanager, so acmanager captures + TOFU-locks
-  #      this forum's egress IP (the relay later enforces against it), and
-  #   2. acmanager returns the dedicated relay URL + bearer pass, which we store
-  #      into the Sysaru Relay settings (auto-populate).
-  #
-  # Until activated, the relay settings stay blank and the admin UI shows the
-  # section locked. Fail-closed: any uncertainty resolves to "not activated".
   module PushLicense
     NAMESPACE    = "sysaru_app"
     KEY_STORE    = "push_license_key"
@@ -28,14 +17,11 @@ module SysaruApp
       st.is_a?(Hash) && st["active"] == true
     end
 
-    # Cached status hash for the admin UI (never re-hits acmanager on read).
     def status
       st = store.get(NAMESPACE, STATUS_STORE)
       st.is_a?(Hash) ? st : { "active" => false }
     end
 
-    # Activate (or re-validate) the push add-on. Returns a status hash. On
-    # success, auto-populates the Sysaru Relay URL + token settings.
     def activate(license_key)
       key = license_key.to_s.strip
       return failure("no_key") if key.blank?
@@ -47,9 +33,6 @@ module SysaruApp
       return failure("unreachable") if result.nil?
       return persist(failure(result["error"])) if result["error"]
 
-      # Success — auto-populate the PROVISIONED relay slots (hidden from the
-      # admin). The custom URL/token the admin may have set is left untouched, so
-      # switching the relay mode flips between the two without losing either.
       SiteSetting.sysaru_app_push_relay_provisioned_url = result["relay_url"].to_s.strip
       if result["relay_pass"].present?
         SiteSetting.sysaru_app_push_relay_provisioned_token = result["relay_pass"].to_s.strip
@@ -66,28 +49,17 @@ module SysaruApp
       })
     end
 
-    # Daily re-validation with the stored key (scheduled job). Keeps expiry and
-    # active state fresh and lets acmanager observe this server's current
-    # egress IP (drift detection after a server move — the lock itself is
-    # TOFU'd server-side and never changed by a ping). Safe on flaky networks:
-    # activate() only persists definitive answers, so an unreachable acmanager
-    # leaves the cached status untouched instead of locking a working setup.
     def refresh
       key = store.get(NAMESPACE, KEY_STORE).to_s.strip
       activate(key) if key.present?
     end
 
-    # Clear the add-on locally: drops the stored status + the relay settings. Does
-    # NOT revoke the license at acmanager (that's a billing/ACP concern).
     def deactivate
       store.remove(NAMESPACE, STATUS_STORE)
       store.remove(NAMESPACE, KEY_STORE)
-      # Drop the provisioned relay and fall back to provisioned mode. The admin's
-      # own custom URL/token are left intact (re-activating restores their setup).
       SiteSetting.sysaru_app_push_relay_provisioned_url = ""
       SiteSetting.sysaru_app_push_relay_provisioned_token = ""
       SiteSetting.sysaru_app_push_relay_mode = "provisioned"
-      # Re-lock cleanly: with no relay behind it, push must be off.
       SiteSetting.sysaru_app_push_notifications_enabled = false
       { "active" => false }
     end
@@ -118,7 +90,6 @@ module SysaruApp
           "ip_mismatch" => data["ip_mismatch"] == true,
         }
       else
-        # acmanager uses uniform failures: invalid_license / not_provisioned / …
         { "error" => (data["error"].presence || "invalid_license") }
       end
     rescue Excon::Error, JSON::ParserError, SocketError

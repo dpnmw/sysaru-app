@@ -1,11 +1,5 @@
 # frozen_string_literal: true
 
-# Ensures video posts from the mobile app get a JPEG thumbnail as the topic image
-# and injects the poster into the cooked HTML for web display.
-#
-# Videos uploaded via the Discourse web composer (no "poster:" in raw) are
-# not affected — they follow Discourse's default behavior.
-
 module ::SysaruApp
   module VideoThumbnailPatch
     def update_post_image
@@ -77,10 +71,6 @@ module ::SysaruApp
         container["data-thumbnail-src"] = full_poster_url
         container["style"] = "cursor: pointer; background-image: url(\"#{full_poster_url}\");"
 
-        # Emit a hidden <img> so Discourse's HasPostUploadReferences scanner
-        # (which only reads img[src], video[poster], div[data-video-src], etc.)
-        # registers the thumbnail in upload_references and Jobs::CleanUpUploads
-        # leaves it alone past the 48h grace period.
         unless container.at_css("img.sysaru-poster-ref")
           ref_img = Nokogiri::XML::Node.new("img", doc)
           ref_img["src"] = full_poster_url

@@ -43,8 +43,6 @@ export default class SysaruLicensed extends Component {
     }
   }
 
-  // ── Derived state ──
-
   get isLicensed() {
     return this.license?.active === true;
   }
@@ -85,8 +83,6 @@ export default class SysaruLicensed extends Component {
     if (!this.license || !this.hasLicenseKey || this.isLicensed) {
       return null;
     }
-    // Prefer acmanager's exact reason (domain mismatch, wrong plugin, expired,
-    // deactivated, …) so the admin knows precisely why it's not active.
     if (this.license.error) {
       return this.license.error;
     }
@@ -137,8 +133,6 @@ export default class SysaruLicensed extends Component {
   get showCheckButton() {
     return this.hasLicenseKey;
   }
-
-  // ── Actions ──
 
   @action
   updateLicenseKey(event) {

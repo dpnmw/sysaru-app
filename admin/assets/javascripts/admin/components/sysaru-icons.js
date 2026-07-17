@@ -1,6 +1,3 @@
-// Drawer icon SVG paths extracted from the DOMNiQ app
-// Each entry: { viewBox, paths: [{ d, fill?, stroke?, strokeWidth? }] }
-
 const ICONS = {
   Featured: {
     viewBox: "0 -960 960 960",
@@ -174,7 +171,6 @@ const ICONS = {
       },
     ],
   },
-  // ── Sidebar widget icons (Activity/Topics/Popular/Liked on home) ──
   Clock: {
     viewBox: "0 0 14 14",
     paths: [

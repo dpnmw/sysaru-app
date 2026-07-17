@@ -5,7 +5,6 @@ class SeedSysaruAppDefaults < ActiveRecord::Migration[7.0]
     brand = "sysaru"
     now = Time.current
 
-    # --- Feature Flags ---
     flags = [
       { config_key: "showPostParticipants", config_value: "false", position: 0 },
       { config_key: "storyCount", config_value: "15", position: 1 },

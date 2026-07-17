@@ -12,10 +12,6 @@ module SysaruApp
     validates :platform, presence: true, inclusion: { in: %w[ios android macos] }
     validates :application_name, presence: true
 
-    # Remove subscriptions whose anchoring user-api-key has been revoked or
-    # deleted (the user pulled the app authorization). Rows with no anchor are
-    # left alone — they self-heal on the next registration. Shared by the manual
-    # admin cleanup and the daily SysaruPruneOrphanedSubscriptions job.
     def self.prune_orphaned_by_user_api_key
       where.not(user_api_key_id: nil)
         .where("user_api_key_id NOT IN (SELECT id FROM user_api_keys WHERE revoked_at IS NULL)")

@@ -1,13 +1,7 @@
-// ── Shared Page Layout ──
-
 .sa-page {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  // Match the admin tab bar width — the Discourse plugin admin layout already
-  // constrains its container, so letting the page fill that container removes
-  // the dead space on the right that the previous 860px cap created.
-  //width: 100%;
   max-width: 860px;
   padding-top: 10px;
 }
@@ -16,10 +10,6 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  // Scheme-aware hero: Discourse flips whole color-scheme stylesheets (no dark
-  // class on <html>), so per-stop light-dark() — driven by the color-scheme
-  // property core sets on :root — is the only hook that follows the selector.
-  // Light keeps the original purple→navy→green; dark is the deep purple→green.
   background: linear-gradient(
     135deg,
     light-dark(#9c27b0, #18092d) 0%,
@@ -189,8 +179,6 @@
   }
 }
 
-// ── Welcome Tab ──
-
 .sa-welcome {
   display: flex;
   flex-direction: column;
@@ -203,10 +191,6 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  // Scheme-aware hero: Discourse flips whole color-scheme stylesheets (no dark
-  // class on <html>), so per-stop light-dark() — driven by the color-scheme
-  // property core sets on :root — is the only hook that follows the selector.
-  // Light keeps the original purple→navy→green; dark is the deep purple→green.
   background: linear-gradient(
     135deg,
     light-dark(#9c27b0, #18092d) 0%,
@@ -308,7 +292,6 @@
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-// Intro text
 .sa-welcome__intro {
   padding: 0 0.25rem;
 }
@@ -320,7 +303,6 @@
   color: var(--primary-medium);
 }
 
-// Native platforms strip
 .sa-welcome__platforms {
   display: flex;
   flex-wrap: wrap;
@@ -362,7 +344,6 @@
   }
 }
 
-// Feature grid
 .sa-welcome__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -444,7 +425,6 @@
   line-height: 1.5;
 }
 
-// Footer
 .sa-welcome__footer {
   text-align: center;
   padding: 0.5rem 0 0;
@@ -491,8 +471,6 @@
   }
 }
 
-// ── Main Admin Tabs ──
-
 .sysaru-admin {
   margin-top: 1.5em;
 
@@ -517,10 +495,6 @@
   }
 }
 
-// ── Cards ──
-
-// Card background — light-dark() uses the color-scheme property
-// set by Discourse to pick the right value automatically.
 :root {
   --sa-card-bg: light-dark(#ffffff, #1a1a1a);
 }
@@ -596,7 +570,6 @@
   gap: 0.5rem;
 }
 
-// Card heading icons
 .sa-card__heading-icon {
   width: 28px;
   height: 28px;
@@ -660,15 +633,11 @@
   font-style: italic;
 }
 
-// ── Field Rows ──
-
 .sa-fields {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
-
-// ── 50/50 Row Layout ──
 
 .sa-row {
   display: flex;
@@ -778,10 +747,6 @@
     justify-content: flex-start;
   }
 
-  // When the control is just a status badge (no input width to fill), stop
-  // the badge from being shoved to the far right of a half-width column.
-  // The label keeps its flex:1 so it takes the remaining space; the control
-  // shrinks to badge size.
   &:has(> .sa-auth-badge:only-child) {
     flex: 0 0 auto;
   }
@@ -903,8 +868,6 @@
   }
 }
 
-// ── Inline field (horizontal label + input) ──
-
 .sa-field--inline {
   flex-direction: row;
   align-items: center;
@@ -944,8 +907,6 @@
   max-width: none;
 }
 
-// ── Licence Key Hint ──
-
 .sa-key-wrapper {
   display: flex;
   flex-direction: column;
@@ -966,11 +927,6 @@
     font-weight: 600;
   }
 }
-
-// ── Premium Page Cards (mirrors dwp-card layout) ──
-
-
-// ── Save Row ──
 
 .sa-save-row {
   display: flex;
@@ -998,8 +954,6 @@
   font-weight: 600;
 }
 
-// ── Drawer Tile Grid ──
-
 .sa-tile-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1014,9 +968,6 @@
   }
 }
 
-// Widgets card — 4 tiles across on desktop (one row), 2 on tablet, 1 on mobile.
-// Overrides the default 3-up grid because there are exactly 4 widget tiles
-// and an admin sees them as a single trending-widgets group.
 .sa-card--widgets .sa-tile-grid {
   grid-template-columns: repeat(4, 1fr);
 
@@ -1114,8 +1065,6 @@
     color: #ef5350;
   }
 
-  // Forum feature badges (e.g. "Gamification Enabled/Disabled") — icon-in-text
-  // style next to items whose behavior depends on a forum plugin being active.
   &--feature-on {
     background: rgba(34, 197, 94, 0.12);
     color: #16a34a;
@@ -1136,8 +1085,6 @@
     }
   }
 }
-
-// ── Toggle switch ──
 
 .sa-toggle {
   position: relative;
@@ -1200,10 +1147,6 @@
   }
 }
 
-// Disabled toggle — the forum doesn't support this feature, so admin can't
-// turn it on. Visually muted + not interactive + forced to the "off" visual
-// state even if the DB row still has enabled=true (we don't auto-flip the DB
-// column; it just shouldn't read as "on" when the admin can't toggle it).
 .sa-toggle--disabled {
   opacity: 0.4;
 
@@ -1216,8 +1159,6 @@
     }
   }
 
-  // Override the :checked selector in the base styles so a checked disabled
-  // toggle still reads as "off".
   input:checked+.sa-toggle__track {
     background: var(--primary-low);
 
@@ -1226,8 +1167,6 @@
     }
   }
 }
-
-// ── Card header row ──
 
 .sa-card__header-row {
   display: flex;
@@ -1243,8 +1182,6 @@
     margin: 0;
   }
 }
-
-// ── Feature flag rows ──
 
 .sa-flag-row {
   display: flex;
@@ -1284,8 +1221,6 @@
   gap: 0.5rem;
   flex-shrink: 0;
 }
-
-// ── Category headers ──
 
 .sa-category-header {
   display: flex;
@@ -1406,8 +1341,6 @@
   margin-top: 1rem;
 }
 
-// ── Authentication tab ──
-
 .sa-auth-badge {
   display: inline-flex;
   align-items: center;
@@ -1447,9 +1380,6 @@
   }
 }
 
-// Reusable detail grid (uppercase subhead + responsive tile grid).
-// Two columns on wide screens, single column on narrow. Used by the
-// Native Auth "How it's secured" and Connect "Why get listed" sections.
 .sa-detail-subhead {
   margin: 22px 0 10px;
   font-size: 0.8rem;
@@ -1505,7 +1435,6 @@
     }
   }
 
-  // A tile flagged as an upcoming perk — muted with a dashed accent.
   &__item--soon {
     border-style: dashed;
 
@@ -1532,8 +1461,6 @@
   text-transform: uppercase;
   vertical-align: middle;
 }
-
-// ── Connect tab ──
 
 .sa-connect__status-row {
   display: flex;
@@ -1574,8 +1501,6 @@
   gap: 10px;
 }
 
-// ── License / activation lock overlay (ported from dwp-license-lock) ──
-// Wrap gated content in `.sa-locked-body`; drop a <SaLicenseLock /> inside it.
 .sa-locked-body {
   position: relative;
   min-height: 120px;
@@ -1647,7 +1572,6 @@
   }
 }
 
-// "Activation Required" pill next to a locked card heading.
 .sa-lock-badge {
   display: inline-flex;
   padding: 0.12rem 0.5rem;
@@ -1661,8 +1585,6 @@
   margin-left: 0.5rem;
   vertical-align: middle;
 }
-
-// ── Team Access tab ──
 
 .sa-team__card {
   background: var(--secondary);
@@ -1731,8 +1653,6 @@
   }
 }
 
-
-// ── Licensed tab — ported card style (pcard / prow / licensed status) ──
 .sa-pcard {
   border-radius: 12px;
   border: 1px solid var(--primary-very-low);
@@ -1822,8 +1742,6 @@
   line-height: 1.5;
 }
 
-// ── Premium Page Rows (mirrors dwp-row layout) ──
-
 .sa-prow {
   display: flex;
   align-items: flex-start;
@@ -1896,8 +1814,6 @@
   }
 }
 
-// ── Premium Page Field Input ──
-
 .sa-pfield__input {
   width: 100%;
   padding: 0.5em;
@@ -1907,7 +1823,6 @@
   color: var(--primary);
   font-size: 0.85rem;
 }
-
 
 .sa-licensed__actions {
   display: flex;

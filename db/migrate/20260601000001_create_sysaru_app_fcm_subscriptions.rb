@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-# Device push-subscription table (token column is push_token, stored as
-# fcm_token). One row per registered device.
 class CreateSysaruAppFcmSubscriptions < ActiveRecord::Migration[7.0]
   def up
     create_table :sysaru_app_fcm_subscriptions do |t|

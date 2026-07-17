@@ -1,11 +1,5 @@
 # frozen_string_literal: true
 
-# name: sysaru-app
-# about: Sysaru App — Connects you to the forums you love in a fast, fluid, quality app interface.
-# version: 1.0.0
-# authors: DPN Media Works
-# url: https://sysaru.app
-
 enabled_site_setting :sysaru_app_enabled
 
 register_asset "stylesheets/common/sysaru-admin.scss", :admin
@@ -22,9 +16,6 @@ require_relative "lib/sysaru_app"
 after_initialize do
   Discourse::Application.routes.append { mount ::SysaruApp::Engine, at: "/sysaru-app" }
 
-  # Auto-register this site's auth redirect URL so mobile app users can log in
-  # without the admin having to add <base_url>/auth_redirect by hand.
-  # Idempotent — no-op if already present. Only fires when plugin is enabled.
   ensure_auth_redirect = -> {
     next unless SiteSetting.sysaru_app_enabled
     required = "#{Discourse.base_url}/auth_redirect"
@@ -38,34 +29,23 @@ after_initialize do
     ensure_auth_redirect.call if name == :sysaru_app_enabled && new_val
   end
 
-  # Force-load push models and controller so they are available
-  # regardless of whether push is currently enabled.
   load File.expand_path("app/models/sysaru_app/expo_subscription.rb", __dir__)
   load File.expand_path("app/models/sysaru_app/fcm_subscription.rb", __dir__)
   load File.expand_path("app/models/sysaru_app/push_receipt.rb", __dir__)
   load File.expand_path("app/controllers/sysaru_app/push_controller.rb", __dir__)
 
-  # Load push jobs
   require_relative "app/jobs/regular/sysaru_send_push_notification"
   require_relative "app/jobs/scheduled/sysaru_check_push_receipts"
   require_relative "app/jobs/scheduled/sysaru_prune_orphaned_subscriptions"
   require_relative "app/jobs/scheduled/sysaru_push_license_refresh"
 
-  # Hook into Discourse notifications.
-  # Guard is INSIDE the block so toggling the setting takes effect immediately
-  # without requiring a server restart.
   DiscourseEvent.on(:notification_created) do |notification|
     next unless SiteSetting.sysaru_app_push_notifications_enabled
 
     user = notification.user
     next unless user
-    # Skip if user has already seen this notification
     next if user.seen_notification_id.to_i >= notification.id
 
-    # Privacy gate: private content (PMs, group messages, private-category
-    # replies, private chat) never carries a payload — only a generic title
-    # plus a bare id for routing. Public content returns nil and falls through
-    # to the full title/body/deeplink construction below, unchanged.
     if (private_push = SysaruApp::PushClassifier.private_push(notification))
       Jobs.enqueue(
         :sysaru_send_push_notification,
@@ -81,9 +61,6 @@ after_initialize do
     title = topic&.title.presence || SiteSetting.title
     username = notification.data_hash[:display_username].to_s
 
-    # Resolve the triggering post for excerpt extraction. notification.post
-    # walks topic_id + post_number to find the Post. Nil for notifications
-    # that don't have an associated post (badges, admin messages).
     post =
       begin
         notification.post
@@ -91,10 +68,6 @@ after_initialize do
         nil
       end
 
-    # Discourse's Post#excerpt strips markup, handles quoted text, truncates
-    # at word boundaries, preserves emoji shortcodes. 140 chars fits within
-    # Android/iOS notification body truncation limits while leaving room for
-    # the "username:" prefix.
     post_excerpt =
       if post
         begin
@@ -104,8 +77,6 @@ after_initialize do
         end
       end
 
-    # Chat messages store their excerpt directly in data_hash. Fall back
-    # to loading ChatMessage if message_excerpt isn't present.
     chat_excerpt =
       if [Notification.types[:chat_mention], Notification.types[:chat_message]]
            .include?(notification.notification_type)
@@ -175,11 +146,7 @@ after_initialize do
     )
   end
 
-  # Video thumbnails — always load the patch; the SiteSetting is checked
-  # at call-time inside update_post_image so admins can toggle it live
-  # without a server restart.
   require_relative "lib/sysaru_app/video_thumbnail_patch"
 
-  # Telemetry heartbeat
   require_relative "app/jobs/scheduled/sysaru_heartbeat"
 end

@@ -1,22 +1,6 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # GET /sysaru-app/stories
-  #
-  # Returns the Trending Stories bar payload in a single response. Sources
-  # hot topics from Discourse core's `topic_hot_scores` table (the same
-  # ranking that powers `/hot.json`), grouped by author. Anonymous users
-  # get only public categories' topics; logged-in users get everything
-  # Guardian allows.
-  #
-  # Not gated on any forum feature — Hot is core to Discourse 3.2+, so the
-  # endpoint is always available.
-  #
-  # Response is cached server-side for 15 minutes — Hot churns on the order
-  # of an hour, so the cache stays fresh enough for a discovery surface
-  # without each cold device recomputing. The cache key partitions anon
-  # vs. logged-in so we don't leak private-category data into the public
-  # cache.
   class StoriesController < ::ApplicationController
     requires_plugin ::SysaruApp::PLUGIN_NAME
 
@@ -41,11 +25,6 @@ module SysaruApp
     end
 
     def cache_key(window)
-      # Partition by visibility scope so anonymous responses can't include
-      # topics from private categories that a logged-in user could see.
-      # `allowed_category_ids` is sorted for cache stability. Bumped to v4
-      # so the per-window cache slots don't collide with the v3 single-window
-      # payloads.
       scope_token =
         if current_user
           ids = guardian.allowed_category_ids.sort

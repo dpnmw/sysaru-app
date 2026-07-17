@@ -51,24 +51,18 @@ module SysaruApp
 
       if params.key?(:video_min_role)
         val = params[:video_min_role].to_s
-        # Validate against the enum to avoid InvalidParameters from SiteSetting.
         allowed = %w[staff tl4 tl3 tl2 tl1 tl0]
         SiteSetting.sysaru_app_video_min_role = val if allowed.include?(val)
       end
 
       if params.key?(:video_max_size_mb)
         mb = params[:video_max_size_mb].to_i
-        # Clamp to the bounds declared in settings.yml so a bad client value
-        # doesn't surface as a validation error to the admin.
         mb = 1 if mb < 1
         mb = 4096 if mb > 4096
         SiteSetting.sysaru_app_video_max_size_mb = mb
       end
 
       if params.key?(:video_allowed_extensions)
-        # Normalize: lowercase, strip leading dots, drop empties, dedupe,
-        # rejoin with a single comma. Defaults back to "mp4" if everything
-        # the admin entered was rejected.
         raw = params[:video_allowed_extensions].to_s
         cleaned = raw.split(",").map { |e| e.strip.downcase.sub(/\A\./, "") }
                      .reject(&:blank?).uniq.join(",")

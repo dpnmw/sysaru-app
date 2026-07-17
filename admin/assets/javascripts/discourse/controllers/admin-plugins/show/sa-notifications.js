@@ -35,19 +35,14 @@ export default class SaNotificationsController extends Controller {
     );
   }
 
-  // The relay is always the delivery path — kept as a getter so the template
-  // gate stays declarative.
   get relaySupported() {
     return true;
   }
 
-  // Push add-on activation state — the master unlock for this tab (toggle,
-  // devices, and user search are all gated on it).
   get pushActivated() {
     return this._activated ?? this.model?.push_activated ?? false;
   }
 
-  // Convenience inverse for disabling the push toggle while unactivated.
   get pushLocked() {
     return !this.pushActivated;
   }
@@ -56,8 +51,6 @@ export default class SaNotificationsController extends Controller {
     return this.model?.push_status ?? {};
   }
 
-  // When the push add-on's licence expires (raw datetime from acmanager, shown
-  // like the Team Access licence expiry). Null for perpetual licences.
   get pushExpiresAt() {
     return this.pushStatus?.expires_at ?? null;
   }
@@ -66,7 +59,6 @@ export default class SaNotificationsController extends Controller {
     return this._licenseKey;
   }
 
-  // Relay delivery mode: "provisioned" (managed URL, hidden) or "custom".
   get relayMode() {
     return this._relayMode ?? this.model?.push_relay_mode ?? "provisioned";
   }
@@ -97,8 +89,6 @@ export default class SaNotificationsController extends Controller {
     return this._maskedOverride ?? this.model?.push_relay_token_masked ?? "";
   }
 
-  // The token input's placeholder: the masked saved token when one is set, so
-  // the field reads as "filled" without ever exposing the secret.
   get relayTokenPlaceholder() {
     return this.relayTokenSet
       ? this.relayTokenMasked
@@ -110,9 +100,6 @@ export default class SaNotificationsController extends Controller {
     this._licenseKey = event.target.value;
   }
 
-  // Unlock: send the push license key to the plugin, which activates against
-  // acmanager (capturing this forum's egress IP) and auto-populates the relay
-  // URL + token on success.
   @action
   async activateRelay() {
     const key = (this._licenseKey || "").trim();
@@ -127,8 +114,6 @@ export default class SaNotificationsController extends Controller {
       );
       if (res.active) {
         this._activated = true;
-        // Activation populates the hidden PROVISIONED relay — never the admin's
-        // custom URL. Default delivery back to the managed relay on activate.
         this._relayMode = "provisioned";
         this._licenseKey = "";
         this.toasts.success({
@@ -152,8 +137,6 @@ export default class SaNotificationsController extends Controller {
     }
   }
 
-  // Clear the add-on locally (drops the stored relay URL + token). Re-locks the
-  // section. Does not revoke the license at acmanager.
   @action
   async clearRelay() {
     try {
@@ -174,8 +157,6 @@ export default class SaNotificationsController extends Controller {
     }
   }
 
-  // Switch relay mode and persist immediately, so the sender picks up the
-  // provisioned vs custom URL without needing a separate save.
   @action
   async setRelayMode(mode) {
     const next = mode === "custom" ? "custom" : "provisioned";
@@ -252,7 +233,6 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async togglePushNotifications() {
-    // Hard gate — push can only be enabled once the service is activated.
     if (!this.pushActivated) {
       return;
     }
@@ -335,12 +315,10 @@ export default class SaNotificationsController extends Controller {
         popupAjaxError(e);
       }
     } finally {
-      // Always refresh the search so deleted subscriptions disappear from the UI.
       if (this.searchUsername.trim()) {
         try {
           await this.searchDevices();
         } catch {
-          // Non-fatal; the admin can manually re-search
         }
       }
     }
@@ -374,13 +352,10 @@ export default class SaNotificationsController extends Controller {
         popupAjaxError(e);
       }
     } finally {
-      // Always refresh the search so stale subscriptions (e.g. from a logout/
-      // login cycle) disappear from the UI automatically.
       if (this.searchUsername.trim()) {
         try {
           await this.searchDevices();
         } catch {
-          // Non-fatal; the admin can manually re-search
         }
       }
     }

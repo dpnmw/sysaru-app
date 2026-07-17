@@ -52,18 +52,12 @@ plugins:
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true
-  # acmanager base URL + licence product slug for the per-forum licence check
-  # (LicenseChecker → /api/check) that drives the app's SysaruAppEngine flag.
-  # The slug must match the licence's `plugin_slug` in acmanager.
   sysaru_app_acmanager_url:
     default: "https://portal.dpnmediaworks.com"
     hidden: true
   sysaru_app_license_product_slug:
     default: "sysaru-app-lic"
     hidden: true
-  # sysaru-connect Worker base URL for the directory opt-in/opt-out (Connect
-  # tab). The plugin POSTs {domain, action, token} to <url>/opt; the Worker
-  # calls this forum's /sysaru-app/directory/verify back to prove the request.
   sysaru_app_directory_worker_url:
     default: "https://connect.sysaru.app"
     hidden: true

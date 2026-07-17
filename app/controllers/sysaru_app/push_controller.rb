@@ -2,8 +2,6 @@
 
 module SysaruApp
   class PushController < SysaruApp::ApplicationController
-    # Inherits ensure_logged_in and ensure_enabled! from ApplicationController.
-    # No skip_before_action calls — none are needed or safe on Rails 8.
 
     def subscribe
       unless SiteSetting.sysaru_app_push_notifications_enabled
@@ -21,7 +19,6 @@ module SysaruApp
 
       application_name = params[:application_name].presence || "Sysaru"
 
-      # Token belongs to exactly one user. Remove any prior registration.
       FcmSubscription.where(fcm_token: token).destroy_all
 
       subscription = FcmSubscription.create!(
@@ -49,12 +46,6 @@ module SysaruApp
 
     private
 
-    # The mobile app authenticates with a User-Api-Key, so anchor the push
-    # subscription on that key — the credential that belongs to this device.
-    # Web sessions (user_auth_tokens) are a separate table entirely, so a
-    # browser login/logout no longer disturbs the registration. Returns nil
-    # for any caller not using a user-api-key (e.g. a cookie session); such a
-    # subscription simply carries no anchor and is pruned by delivery failures.
     def current_user_api_key_id
       raw = request.env[Auth::DefaultCurrentUserProvider::USER_API_KEY]
       return nil if raw.blank?

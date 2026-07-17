@@ -4,7 +4,6 @@ module SysaruApp
   class LocalesController < ::ApplicationController
     requires_plugin ::SysaruApp::PLUGIN_NAME
 
-
     def index
       brand_key = params[:brand] || "sysaru"
 

@@ -1,16 +1,12 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Self-service directory listing. An admin action mints a short-lived token
-  # (Redis), POSTs {domain, action, token} to the sysaru-connect Worker, and the
-  # Worker calls back verify(token) on THIS forum before writing directory.json.
-  # No shared secret: the callback + admin-gating is the auth.
   module DirectoryLister
     NAMESPACE      = "sysaru_app"
     LISTED_STORE   = "directory_listed"
     ACTION_STORE   = "directory_last_action"
     VERIFY_PREFIX  = "sysaru_app:dir_verify:"
-    VERIFY_TTL_SEC = 600 # 10 minutes
+    VERIFY_TTL_SEC = 600
 
     module_function
 
@@ -26,7 +22,6 @@ module SysaruApp
       store.get(NAMESPACE, ACTION_STORE)
     end
 
-    # Perform an opt-in ("add") or opt-out ("remove"). Returns a result hash.
     def request(action)
       action = action.to_s
       return { "error" => "bad_action" } unless %w[add remove].include?(action)
@@ -52,7 +47,6 @@ module SysaruApp
       { "error" => (result["error"].presence || "failed") }
     end
 
-    # Called by the public verify endpoint (which the Worker hits).
     def verify(token)
       token = token.to_s
       return nil if token.blank?

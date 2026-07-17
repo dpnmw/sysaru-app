@@ -13,7 +13,6 @@ module SysaruApp
     SEND_BATCH_SIZE    = 100
     RECEIPT_BATCH_SIZE = 1000
 
-    # Send a push notification to all devices registered to a user.
     def self.notify_user(user, title:, body:, data: {})
       subscriptions = ExpoSubscription.where(user_id: user.id)
       return if subscriptions.empty?
@@ -48,11 +47,7 @@ module SysaruApp
       end
     end
 
-    # Check Expo delivery receipts for previously sent notifications.
-    # Called by the scheduled job every 30 minutes.
     def self.check_receipts
-      # Only check receipts older than 15 min (Expo needs time to process)
-      # and younger than 24 hours (Expo discards older ones).
       pending = PushReceipt
                   .where("created_at < ?", 15.minutes.ago)
                   .where("created_at > ?", 24.hours.ago)
@@ -74,7 +69,6 @@ module SysaruApp
           end
         end
 
-        # Always clean up checked receipts to prevent table bloat.
         PushReceipt.where(id: batch.map(&:id)).delete_all
       end
     end

@@ -2,9 +2,6 @@ import Component from "@glimmer/component";
 import { action } from "@ember/object";
 import { on } from "@ember/modifier";
 
-// Overlay lock for gated sections. Renders a centered lock + prompt over the
-// dimmed content behind it (wrap the content in a `.sa-locked-body`). The CTA
-// scrolls up to the activation card (`.sa-push-activate`).
 export default class SaLicenseLock extends Component {
   @action
   scrollToActivate() {

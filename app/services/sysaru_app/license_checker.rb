@@ -1,14 +1,11 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Server-side, per-forum license validation against acmanager's /api/check.
-  # The APP never calls this — it only ever sees the derived SysaruAppEngine flag.
-  # Fail-closed: any uncertainty resolves to "not licensed".
   module LicenseChecker
     NAMESPACE    = "sysaru_app"
     KEY_STORE    = "license_key"
     STATUS_STORE = "license_status"
-    CACHE_TTL    = 86_400 # 24h — mirrors the app-side config cache cadence
+    CACHE_TTL    = 86_400
 
     module_function
 
@@ -24,7 +21,6 @@ module SysaruApp
       check["active"] == true
     end
 
-    # Returns the cached status unless stale or force: true.
     def status(force: false)
       check(force: force)
     end
@@ -53,7 +49,6 @@ module SysaruApp
 
       result = remote_check(key, domain)
       if result.nil?
-        # Network/parse failure → keep last-known-good if it was active, else inactive.
         return cached.is_a?(Hash) && cached["active"] ? cached : inactive("unreachable")
       end
 
@@ -123,8 +118,6 @@ module SysaruApp
       nil
     end
 
-    # Recompute HMAC over "nonce|status|active(1/0)|expires_at" keyed on the
-    # license key. MUST match acmanager check.php $signData order exactly.
     def verify_signature(data, nonce, key)
       return false if data["signature"].blank? || data["nonce"] != nonce
 

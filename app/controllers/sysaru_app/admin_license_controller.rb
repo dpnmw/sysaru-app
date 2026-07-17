@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Admin tab backend for the per-forum license (Channel A). Validates against
-  # acmanager via LicenseChecker and drives the app's opaque SysaruAppEngine flag.
-  # Server-side only — never reached by the mobile app.
   class AdminLicenseController < ::Admin::AdminController
     requires_plugin "sysaru-app"
 
