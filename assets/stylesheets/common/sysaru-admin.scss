@@ -16,7 +16,18 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(135deg, #9C27B0 0%, #16213e 50%, #4CAF50 100%);
+  // Scheme-aware hero: Discourse flips whole color-scheme stylesheets (no dark
+  // class on <html>), so per-stop light-dark() — driven by the color-scheme
+  // property core sets on :root — is the only hook that follows the selector.
+  // Light keeps the original purple→navy→green; dark is the deep purple→green.
+  background: linear-gradient(
+    135deg,
+    light-dark(#9c27b0, #18092d) 0%,
+    light-dark(#412362, #3f1764) 34%,
+    light-dark(#16213e, #252949) 50%,
+    light-dark(#2c5a45, #043f28) 70%,
+    light-dark(#4caf50, #01140c) 100%
+  );
   padding: 2.25rem 2rem 2rem;
   text-align: center;
 }
@@ -192,7 +203,18 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(135deg, #9C27B0 0%, #16213e 50%, #4CAF50 100%);
+  // Scheme-aware hero: Discourse flips whole color-scheme stylesheets (no dark
+  // class on <html>), so per-stop light-dark() — driven by the color-scheme
+  // property core sets on :root — is the only hook that follows the selector.
+  // Light keeps the original purple→navy→green; dark is the deep purple→green.
+  background: linear-gradient(
+    135deg,
+    light-dark(#9c27b0, #18092d) 0%,
+    light-dark(#412362, #3f1764) 34%,
+    light-dark(#16213e, #252949) 50%,
+    light-dark(#2c5a45, #043f28) 70%,
+    light-dark(#4caf50, #01140c) 100%
+  );
   padding: 3rem 2rem 2.5rem;
   text-align: center;
 }
