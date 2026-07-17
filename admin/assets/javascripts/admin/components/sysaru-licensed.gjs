@@ -404,35 +404,55 @@ export default class SysaruLicensed extends Component {
           </div>
         </div>
 
-        {{! ── Admin Operations unlocked in the app ── }}
+        {{! ── Documentation ── }}
         <div class="sa-pcard sa-pcard--community">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "shield"}}</span>Admin Operations</h3>
-            <p class="sa-pcard__desc">The admin areas your team can reach in the
-              Sysaru mobile app's Admin Dashboard once access is active.</p>
+              >{{iconHtml "list"}}</span>Documentation</h3>
+            <div class="sa-licensed__links">
+              <a
+                href={{this.readmeUrl}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-licensed__link"
+              >
+                <span>README</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
+              <a
+                href={{this.changelogUrl}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-licensed__link"
+              >
+                <span>Changelog</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
 
+        {{! ── Plugin Info ── }}
+        <div class="sa-pcard sa-pcard--support">
+          <div class="sa-pcard__body">
+            <h3 class="sa-pcard__heading"><span
+                class="sa-pcard__heading-icon"
+              >{{iconHtml "about"}}</span>Plugin Info</h3>
             <div class="sa-prow">
-              <div class="sa-prow__label">
-                <span class="sa-prow__title">Site Stats</span>
-                <span class="sa-prow__desc">Analytics &amp; metrics — the key numbers
-                  for your community at a glance.</span>
-              </div>
+              <div class="sa-prow__label"><span class="sa-prow__title">Version</span></div>
+              <div class="sa-prow__control"><span>{{APP_VERSION}}</span></div>
             </div>
             <div class="sa-prow">
-              <div class="sa-prow__label">
-                <span class="sa-prow__title">Users</span>
-                <span class="sa-prow__desc">Look up members and suspend / unsuspend or
-                  silence / unsilence, right from your phone.</span>
-              </div>
+              <div class="sa-prow__label"><span
+                  class="sa-prow__title"
+                >Identifier</span></div>
+              <div class="sa-prow__control"><span>sysaru-app</span></div>
             </div>
             <div class="sa-prow">
-              <div class="sa-prow__label">
-                <span class="sa-prow__title">Review Queue</span>
-                <span class="sa-prow__desc">Work through flagged content and approvals
-                  on the go.</span>
-              </div>
+              <div class="sa-prow__label"><span class="sa-prow__title">Safe Mode
+                  URL</span></div>
+              <div class="sa-prow__control"><code>{{this.safeModeUrl}}</code></div>
             </div>
           </div>
         </div>

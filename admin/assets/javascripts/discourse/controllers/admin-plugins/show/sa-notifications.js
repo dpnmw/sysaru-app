@@ -22,6 +22,7 @@ export default class SaNotificationsController extends Controller {
   @tracked _relayToken = null;
   @tracked _maskedOverride = null;
   @tracked _cleared = false;
+  @tracked _relayMode = null;
 
   get pushNotificationsEnabled() {
     return this._pushEnabled ?? this.model?.push_notifications_enabled ?? false;
@@ -55,8 +56,23 @@ export default class SaNotificationsController extends Controller {
     return this.model?.push_status ?? {};
   }
 
+  // When the push add-on's licence expires (raw datetime from acmanager, shown
+  // like the Team Access licence expiry). Null for perpetual licences.
+  get pushExpiresAt() {
+    return this.pushStatus?.expires_at ?? null;
+  }
+
   get licenseKey() {
     return this._licenseKey;
+  }
+
+  // Relay delivery mode: "provisioned" (managed URL, hidden) or "custom".
+  get relayMode() {
+    return this._relayMode ?? this.model?.push_relay_mode ?? "provisioned";
+  }
+
+  get usingCustomRelay() {
+    return this.relayMode === "custom";
   }
 
   get customUrl() {
@@ -103,9 +119,9 @@ export default class SaNotificationsController extends Controller {
       );
       if (res.active) {
         this._activated = true;
-        this._customUrl = res.status?.relay_url ?? this._customUrl;
-        this._maskedOverride = "••••••••••••"; // token now set server-side
-        this._cleared = false;
+        // Activation populates the hidden PROVISIONED relay — never the admin's
+        // custom URL. Default delivery back to the managed relay on activate.
+        this._relayMode = "provisioned";
         this._licenseKey = "";
         this.toasts.success({
           data: { message: i18n("sysaru_app.admin.notifications.push_activated") },
@@ -150,6 +166,26 @@ export default class SaNotificationsController extends Controller {
     }
   }
 
+  // Switch relay mode and persist immediately, so the sender picks up the
+  // provisioned vs custom URL without needing a separate save.
+  @action
+  async setRelayMode(mode) {
+    const next = mode === "custom" ? "custom" : "provisioned";
+    this._relayMode = next;
+    try {
+      await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
+        type: "PUT",
+        data: { push_relay_mode: next },
+      });
+      this.toasts.success({
+        data: { message: i18n("sysaru_app.admin.notifications.relay_saved") },
+        duration: 2000,
+      });
+    } catch (e) {
+      popupAjaxError(e);
+    }
+  }
+
   @action
   updateCustomUrl(event) {
     this._customUrl = event.target.value;
@@ -166,10 +202,12 @@ export default class SaNotificationsController extends Controller {
       await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
         type: "PUT",
         data: {
+          push_relay_mode: "custom",
           push_relay_custom_url: this.customUrl,
           push_relay_token: this.relayToken,
         },
       });
+      this._relayMode = "custom";
       const t = this._relayToken;
       if (t && t.length > 8) {
         this._maskedOverride = `${t.slice(0, 4)}${"*".repeat(24)}${t.slice(-4)}`;

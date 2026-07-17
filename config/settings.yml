@@ -6,6 +6,20 @@ plugins:
     default: false
     client: true
     hidden: true
+  sysaru_app_push_relay_mode:
+    default: "provisioned"
+    hidden: true
+    type: enum
+    choices:
+      - provisioned
+      - custom
+  sysaru_app_push_relay_provisioned_url:
+    default: ""
+    hidden: true
+  sysaru_app_push_relay_provisioned_token:
+    default: ""
+    hidden: true
+    secret: true
   sysaru_app_push_relay_custom_url:
     default: ""
     hidden: true

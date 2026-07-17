@@ -95,6 +95,19 @@ export default class SysaruNotifications extends Component {
                     </div>
                   </div>
                 {{/if}}
+                {{#if @controller.pushExpiresAt}}
+                  <div class="sa-row">
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Expires</span>
+                      <span class="sa-row__desc">When this forum's push add-on expires.</span>
+                    </div>
+                    <div class="sa-row__control">
+                      <span
+                        class="sa-licensed__expiry"
+                      >{{@controller.pushExpiresAt}}</span>
+                    </div>
+                  </div>
+                {{/if}}
               </div>
             {{/unless}}
           </div>
@@ -135,6 +148,101 @@ export default class SysaruNotifications extends Component {
                   </label>
                 </div>
               </div>
+
+              {{! ── Relay delivery — where push is sent ── }}
+              {{#if @controller.pushActivated}}
+                <div class="sa-row">
+                  <div class="sa-row__label">
+                    <span class="sa-row__title">Delivery relay</span>
+                    <span class="sa-row__desc">The managed relay is assigned automatically (address hidden). Choose Custom only if you run your own relay, e.g. Cloud Run.</span>
+                  </div>
+                  <div class="sa-row__control" style="gap: 6px;">
+                    <DButton
+                      @translatedLabel="Managed"
+                      @action={{fn @controller.setRelayMode "provisioned"}}
+                      class={{if
+                        @controller.usingCustomRelay
+                        "btn-default btn-small"
+                        "btn-primary btn-small"
+                      }}
+                    />
+                    <DButton
+                      @translatedLabel="Custom"
+                      @action={{fn @controller.setRelayMode "custom"}}
+                      class={{if
+                        @controller.usingCustomRelay
+                        "btn-primary btn-small"
+                        "btn-default btn-small"
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {{#if @controller.usingCustomRelay}}
+                  <div
+                    class="sa-row"
+                    style="flex-direction: column; align-items: stretch; gap: 8px;"
+                  >
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Custom relay URL</span>
+                      <span class="sa-row__desc">Your own relay base URL — push is POSTed to <code>&lt;url&gt;/send</code>.</span>
+                    </div>
+                    <div class="sa-row__control" style="align-items: stretch;">
+                      <input
+                        type="text"
+                        class="sa-input"
+                        style="width: 100%;"
+                        placeholder="https://push-relay-xxxx.run.app"
+                        value={{@controller.customUrl}}
+                        {{on "input" @controller.updateCustomUrl}}
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="sa-row"
+                    style="flex-direction: column; align-items: stretch; gap: 8px;"
+                  >
+                    <div class="sa-row__label">
+                      <span class="sa-row__title">Custom relay token</span>
+                      <span class="sa-row__desc">
+                        {{#if @controller.relayTokenSet}}
+                          Set — {{@controller.relayTokenMasked}}. Leave blank to keep it.
+                        {{else}}
+                          Optional bearer token your relay requires.
+                        {{/if}}
+                      </span>
+                    </div>
+                    <div class="sa-row__control" style="align-items: stretch; gap: 6px;">
+                      <input
+                        type="password"
+                        class="sa-input"
+                        style="width: 100%;"
+                        placeholder="Bearer token (optional)"
+                        value={{@controller.relayToken}}
+                        {{on "input" @controller.updateRelayToken}}
+                      />
+                      {{#if @controller.relayTokenSet}}
+                        <DButton
+                          @translatedLabel="Clear token"
+                          @icon="trash-can"
+                          {{on "click" @controller.clearRelayToken}}
+                          class="btn-default btn-small"
+                        />
+                      {{/if}}
+                    </div>
+                  </div>
+
+                  <div class="sa-cleanup-row">
+                    <DButton
+                      @label="sysaru_app.admin.notifications.save_relay"
+                      @icon="check"
+                      {{on "click" @controller.saveRelay}}
+                      class="btn-primary btn-small"
+                    />
+                  </div>
+                {{/if}}
+              {{/if}}
             </div>
           </div>
         </div>

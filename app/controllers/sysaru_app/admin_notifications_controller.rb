@@ -9,7 +9,11 @@ module SysaruApp
       render json: {
         push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
         push_activated:             SysaruApp::PushLicense.activated?,
-        push_status:                SysaruApp::PushLicense.status,
+        # Strip the provisioned relay_url — the managed address stays hidden.
+        push_status:                SysaruApp::PushLicense.status.except("relay_url"),
+        # Relay delivery: "provisioned" (managed URL, hidden) vs "custom" (admin's
+        # own URL). The provisioned URL is deliberately NOT exposed to the client.
+        push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
         push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
         push_relay_token_set:       SiteSetting.sysaru_app_push_relay_token.present?,
         push_relay_token_masked:    mask_relay_token(SiteSetting.sysaru_app_push_relay_token),
@@ -65,6 +69,12 @@ module SysaruApp
         # always allowed. Prevents turning push on with no relay behind it.
         SiteSetting.sysaru_app_push_notifications_enabled =
           requested && SysaruApp::PushLicense.activated?
+      end
+
+      if params.key?(:push_relay_mode)
+        mode = params[:push_relay_mode].to_s
+        SiteSetting.sysaru_app_push_relay_mode =
+          %w[provisioned custom].include?(mode) ? mode : "provisioned"
       end
 
       if params.key?(:push_relay_custom_url)

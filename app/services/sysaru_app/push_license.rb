@@ -47,16 +47,19 @@ module SysaruApp
       return failure("unreachable") if result.nil?
       return persist(failure(result["error"])) if result["error"]
 
-      # Success — auto-populate the Sysaru Relay settings.
-      SiteSetting.sysaru_app_push_relay_custom_url = result["relay_url"].to_s.strip
+      # Success — auto-populate the PROVISIONED relay slots (hidden from the
+      # admin). The custom URL/token the admin may have set is left untouched, so
+      # switching the relay mode flips between the two without losing either.
+      SiteSetting.sysaru_app_push_relay_provisioned_url = result["relay_url"].to_s.strip
       if result["relay_pass"].present?
-        SiteSetting.sysaru_app_push_relay_token = result["relay_pass"].to_s.strip
+        SiteSetting.sysaru_app_push_relay_provisioned_token = result["relay_pass"].to_s.strip
       end
       store.set(NAMESPACE, KEY_STORE, key)
 
       persist({
         "active"             => result["active"] == true,
         "relay_url"          => result["relay_url"],
+        "expires_at"         => result["expires_at"],
         "license_key_masked" => mask(key),
         "checked_at"         => Time.now.utc.iso8601,
       })
@@ -67,8 +70,11 @@ module SysaruApp
     def deactivate
       store.remove(NAMESPACE, STATUS_STORE)
       store.remove(NAMESPACE, KEY_STORE)
-      SiteSetting.sysaru_app_push_relay_custom_url = ""
-      SiteSetting.sysaru_app_push_relay_token = ""
+      # Drop the provisioned relay and fall back to provisioned mode. The admin's
+      # own custom URL/token are left intact (re-activating restores their setup).
+      SiteSetting.sysaru_app_push_relay_provisioned_url = ""
+      SiteSetting.sysaru_app_push_relay_provisioned_token = ""
+      SiteSetting.sysaru_app_push_relay_mode = "provisioned"
       # Re-lock cleanly: with no relay behind it, push must be off.
       SiteSetting.sysaru_app_push_notifications_enabled = false
       { "active" => false }
@@ -95,6 +101,7 @@ module SysaruApp
         {
           "relay_url"  => data["relay_url"],
           "relay_pass" => data["relay_pass"],
+          "expires_at" => data["expires_at"],
           "active"     => data["active"] == true,
         }
       else

@@ -20,11 +20,11 @@ module SysaruApp
 
       base = relay_base_url
       return if base.blank?
-      relay_token = SiteSetting.sysaru_app_push_relay_token.to_s
+      token = relay_token
       image = forum_icon_url
 
       subscriptions.each do |sub|
-        post_to_relay(base, relay_token, sub.fcm_token, sub.platform, title, body, data, image)
+        post_to_relay(base, token, sub.fcm_token, sub.platform, title, body, data, image)
       end
     end
 
@@ -40,14 +40,33 @@ module SysaruApp
       nil
     end
 
-    # The configured Sysaru Relay URL. NO hardcoded fallback — the relay is
-    # provisioned per forum and its URL is set only after the push add-on is
-    # activated (see AdminNotifications#activate_relay). Blank until then, which
-    # makes notify_user a no-op — push simply doesn't send without a relay.
-    # Deliberately no path in source, so the open-source plugin exposes no relay
-    # to abuse.
+    # The relay this forum delivers push through. Two sources, admin picks via
+    # sysaru_app_push_relay_mode:
+    #   provisioned — the URL acmanager assigned at activation (HIDDEN; the admin
+    #                 never sees or edits it). This is the managed/Docker-deployed
+    #                 relay and replaces the old fixed push.sysaru.app constant.
+    #   custom      — a URL the admin entered themselves (e.g. their own CloudRun).
+    # No hardcoded fallback: provisioned is blank until a successful activation,
+    # so notify_user is a no-op until either activation or a custom URL is set.
+    # The open-source plugin therefore ships no relay path to abuse.
     def self.relay_base_url
-      SiteSetting.sysaru_app_push_relay_custom_url.to_s.strip.chomp("/")
+      url =
+        if SiteSetting.sysaru_app_push_relay_mode == "custom"
+          SiteSetting.sysaru_app_push_relay_custom_url.to_s.strip
+        else
+          SiteSetting.sysaru_app_push_relay_provisioned_url.to_s.strip
+        end
+      url.chomp("/")
+    end
+
+    # Bearer token paired with the active relay — the provisioned pass, or the
+    # admin's own token when a custom relay is selected.
+    def self.relay_token
+      if SiteSetting.sysaru_app_push_relay_mode == "custom"
+        SiteSetting.sysaru_app_push_relay_token.to_s
+      else
+        SiteSetting.sysaru_app_push_relay_provisioned_token.to_s
+      end
     end
 
     def self.post_to_relay(base, relay_token, fcm_token, platform, title, body, data, image = nil)
