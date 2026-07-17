@@ -465,7 +465,6 @@ export default class SysaruLicensed extends Component {
                 <li>Manage seats from this admin panel</li>
                 <li>Full admin moderation controls</li>
                 <li>Early access via a private update channel</li>
-                <li>Exclusive team badge in the app</li>
                 <li>Pin Favorites — fast forum switching</li>
                 <li>Media Library — re-use any past upload</li>
                 <li>Post Insights — reach &amp; engagement breakdowns</li>
