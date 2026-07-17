@@ -448,11 +448,24 @@ export default class SysaruLicensed extends Component {
                 </div>
               </div>
 
+              <div class="sa-page__licensing-price">
+                <span class="sa-page__licensing-original">$495</span>
+                <div class="sa-page__licensing-sale">
+                  <span class="sa-page__licensing-currency">$</span>
+                  <span class="sa-page__licensing-amount">250</span>
+                  <span class="sa-page__licensing-period">/year</span>
+                </div>
+                <span class="sa-page__licensing-save">Save 50%</span>
+              </div>
+
               <ul class="sa-page__licensing-features">
-                <li>Team seats with per-member access codes</li>
-                <li>Members unlock Pro — no app-store subscription</li>
+                <li>5 team seats with per-member access codes</li>
+                <li>Members unlock Pro — $99/year each in app stores</li>
                 <li>3 devices per seat, revoke codes anytime</li>
                 <li>Manage seats from this admin panel</li>
+                <li>Full admin moderation controls</li>
+                <li>Early access via a private update channel</li>
+                <li>Exclusive team badge in the app</li>
                 <li>Pin Favorites — fast forum switching</li>
                 <li>Media Library — re-use any past upload</li>
                 <li>Post Insights — reach &amp; engagement breakdowns</li>
@@ -469,8 +482,9 @@ export default class SysaruLicensed extends Component {
               >
                 Get Your Licence
               </a>
-              <p class="sa-page__licensing-note">Annual subscription. Billed via
-                the DPN Media Works portal. Cancel anytime.</p>
+              <p class="sa-page__licensing-note">Annual subscription — 5 seats
+                included. Billed via the DPN Media Works portal. Cancel
+                anytime.</p>
             </div>
           </div>
         {{/if}}
