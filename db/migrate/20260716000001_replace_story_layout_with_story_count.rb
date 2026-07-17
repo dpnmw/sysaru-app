@@ -2,7 +2,7 @@
 
 # Story layout (card/avatar) is now a per-user app preference on the Story
 # screen. The plugin's storyLayout flag is dropped and replaced with storyCount
-# (15/30/50), which drives how many contributor stories StoriesBuilder returns.
+# (15/30), which drives how many contributor stories StoriesBuilder returns.
 class ReplaceStoryLayoutWithStoryCount < ActiveRecord::Migration[7.0]
   def up
     execute <<~SQL

@@ -5,11 +5,14 @@ import APP_VERSION from "./sa-version";
 import SaPageLayout from "./sa-page-layout";
 
 const REPO = "https://github.com/dpnmw/sysaru-app";
+const SUPPORT_PORTAL = "https://portal.dpnmediaworks.com/support";
 
 const ICONS = {
   list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
   about:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  ticket:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><line x1="13" y1="5" x2="13" y2="19"/></svg>',
 };
 
 function iconHtml(name) {
@@ -29,6 +32,10 @@ export default class SysaruSupport extends Component {
     return `${REPO}/releases`;
   }
 
+  get supportPortalUrl() {
+    return SUPPORT_PORTAL;
+  }
+
   <template>
     <SaPageLayout
       @titleLabel="sysaru_app.admin.support.title"
@@ -40,6 +47,28 @@ export default class SysaruSupport extends Component {
         </svg>
       </:icon>
       <:content>
+
+        {{! ── Submit a Ticket ── }}
+        <div class="sa-pcard sa-pcard--support">
+          <div class="sa-pcard__body">
+            <h3 class="sa-pcard__heading"><span
+                class="sa-pcard__heading-icon"
+              >{{iconHtml "ticket"}}</span>Submit a Ticket</h3>
+            <p class="sa-pcard__desc">Need help with your license, billing, or
+              the app? Open a support ticket and our team will get back to you.</p>
+            <div class="sa-licensed__links">
+              <a
+                href={{this.supportPortalUrl}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-licensed__link"
+              >
+                <span>Open Support Portal</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
 
         {{! ── Documentation ── }}
         <div class="sa-pcard sa-pcard--community">

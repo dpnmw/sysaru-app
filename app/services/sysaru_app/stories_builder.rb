@@ -26,7 +26,7 @@ module SysaruApp
     # Number of stories (contributors) to surface — admin-set in the Features
     # tab via the storyCount flag. Anything outside the allowed set falls back
     # to the default.
-    STORY_COUNT_OPTIONS = [15, 30, 50].freeze
+    STORY_COUNT_OPTIONS = [15, 30].freeze
     DEFAULT_STORY_COUNT = 15
     # Stories window — topics surface in the bar based on recent activity
     # (bumped_at), not creation date. An old topic with a fresh reply burst

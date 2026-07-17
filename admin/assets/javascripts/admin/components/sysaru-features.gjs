@@ -13,7 +13,7 @@ const FLAG_META = {
     label: "Stories to Show",
     desc: "How many contributor stories the app displays in the story bar.",
     type: "select",
-    options: ["15", "30", "50"],
+    options: ["15", "30"],
   },
 };
 
