@@ -55,6 +55,7 @@ Discourse::Application.routes.draw do
       post "/license/activate" => "sysaru_app/admin_license#activate"
       post "/license/check"    => "sysaru_app/admin_license#check"
       post "/license/reset"    => "sysaru_app/admin_license#reset"
+      put  "/license/telemetry" => "sysaru_app/admin_license#update_telemetry"
     end
   end
 end

@@ -23,6 +23,12 @@ module SysaruApp
       render json: present(SysaruApp::LicenseChecker.reset)
     end
 
+    def update_telemetry
+      SiteSetting.sysaru_app_telemetry_enabled =
+        ActiveModel::Type::Boolean.new.cast(params[:telemetry_enabled])
+      render json: { telemetry_enabled: SiteSetting.sysaru_app_telemetry_enabled }
+    end
+
     private
 
     def present(s)
@@ -33,6 +39,7 @@ module SysaruApp
         expires_at: s["expires_at"],
         error: s["error"],
         license_key_masked: s["license_key_masked"],
+        telemetry_enabled: SiteSetting.sysaru_app_telemetry_enabled,
       }
     end
   end

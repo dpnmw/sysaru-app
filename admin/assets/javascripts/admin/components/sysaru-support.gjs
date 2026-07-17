@@ -1,8 +1,14 @@
 import Component from "@glimmer/component";
+import { tracked } from "@glimmer/tracking";
 import { on } from "@ember/modifier";
+import { action } from "@ember/object";
 import { htmlSafe } from "@ember/template";
+import { ajax } from "discourse/lib/ajax";
+import { popupAjaxError } from "discourse/lib/ajax-error";
 import APP_VERSION from "./sa-version";
 import SaPageLayout from "./sa-page-layout";
+
+const LICENSE_BASE = "/admin/plugins/sysaru-app/license";
 
 const REPO = "https://github.com/dpnmw/sysaru-app";
 const SUPPORT_PORTAL = "https://portal.dpnmediaworks.com/support";
@@ -20,6 +26,36 @@ function iconHtml(name) {
 }
 
 export default class SysaruSupport extends Component {
+  @tracked telemetryEnabled = true;
+
+  constructor() {
+    super(...arguments);
+    this.loadTelemetry();
+  }
+
+  async loadTelemetry() {
+    try {
+      const status = await ajax(`${LICENSE_BASE}/status.json`);
+      this.telemetryEnabled = status.telemetry_enabled ?? true;
+    } catch {
+      // status fetch is best-effort; toggle stays at default
+    }
+  }
+
+  @action
+  async toggleTelemetry() {
+    const newValue = !this.telemetryEnabled;
+    try {
+      await ajax(`${LICENSE_BASE}/telemetry.json`, {
+        type: "PUT",
+        data: { telemetry_enabled: newValue },
+      });
+      this.telemetryEnabled = newValue;
+    } catch (e) {
+      popupAjaxError(e);
+    }
+  }
+
   get safeModeUrl() {
     return `${window.location.origin}/?safe_mode=no_plugins`;
   }
@@ -119,6 +155,24 @@ export default class SysaruSupport extends Component {
               <div class="sa-prow__label"><span class="sa-prow__title">Safe Mode
                   URL</span></div>
               <div class="sa-prow__control"><code>{{this.safeModeUrl}}</code></div>
+            </div>
+            <div class="sa-prow">
+              <div class="sa-prow__label">
+                <span class="sa-prow__title">Send Anonymous Install Data</span>
+                <span class="sa-prow__desc">Shares your site URL, plugin version
+                  and licence status with DPN Media Works. No user data is
+                  collected.</span>
+              </div>
+              <div class="sa-prow__control">
+                <label class="sa-toggle">
+                  <input
+                    type="checkbox"
+                    checked={{this.telemetryEnabled}}
+                    {{on "change" this.toggleTelemetry}}
+                  />
+                  <span class="sa-toggle__track"></span>
+                </label>
+              </div>
             </div>
           </div>
         </div>
