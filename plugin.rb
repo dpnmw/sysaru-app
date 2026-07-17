@@ -49,6 +49,7 @@ after_initialize do
   require_relative "app/jobs/regular/sysaru_send_push_notification"
   require_relative "app/jobs/scheduled/sysaru_check_push_receipts"
   require_relative "app/jobs/scheduled/sysaru_prune_orphaned_subscriptions"
+  require_relative "app/jobs/scheduled/sysaru_push_license_refresh"
 
   # Hook into Discourse notifications.
   # Guard is INSIDE the block so toggling the setting takes effect immediately

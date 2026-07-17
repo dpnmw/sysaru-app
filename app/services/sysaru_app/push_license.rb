@@ -60,9 +60,21 @@ module SysaruApp
         "active"             => result["active"] == true,
         "relay_url"          => result["relay_url"],
         "expires_at"         => result["expires_at"],
+        "ip_mismatch"        => result["ip_mismatch"] == true,
         "license_key_masked" => mask(key),
         "checked_at"         => Time.now.utc.iso8601,
       })
+    end
+
+    # Daily re-validation with the stored key (scheduled job). Keeps expiry and
+    # active state fresh and lets acmanager observe this server's current
+    # egress IP (drift detection after a server move — the lock itself is
+    # TOFU'd server-side and never changed by a ping). Safe on flaky networks:
+    # activate() only persists definitive answers, so an unreachable acmanager
+    # leaves the cached status untouched instead of locking a working setup.
+    def refresh
+      key = store.get(NAMESPACE, KEY_STORE).to_s.strip
+      activate(key) if key.present?
     end
 
     # Clear the add-on locally: drops the stored status + the relay settings. Does
@@ -99,10 +111,11 @@ module SysaruApp
 
       if response.status == 200
         {
-          "relay_url"  => data["relay_url"],
-          "relay_pass" => data["relay_pass"],
-          "expires_at" => data["expires_at"],
-          "active"     => data["active"] == true,
+          "relay_url"   => data["relay_url"],
+          "relay_pass"  => data["relay_pass"],
+          "expires_at"  => data["expires_at"],
+          "active"      => data["active"] == true,
+          "ip_mismatch" => data["ip_mismatch"] == true,
         }
       else
         # acmanager uses uniform failures: invalid_license / not_provisioned / …
