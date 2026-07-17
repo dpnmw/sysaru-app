@@ -6,6 +6,7 @@ import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import SaPageLayout from "./sa-page-layout";
+import APP_VERSION from "./sa-version";
 
 const BASE = "/admin/plugins/sysaru-app/license";
 
