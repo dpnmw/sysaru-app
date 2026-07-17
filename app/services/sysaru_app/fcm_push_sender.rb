@@ -13,6 +13,12 @@ module SysaruApp
   # PushClassifier, so only public content (or a generic title) reaches here.
   class FcmPushSender
     SEND_TIMEOUT = 10
+    # One re-attempt after a short pause: covers a cold-starting relay (e.g. a
+    # scale-to-zero Cloud Run instance) or a restart blip without meaningfully
+    # delaying the background job. More than one retry risks duplicate pushes
+    # on flaky-but-alive relays, so keep it at one.
+    SEND_RETRIES     = 1
+    RETRY_WAIT_SECS  = 3
 
     def self.notify_user(user, title:, body:, data: {})
       subscriptions = FcmSubscription.where(user_id: user.id)
@@ -87,16 +93,36 @@ module SysaruApp
         image:    image,
       }.to_json
 
-      response = http.request(request)
+      attempts = 0
+      begin
+        attempts += 1
+        response = http.request(request)
 
-      unless (200..299).cover?(response.code.to_i)
-        Rails.logger.warn(
-          "[SysaruApp::FcmPushSender] Relay returned HTTP #{response.code} " \
-          "for token #{fcm_token.to_s[0..7]}..."
+        # 5xx/timeout-ish statuses are retryable (relay booting or restarting);
+        # 4xx means our request is wrong — retrying can't fix that.
+        if response.code.to_i >= 500 && attempts <= SEND_RETRIES
+          sleep(RETRY_WAIT_SECS)
+          raise Net::HTTPRetriableError.new("relay #{response.code}", response)
+        end
+
+        unless (200..299).cover?(response.code.to_i)
+          Rails.logger.warn(
+            "[SysaruApp::FcmPushSender] Relay returned HTTP #{response.code} " \
+            "for token #{fcm_token.to_s[0..7]}... (attempt #{attempts})"
+          )
+        end
+      rescue Net::HTTPRetriableError
+        retry
+      rescue StandardError => e
+        # Connection refused / timeout — typical of a relay that isn't up yet.
+        if attempts <= SEND_RETRIES
+          sleep(RETRY_WAIT_SECS)
+          retry
+        end
+        Rails.logger.error(
+          "[SysaruApp::FcmPushSender] Relay request failed after #{attempts} attempts: #{e.message}"
         )
       end
-    rescue StandardError => e
-      Rails.logger.error("[SysaruApp::FcmPushSender] Relay request failed: #{e.message}")
     end
   end
 end
