@@ -56,7 +56,7 @@ plugins:
     default: "https://portal.dpnmediaworks.com"
     hidden: true
   sysaru_app_license_product_slug:
-    default: "sysaru-app-lic"
+    default: "sysaru-app"
     hidden: true
   sysaru_app_directory_worker_url:
     default: "https://connect.sysaru.app"
