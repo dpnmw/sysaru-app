@@ -55,6 +55,14 @@ export default class SysaruLicensed extends Component {
     return this.license && !this.hasLicenseKey;
   }
 
+  get showPromoBlock() {
+    return this.needsKeyInput;
+  }
+
+  get buyUrl() {
+    return "https://portal.dpnmediaworks.com/pay/discourse/sysaru-app";
+  }
+
   get statusLabel() {
     if (!this.license) {
       return "Loading…";
@@ -398,6 +406,74 @@ export default class SysaruLicensed extends Component {
             {{/if}}
           </div>
         </div>
+
+        {{#if this.showPromoBlock}}
+          <div class="sa-page__licensing">
+            <div class="sa-page__licensing-glow"></div>
+            <div class="sa-page__licensing-content">
+              <div class="sa-page__licensing-header">
+                <span class="sa-page__licensing-badge">Sysaru Licence</span>
+                <h2 class="sa-page__licensing-title">Pro for Your Whole Team.</h2>
+                <p class="sa-page__licensing-subtitle">Licence this forum to
+                  unlock Team Access — issue seat codes that give your staff and
+                  members the full Sysaru Pro experience in the app, no app-store
+                  subscription needed.</p>
+              </div>
+
+              <div class="sa-page__licensing-cards">
+                <div class="sa-page__licensing-card">
+                  <div
+                    class="sa-page__licensing-card-icon sa-page__licensing-card-icon--ios"
+                  >
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path
+                        d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
+                      /></svg>
+                  </div>
+                  <span class="sa-page__licensing-card-label">Team Access</span>
+                  <span class="sa-page__licensing-card-detail">Seat codes for
+                    your community</span>
+                </div>
+                <div class="sa-page__licensing-card-plus">+</div>
+                <div class="sa-page__licensing-card">
+                  <div
+                    class="sa-page__licensing-card-icon sa-page__licensing-card-icon--android"
+                  >
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                      /></svg>
+                  </div>
+                  <span class="sa-page__licensing-card-label">Sysaru Pro</span>
+                  <span class="sa-page__licensing-card-detail">Unlocked for
+                    every seat</span>
+                </div>
+              </div>
+
+              <ul class="sa-page__licensing-features">
+                <li>Team seats with per-member access codes</li>
+                <li>Members unlock Pro — no app-store subscription</li>
+                <li>3 devices per seat, revoke codes anytime</li>
+                <li>Manage seats from this admin panel</li>
+                <li>Pin Favorites — fast forum switching</li>
+                <li>Media Library — re-use any past upload</li>
+                <li>Post Insights — reach &amp; engagement breakdowns</li>
+                <li>Story Mode — trending topics carousel</li>
+                <li>Post Mode — Quick Reply or Social Replies</li>
+                <li>Tablet Mode — three-column layout</li>
+              </ul>
+
+              <a
+                href={{this.buyUrl}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-page__licensing-cta"
+              >
+                Get Your Licence
+              </a>
+              <p class="sa-page__licensing-note">Annual subscription. Billed via
+                the DPN Media Works portal. Cancel anytime.</p>
+            </div>
+          </div>
+        {{/if}}
 
         {{! ── Documentation ── }}
         <div class="sa-pcard sa-pcard--community">
