@@ -97,6 +97,14 @@ export default class SaNotificationsController extends Controller {
     return this._maskedOverride ?? this.model?.push_relay_token_masked ?? "";
   }
 
+  // The token input's placeholder: the masked saved token when one is set, so
+  // the field reads as "filled" without ever exposing the secret.
+  get relayTokenPlaceholder() {
+    return this.relayTokenSet
+      ? this.relayTokenMasked
+      : "Bearer token (optional)";
+  }
+
   @action
   updateLicenseKey(event) {
     this._licenseKey = event.target.value;

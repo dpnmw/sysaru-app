@@ -80,6 +80,7 @@ en:
         licensed:
           title: "Team Access"
           description: "Pro License for team seats with in app admin operations unlocked."
+          saved: "Licence settings saved."
         support:
           title: "Support"
           description: "Documentation, plugin details, and resources for the Sysaru app."

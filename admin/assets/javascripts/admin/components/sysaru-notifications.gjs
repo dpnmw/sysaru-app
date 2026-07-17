@@ -207,7 +207,7 @@ export default class SysaruNotifications extends Component {
                       <span class="sa-row__title">Custom relay token</span>
                       <span class="sa-row__desc">
                         {{#if @controller.relayTokenSet}}
-                          Set — {{@controller.relayTokenMasked}}. Leave blank to keep it.
+                          Saved. Type a new token to replace it, or leave as-is to keep it.
                         {{else}}
                           Optional bearer token your relay requires.
                         {{/if}}
@@ -218,7 +218,7 @@ export default class SysaruNotifications extends Component {
                         type="password"
                         class="sa-input"
                         style="width: 100%;"
-                        placeholder="Bearer token (optional)"
+                        placeholder={{@controller.relayTokenPlaceholder}}
                         value={{@controller.relayToken}}
                         {{on "input" @controller.updateRelayToken}}
                       />
