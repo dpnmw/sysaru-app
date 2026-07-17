@@ -1,5 +1,11 @@
 # frozen_string_literal: true
 
+# name: sysaru-app
+# about: Sysaru App — Connects you to the forums you love in a fast, fluid, quality app interface.
+# version: 1.0.0
+# authors: DPN Media Works
+# url: https://sysaru.app
+
 enabled_site_setting :sysaru_app_enabled
 
 register_asset "stylesheets/common/sysaru-admin.scss", :admin
