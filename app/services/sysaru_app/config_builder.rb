@@ -40,6 +40,14 @@ module SysaruApp
           "sysunl"
         end
 
+      result[:voice_rooms] =
+        begin
+          defined?(::SysaruMic) && ::SysaruMic.respond_to?(:voice_rooms_ready?) &&
+            ::SysaruMic.voice_rooms_ready?
+        rescue StandardError
+          false
+        end
+
       result
     end
 
