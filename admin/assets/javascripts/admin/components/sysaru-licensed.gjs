@@ -520,59 +520,6 @@ export default class SysaruLicensed extends Component {
             </div>
           </div>
         {{/if}}
-
-        {{! ── Documentation ── }}
-        <div class="sa-pcard sa-pcard--community">
-          <div class="sa-pcard__body">
-            <h3 class="sa-pcard__heading"><span
-                class="sa-pcard__heading-icon"
-              >{{iconHtml "list"}}</span>Documentation</h3>
-            <div class="sa-licensed__links">
-              <a
-                href={{this.readmeUrl}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-licensed__link"
-              >
-                <span>README</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
-              </a>
-              <a
-                href={{this.changelogUrl}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-licensed__link"
-              >
-                <span>Changelog</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {{! ── Plugin Info ── }}
-        <div class="sa-pcard sa-pcard--support">
-          <div class="sa-pcard__body">
-            <h3 class="sa-pcard__heading"><span
-                class="sa-pcard__heading-icon"
-              >{{iconHtml "about"}}</span>Plugin Info</h3>
-            <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">Version</span></div>
-              <div class="sa-prow__control"><span>{{APP_VERSION}}</span></div>
-            </div>
-            <div class="sa-prow">
-              <div class="sa-prow__label"><span
-                  class="sa-prow__title"
-                >Identifier</span></div>
-              <div class="sa-prow__control"><span>sysaru-app</span></div>
-            </div>
-            <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">Safe Mode
-                  URL</span></div>
-              <div class="sa-prow__control"><code>{{this.safeModeUrl}}</code></div>
-            </div>
-          </div>
-        </div>
       </:content>
     </SaPageLayout>
   </template>
