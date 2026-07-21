@@ -412,66 +412,94 @@ export default class SysaruLicensed extends Component {
             <div class="sa-page__licensing-glow"></div>
             <div class="sa-page__licensing-content">
               <div class="sa-page__licensing-header">
-                <span class="sa-page__licensing-badge">Sysaru Licence</span>
-                <h2 class="sa-page__licensing-title">Pro for Your Whole Team.</h2>
-                <p class="sa-page__licensing-subtitle">Licence this forum to
-                  unlock Team Access — issue seat codes that give your staff and
-                  members the full Sysaru Pro experience in the app, no app-store
-                  subscription needed.</p>
+                <span class="sa-page__licensing-badge">Sysaru Team Access</span>
+                <h2 class="sa-page__licensing-title">Team License</h2>
+                <p class="sa-page__licensing-subtitle">Assign your staff to
+                  administer on the go, Sysaru Pro included.</p>
               </div>
 
               <div class="sa-page__licensing-cards">
                 <div class="sa-page__licensing-card">
                   <div
-                    class="sa-page__licensing-card-icon sa-page__licensing-card-icon--ios"
+                    class="sa-page__licensing-card-icon sa-page__licensing-card-icon--seats"
                   >
                     <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path
                         d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
                       /></svg>
                   </div>
-                  <span class="sa-page__licensing-card-label">Team Access</span>
-                  <span class="sa-page__licensing-card-detail">Seat codes for
-                    your community</span>
+                  <span class="sa-page__licensing-card-label">Team Seats</span>
+                  <span class="sa-page__licensing-card-detail">Starting at 3
+                    seats</span>
                 </div>
                 <div class="sa-page__licensing-card-plus">+</div>
                 <div class="sa-page__licensing-card">
                   <div
-                    class="sa-page__licensing-card-icon sa-page__licensing-card-icon--android"
+                    class="sa-page__licensing-card-icon sa-page__licensing-card-icon--pro"
                   >
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path
-                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                    <svg
+                      viewBox="0 -960 960 960"
+                      width="30"
+                      height="30"
+                      fill="white"
+                    ><path
+                        d="M202-160v-66.67h556V-160H202Zm-.67-142.67L149-632.33q-4 1.33-7.83 1.83-3.84.5-7.84.5-22.33 0-37.83-15.5T80-683.33q0-22.34 15.5-38.17 15.5-15.83 37.83-15.83 22.34 0 38.17 15.83 15.83 15.83 15.83 38.17 0 7.66-2.16 15-2.17 7.33-6.17 13l140.33 62.66L455-779q-13-6.67-21-19.33-8-12.67-8-28.34 0-22.33 15.83-37.83Q457.67-880 480-880q22.33 0 38.17 15.5Q534-849 534-826.67q0 15.67-8 28.34-8 12.66-21 19.33l135.67 186.33L781-655.33q-4-5.67-6.17-13-2.16-7.34-2.16-15 0-22.34 15.83-38.17 15.83-15.83 37.5-15.83 22.33 0 38.17 15.83Q880-705.67 880-683.33q0 22.33-15.83 37.83Q848.33-630 826-630q-4 0-7.5-.83-3.5-.84-7.5-2.17l-52.33 330.33H201.33Z"
                       /></svg>
                   </div>
                   <span class="sa-page__licensing-card-label">Sysaru Pro</span>
-                  <span class="sa-page__licensing-card-detail">Unlocked for
-                    every seat</span>
+                  <span class="sa-page__licensing-card-detail">App Pro features
+                    unlocked</span>
                 </div>
               </div>
 
               <div class="sa-page__licensing-price">
-                <span class="sa-page__licensing-original">$495</span>
+                <span class="sa-page__licensing-original">$252<span
+                    class="sa-page__licensing-valuetag"
+                  >/year</span></span>
                 <div class="sa-page__licensing-sale">
                   <span class="sa-page__licensing-currency">$</span>
-                  <span class="sa-page__licensing-amount">250</span>
-                  <span class="sa-page__licensing-period">/year</span>
+                  <span class="sa-page__licensing-amount">199</span>
+                  <span class="sa-page__licensing-periodstack">
+                    <span class="sa-page__licensing-usd">USD</span>
+                    <span class="sa-page__licensing-period">/year</span>
+                  </span>
                 </div>
-                <span class="sa-page__licensing-save">Save 50%</span>
+                <span class="sa-page__licensing-save">Save 21%</span>
               </div>
 
-              <ul class="sa-page__licensing-features">
-                <li>5 team seats with per-member access codes</li>
-                <li>Members unlock Pro — $99/year each in app stores</li>
-                <li>3 devices per seat, revoke codes anytime</li>
-                <li>Manage seats from this admin panel</li>
-                <li>Full admin moderation controls</li>
-                <li>Early access via a private update channel</li>
-                <li>Pin Favorites — fast forum switching</li>
-                <li>Media Library — re-use any past upload</li>
-                <li>Post Insights — reach &amp; engagement breakdowns</li>
-                <li>Story Mode — trending topics carousel</li>
-                <li>Post Mode — Quick Reply or Social Replies</li>
-                <li>Tablet Mode — three-column layout</li>
-              </ul>
+              <p class="sa-page__licensing-savenote">3 seats at $6.99/month per
+                seat, billed annually.<br />Early adopter price $199/year,
+                <span class="sa-page__licensing-savings">$53.00 USD savings</span>.</p>
+
+              <p class="sa-page__licensing-tagline">Features included with team
+                access</p>
+              <p class="sa-page__licensing-spec">3 seat codes, up to 3 devices
+                each, on iOS or Android platforms.</p>
+
+              <div class="sa-page__licensing-features">
+                <div class="sa-page__licensing-feature">
+                  <span class="sa-page__licensing-feature-title">Admin
+                    Dashboard</span>
+                  <span class="sa-page__licensing-feature-detail">Site Stats,
+                    Users, and Moderation to review new and flagged posts</span>
+                </div>
+                <div class="sa-page__licensing-feature">
+                  <span class="sa-page__licensing-feature-title">Topic
+                    Moderation</span>
+                  <span class="sa-page__licensing-feature-detail">Pin, close,
+                    archive, unlist, and make personal message</span>
+                </div>
+                <div class="sa-page__licensing-feature">
+                  <span class="sa-page__licensing-feature-title">Moderate
+                    Panel</span>
+                  <span class="sa-page__licensing-feature-detail">Merge, move,
+                    change owner, timers, slow mode, and history</span>
+                </div>
+                <div class="sa-page__licensing-feature">
+                  <span class="sa-page__licensing-feature-title">Admin Edit</span>
+                  <span class="sa-page__licensing-feature-detail">Edit category
+                    details, chat details, and more</span>
+                </div>
+              </div>
 
               <a
                 href={{this.buyUrl}}
@@ -481,9 +509,14 @@ export default class SysaruLicensed extends Component {
               >
                 Get Your Licence
               </a>
-              <p class="sa-page__licensing-note">Annual subscription — 5 seats
-                included. Billed via the DPN Media Works portal. Cancel
-                anytime.</p>
+              <p class="sa-page__licensing-note">Prices in USD. Cancel renewal
+                anytime in the DPN Media Works portal.</p>
+              <a
+                href="https://portal.dpnmediaworks.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-page__licensing-terms"
+              >Terms &amp; Conditions</a>
             </div>
           </div>
         {{/if}}

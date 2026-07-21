@@ -79,7 +79,7 @@ en:
           subscription_missing: "That subscription no longer exists — the device may have re-registered. The list has been refreshed."
         licensed:
           title: "Team Access"
-          description: "Pro License for team seats with in app admin operations unlocked."
+          description: "Assign team members to administer your community on the go. Every seat includes full Sysaru Pro."
           saved: "Licence settings saved."
         support:
           title: "Support"
