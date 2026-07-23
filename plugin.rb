@@ -122,7 +122,16 @@ after_initialize do
         title = "Chat"
         chat_excerpt.present? ? "#{username} in #{channel}: #{chat_excerpt}" : "#{username} in #{channel}"
       else
-        "#{username} — #{title}"
+        room_msg = notification.data_hash[:message].to_s
+        if room_msg == "resenha.notifications.room_live"
+          title = notification.data_hash[:room_name].to_s.presence || title
+          "#{notification.data_hash[:display_username]} started #{notification.data_hash[:room_name]}"
+        elsif room_msg == "resenha.notifications.room_soon"
+          title = notification.data_hash[:room_name].to_s.presence || title
+          "#{notification.data_hash[:room_name]} starts within the hour"
+        else
+          "#{username} — #{title}"
+        end
       end
 
     data = {
@@ -141,6 +150,8 @@ after_initialize do
       chat_channel_title: notification.data_hash[:chat_channel_title],
       chat_message_id:    notification.data_hash[:chat_message_id],
       chat_thread_id:     notification.data_hash[:chat_thread_id],
+      room_id:            notification.data_hash[:room_id],
+      room_slug:          notification.data_hash[:room_slug],
     }.compact
 
     Jobs.enqueue(
