@@ -128,7 +128,9 @@ after_initialize do
         if notification.data_hash[:sysaru_vox]
           room_name = notification.data_hash[:room_name].to_s
           title = room_name.presence || title
-          if notification.data_hash[:recording]
+          if notification.data_hash[:upcoming]
+            "#{room_name} starts soon"
+          elsif notification.data_hash[:recording]
             "#{room_name} is recording"
           else
             "#{room_name} is live"
@@ -159,6 +161,8 @@ after_initialize do
       # Lets the app open a recording room with the right framing rather than
       # discovering it after joining.
       is_recording:       notification.data_hash[:recording],
+      is_upcoming:        notification.data_hash[:upcoming],
+      starts_at:          notification.data_hash[:starts_at],
     }.compact
 
     Jobs.enqueue(
