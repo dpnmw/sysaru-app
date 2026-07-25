@@ -122,13 +122,17 @@ after_initialize do
         title = "Chat"
         chat_excerpt.present? ? "#{username} in #{channel}: #{chat_excerpt}" : "#{username} in #{channel}"
       else
-        room_msg = notification.data_hash[:message].to_s
-        if room_msg == "resenha.notifications.room_live"
-          title = notification.data_hash[:room_name].to_s.presence || title
-          "#{notification.data_hash[:display_username]} started #{notification.data_hash[:room_name]}"
-        elsif room_msg == "resenha.notifications.room_soon"
-          title = notification.data_hash[:room_name].to_s.presence || title
-          "#{notification.data_hash[:room_name]} starts within the hour"
+        # Sysaru Vox rooms. Recording is called out rather than folded into
+        # "live": someone whose app is closed has no badge to look at, and
+        # being recorded is the part they need told.
+        if notification.data_hash[:sysaru_vox]
+          room_name = notification.data_hash[:room_name].to_s
+          title = room_name.presence || title
+          if notification.data_hash[:recording]
+            "#{room_name} is recording"
+          else
+            "#{room_name} is live"
+          end
         else
           "#{username} — #{title}"
         end
@@ -151,7 +155,10 @@ after_initialize do
       chat_message_id:    notification.data_hash[:chat_message_id],
       chat_thread_id:     notification.data_hash[:chat_thread_id],
       room_id:            notification.data_hash[:room_id],
-      room_slug:          notification.data_hash[:room_slug],
+      room_slug:          notification.data_hash[:slug],
+      # Lets the app open a recording room with the right framing rather than
+      # discovering it after joining.
+      is_recording:       notification.data_hash[:recording],
     }.compact
 
     Jobs.enqueue(

@@ -40,17 +40,11 @@ module SysaruApp
           "sysunl"
         end
 
-      # Voice Rooms availability. Sysaru Vox is the backend the app talks to,
-      # so it answers first; sysaru-mic stays as the fallback for a forum that
-      # has not been cut over yet. Reading only the latter kept the feature
-      # gated on resenha being installed, which a vox-only forum is not.
-      result[:voice_rooms] = voice_rooms_ready?
+      # Voice Rooms availability. Sysaru Vox is the only backend the app
+      # talks to now, so it is the only thing asked.
+      result[:voice_rooms] = vox_ready?
 
       result
-    end
-
-    def self.voice_rooms_ready?
-      vox_ready? || mic_ready?
     end
 
     def self.vox_ready?
@@ -58,13 +52,6 @@ module SysaruApp
       return false unless SiteSetting.respond_to?(:sysaru_vox_enabled)
       return false unless SiteSetting.sysaru_vox_enabled
       ::SysaruVox::Livekit.configured?
-    rescue StandardError
-      false
-    end
-
-    def self.mic_ready?
-      defined?(::SysaruMic) && ::SysaruMic.respond_to?(:voice_rooms_ready?) &&
-        ::SysaruMic.voice_rooms_ready?
     rescue StandardError
       false
     end
