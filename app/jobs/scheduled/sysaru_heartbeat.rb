@@ -4,8 +4,6 @@ module Jobs
   class SysaruHeartbeat < ::Jobs::Scheduled
     every 1.week
 
-    TELEMETRY_URL = "https://api.dpnmediaworks.com/api/telemetry/heartbeat"
-
     def execute(args)
       return unless SiteSetting.sysaru_app_enabled
       return unless SiteSetting.sysaru_app_telemetry_enabled
@@ -24,7 +22,7 @@ module Jobs
 
       begin
         response = Excon.post(
-          TELEMETRY_URL,
+          telemetry_url,
           body: payload.to_json,
           headers: {
             "Content-Type" => "application/json",
@@ -35,12 +33,17 @@ module Jobs
         )
 
         Rails.logger.info("[SysaruApp] Heartbeat sent (#{response.status})")
-      rescue Excon::Error => e
+      rescue Excon::Error, SocketError => e
         Rails.logger.warn("[SysaruApp] Heartbeat failed: #{e.message}")
       end
     end
 
     private
+
+    def telemetry_url
+      base = SiteSetting.sysaru_app_acmanager_url.to_s.chomp("/")
+      "#{base}/api/telemetry/heartbeat"
+    end
 
     def plugin_version
       plugin = Discourse.plugins.find { |p| p.metadata.name == "sysaru-app" }
