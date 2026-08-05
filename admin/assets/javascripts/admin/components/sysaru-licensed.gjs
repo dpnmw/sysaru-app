@@ -60,7 +60,7 @@ export default class SysaruLicensed extends Component {
   }
 
   get buyUrl() {
-    return "https://portal.dpnmediaworks.com/pay/discourse/sysaru-app";
+    return "https://portal.dpnmediaworks.com/products/plugin/sysaru-team-license";
   }
 
   get statusLabel() {
@@ -415,7 +415,7 @@ export default class SysaruLicensed extends Component {
                 <span class="sa-page__licensing-badge">Sysaru Team Access</span>
                 <h2 class="sa-page__licensing-title">Team License</h2>
                 <p class="sa-page__licensing-subtitle">Assign your staff to
-                  administer on the go, Sysaru Pro included.</p>
+                  administer on the go, app extras support included.</p>
               </div>
 
               <div class="sa-page__licensing-cards">
@@ -445,35 +445,39 @@ export default class SysaruLicensed extends Component {
                         d="M202-160v-66.67h556V-160H202Zm-.67-142.67L149-632.33q-4 1.33-7.83 1.83-3.84.5-7.84.5-22.33 0-37.83-15.5T80-683.33q0-22.34 15.5-38.17 15.5-15.83 37.83-15.83 22.34 0 38.17 15.83 15.83 15.83 15.83 38.17 0 7.66-2.16 15-2.17 7.33-6.17 13l140.33 62.66L455-779q-13-6.67-21-19.33-8-12.67-8-28.34 0-22.33 15.83-37.83Q457.67-880 480-880q22.33 0 38.17 15.5Q534-849 534-826.67q0 15.67-8 28.34-8 12.66-21 19.33l135.67 186.33L781-655.33q-4-5.67-6.17-13-2.16-7.34-2.16-15 0-22.34 15.83-38.17 15.83-15.83 37.5-15.83 22.33 0 38.17 15.83Q880-705.67 880-683.33q0 22.33-15.83 37.83Q848.33-630 826-630q-4 0-7.5-.83-3.5-.84-7.5-2.17l-52.33 330.33H201.33Z"
                       /></svg>
                   </div>
-                  <span class="sa-page__licensing-card-label">Sysaru Pro</span>
-                  <span class="sa-page__licensing-card-detail">App Pro features
-                    unlocked</span>
+                  <span class="sa-page__licensing-card-label">App Extras</span>
+                  <span class="sa-page__licensing-card-detail">Extra app
+                    features unlocked</span>
                 </div>
               </div>
 
               <div class="sa-page__licensing-price">
-                <span class="sa-page__licensing-original">$252<span
+                <span class="sa-page__licensing-original">$164.97<span
                     class="sa-page__licensing-valuetag"
                   >/year</span></span>
                 <div class="sa-page__licensing-sale">
                   <span class="sa-page__licensing-currency">$</span>
-                  <span class="sa-page__licensing-amount">199</span>
+                  <span class="sa-page__licensing-amount">149</span>
                   <span class="sa-page__licensing-periodstack">
                     <span class="sa-page__licensing-usd">USD</span>
                     <span class="sa-page__licensing-period">/year</span>
                   </span>
                 </div>
-                <span class="sa-page__licensing-save">Save 21%</span>
+                <span class="sa-page__licensing-save">Save 10%</span>
               </div>
 
-              <p class="sa-page__licensing-savenote">3 seats at $6.99/month per
-                seat, billed annually.<br />Early adopter price $199/year,
-                <span class="sa-page__licensing-savings">$53.00 USD savings</span>.</p>
+              <p class="sa-page__licensing-savenote">$4.14 per seat per month,
+                billed yearly, 3 seats included.<br />Every seat comes with app
+                extras support, on every forum that person uses.
+                <span class="sa-page__licensing-savings">$15.97 USD savings</span>.</p>
 
               <p class="sa-page__licensing-tagline">Features included with team
                 access</p>
-              <p class="sa-page__licensing-spec">3 seat codes, up to 3 devices
-                each, on iOS or Android platforms.</p>
+              <p class="sa-page__licensing-spec">One seat code per person, up to
+                3 devices each, on iOS or Android platforms.</p>
+              <p class="sa-page__licensing-spec">Larger packs: 5 seats $199, 10
+                seats $299, 20 seats $499. Two extra seats are $25 each, every
+                seat after that is $20 a year.</p>
 
               <div class="sa-page__licensing-features">
                 <div class="sa-page__licensing-feature">
