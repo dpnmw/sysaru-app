@@ -83,8 +83,8 @@ export default class SysaruConnect extends Component {
             </div>
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Location</span>
-                <span class="sa-row__desc">Where this community is based, for the directory's regional segments. Worldwide communities keep Global.</span>
+                <span class="sa-row__title">Region</span>
+                <span class="sa-row__desc">The region this community serves, for the directory's regional segments. Worldwide communities keep Global.</span>
               </div>
               <div class="sa-row__control">
                 <select

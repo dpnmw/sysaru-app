@@ -86,11 +86,25 @@ plugins:
     choices:
       - global
       - caribbean
-      - north-america
-      - latin-america
+      - south-america
+      - central-america
+      - mexico
+      - united-states
+      - canada
       - europe
+      - united-kingdom
       - africa
-      - asia
       - middle-east
+      - russia
+      - central-asia
+      - south-asia
+      - india
+      - southeast-asia
+      - china
+      - east-asia
+      - korea
+      - japan
+      - australia
       - oceania
+      - antarctica
     hidden: true

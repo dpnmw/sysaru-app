@@ -17,8 +17,10 @@ module SysaruApp
       sports news
     ].freeze
     LOCATIONS = %w[
-      global caribbean north-america latin-america europe africa asia
-      middle-east oceania
+      global caribbean south-america central-america mexico united-states
+      canada europe united-kingdom africa middle-east russia central-asia
+      south-asia india southeast-asia china east-asia korea japan australia
+      oceania antarctica
     ].freeze
 
     module_function
