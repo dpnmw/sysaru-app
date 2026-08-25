@@ -145,9 +145,9 @@ export default class SysaruConnect extends Component {
               <div class="sa-detail-grid__item">
                 <div class="sa-detail-grid__title">Verified badge</div>
                 <div class="sa-detail-grid__desc">
-                  Listed forums carry a verified badge in the directory list and in the
-                  in-app forum switcher dropdown, so users can tell your official
-                  community from look-alikes at a glance.
+                  Forums with an active Sysaru license carry a verified badge across
+                  the directory and the in-app forum switcher — recognition that
+                  tells users yours is the official, licensed community.
                 </div>
               </div>
               <div class="sa-detail-grid__item">

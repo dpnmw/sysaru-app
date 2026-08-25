@@ -86,6 +86,10 @@ module SysaruApp
             # updates its directory entry.
             category: SiteSetting.sysaru_app_directory_category,
             location: SiteSetting.sysaru_app_directory_location,
+            # Verified = LICENSED, not merely installed: the Worker stamps the
+            # entry's verified flag from this. Re-listing refreshes it, so a
+            # lapsed license loses the badge on the next sync.
+            licensed: SysaruApp::LicenseChecker.licensed?,
           }.to_json,
           headers: { "Content-Type" => "application/json" },
           connect_timeout: 5,
