@@ -2322,3 +2322,22 @@
   }
 }
 
+
+.sa-pending-banner {
+  border: 1px solid color-mix(in srgb, var(--highlight-high, #ffb100) 45%, transparent);
+  background: color-mix(in srgb, var(--highlight-high, #ffb100) 6%, var(--secondary));
+}
+
+.sa-pending-badge {
+  display: inline-flex;
+  padding: 0.12rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--highlight-high, #ffb100) 18%, transparent);
+  color: var(--highlight-high, #b96e00);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}

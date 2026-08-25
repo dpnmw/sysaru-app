@@ -23,6 +23,8 @@ export default class SaNotificationsController extends Controller {
   @tracked _maskedOverride = null;
   @tracked _cleared = false;
   @tracked _relayMode = null;
+  @tracked _provisioned = null;
+  @tracked isRechecking = false;
 
   get pushNotificationsEnabled() {
     return this._pushEnabled ?? this.model?.push_notifications_enabled ?? false;
@@ -45,6 +47,17 @@ export default class SaNotificationsController extends Controller {
 
   get pushLocked() {
     return !this.pushActivated;
+  }
+
+  get pushProvisioned() {
+    // Missing (older server payloads) counts as provisioned.
+    return this._provisioned ?? this.model?.push_provisioned ?? true;
+  }
+
+  // Active license waiting on its managed relay. Custom mode never pends:
+  // the admin supplies the relay themselves.
+  get pendingProvisioning() {
+    return this.pushActivated && !this.pushProvisioned && !this.usingCustomRelay;
   }
 
   get pushStatus() {
@@ -114,6 +127,7 @@ export default class SaNotificationsController extends Controller {
       );
       if (res.active) {
         this._activated = true;
+        this._provisioned = res.status?.provisioned !== false;
         this._relayMode = "provisioned";
         this._licenseKey = "";
         this.toasts.success({
@@ -134,6 +148,34 @@ export default class SaNotificationsController extends Controller {
       });
     } finally {
       this.isActivating = false;
+    }
+  }
+
+  @action
+  async recheckRelay() {
+    this.isRechecking = true;
+    try {
+      const res = await ajax(
+        `/admin/plugins/sysaru-app/notifications/relay/recheck.json`,
+        { type: "POST" }
+      );
+      this._activated = res.active === true;
+      this._provisioned = res.provisioned === true;
+      if (res.provisioned) {
+        this.toasts.success({
+          data: { message: i18n("sysaru_app.admin.notifications.recheck_ready") },
+          duration: 3000,
+        });
+      } else {
+        this.toasts.default({
+          data: { message: i18n("sysaru_app.admin.notifications.recheck_pending") },
+          duration: 3500,
+        });
+      }
+    } catch (e) {
+      popupAjaxError(e);
+    } finally {
+      this.isRechecking = false;
     }
   }
 

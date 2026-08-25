@@ -61,8 +61,11 @@ en:
           token_cleared: "Relay token cleared."
           validate_activate: "Validate & Activate"
           clear_relay: "Clear Add-on"
-          push_activated: "Push add-on activated — relay configured."
+          push_activated: "Push add-on activated. Relay configured."
           push_cleared: "Push add-on cleared."
+          check_now: "Check Now"
+          recheck_ready: "Relay assigned. Push delivery is live."
+          recheck_pending: "Relay is still being prepared. This is checked automatically every hour."
           activate_error:
             generic: "Could not activate. Check the key and try again."
             invalid_license: "That push license key is not valid for this forum."

@@ -113,6 +113,38 @@ export default class SysaruNotifications extends Component {
           </div>
         </div>
 
+        {{! ── Relay pending — license active, managed relay not provisioned yet ── }}
+        {{#if @controller.pendingProvisioning}}
+          <div class="sa-card sa-card--features sa-pending-banner">
+            <div class="sa-card__body">
+              <h3 class="sa-card__heading">
+                Push relay pending
+                <span class="sa-pending-badge">Preparing</span>
+              </h3>
+              <p class="sa-card__description">
+                Your push license is active. The managed relay for this forum is
+                being prepared; delivery starts automatically as soon as it is
+                assigned. This is checked every hour, or you can check now.
+              </p>
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Relay assignment</span>
+                  <span class="sa-row__desc">No pushes are sent while the relay is pending.</span>
+                </div>
+                <div class="sa-row__control">
+                  <DButton
+                    @label="sysaru_app.admin.notifications.check_now"
+                    @icon="arrows-rotate"
+                    @isLoading={{@controller.isRechecking}}
+                    {{on "click" @controller.recheckRelay}}
+                    class="btn-primary btn-small"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/if}}
+
         {{! ── Push toggle — gated on activation ── }}
         <div class="sa-card sa-card--features">
           <div class="sa-card__body">
