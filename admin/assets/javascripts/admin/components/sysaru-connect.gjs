@@ -61,6 +61,43 @@ export default class SysaruConnect extends Component {
               </span>
             </div>
 
+            {{! ── Directory placement (category + location segments) ──
+                Sent with the opt-in payload; the app's Explore directory
+                groups and filters by them. Changing either while listed
+                re-lists automatically so the entry updates in place. }}
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">Category</span>
+                <span class="sa-row__desc">The Explore segment this community belongs to.</span>
+              </div>
+              <div class="sa-row__control">
+                <select
+                  class="sa-field__select"
+                  {{on "change" this.args.controller.setCategory}}
+                >
+                  {{#each this.args.controller.categoryChoices as |opt|}}
+                    <option value={{opt.id}} selected={{eq this.args.controller.category opt.id}}>{{opt.name}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">Location</span>
+                <span class="sa-row__desc">Where this community is based, for the directory's regional segments. Worldwide communities keep Global.</span>
+              </div>
+              <div class="sa-row__control">
+                <select
+                  class="sa-field__select"
+                  {{on "change" this.args.controller.setLocation}}
+                >
+                  {{#each this.args.controller.locationChoices as |opt|}}
+                    <option value={{opt.id}} selected={{eq this.args.controller.location opt.id}}>{{opt.name}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+
             <div class="sa-connect__actions">
               {{#if this.listed}}
                 <DButton

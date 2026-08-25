@@ -61,3 +61,36 @@ plugins:
   sysaru_app_directory_worker_url:
     default: "https://connect.sysaru.app"
     hidden: true
+  # Directory placement segments, chosen on the Connect tab and sent with the
+  # opt-in payload. Slugs must stay in sync with the sysaru-connect Worker's
+  # DIRECTORY_CATEGORIES / DIRECTORY_LOCATIONS (the Worker drops anything it
+  # doesn't recognize) and with DirectoryLister::CATEGORIES / LOCATIONS.
+  sysaru_app_directory_category:
+    default: "general"
+    type: enum
+    choices:
+      - general
+      - creators
+      - technology
+      - gaming
+      - music
+      - business
+      - education
+      - lifestyle
+      - sports
+      - news
+    hidden: true
+  sysaru_app_directory_location:
+    default: "global"
+    type: enum
+    choices:
+      - global
+      - caribbean
+      - north-america
+      - latin-america
+      - europe
+      - africa
+      - asia
+      - middle-east
+      - oceania
+    hidden: true

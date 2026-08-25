@@ -19,6 +19,7 @@ en:
           remove_button: "Remove from Directory"
           listed_toast: "Forum listed in the directory."
           removed_toast: "Forum removed from the directory."
+          placement_saved: "Directory placement updated."
           error:
             generic: "Something went wrong. Please try again."
             local_domain: "The directory can't list a local or test domain."

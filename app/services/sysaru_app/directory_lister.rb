@@ -8,6 +8,19 @@ module SysaruApp
     VERIFY_PREFIX  = "sysaru_app:dir_verify:"
     VERIFY_TTL_SEC = 600
 
+    # Directory placement vocabularies (lowercase slugs). Keep in sync with
+    # settings.yml enum choices and the sysaru-connect Worker's
+    # DIRECTORY_CATEGORIES / DIRECTORY_LOCATIONS — the Worker validates and
+    # drops anything outside its lists.
+    CATEGORIES = %w[
+      general creators technology gaming music business education lifestyle
+      sports news
+    ].freeze
+    LOCATIONS = %w[
+      global caribbean north-america latin-america europe africa asia
+      middle-east oceania
+    ].freeze
+
     module_function
 
     def store
@@ -61,7 +74,16 @@ module SysaruApp
       response =
         Excon.post(
           "#{worker_url}/opt",
-          body: { domain: domain, action: action, token: token }.to_json,
+          body: {
+            domain: domain,
+            action: action,
+            token: token,
+            # Placement segments ride every opt payload (ignored on remove).
+            # Re-listing after changing them is how an already-listed forum
+            # updates its directory entry.
+            category: SiteSetting.sysaru_app_directory_category,
+            location: SiteSetting.sysaru_app_directory_location,
+          }.to_json,
           headers: { "Content-Type" => "application/json" },
           connect_timeout: 5,
           read_timeout: 20,
