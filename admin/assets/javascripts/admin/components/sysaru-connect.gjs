@@ -37,7 +37,7 @@ export default class SysaruConnect extends Component {
             <p class="sa-card__description">
               List this community in the Sysaru app's Explore directory, where app
               users browse and join forums. Listing is one click and self-served —
-              your forum is verified automatically via its own domain, with no manual
+              confirmed automatically through your own domain, with no manual
               review. You can remove it again at any time.
             </p>
 
@@ -47,7 +47,7 @@ export default class SysaruConnect extends Component {
                   {{if this.listed 'sa-connect__badge--on' 'sa-connect__badge--off'}}"
               >
                 {{#if this.listed}}
-                  ✓ Listed &amp; verified
+                  ✓ Listed
                 {{else}}
                   Not listed
                 {{/if}}
