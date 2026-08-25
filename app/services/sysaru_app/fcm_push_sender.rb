@@ -31,12 +31,18 @@ module SysaruApp
       nil
     end
 
+    # Managed relay host. Also the fallback when the provisioned setting is
+    # blank, so a bad license refresh can degrade the URL without silencing
+    # push entirely.
+    DEFAULT_PROVISIONED_URL = "https://push.sysaru.app"
+
     def self.relay_base_url
       url =
         if SiteSetting.sysaru_app_push_relay_mode == "custom"
           SiteSetting.sysaru_app_push_relay_custom_url.to_s.strip
         else
           SiteSetting.sysaru_app_push_relay_provisioned_url.to_s.strip
+            .presence || DEFAULT_PROVISIONED_URL
         end
       url.chomp("/")
     end

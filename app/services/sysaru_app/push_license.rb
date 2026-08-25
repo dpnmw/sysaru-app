@@ -33,7 +33,12 @@ module SysaruApp
       return failure("unreachable") if result.nil?
       return persist(failure(result["error"])) if result["error"]
 
-      SiteSetting.sysaru_app_push_relay_provisioned_url = result["relay_url"].to_s.strip
+      # Only adopt a relay_url the server actually sent. A refresh response
+      # that omits it (as happened 2026-08-25: active license, relay_url nil)
+      # must not blank the working URL and silently kill every push.
+      if result["relay_url"].to_s.strip.present?
+        SiteSetting.sysaru_app_push_relay_provisioned_url = result["relay_url"].to_s.strip
+      end
       if result["relay_pass"].present?
         SiteSetting.sysaru_app_push_relay_provisioned_token = result["relay_pass"].to_s.strip
       end
