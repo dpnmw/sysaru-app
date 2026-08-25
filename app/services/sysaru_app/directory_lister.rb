@@ -14,7 +14,8 @@ module SysaruApp
     # drops anything outside its lists.
     CATEGORIES = %w[
       general creators technology gaming music business education lifestyle
-      sports news
+      sports news science health finance travel food arts entertainment
+      support
     ].freeze
     LOCATIONS = %w[
       global caribbean south-america central-america mexico united-states

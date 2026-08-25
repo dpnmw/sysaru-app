@@ -79,6 +79,14 @@ plugins:
       - lifestyle
       - sports
       - news
+      - science
+      - health
+      - finance
+      - travel
+      - food
+      - arts
+      - entertainment
+      - support
     hidden: true
   sysaru_app_directory_location:
     default: "global"
