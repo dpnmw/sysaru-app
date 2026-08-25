@@ -2,6 +2,7 @@ import Component from "@glimmer/component";
 import { on } from "@ember/modifier";
 import DButton from "discourse/components/d-button";
 import { i18n } from "discourse-i18n";
+import { eq } from "discourse/truth-helpers";
 import SaPageLayout from "./sa-page-layout";
 
 export default class SysaruConnect extends Component {
