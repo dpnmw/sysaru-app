@@ -44,6 +44,7 @@ after_initialize do
   require_relative "app/jobs/scheduled/sysaru_check_push_receipts"
   require_relative "app/jobs/scheduled/sysaru_prune_orphaned_subscriptions"
   require_relative "app/jobs/scheduled/sysaru_push_license_refresh"
+  require_relative "app/jobs/scheduled/sysaru_push_pending_provision_check"
 
   DiscourseEvent.on(:notification_created) do |notification|
     next unless SiteSetting.sysaru_app_push_notifications_enabled

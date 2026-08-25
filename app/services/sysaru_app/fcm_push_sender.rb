@@ -11,6 +11,12 @@ module SysaruApp
     RETRY_WAIT_SECS  = 3
 
     def self.notify_user(user, title:, body:, data: {})
+      # Activated but the relay isn't provisioned in acmanager yet: nothing can
+      # deliver, so don't fire notifications at the default host with a bearer
+      # it won't accept. The hourly pending re-check flips this off.
+      return if SiteSetting.sysaru_app_push_relay_mode == "provisioned" &&
+        PushLicense.pending_provisioning?
+
       subscriptions = FcmSubscription.where(user_id: user.id)
       return if subscriptions.empty?
 

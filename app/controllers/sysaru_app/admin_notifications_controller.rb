@@ -9,6 +9,9 @@ module SysaruApp
       render json: {
         push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
         push_activated:             SysaruApp::PushLicense.activated?,
+        # false = license valid but relay still being provisioned in acmanager;
+        # the UI shows "relay pending" and offers Check now (relay/recheck).
+        push_provisioned:           SysaruApp::PushLicense.provisioned?,
         push_status:                SysaruApp::PushLicense.status.except("relay_url"),
         push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
         push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
@@ -90,6 +93,18 @@ module SysaruApp
         render json: { active: false, error: result["error"], status: result },
                status: :unprocessable_entity
       end
+    end
+
+    # Check now: re-runs the stored-key activation against acmanager. Used by
+    # the pending-provisioning banner; harmless whenever else it is pressed
+    # (same idempotent call the hourly and nightly jobs make).
+    def recheck_relay
+      SysaruApp::PushLicense.refresh
+      render json: {
+        active:      SysaruApp::PushLicense.activated?,
+        provisioned: SysaruApp::PushLicense.provisioned?,
+        status:      SysaruApp::PushLicense.status.except("relay_url"),
+      }
     end
 
     def clear_relay

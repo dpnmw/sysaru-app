@@ -17,6 +17,19 @@ module SysaruApp
       st.is_a?(Hash) && st["active"] == true
     end
 
+    # Relay details exist in acmanager (or the status predates the flag, which
+    # counts as provisioned so upgrades don't pause working forums).
+    def provisioned?
+      st = store.get(NAMESPACE, STATUS_STORE)
+      return false unless st.is_a?(Hash) && st["active"] == true
+      st["provisioned"] != false
+    end
+
+    # Active license still waiting on its relay: the hourly re-check window.
+    def pending_provisioning?
+      activated? && !provisioned?
+    end
+
     def status
       st = store.get(NAMESPACE, STATUS_STORE)
       st.is_a?(Hash) ? st : { "active" => false }
@@ -46,6 +59,9 @@ module SysaruApp
 
       persist({
         "active"             => result["active"] == true,
+        # License valid but relay not yet provisioned in acmanager: the admin
+        # UI shows "relay pending" and the sender holds fire until this flips.
+        "provisioned"        => result["provisioned"] != false,
         "relay_url"          => result["relay_url"],
         "expires_at"         => result["expires_at"],
         "ip_mismatch"        => result["ip_mismatch"] == true,
@@ -92,6 +108,9 @@ module SysaruApp
           "relay_pass"  => data["relay_pass"],
           "expires_at"  => data["expires_at"],
           "active"      => data["active"] == true,
+          # Missing (legacy acmanager) counts as provisioned so an old server
+          # that omits the flag doesn't strand forums in pending forever.
+          "provisioned" => data["provisioned"] != false,
           "ip_mismatch" => data["ip_mismatch"] == true,
         }
       else
