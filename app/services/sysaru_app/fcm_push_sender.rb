@@ -37,10 +37,12 @@ module SysaruApp
       nil
     end
 
-    # Managed relay host. Also the fallback when the provisioned setting is
-    # blank, so a bad license refresh can degrade the URL without silencing
-    # push entirely.
-    DEFAULT_PROVISIONED_URL = "https://push.sysaru.app"
+    # The managed relay. Every Sysaru-branded forum posts here and identifies
+    # itself by its own bearer token, so acmanager provisions a token rather
+    # than a host and never needs to send a URL at all. Also the fallback when
+    # the provisioned setting is blank, so a bad licence refresh degrades the
+    # URL without silencing push entirely.
+    DEFAULT_PROVISIONED_URL = "https://pusher.sysaru.app"
 
     def self.relay_base_url
       url =
