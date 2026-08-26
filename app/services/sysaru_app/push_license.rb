@@ -47,10 +47,13 @@ module SysaruApp
       return failure("unreachable") if result.nil?
       return persist(failure(result["error"])) if result["error"]
 
-      # Only adopt a relay_url the server actually sent. A refresh response
-      # that omits it (as happened 2026-08-25: active license, relay_url nil)
-      # must not blank the working URL and silently kill every push.
-      if result["relay_url"].to_s.strip.present?
+      # Only adopt a relay_url the server actually sent, AND only when it names
+      # a host. A refresh that omits it (as happened 2026-08-25: active licence,
+      # relay_url nil) must not blank the working URL and silently kill every
+      # push; neither must a hostless string like "https://", which is what a
+      # server concatenating an empty subdomain sends and which is non-blank
+      # enough to pass a presence check. Either way the default stands.
+      if usable_relay_url?(result["relay_url"])
         SiteSetting.sysaru_app_push_relay_provisioned_url = result["relay_url"].to_s.strip
       end
       if result["relay_pass"].present?
@@ -135,6 +138,17 @@ module SysaruApp
       SiteSetting.sysaru_app_push_relay_mode = "provisioned"
       SiteSetting.sysaru_app_push_notifications_enabled = false
       { "active" => false }
+    end
+
+    # A relay URL is usable only if it parses to an http(s) URL with a host.
+    def usable_relay_url?(value)
+      candidate = value.to_s.strip
+      return false if candidate.blank?
+
+      uri = URI.parse(candidate)
+      %w[http https].include?(uri.scheme) && uri.host.present?
+    rescue URI::InvalidURIError
+      false
     end
 
     def activate_url
