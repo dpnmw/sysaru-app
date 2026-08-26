@@ -4,6 +4,7 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
+import { htmlSafe } from "@ember/template";
 import { i18n } from "discourse-i18n";
 
 export default class SaNotificationsController extends Controller {
@@ -25,6 +26,8 @@ export default class SaNotificationsController extends Controller {
   @tracked _relayMode = null;
   @tracked _provisioned = null;
   @tracked isRechecking = false;
+  @tracked _quota = null;
+  @tracked isRefreshingQuota = false;
 
   get pushNotificationsEnabled() {
     return this._pushEnabled ?? this.model?.push_notifications_enabled ?? false;
@@ -47,6 +50,43 @@ export default class SaNotificationsController extends Controller {
 
   get pushLocked() {
     return !this.pushActivated;
+  }
+
+  get quota() {
+    return this._quota ?? this.model?.push_quota ?? {};
+  }
+
+  // A daily cap is only meaningful once acmanager has reported one. White-label
+  // and untiered products come back with daily_limit null, meaning uncapped.
+  get quotaCapped() {
+    const q = this.quota;
+    return q && typeof q.daily_limit === "number" && q.daily_limit > 0;
+  }
+
+  get quotaPercent() {
+    const q = this.quota;
+    return typeof q?.percent_used === "number"
+      ? Math.max(0, Math.min(100, q.percent_used))
+      : 0;
+  }
+
+  get quotaNearLimit() {
+    return this.quotaCapped && this.quotaPercent >= 80;
+  }
+
+  get quotaExhausted() {
+    return this.quotaCapped && this.quotaPercent >= 100;
+  }
+
+  get quotaBarStyle() {
+    return htmlSafe(`width: ${this.quotaPercent}%`);
+  }
+
+  get quotaBarClass() {
+    if (this.quotaExhausted) {
+      return "sa-quota__fill--full";
+    }
+    return this.quotaNearLimit ? "sa-quota__fill--warn" : "sa-quota__fill--ok";
   }
 
   get pushProvisioned() {
@@ -176,6 +216,22 @@ export default class SaNotificationsController extends Controller {
       popupAjaxError(e);
     } finally {
       this.isRechecking = false;
+    }
+  }
+
+  @action
+  async refreshQuota() {
+    this.isRefreshingQuota = true;
+    try {
+      const res = await ajax(
+        `/admin/plugins/sysaru-app/notifications/quota/refresh.json`,
+        { type: "POST" }
+      );
+      this._quota = res.quota ?? {};
+    } catch (e) {
+      popupAjaxError(e);
+    } finally {
+      this.isRefreshingQuota = false;
     }
   }
 

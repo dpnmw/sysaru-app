@@ -44,6 +44,7 @@ Discourse::Application.routes.draw do
       post "/notifications/relay/activate" => "sysaru_app/admin_notifications#activate_relay"
       post "/notifications/relay/clear"    => "sysaru_app/admin_notifications#clear_relay"
       post "/notifications/relay/recheck"  => "sysaru_app/admin_notifications#recheck_relay"
+      post "/notifications/quota/refresh"  => "sysaru_app/admin_notifications#refresh_quota"
       delete "/notifications/subscriptions/:id" => "sysaru_app/admin_notifications#remove_subscription"
       post   "/notifications/test"              => "sysaru_app/admin_notifications#test_push"
       get  "/notifications/search"  => "sysaru_app/admin_notifications#search"

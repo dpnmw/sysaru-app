@@ -2341,3 +2341,61 @@
   margin-left: 0.5rem;
   vertical-align: middle;
 }
+
+.sa-quota {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.sa-quota__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sa-quota__count {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sa-quota__of {
+  color: var(--primary-medium);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sa-quota__remaining {
+  margin-left: auto;
+  color: var(--primary-medium);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.sa-quota__bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--primary-low);
+  overflow: hidden;
+  margin: 0.7rem 0 0.5rem;
+}
+
+.sa-quota__fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+
+  &--ok { background: var(--success); }
+  &--warn { background: var(--highlight-high, #d18616); }
+  &--full { background: var(--danger); }
+}
+
+.sa-quota__note {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--primary-medium);
+  margin: 0;
+
+  &--warn { color: var(--highlight-high, #d18616); }
+  &--alert { color: var(--danger); }
+}

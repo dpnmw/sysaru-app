@@ -12,6 +12,10 @@ module SysaruApp
         # false = license valid but relay still being provisioned in acmanager;
         # the UI shows "relay pending" and offers Check now (relay/recheck).
         push_provisioned:           SysaruApp::PushLicense.provisioned?,
+        # Daily allowance snapshot, refreshed hourly from acmanager. Advisory
+        # only: the relay enforces the ceiling, this just lets the admin see it
+        # coming. Empty hash until the first successful fetch.
+        push_quota:                 SysaruApp::PushLicense.quota,
         push_status:                SysaruApp::PushLicense.status.except("relay_url"),
         push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
         push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
@@ -105,6 +109,13 @@ module SysaruApp
         provisioned: SysaruApp::PushLicense.provisioned?,
         status:      SysaruApp::PushLicense.status.except("relay_url"),
       }
+    end
+
+    # Pull the allowance snapshot on demand rather than waiting for the hourly
+    # job, for an admin who just cleared a backlog and wants the current number.
+    def refresh_quota
+      quota = SysaruApp::PushLicense.refresh_quota
+      render json: { quota: quota }
     end
 
     def clear_relay

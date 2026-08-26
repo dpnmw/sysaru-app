@@ -5,6 +5,7 @@ module SysaruApp
     NAMESPACE    = "sysaru_app"
     KEY_STORE    = "push_license_key"
     STATUS_STORE = "push_status"
+    QUOTA_STORE  = "push_quota"
 
     module_function
 
@@ -75,9 +76,60 @@ module SysaruApp
       activate(key) if key.present?
     end
 
+    # Last known daily-allowance snapshot, refreshed hourly by
+    # Jobs::SysaruPushQuotaRefresh. Read-only: the relay is what actually
+    # enforces the ceiling, this only lets the admin panel show how much is
+    # left BEFORE notifications start being refused.
+    def quota
+      q = store.get(NAMESPACE, QUOTA_STORE)
+      q.is_a?(Hash) ? q : {}
+    end
+
+    # Ask acmanager for the current usage. Cheap, read-only, and failures are
+    # swallowed: a quota display that is an hour stale is fine, and it must
+    # never interfere with delivery.
+    def refresh_quota
+      key = store.get(NAMESPACE, KEY_STORE).to_s.strip
+      return { } if key.blank?
+
+      domain = forum_domain
+      return { } if local_domain?(domain)
+
+      response =
+        Excon.post(
+          quota_url,
+          body: { license_key: key, domain: domain }.to_json,
+          headers: { "Content-Type" => "application/json" },
+          connect_timeout: 5,
+          read_timeout: 5,
+          write_timeout: 5,
+        )
+      return { } unless response.status == 200
+
+      data = JSON.parse(response.body) rescue {}
+      return { } unless data.is_a?(Hash)
+
+      snapshot = {
+        "active"       => data["active"] == true,
+        "plan"         => data["plan"],
+        "sends_today"  => data["sends_today"].to_i,
+        "daily_limit"  => data["daily_limit"],
+        "remaining"    => data["remaining"],
+        "percent_used" => data["percent_used"],
+        "sends_30d"    => data["sends_30d"].to_i,
+        "devices_30d"  => data["devices_30d"].to_i,
+        "checked_at"   => Time.now.utc.iso8601,
+      }
+      store.set(NAMESPACE, QUOTA_STORE, snapshot)
+      snapshot
+    rescue Excon::Error, JSON::ParserError, SocketError
+      { }
+    end
+
     def deactivate
       store.remove(NAMESPACE, STATUS_STORE)
       store.remove(NAMESPACE, KEY_STORE)
+      store.remove(NAMESPACE, QUOTA_STORE)
       SiteSetting.sysaru_app_push_relay_provisioned_url = ""
       SiteSetting.sysaru_app_push_relay_provisioned_token = ""
       SiteSetting.sysaru_app_push_relay_mode = "provisioned"
@@ -88,6 +140,11 @@ module SysaruApp
     def activate_url
       base = SiteSetting.sysaru_app_acmanager_url.to_s.chomp("/")
       "#{base}/api/push/activate"
+    end
+
+    def quota_url
+      base = SiteSetting.sysaru_app_acmanager_url.to_s.chomp("/")
+      "#{base}/api/push/quota"
     end
 
     def remote_activate(key, domain)

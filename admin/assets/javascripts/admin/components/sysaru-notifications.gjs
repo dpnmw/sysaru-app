@@ -145,6 +145,79 @@ export default class SysaruNotifications extends Component {
           </div>
         {{/if}}
 
+        {{! ── Daily allowance — hourly snapshot from acmanager ── }}
+        {{#if @controller.pushActivated}}
+          <div class="sa-card sa-card--features">
+            <div class="sa-card__body">
+              <h3 class="sa-card__heading">
+                Daily Allowance
+                {{#if @controller.quota.plan}}
+                  <span class="sa-lock-badge">{{@controller.quota.plan}}</span>
+                {{/if}}
+              </h3>
+              <p class="sa-card__description">
+                How much of today's push allowance this forum has used. Refreshed
+                hourly; the allowance resets at midnight UTC.
+              </p>
+
+              {{#if @controller.quotaCapped}}
+                <div class="sa-quota">
+                  <div class="sa-quota__head">
+                    <span class="sa-quota__count">{{@controller.quota.sends_today}}</span>
+                    <span class="sa-quota__of">of {{@controller.quota.daily_limit}} today</span>
+                    <span class="sa-quota__remaining">{{@controller.quota.remaining}} remaining</span>
+                  </div>
+                  <div class="sa-quota__bar">
+                    <div
+                      class="sa-quota__fill {{@controller.quotaBarClass}}"
+                      style={{@controller.quotaBarStyle}}
+                    ></div>
+                  </div>
+                  {{#if @controller.quotaExhausted}}
+                    <p class="sa-quota__note sa-quota__note--alert">
+                      Today's allowance is used up. Notifications resume at midnight
+                      UTC. Upgrade your push plan for a higher daily allowance.
+                    </p>
+                  {{else if @controller.quotaNearLimit}}
+                    <p class="sa-quota__note sa-quota__note--warn">
+                      You are close to today's allowance. Notifications stop once it
+                      is reached, until midnight UTC.
+                    </p>
+                  {{/if}}
+                </div>
+              {{else}}
+                <div class="sa-quota">
+                  <div class="sa-quota__head">
+                    <span class="sa-quota__count">{{@controller.quota.sends_today}}</span>
+                    <span class="sa-quota__of">sent today, no daily limit</span>
+                  </div>
+                </div>
+              {{/if}}
+
+              <div class="sa-fields">
+                <div class="sa-row">
+                  <div class="sa-row__label">
+                    <span class="sa-row__title">Usage</span>
+                    <span class="sa-row__desc">
+                      {{@controller.quota.sends_30d}} sent over 30 days to
+                      {{@controller.quota.devices_30d}} active devices.
+                    </span>
+                  </div>
+                  <div class="sa-row__control">
+                    <DButton
+                      @label="sysaru_app.admin.notifications.refresh_usage"
+                      @icon="arrows-rotate"
+                      @isLoading={{@controller.isRefreshingQuota}}
+                      {{on "click" @controller.refreshQuota}}
+                      class="btn-small"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {{/if}}
+
         {{! ── Push toggle — gated on activation ── }}
         <div class="sa-card sa-card--features">
           <div class="sa-card__body">
