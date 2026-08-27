@@ -157,8 +157,15 @@ export default class SysaruNotifications extends Component {
               </h3>
               <p class="sa-card__description">
                 How much of today's push allowance this forum has used. Refreshed
-                hourly; the allowance resets at midnight UTC.
+                hourly; the allowance resets daily.
               </p>
+
+              {{#if @controller.pushPaused}}
+                <p class="sa-quota__note sa-quota__note--alert">
+                  Push is paused for this forum. Notifications are not being
+                  delivered. Contact support to have it resumed.
+                </p>
+              {{/if}}
 
               {{#if @controller.quotaCapped}}
                 <div class="sa-quota">
@@ -175,13 +182,12 @@ export default class SysaruNotifications extends Component {
                   </div>
                   {{#if @controller.quotaExhausted}}
                     <p class="sa-quota__note sa-quota__note--alert">
-                      Today's allowance is used up. Notifications resume at midnight
-                      UTC. Upgrade your push plan for a higher daily allowance.
+                      You are over today's allowance. Upgrade your push plan for a
+                      higher daily allowance.
                     </p>
                   {{else if @controller.quotaNearLimit}}
                     <p class="sa-quota__note sa-quota__note--warn">
-                      You are close to today's allowance. Notifications stop once it
-                      is reached, until midnight UTC.
+                      You are close to today's allowance.
                     </p>
                   {{/if}}
                 </div>

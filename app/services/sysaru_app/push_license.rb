@@ -80,9 +80,10 @@ module SysaruApp
     end
 
     # Last known daily-allowance snapshot, refreshed hourly by
-    # Jobs::SysaruPushQuotaRefresh. Read-only: the relay is what actually
-    # enforces the ceiling, this only lets the admin panel show how much is
-    # left BEFORE notifications start being refused.
+    # Jobs::SysaruPushQuotaRefresh. Read-only and purely informational: nothing
+    # refuses a send at the limit. The allowance is contractual, and a forum that
+    # runs past it is paused by hand at the portal, so this is a number to watch
+    # rather than a countdown to a cut-off.
     def quota
       q = store.get(NAMESPACE, QUOTA_STORE)
       q.is_a?(Hash) ? q : {}
@@ -107,13 +108,20 @@ module SysaruApp
           read_timeout: 5,
           write_timeout: 5,
         )
-      return { } unless response.status == 200
+      return quota unless response.status == 200
 
-      data = JSON.parse(response.body) rescue {}
-      return { } unless data.is_a?(Hash)
+      data = JSON.parse(response.body) rescue nil
+
+      # A 200 is not proof of an answer. A missing rewrite on the portal served
+      # this endpoint's HTML landing page with a 200, which parsed to nothing and
+      # was then stored as a snapshot of zeros — so the admin tab showed a working
+      # quota of nought rather than saying it could not reach anything. Require a
+      # field only the real endpoint returns.
+      return quota unless data.is_a?(Hash) && data.key?("plan")
 
       snapshot = {
         "active"       => data["active"] == true,
+        "paused"       => data["paused"] == true,
         "plan"         => data["plan"],
         "sends_today"  => data["sends_today"].to_i,
         "daily_limit"  => data["daily_limit"],
@@ -126,7 +134,9 @@ module SysaruApp
       store.set(NAMESPACE, QUOTA_STORE, snapshot)
       snapshot
     rescue Excon::Error, JSON::ParserError, SocketError
-      { }
+      # Keep the last good reading rather than replacing it with nothing. An
+      # hour-old number is useful; a blank one reads as "you have no quota".
+      quota
     end
 
     def deactivate

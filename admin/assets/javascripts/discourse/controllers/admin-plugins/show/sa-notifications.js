@@ -78,6 +78,13 @@ export default class SaNotificationsController extends Controller {
     return this.quotaCapped && this.quotaPercent >= 100;
   }
 
+  // Push switched off for this forum at the portal, distinct from a licence that
+  // has lapsed or expired. Worth its own state because the remedy is different:
+  // a lapsed licence needs paying, a pause needs a conversation.
+  get pushPaused() {
+    return this.quota?.paused === true;
+  }
+
   get quotaBarStyle() {
     return htmlSafe(`width: ${this.quotaPercent}%`);
   }
