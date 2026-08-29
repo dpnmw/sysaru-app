@@ -19,6 +19,11 @@ SysaruApp::Engine.routes.draw do
   post "auth/forgot-password" => "native_auth#forgot_password"
 
   get "directory/verify" => "directory_verify#verify"
+
+  # Cinema+ playlist sync. Signed-in only, one document per user (see
+  # CinemaController).
+  get "cinema/playlists" => "cinema#show"
+  put "cinema/playlists" => "cinema#update"
 end
 
 Discourse::Application.routes.draw do

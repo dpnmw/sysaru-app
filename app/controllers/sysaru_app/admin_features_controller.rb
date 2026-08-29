@@ -18,6 +18,7 @@ module SysaruApp
             enabled: f.enabled,
           }
         },
+        cinema_sync_enabled: SiteSetting.sysaru_app_cinema_sync_enabled,
         video_thumbnails_enabled: SiteSetting.sysaru_app_video_thumbnails_enabled,
         video_min_role: SiteSetting.sysaru_app_video_min_role,
         video_max_size_mb: SiteSetting.sysaru_app_video_max_size_mb,
@@ -42,6 +43,11 @@ module SysaruApp
           enabled = flag.key?("enabled") ? flag["enabled"] : true
           record.update!(config_value: flag["config_value"], enabled: enabled)
         end
+      end
+
+      if params.key?(:cinema_sync_enabled)
+        SiteSetting.sysaru_app_cinema_sync_enabled =
+          ActiveModel::Type::Boolean.new.cast(params[:cinema_sync_enabled])
       end
 
       if params.key?(:video_thumbnails_enabled)

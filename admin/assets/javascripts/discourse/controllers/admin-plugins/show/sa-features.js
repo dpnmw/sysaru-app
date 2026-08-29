@@ -9,6 +9,7 @@ import { i18n } from "discourse-i18n";
 export default class SaFeaturesController extends Controller {
   @service toasts;
   @tracked flags = null;
+  @tracked _cinemaSync = null;
   @tracked _videoThumbnails = null;
   @tracked _videoMinRole = null;
   @tracked _videoMaxSizeMb = null;
@@ -16,6 +17,10 @@ export default class SaFeaturesController extends Controller {
 
   get computedFlags() {
     return this.flags ?? this.model?.flags ?? [];
+  }
+
+  get cinemaSyncEnabled() {
+    return this._cinemaSync ?? this.model?.cinema_sync_enabled ?? false;
   }
 
   get videoThumbnailsEnabled() {
@@ -83,6 +88,24 @@ export default class SaFeaturesController extends Controller {
           flags: [{ config_key: flag.config_key, config_value: newValue }],
         },
       });
+      this.toasts.success({
+        data: { message: i18n("sysaru_app.admin.features.saved") },
+        duration: 2000,
+      });
+    } catch (e) {
+      popupAjaxError(e);
+    }
+  }
+
+  @action
+  async toggleCinemaSync() {
+    const newValue = !this.cinemaSyncEnabled;
+    try {
+      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
+        type: "PUT",
+        data: { cinema_sync_enabled: newValue },
+      });
+      this._cinemaSync = newValue;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.features.saved") },
         duration: 2000,

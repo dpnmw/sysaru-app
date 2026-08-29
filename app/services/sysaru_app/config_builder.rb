@@ -44,6 +44,11 @@ module SysaruApp
       # talks to now, so it is the only thing asked.
       result[:voice_rooms] = vox_ready?
 
+      # Cinema+ playlist sync. The app hides its Sync control unless this is
+      # true, so a forum that has not turned it on never shows a button that
+      # would 404.
+      result[:cinema_sync] = SiteSetting.sysaru_app_cinema_sync_enabled
+
       result
     end
 

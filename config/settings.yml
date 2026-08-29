@@ -27,6 +27,12 @@ plugins:
     default: ""
     hidden: true
     secret: true
+  # Cinema+ playlist sync: off until an admin turns it on, since it stores a
+  # per-user document on the forum and no forum should start doing that
+  # because it updated a plugin.
+  sysaru_app_cinema_sync_enabled:
+    default: false
+    hidden: true
   sysaru_app_video_thumbnails_enabled:
     default: true
     hidden: true
