@@ -12,10 +12,11 @@ module SysaruApp
         generated_at: Time.current.iso8601,
         brand: brand_key,
         feature_flags: {},
-        legal: {
-          tos_topic_id: resolve_topic_id(SiteSetting.tos_topic_id),
-          privacy_topic_id: resolve_topic_id(SiteSetting.privacy_topic_id),
-        },
+        # No `legal` block. It used to carry the TOS and Privacy topic IDs,
+        # resolved from Discourse's hidden site settings, so the app could
+        # fetch those topics. The app reads core's own rendered /tos,
+        # /privacy and /guidelines pages now, which works with or without
+        # this plugin, so the IDs were a longer road to the same post.
         video_upload: {
           enabled: SiteSetting.sysaru_app_video_thumbnails_enabled,
           min_role: SiteSetting.sysaru_app_video_min_role,
@@ -65,12 +66,6 @@ module SysaruApp
       JSON.parse(value)
     rescue JSON::ParserError
       value
-    end
-
-    def self.resolve_topic_id(setting_value)
-      id = setting_value.to_i
-      return nil unless id > 0
-      Topic.exists?(id: id) ? id : nil
     end
   end
 end
