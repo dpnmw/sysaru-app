@@ -1,33 +1,6 @@
 import Component from "@glimmer/component";
 import SaPageLayout from "./sa-page-layout";
 
-function statusBadge(enabled) {
-  return enabled ? "✓ Enabled" : "✗ Disabled";
-}
-
-function statusClass(enabled) {
-  return enabled
-    ? "sa-auth-badge sa-auth-badge--on"
-    : "sa-auth-badge sa-auth-badge--off";
-}
-
-function enforceLabel(value) {
-  switch (value) {
-    case "all":
-      return "Enforced for all users";
-    case "staff":
-      return "Enforced for staff";
-    default:
-      return "Not enforced";
-  }
-}
-
-function enforceClass(value) {
-  return value && value !== "no"
-    ? "sa-auth-badge sa-auth-badge--on"
-    : "sa-auth-badge sa-auth-badge--off";
-}
-
 export default class SysaruAuthentication extends Component {
   <template>
     <SaPageLayout
@@ -51,194 +24,34 @@ export default class SysaruAuthentication extends Component {
               Native Login
             </h3>
             <p class="sa-card__description">
-              The Sysaru plugin logs users in directly inside the app — no browser
-              approval screen. It reuses Discourse's own internal login flow, so a
+              The Sysaru plugin logs users in directly inside the app, with no
+              browser approval screen. It reuses Discourse's own internal login
+              flow, so a
               <strong>UserApiKey</strong>
-              is minted exactly as the browser approval screen would, appears in each
-              user's Security settings, and can be revoked at any time.
+              is minted exactly as the browser approval screen would, appears in
+              each user's Security settings, and can be revoked at any time.
             </p>
 
-            {{! Detailed, responsive breakdown of how native login is secured }}
             <h4 class="sa-detail-subhead">How it's secured</h4>
             <div class="sa-detail-grid">
               <div class="sa-detail-grid__item">
                 <div class="sa-detail-grid__title">Session-scoped keys</div>
                 <div class="sa-detail-grid__desc">
-                  A key is minted on login and deleted on logout. Each new login
-                  replaces the previous key for this client, so only one live key
-                  exists per device.
+                  One live key per device, minted on login and deleted on logout.
                 </div>
               </div>
               <div class="sa-detail-grid__item">
                 <div class="sa-detail-grid__title">User-visible &amp; revocable</div>
                 <div class="sa-detail-grid__desc">
-                  Every key shows up under Profile → Security → Active Apps. Users
-                  can revoke app access themselves at any time.
-                </div>
-              </div>
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Brute-force protected</div>
-                <div class="sa-detail-grid__desc">
-                  Honors core <code>max_logins_per_ip_per_hour</code> /
-                  <code>per_minute</code> plus 10 attempts per username per hour.
-                </div>
-              </div>
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Account gates enforced</div>
-                <div class="sa-detail-grid__desc">
-                  Suspended, unapproved, unactivated, or unconfirmed-email accounts
-                  cannot mint a key — the same gates as the browser flow.
-                </div>
-              </div>
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Credentials never logged</div>
-                <div class="sa-detail-grid__desc">
-                  Passwords and tokens are never written to logs. Failed attempts are
-                  recorded as <code>UserHistory#failed_log_in</code>.
+                  Listed under Profile → Security → Active Apps, revocable by the
+                  user.
                 </div>
               </div>
               <div class="sa-detail-grid__item">
                 <div class="sa-detail-grid__title">Native two-factor</div>
                 <div class="sa-detail-grid__desc">
-                  TOTP apps and single-use backup codes are verified natively in-app.
-                  Hardware security keys (WebAuthn) fall back to the browser.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {{! ── Site Login Methods (live site settings) ── }}
-        <div class="sa-card sa-card--settings">
-          <div class="sa-card__body">
-            <h3 class="sa-card__heading">
-              <span class="sa-card__heading-icon">
-                <svg viewBox="0 -960 960 960"><path d="M480-80q-82 0-155-31.5T197.5-197.5Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Z" /></svg>
-              </span>
-              Login Methods Detected
-            </h3>
-            <p class="sa-card__description">
-              Read live from your Discourse site settings. The app's login screen
-              renders only the methods that are enabled here.
-            </p>
-
-            <div class="sa-fields">
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Email / Password</span>
-                  <span class="sa-row__desc">Native — no browser required. Full 2FA support.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class={{statusClass @model.local_login}}>{{statusBadge
-                      @model.local_login
-                    }}</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Google</span>
-                  <span class="sa-row__desc">Native SDK — no browser required when using native Google Sign In.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class={{statusClass @model.google}}>{{statusBadge
-                      @model.google
-                    }}</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Apple</span>
-                  <span class="sa-row__desc">Native SDK — no browser required when using native Apple Sign In.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class={{statusClass @model.apple}}>{{statusBadge
-                      @model.apple
-                    }}</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Facebook</span>
-                  <span class="sa-row__desc">Native SDK — no browser required when using native Facebook Login.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class={{statusClass @model.facebook}}>{{statusBadge
-                      @model.facebook
-                    }}</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">GitHub</span>
-                  <span class="sa-row__desc">Requires browser flow — no native GitHub SDK available.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class={{statusClass @model.github}}>{{statusBadge
-                      @model.github
-                    }}</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">DiscourseConnect (SSO)</span>
-                  <span class="sa-row__desc">Requires browser flow — SSO delegates auth to an external provider.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class={{statusClass @model.discourse_connect}}>{{statusBadge
-                      @model.discourse_connect
-                    }}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {{! ── Access & Two-Factor (live site settings) ── }}
-        <div class="sa-card sa-card--features">
-          <div class="sa-card__body">
-            <h3 class="sa-card__heading">
-              <span class="sa-card__heading-icon">
-                <svg viewBox="0 -960 960 960"><path d="M280-280h160v-160H280v160Zm0-240h160v-160H280v160Zm240 240h160v-160H520v160Zm0-240h160v-160H520v160ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Z" /></svg>
-              </span>
-              Access &amp; Two-Factor
-            </h3>
-            <p class="sa-card__description">
-              Live values from your site settings — these gate who can sign in to the
-              app and whether 2FA is required.
-            </p>
-
-            <div class="sa-fields">
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Site-wide 2FA Enforcement</span>
-                  <span class="sa-row__desc">Mirrors
-                    <code>enforce_second_factor</code>. Users without 2FA are sent to
-                    the browser to enroll before an app key is minted.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class={{enforceClass @model.enforce_second_factor}}>{{enforceLabel
-                      @model.enforce_second_factor
-                    }}</span>
-                </div>
-              </div>
-
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">App Login Allowed Groups</span>
-                  <span class="sa-row__desc">The same gate as the browser approval flow
-                    (<code>user_api_key_allowed_groups</code>). Staff always bypass.</span>
-                </div>
-                <div class="sa-row__control">
-                  <span class="sa-auth-badge sa-auth-badge--on">{{if
-                      @model.user_api_key_allowed_groups
-                      "✓ Configured"
-                      "Default (all)"
-                    }}</span>
+                  TOTP and backup codes are verified in-app. Security keys fall
+                  back to the browser.
                 </div>
               </div>
             </div>
@@ -255,7 +68,8 @@ export default class SysaruAuthentication extends Component {
               Active App Sessions
             </h3>
             <p class="sa-card__description">
-              Users currently logged into the mobile app via native login. Each is a
+              Users currently logged into the mobile app via native login. Each is
+              a
               <code>UserApiKey</code>
               visible in that user's Security settings and revocable at any time.
             </p>
