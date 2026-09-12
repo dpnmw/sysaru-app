@@ -14,7 +14,7 @@ export default class SysaruAuthentication extends Component {
       </:icon>
       <:content>
 
-        {{! ── How Native Login Works ── }}
+        {{! ── Native Login ── }}
         <div class="sa-card sa-card--admin">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
@@ -24,36 +24,15 @@ export default class SysaruAuthentication extends Component {
               Native Login
             </h3>
             <p class="sa-card__description">
-              The Sysaru plugin logs users in directly inside the app, with no
-              browser approval screen. It reuses Discourse's own internal login
-              flow, so a
-              <strong>UserApiKey</strong>
-              is minted exactly as the browser approval screen would, appears in
-              each user's Security settings, and can be revoked at any time.
+              Users sign in inside the app, with no browser approval screen. Each
+              login mints a standard
+              <code>UserApiKey</code>.
             </p>
 
-            <h4 class="sa-detail-subhead">How it's secured</h4>
-            <div class="sa-detail-grid">
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Session-scoped keys</div>
-                <div class="sa-detail-grid__desc">
-                  One live key per device, minted on login and deleted on logout.
-                </div>
-              </div>
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">User-visible &amp; revocable</div>
-                <div class="sa-detail-grid__desc">
-                  Listed under Profile → Security → Active Apps, revocable by the
-                  user.
-                </div>
-              </div>
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Native two-factor</div>
-                <div class="sa-detail-grid__desc">
-                  TOTP and backup codes are verified in-app. Security keys fall
-                  back to the browser.
-                </div>
-              </div>
+            <div class="sa-points">
+              <span class="sa-points__item">One key per device, dropped on logout</span>
+              <span class="sa-points__item">Revocable in Profile → Security</span>
+              <span class="sa-points__item">TOTP and backup codes verified in app</span>
             </div>
           </div>
         </div>
@@ -68,10 +47,7 @@ export default class SysaruAuthentication extends Component {
               Active App Sessions
             </h3>
             <p class="sa-card__description">
-              Users currently logged into the mobile app via native login. Each is
-              a
-              <code>UserApiKey</code>
-              visible in that user's Security settings and revocable at any time.
+              Devices signed in through native login right now.
             </p>
             <div class="sa-auth-stat">
               <span class="sa-auth-stat__num">{{@model.active_mobile_keys_count}}</span>

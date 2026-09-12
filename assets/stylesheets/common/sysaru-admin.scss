@@ -2399,3 +2399,35 @@
   &--warn { color: var(--highlight-high, #d18616); }
   &--alert { color: var(--danger); }
 }
+
+// Compact one-line facts, used where a full detail grid is too much text.
+// Items flex to fill the row, so an odd count never leaves an empty cell.
+.sa-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+
+  &__item {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 9px 12px;
+    background: var(--primary-very-low);
+    border: 1px solid var(--primary-low);
+    border-radius: 8px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--primary);
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--tertiary);
+    }
+  }
+}
