@@ -40,7 +40,7 @@ export default class SysaruAuthentication extends Component {
                     closes the in-app login endpoints, so an older build cannot
                     keep using them.</span>
                 </div>
-                <div class="sa-row__control">
+                <div class="sa-row__control sa-row__control--auto">
                   <label class="sa-toggle">
                     <input
                       type="checkbox"
@@ -53,20 +53,6 @@ export default class SysaruAuthentication extends Component {
               </div>
             </div>
 
-            <div class="sa-points">
-              <div class="sa-points__item">
-                <span class="sa-points__title">Session-scoped keys</span>
-                <span class="sa-points__desc">One key per device, dropped on logout.</span>
-              </div>
-              <div class="sa-points__item">
-                <span class="sa-points__title">User revocable</span>
-                <span class="sa-points__desc">Listed under Profile → Security → Active Apps.</span>
-              </div>
-              <div class="sa-points__item">
-                <span class="sa-points__title">Native two-factor</span>
-                <span class="sa-points__desc">TOTP and backup codes are verified in the app.</span>
-              </div>
-            </div>
           </div>
         </div>
 

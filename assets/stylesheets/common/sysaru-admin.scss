@@ -2400,34 +2400,10 @@
   &--alert { color: var(--danger); }
 }
 
-// Compact fact rows: one per line, a title and a single-line description.
-// Used where a full detail grid would be too much text.
-.sa-points {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 14px;
-
-  &__item {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.1rem 0.5rem;
-    padding: 9px 12px;
-    background: var(--primary-very-low);
-    border: 1px solid var(--primary-low);
-    border-radius: 8px;
-  }
-
-  &__title {
-    font-weight: 600;
-    font-size: 0.82rem;
-    color: var(--primary);
-  }
-
-  &__desc {
-    font-size: 0.78rem;
-    line-height: 1.35;
-    color: var(--primary-medium);
-  }
+// A control whose row label should keep the full remaining width. The default
+// .sa-row__control takes flex: 1, which is right for a text input or a select
+// but leaves a lone toggle holding half the row while the description wraps
+// into a narrow column beside it.
+.sa-row__control--auto {
+  flex: 0 0 auto;
 }
