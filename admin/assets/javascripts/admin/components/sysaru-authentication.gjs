@@ -18,41 +18,34 @@ export default class SysaruAuthentication extends Component {
         {{! ── Native Login ── }}
         <div class="sa-card sa-card--admin">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">
-              <span class="sa-card__heading-icon">
-                <svg viewBox="0 -960 960 960"><path d="M480-80q-139.67-35-229.83-161.5Q160-368.67 160-520.67v-240l320-120 320 120v240q0 152-90.17 278.5T480-80Z" /></svg>
-              </span>
-              Native Login
-            </h3>
-            <p class="sa-card__description">
-              Users sign in inside the app, with no browser approval screen. Each
-              login mints a standard
-              <code>UserApiKey</code>. Off by default: with it off the app opens
-              the browser approval screen instead, which works on every forum.
-            </p>
-
-            <div class="sa-fields">
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">Native Login</span>
-                  <span class="sa-row__desc">Let the app collect the password
-                    itself. Turning this off sends the app to the browser and
-                    closes the in-app login endpoints, so an older build cannot
-                    keep using them.</span>
-                </div>
-                <div class="sa-row__control sa-row__control--auto">
-                  <label class="sa-toggle">
-                    <input
-                      type="checkbox"
-                      checked={{@controller.nativeLoginEnabled}}
-                      {{on "change" @controller.toggleNativeLogin}}
-                    />
-                    <span class="sa-toggle__track"></span>
-                  </label>
-                </div>
-              </div>
+            {{! The toggle belongs on the card heading, not in a row of its
+                own: the card IS this one feature, so a row repeating the name
+                read as a second, separate switch. }}
+            <div class="sa-card__header-row">
+              <h3 class="sa-card__heading">
+                <span class="sa-card__heading-icon">
+                  <svg viewBox="0 -960 960 960"><path d="M480-80q-139.67-35-229.83-161.5Q160-368.67 160-520.67v-240l320-120 320 120v240q0 152-90.17 278.5T480-80Z" /></svg>
+                </span>
+                Native Login
+              </h3>
+              <label class="sa-toggle">
+                <input
+                  type="checkbox"
+                  checked={{@controller.nativeLoginEnabled}}
+                  {{on "change" @controller.toggleNativeLogin}}
+                />
+                <span class="sa-toggle__track"></span>
+              </label>
             </div>
-
+            <p class="sa-card__description">
+              Lets the app collect the password itself, with no browser approval
+              screen. Each login mints a standard
+              <code>UserApiKey</code>, which the user can revoke from their own
+              Security settings. Off by default: with it off the app opens the
+              browser approval screen instead, which works on every forum, and
+              the in-app login endpoints are closed so an older build cannot
+              keep using them.
+            </p>
           </div>
         </div>
 

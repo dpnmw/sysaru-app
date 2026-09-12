@@ -2399,11 +2399,3 @@
   &--warn { color: var(--highlight-high, #d18616); }
   &--alert { color: var(--danger); }
 }
-
-// A control whose row label should keep the full remaining width. The default
-// .sa-row__control takes flex: 1, which is right for a text input or a select
-// but leaves a lone toggle holding half the row while the description wraps
-// into a narrow column beside it.
-.sa-row__control--auto {
-  flex: 0 0 auto;
-}
