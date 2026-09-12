@@ -99,17 +99,17 @@ export default class SysaruFeatures extends Component {
         </div>
       </div>
 
-      {{! ── Cinema+ Card ── }}
+      {{! ── Watch Lists Card ── }}
       <div class="sa-card sa-card--branding">
         <div class="sa-card__body">
-          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M627-210q17-33 26-69.5t9-75.5q0-80-35-146.5T532-612l-92 92v-320h320l-92 92q52 47 83 112t31 141q0 91-42.5 165T627-210Zm-427 90 92-92q-53-47-83.5-112T178-465q0-91 42.5-165T334-750q-17 33-26.5 69.5T298-605q0 80 35.5 146.5T428-348l92-92v320H200Z"/></svg></span>Cinema+</h3>
-          <p class="sa-card__description">Watch lists in the mobile and desktop app. With sync on, each member's playlists are stored on this forum, so a new device restores them instead of starting empty.</p>
+          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M627-210q17-33 26-69.5t9-75.5q0-80-35-146.5T532-612l-92 92v-320h320l-92 92q52 47 83 112t31 141q0 91-42.5 165T627-210Zm-427 90 92-92q-53-47-83.5-112T178-465q0-91 42.5-165T334-750q-17 33-26.5 69.5T298-605q0 80 35.5 146.5T428-348l92-92v320H200Z"/></svg></span>Watch Lists</h3>
+          <p class="sa-card__description">Custom playlists in the mobile and desktop app. With sync on, each member's playlists are stored on this forum, so a new device restores them instead of starting empty.</p>
 
           <div class="sa-fields">
             <div class="sa-row">
               <div class="sa-row__label">
                 <span class="sa-row__title">Playlist Sync</span>
-                <span class="sa-row__desc">Stores one playlist document per member on this forum. Off by default — with it off the app keeps playlists on the device only, and nothing is stored here.</span>
+                <span class="sa-row__desc">Stores one playlist document per member on this forum. Off by default. With it off, the app keeps playlists on the device only, and nothing is stored here.</span>
               </div>
               <div class="sa-row__control">
                 <label class="sa-toggle">
