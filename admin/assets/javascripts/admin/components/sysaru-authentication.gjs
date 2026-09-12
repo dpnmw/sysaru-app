@@ -30,9 +30,18 @@ export default class SysaruAuthentication extends Component {
             </p>
 
             <div class="sa-points">
-              <span class="sa-points__item">One key per device, dropped on logout</span>
-              <span class="sa-points__item">Revocable in Profile → Security</span>
-              <span class="sa-points__item">TOTP and backup codes verified in app</span>
+              <div class="sa-points__item">
+                <span class="sa-points__title">Session-scoped keys</span>
+                <span class="sa-points__desc">One key per device, dropped on logout.</span>
+              </div>
+              <div class="sa-points__item">
+                <span class="sa-points__title">User revocable</span>
+                <span class="sa-points__desc">Listed under Profile → Security → Active Apps.</span>
+              </div>
+              <div class="sa-points__item">
+                <span class="sa-points__title">Native two-factor</span>
+                <span class="sa-points__desc">TOTP and backup codes are verified in the app.</span>
+              </div>
             </div>
           </div>
         </div>
