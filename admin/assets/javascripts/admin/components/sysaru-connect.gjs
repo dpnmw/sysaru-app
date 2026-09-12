@@ -37,7 +37,7 @@ export default class SysaruConnect extends Component {
             </h3>
             <p class="sa-card__description">
               List this community in the Sysaru app's Explore directory, where app
-              users browse and join forums. Listing is one click and self-served —
+              users browse and join forums. Listing is one click and self-served,
               confirmed automatically through your own domain, with no manual
               review. You can remove it again at any time.
             </p>
@@ -129,44 +129,36 @@ export default class SysaruConnect extends Component {
               Why get listed
             </h3>
             <p class="sa-card__description">
-              Getting listed puts your community in front of every Sysaru app user and
-              signals that it's the real, official forum.
+              Getting listed puts your community in front of every Sysaru app user
+              and signals that it is the real, official forum.
             </p>
 
             <h4 class="sa-detail-subhead">What you get</h4>
-            <div class="sa-detail-grid">
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Discovered in Explore</div>
-                <div class="sa-detail-grid__desc">
-                  Your forum appears in the app's Explore directory, where users browse
-                  communities to join — a steady source of new members you don't have
-                  to chase.
+            <div class="sa-fields">
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Discovered in Explore</span>
+                  <span class="sa-row__desc">Your forum appears in the app's
+                    Explore directory, where users browse communities to join.
+                    A steady source of new members you do not have to chase.</span>
                 </div>
               </div>
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Verified badge</div>
-                <div class="sa-detail-grid__desc">
-                  Forums with an active Sysaru license carry a verified badge across
-                  the directory and the in-app forum switcher — recognition that
-                  tells users yours is the official, licensed community.
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Verified badge</span>
+                  <span class="sa-row__desc">Forums with an active Sysaru licence
+                    carry a verified badge across the directory and the in-app
+                    forum switcher, which tells users yours is the official,
+                    licensed community.</span>
                 </div>
               </div>
-              <div class="sa-detail-grid__item">
-                <div class="sa-detail-grid__title">Instant &amp; reversible</div>
-                <div class="sa-detail-grid__desc">
-                  One click lists or delists your forum, verified through your own
-                  domain — no forms, no waiting, no manual approval. Changes sync to
-                  the app automatically.
-                </div>
-              </div>
-              <div class="sa-detail-grid__item sa-detail-grid__item--soon">
-                <div class="sa-detail-grid__title">
-                  Plugin discount
-                  <span class="sa-detail-soon-tag">Soon</span>
-                </div>
-                <div class="sa-detail-grid__desc">
-                  Opt-in forums will receive a discount code, redeemable in your
-                  DPN Media Works account toward other Sysaru plugins.
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Instant and reversible</span>
+                  <span class="sa-row__desc">One click lists or delists your
+                    forum, verified through your own domain. No forms, no
+                    waiting, no manual approval, and changes sync to the app
+                    automatically.</span>
                 </div>
               </div>
             </div>
