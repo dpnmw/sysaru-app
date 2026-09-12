@@ -1,4 +1,5 @@
 import Component from "@glimmer/component";
+import { on } from "@ember/modifier";
 import SaPageLayout from "./sa-page-layout";
 
 export default class SysaruAuthentication extends Component {
@@ -26,8 +27,31 @@ export default class SysaruAuthentication extends Component {
             <p class="sa-card__description">
               Users sign in inside the app, with no browser approval screen. Each
               login mints a standard
-              <code>UserApiKey</code>.
+              <code>UserApiKey</code>. Off by default: with it off the app opens
+              the browser approval screen instead, which works on every forum.
             </p>
+
+            <div class="sa-fields">
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Native Login</span>
+                  <span class="sa-row__desc">Let the app collect the password
+                    itself. Turning this off sends the app to the browser and
+                    closes the in-app login endpoints, so an older build cannot
+                    keep using them.</span>
+                </div>
+                <div class="sa-row__control">
+                  <label class="sa-toggle">
+                    <input
+                      type="checkbox"
+                      checked={{@controller.nativeLoginEnabled}}
+                      {{on "change" @controller.toggleNativeLogin}}
+                    />
+                    <span class="sa-toggle__track"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
 
             <div class="sa-points">
               <div class="sa-points__item">

@@ -40,6 +40,7 @@ Discourse::Application.routes.draw do
 
     scope format: :json do
       get "/auth/status" => "sysaru_app/admin_authentication#status"
+      put "/auth/settings" => "sysaru_app/admin_authentication#update"
 
       get "/features/flags" => "sysaru_app/admin_features#index"
       put "/features/flags" => "sysaru_app/admin_features#update"

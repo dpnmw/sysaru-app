@@ -11,6 +11,14 @@ module SysaruApp
     skip_before_action :redirect_to_login_if_required,
                        only: %i[validate login auth_config forgot_password]
 
+    # Native login is opt-in per forum. The gate lives here rather than only
+    # in the app because /auth/validate and /auth/login are public and
+    # unauthenticated: an older build, or anything else holding the URL, would
+    # keep minting keys on a forum that had turned the feature off.
+    # auth_config stays open so the app can read WHY it is being sent to the
+    # browser.
+    before_action :ensure_native_login_enabled, only: %i[validate login forgot_password]
+
     CLIENT_ID         = "sysaru-app"
     APPLICATION_NAME  = "Sysaru Mobile App"
     DEFAULT_SCOPES    = %w[read write].freeze
@@ -186,6 +194,7 @@ module SysaruApp
 
     def auth_config
       render json: {
+               native_login: SiteSetting.sysaru_app_native_login_enabled,
                local_login: SiteSetting.enable_local_logins,
                google: SiteSetting.enable_google_oauth2_logins,
                facebook: SiteSetting.enable_facebook_logins,
@@ -233,6 +242,15 @@ module SysaruApp
     end
 
     private
+
+    # fallback_to_browser is the existing convention for "this cannot be done
+    # in the app, open the approval screen", and the app already acts on the
+    # errors that carry it.
+    def ensure_native_login_enabled
+      return if SiteSetting.sysaru_app_native_login_enabled
+
+      render json: { error: "native_login_disabled", fallback_to_browser: true }, status: 403
+    end
 
     def invalid_credentials
       render json: { error: "invalid_credentials" }, status: 401

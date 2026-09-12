@@ -6,6 +6,7 @@ module SysaruApp
 
     def status
       render json: {
+               native_login: SiteSetting.sysaru_app_native_login_enabled,
                local_login: SiteSetting.enable_local_logins,
                google: SiteSetting.enable_google_oauth2_logins,
                facebook: SiteSetting.enable_facebook_logins,
@@ -23,6 +24,12 @@ module SysaruApp
                    .where(revoked_at: nil)
                    .count,
              }
+    end
+
+    def update
+      SiteSetting.sysaru_app_native_login_enabled =
+        ActiveModel::Type::Boolean.new.cast(params[:native_login])
+      render json: { native_login: SiteSetting.sysaru_app_native_login_enabled }
     end
   end
 end

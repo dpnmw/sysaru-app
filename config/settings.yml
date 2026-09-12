@@ -27,6 +27,15 @@ plugins:
     default: ""
     hidden: true
     secret: true
+  # Native login: off until an admin turns it on. Installing the plugin used
+  # to opt a forum into in-app password entry with no say in the matter; the
+  # browser approval flow stays the default, and this is the opt-in. Read by
+  # the app AND enforced on the endpoints, since /auth/validate and
+  # /auth/login are public and an older build would keep calling them.
+  sysaru_app_native_login_enabled:
+    default: false
+    hidden: true
+
   # Cinema+ playlist sync: off until an admin turns it on, since it stores a
   # per-user document on the forum and no forum should start doing that
   # because it updated a plugin.

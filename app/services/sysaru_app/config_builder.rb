@@ -50,6 +50,11 @@ module SysaruApp
       # would 404.
       result[:cinema_sync] = SiteSetting.sysaru_app_cinema_sync_enabled
 
+      # Native login. Off unless the forum owner asked for it, so installing
+      # the plugin no longer changes how people sign in. The app reads this
+      # before it picks a login screen; the endpoints enforce it too.
+      result[:native_login] = SiteSetting.sysaru_app_native_login_enabled
+
       result
     end
 
