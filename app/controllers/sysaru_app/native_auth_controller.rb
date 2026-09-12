@@ -256,10 +256,19 @@ module SysaruApp
       render json: { error: "invalid_credentials" }, status: 401
     end
 
+    # Discourse has no :failed_log_in UserHistory action. Core does not record
+    # failed logins that way at all, it leans on the rate limiters. Asking for a
+    # key that does not exist left `action` nil, so create! raised
+    # RecordInvalid, which core renders as 422 — and every wrong password
+    # answered "something went wrong, please try again" instead of "invalid
+    # username or password". Write the row only if the action resolves, so this
+    # starts working by itself if core ever grows one.
     def log_failed_login(user)
       return unless user
+      action = UserHistory.actions[:failed_log_in]
+      return if action.blank?
       UserHistory.create!(
-        action: UserHistory.actions[:failed_log_in],
+        action: action,
         target_user_id: user.id,
         ip_address: request.remote_ip,
       )
