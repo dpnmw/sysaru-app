@@ -175,6 +175,10 @@ export default class SysaruSupport extends Component {
               a one time charge for work on your own forum: setup, migrations,
               custom changes and upgrade help.</p>
             <div class="sa-licensed__links">
+              <a href="/safe-mode" class="sa-licensed__link">
+                <span>Check in Safe Mode First</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
               <a
                 href={{SUPPORT_PORTAL}}
                 target="_blank"
