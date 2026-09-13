@@ -726,6 +726,31 @@
   padding-left: 0.95rem; // align with text after dot
 }
 
+// A note under a row's description for a setting that is on but not yet
+// effective, because something outside this plugin still stands in the way.
+// Sits in the label column so it stays next to the toggle it explains.
+.sa-row__notice {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-top: 0.4rem;
+  margin-left: 0.95rem; // align with the description
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: var(--primary-very-low);
+  color: var(--primary-high);
+
+  a {
+    color: var(--tertiary);
+    text-decoration: underline;
+  }
+
+  &--warn {
+    background: rgba(245, 166, 35, 0.12);
+    border-left: 3px solid #f5a623;
+  }
+}
+
 .sa-row__control {
   flex: 1;
   min-width: 0;

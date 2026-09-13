@@ -49,6 +49,89 @@ export default class SysaruAuthentication extends Component {
                   </label>
                 </div>
               </div>
+
+              {{! ── Email code login: a second tab on the native login screen ── }}
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Login with Email Code</span>
+                  <span class="sa-row__desc">Adds an Email Code tab beside the
+                    password form. Members enter their address, receive a six
+                    digit code and sign in without a password. Needs native
+                    login.</span>
+                  {{#unless @controller.loginCodeSupported}}
+                    <span class="sa-row__notice sa-row__notice--warn">This
+                      Discourse version does not have email code login. Update
+                      the forum to use it.</span>
+                  {{else}}
+                    {{#if @controller.loginCodeEnabled}}
+                      {{#unless @controller.loginCodeCoreEnabled}}
+                        <span class="sa-row__notice sa-row__notice--warn">Codes
+                          are not being sent. Discourse's own "Enable local
+                          logins via code" is off, or local logins via email
+                          are disabled. Turn it on under
+                          <a href="/admin/config/upcoming-changes">Upcoming
+                            changes</a>
+                          and check
+                          <a href="/admin/config/login-and-authentication">Login
+                            settings</a>.</span>
+                      {{/unless}}
+                    {{/if}}
+                  {{/unless}}
+                </div>
+                <div class="sa-row__control sa-row__control--auto">
+                  <label
+                    class="sa-toggle
+                      {{if @controller.loginCodeLocked 'sa-toggle--disabled'}}"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={{@controller.loginCodeEnabled}}
+                      disabled={{@controller.loginCodeLocked}}
+                      {{on "change" @controller.toggleLoginCode}}
+                    />
+                    <span class="sa-toggle__track"></span>
+                  </label>
+                </div>
+              </div>
+
+              {{! ── Code signup: the same code may create an account ── }}
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Create Accounts with Email Code</span>
+                  <span class="sa-row__desc">Lets an address the forum has
+                    never seen sign up from the Email Code tab. The account gets
+                    a random username the member can change later. Off means
+                    unknown addresses receive nothing.</span>
+                  {{#if @controller.loginCodeSignupEnabled}}
+                    {{#unless @controller.registrationsOpen}}
+                      <span class="sa-row__notice sa-row__notice--warn">Nobody
+                        can sign up this way yet: the forum's
+                        "{{@controller.registrationsBlocker}}" setting blocks new
+                        accounts. Change it under
+                        <a href="/admin/config/login-and-authentication">Login
+                          settings</a>
+                        to allow account creation with a code.</span>
+                    {{/unless}}
+                  {{/if}}
+                </div>
+                <div class="sa-row__control sa-row__control--auto">
+                  <label
+                    class="sa-toggle
+                      {{if
+                        @controller.loginCodeSignupLocked
+                        'sa-toggle--disabled'
+                      }}"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={{@controller.loginCodeSignupEnabled}}
+                      disabled={{@controller.loginCodeSignupLocked}}
+                      {{on "change" @controller.toggleLoginCodeSignup}}
+                    />
+                    <span class="sa-toggle__track"></span>
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
         </div>

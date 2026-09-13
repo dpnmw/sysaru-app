@@ -55,6 +55,12 @@ module SysaruApp
       # before it picks a login screen; the endpoints enforce it too.
       result[:native_login] = SiteSetting.sysaru_app_native_login_enabled
 
+      # Email code login and code signup. Each is the product of the plugin's
+      # switch and core's own gates (see SysaruApp::LoginCode), so the app gets
+      # one answer and never has to know about core's upcoming change.
+      result[:login_code] = SysaruApp::LoginCode.available?
+      result[:login_code_signup] = SysaruApp::LoginCode.signup_available?
+
       result
     end
 

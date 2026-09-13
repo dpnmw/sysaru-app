@@ -35,6 +35,20 @@ plugins:
   sysaru_app_native_login_enabled:
     default: false
     hidden: true
+  # Email code login: a second tab on the app's native login screen. Off by
+  # default and only meaningful while native login is on. It also needs core's
+  # `enable_local_logins_via_code` upcoming change, because core's mail job
+  # sends nothing while that is off; SysaruApp::LoginCode combines the gates.
+  sysaru_app_login_code_enabled:
+    default: false
+    hidden: true
+  # Whether an email code may also CREATE an account for an address the forum
+  # has never seen. Core's Request service sends a code to any address it could
+  # later register, so without this switch the plugin refuses unknown addresses
+  # itself. Needs `allow_new_registrations` and no invite gate to take effect.
+  sysaru_app_login_code_signup_enabled:
+    default: false
+    hidden: true
 
   # Cinema+ playlist sync: off until an admin turns it on, since it stores a
   # per-user document on the forum and no forum should start doing that

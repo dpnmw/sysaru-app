@@ -17,6 +17,10 @@ SysaruApp::Engine.routes.draw do
   post "auth/validate"        => "native_auth#validate"
   post "auth/login"           => "native_auth#login"
   post "auth/forgot-password" => "native_auth#forgot_password"
+  # Email code login. Both end in the same approval token that auth/login
+  # redeems, so the approval screen and key minting are shared with passwords.
+  post "auth/code/request"    => "native_auth#code_request"
+  post "auth/code/verify"     => "native_auth#code_verify"
 
   get "directory/verify" => "directory_verify#verify"
 

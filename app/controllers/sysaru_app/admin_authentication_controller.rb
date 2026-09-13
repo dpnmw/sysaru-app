@@ -7,6 +7,20 @@ module SysaruApp
     def status
       render json: {
                native_login: SiteSetting.sysaru_app_native_login_enabled,
+               login_code: SiteSetting.sysaru_app_login_code_enabled,
+               login_code_signup: SiteSetting.sysaru_app_login_code_signup_enabled,
+               # What core contributes to the two switches above. The tab shows
+               # these next to the toggles, because a toggle that is on while
+               # core's part is off sends no email and creates no account, and
+               # nothing else would tell the admin why.
+               login_code_supported: SysaruApp::LoginCode.supported?,
+               login_code_core_enabled: SysaruApp::LoginCode.core_enabled?,
+               login_code_available: SysaruApp::LoginCode.available?,
+               login_code_signup_available: SysaruApp::LoginCode.signup_available?,
+               local_logins_via_email: SiteSetting.enable_local_logins_via_email,
+               allow_new_registrations: SiteSetting.allow_new_registrations,
+               invite_only: SiteSetting.invite_only,
+               require_invite_code: SiteSetting.require_invite_code,
                local_login: SiteSetting.enable_local_logins,
                google: SiteSetting.enable_google_oauth2_logins,
                facebook: SiteSetting.enable_facebook_logins,
@@ -26,10 +40,28 @@ module SysaruApp
              }
     end
 
+    # Each switch is written only when its key is in the request, so a toggle
+    # that sends one key cannot reset the others to false by omission.
     def update
-      SiteSetting.sysaru_app_native_login_enabled =
-        ActiveModel::Type::Boolean.new.cast(params[:native_login])
-      render json: { native_login: SiteSetting.sysaru_app_native_login_enabled }
+      bool = ActiveModel::Type::Boolean.new
+
+      if params.key?(:native_login)
+        SiteSetting.sysaru_app_native_login_enabled = bool.cast(params[:native_login])
+      end
+      if params.key?(:login_code)
+        SiteSetting.sysaru_app_login_code_enabled = bool.cast(params[:login_code])
+      end
+      if params.key?(:login_code_signup)
+        SiteSetting.sysaru_app_login_code_signup_enabled = bool.cast(params[:login_code_signup])
+      end
+
+      render json: {
+               native_login: SiteSetting.sysaru_app_native_login_enabled,
+               login_code: SiteSetting.sysaru_app_login_code_enabled,
+               login_code_signup: SiteSetting.sysaru_app_login_code_signup_enabled,
+               login_code_available: SysaruApp::LoginCode.available?,
+               login_code_signup_available: SysaruApp::LoginCode.signup_available?,
+             }
     end
   end
 end

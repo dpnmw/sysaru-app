@@ -18,6 +18,7 @@ add_admin_route "sysaru_app.admin.title",
                 icon: "mobile-screen"
 
 require_relative "lib/sysaru_app"
+require_relative "lib/sysaru_app/login_code"
 
 after_initialize do
   Discourse::Application.routes.append { mount ::SysaruApp::Engine, at: "/sysaru-app" }

@@ -3,13 +3,13 @@
 module SysaruApp
   class NativeAuthController < SysaruApp::ApplicationController
     skip_before_action :ensure_logged_in,
-                       only: %i[validate login auth_config forgot_password]
+                       only: %i[validate login auth_config forgot_password code_request code_verify]
     skip_before_action :verify_authenticity_token,
-                       only: %i[validate login forgot_password]
+                       only: %i[validate login forgot_password code_request code_verify]
     skip_before_action :check_xhr,
-                       only: %i[validate login auth_config forgot_password]
+                       only: %i[validate login auth_config forgot_password code_request code_verify]
     skip_before_action :redirect_to_login_if_required,
-                       only: %i[validate login auth_config forgot_password]
+                       only: %i[validate login auth_config forgot_password code_request code_verify]
 
     # Native login is opt-in per forum. The gate lives here rather than only
     # in the app because /auth/validate and /auth/login are public and
@@ -17,7 +17,15 @@ module SysaruApp
     # keep minting keys on a forum that had turned the feature off.
     # auth_config stays open so the app can read WHY it is being sent to the
     # browser.
-    before_action :ensure_native_login_enabled, only: %i[validate login forgot_password]
+    before_action :ensure_native_login_enabled,
+                  only: %i[validate login forgot_password code_request code_verify]
+    # The code endpoints additionally need the plugin's code switch AND core's
+    # upcoming change, or the request would "succeed" and no email would go out.
+    before_action :ensure_login_code_enabled, only: %i[code_request code_verify]
+    # Same limits as core's SessionController puts in front of its own code
+    # endpoints. They are before_actions there, so nothing inherits them here.
+    before_action :rate_limit_code_request, only: :code_request
+    before_action :rate_limit_code_verify, only: :code_verify
 
     CLIENT_ID         = "sysaru-app"
     APPLICATION_NAME  = "Sysaru Mobile App"
@@ -145,20 +153,7 @@ module SysaruApp
         )
       end
 
-      approval_token = SecureRandom.urlsafe_base64(32)
-      Discourse.redis.setex("#{APPROVAL_PREFIX}#{approval_token}", APPROVAL_TTL_SECS, user.id.to_s)
-
-      render json: {
-               valid: true,
-               approval_token: approval_token,
-               username: user.username,
-               name: user.name,
-               avatar_template: user.avatar_template_url,
-               methods: {
-                 totp: user.totp_enabled?,
-                 backup_codes: user.backup_codes_enabled?,
-               },
-             }
+      render json: approval_payload(user)
     end
 
     def login
@@ -195,6 +190,8 @@ module SysaruApp
     def auth_config
       render json: {
                native_login: SiteSetting.sysaru_app_native_login_enabled,
+               login_code: SysaruApp::LoginCode.available?,
+               login_code_signup: SysaruApp::LoginCode.signup_available?,
                local_login: SiteSetting.enable_local_logins,
                google: SiteSetting.enable_google_oauth2_logins,
                facebook: SiteSetting.enable_facebook_logins,
@@ -239,6 +236,55 @@ module SysaruApp
       end
 
       render json: { success: true }
+    end
+
+    # Email code login, step 1: send a six digit code to an address. Wraps
+    # core's EmailLoginCode::Request, which owns the code itself (hashed with
+    # the server secret, 10 minutes, 5 attempts, single use) and the mailer.
+    #
+    # The response is the same success whether or not the address has an
+    # account, as in core, so the endpoint cannot be used to find out who is a
+    # member. Core's service sends a code to ANY address it could later turn
+    # into an account and never consults a signup switch, so the plugin's
+    # switch is enforced here: with it off, an unknown address gets the same
+    # success and no email.
+    def code_request
+      email = params[:email].to_s.strip.downcase
+      return render json: { error: "invalid_email" }, status: 400 if email.blank?
+
+      user = find_user_for_code(email)
+      return render json: { success: true } if user.nil? && !SysaruApp::LoginCode.signup_available?
+
+      EmailLoginCode::Request.call(
+        params: { email: email, signup: user.nil? },
+        ip_address: request.remote_ip,
+      ) do
+        on_success { render json: { success: true } }
+        on_failed_policy(:can_register_from_ip) do
+          render json: { error: "ip_blocked" }, status: 403
+        end
+        on_failed_contract { render json: { error: "invalid_email" }, status: 400 }
+        on_failure { render json: { success: true } }
+      end
+    end
+
+    # Email code login, step 2: check the code, then either log an existing
+    # account in or create one, and hand back the same approval token that
+    # /auth/validate does so /auth/login and the approval screen are shared.
+    #
+    # Two round trips are possible before the code is consumed: a second
+    # factor (`two_factor_required`) and a missing full name (`name_required`).
+    # Core's Verify refunds the attempt it burned on a match, so re-sending the
+    # same code with the extra field is what core's own UI does too.
+    def code_verify
+      email = params[:email].to_s.strip.downcase
+      code = params[:code].to_s.strip
+
+      EmailLoginCode::Verify.call(params: { email: email, code: code }) do
+        on_success { |user:| process_verified_code(email, code, user) }
+        on_failed_contract { render json: { error: "invalid_code" }, status: 401 }
+        on_failure { render json: { error: "invalid_code" }, status: 401 }
+      end
     end
 
     private
@@ -320,6 +366,250 @@ module SysaruApp
         return result if result.ok
       end
       result
+    end
+
+    def ensure_login_code_enabled
+      return if SysaruApp::LoginCode.available?
+
+      render json: { error: "login_code_disabled", fallback_to_browser: true }, status: 403
+    end
+
+    # Mirrors SessionController#rate_limit_login_code_request: per IP, then per
+    # address so one inbox cannot be flooded from many IPs.
+    def rate_limit_code_request
+      RateLimiter.new(nil, "login-code-hour-#{request.remote_ip}", 6, 1.hour).performed!
+      RateLimiter.new(nil, "login-code-min-#{request.remote_ip}", 3, 1.minute).performed!
+
+      email = params[:email].to_s.strip.downcase
+      if email.present?
+        RateLimiter.new(
+          nil,
+          "login-code-email-#{Digest::SHA256.hexdigest(email)}",
+          3,
+          1.hour,
+        ).performed!
+      end
+    rescue RateLimiter::LimitExceeded
+      render json: { error: "too_many_attempts" }, status: 429
+    end
+
+    # Mirrors SessionController#rate_limit_login_code_verify. The code's own
+    # five attempt cap is the real guard; this keeps a scripted guesser from
+    # burning codes for many addresses.
+    def rate_limit_code_verify
+      RateLimiter.new(nil, "login-code-verify-hour-#{request.remote_ip}", 30, 1.hour).performed!
+      RateLimiter.new(nil, "login-code-verify-min-#{request.remote_ip}", 6, 1.minute).performed!
+    rescue RateLimiter::LimitExceeded
+      render json: { error: "too_many_attempts" }, status: 429
+    end
+
+    # Exact match only, the same lookup core's Request and Verify services use.
+    def find_user_for_code(email)
+      User.real.where(staged: false).with_email(email).first
+    end
+
+    # The code has matched. `user` is the existing account, or nil for an
+    # address the forum has never seen.
+    def process_verified_code(email, code, user)
+      # A code for an unknown address can only have been sent while signup was
+      # on. If it was turned off in the meantime, the code must not create an
+      # account. Same generic answer as a wrong code so nothing is leaked.
+      if user.nil? && !SysaruApp::LoginCode.signup_available?
+        return render json: { error: "invalid_code" }, status: 401
+      end
+
+      if user
+        # Everything /auth/validate checks except activation: the code proves
+        # the inbox, so core's Redeem activates an unactivated account rather
+        # than turning it away, and so does this.
+        if (gate = account_gate_error(user, require_activation: false))
+          return render json: gate[:json], status: gate[:status]
+        end
+        if (gate = second_factor_gate(user))
+          return render json: gate[:json], status: gate[:status]
+        end
+      else
+        # Required custom signup fields are a form the app does not render, so
+        # that forum's signup stays in the browser. A required full name is
+        # collected natively as one extra step, the way core's UI does it.
+        if UserField.required.where(show_on_signup: true).exists?
+          return(
+            render json: { error: "signup_fields_required", fallback_to_browser: true },
+                   status: 403
+          )
+        end
+        if Site.full_name_required_for_signup && params[:name].to_s.strip.blank?
+          return render json: { name_required: true }
+        end
+      end
+
+      # Redeem consumes the code atomically (two devices cannot both win) and
+      # creates the account when there is none, with a random username the way
+      # core's passwordless signup does. Nothing before this point spends it.
+      EmailLoginCode::Redeem.call(
+        params: { email: email, code: code, name: params[:name].to_s, user_fields: {} },
+        ip_address: request.remote_ip,
+      ) do
+        on_success do |user:, existing_user:|
+          finish_code_login(user, created_account: existing_user.nil?)
+        end
+        on_failed_policy(:can_register_new_account) do
+          render json: { error: "registrations_closed" }, status: 403
+        end
+        on_failed_policy(:required_fields_provided) do
+          render json: { error: "signup_fields_required", fallback_to_browser: true }, status: 403
+        end
+        on_failed_policy(:required_full_name_provided) { render json: { name_required: true } }
+        on_model_errors(:user) { |invalid| render json: code_account_error(invalid), status: 403 }
+        on_failed_contract { render json: { error: "invalid_code" }, status: 401 }
+        on_failure { render json: { error: "invalid_code" }, status: 401 }
+      end
+    end
+
+    # After Redeem: the account exists and is active. What is left is what the
+    # forum lets it do, checked in the same order /auth/validate uses.
+    def finish_code_login(user, created_account:)
+      if SiteSetting.must_approve_users? && !user.approved?
+        return render json: { error: "not_approved", account_created: created_account }, status: 403
+      end
+      if (gate = account_gate_error(user, require_activation: true))
+        return render json: gate[:json], status: gate[:status]
+      end
+      # A brand new account has no second factor to check, but a forum that
+      # enforces one still needs it enrolled, which only the browser can do.
+      if created_account && enforce_second_factor_for?(user)
+        return(
+          render json: {
+                   error: "second_factor_enrollment_required",
+                   fallback_to_browser: true,
+                   account_created: true,
+                 },
+                 status: 403
+        )
+      end
+
+      user.update_timezone_if_missing(params[:timezone]) if params[:timezone].present?
+
+      render json: approval_payload(user).merge(account_created: created_account)
+    end
+
+    # The account level checks /auth/validate runs, as {json:, status:} or nil,
+    # so the code flow can run them at two points (before the code is spent
+    # and after the account exists) without repeating the list. Same
+    # responses, same order, so the app's error handling is shared.
+    def account_gate_error(user, require_activation:)
+      if user.suspended?
+        return(
+          { json: { error: "account_suspended", message: user.suspended_message }, status: 403 }
+        )
+      end
+      if ScreenedIpAddress.should_block?(request.remote_ip)
+        return { json: { error: "ip_blocked" }, status: 403 }
+      end
+      if user.admin? && !Rails.env.development? &&
+           ScreenedIpAddress.block_admin_login?(user, request.remote_ip)
+        return { json: { error: "admin_ip_blocked" }, status: 403 }
+      end
+      if SiteSetting.must_approve_users? && !user.approved?
+        return { json: { error: "not_approved" }, status: 403 }
+      end
+      if require_activation && !(user.active && user.email_confirmed?)
+        return { json: { error: "not_activated" }, status: 403 }
+      end
+      unless user.staff? || user.in_any_groups?(SiteSetting.user_api_key_allowed_groups_map)
+        return { json: { error: "insufficient_trust_level" }, status: 403 }
+      end
+      nil
+    end
+
+    # The second factor block of /auth/validate, for an existing account
+    # signing in with a code. A code proves the inbox, not the second factor,
+    # so TOTP and backup codes are still required; security keys still need
+    # the browser.
+    def second_factor_gate(user)
+      if user.totp_enabled? || user.security_keys_enabled?
+        if security_keys_only?(user)
+          return(
+            { json: { error: "security_key_required", fallback_to_browser: true }, status: 403 }
+          )
+        end
+
+        if params[:second_factor_token].blank?
+          return(
+            {
+              json: {
+                error: "two_factor_required",
+                methods: {
+                  totp: user.totp_enabled?,
+                  backup_codes: user.backup_codes_enabled?,
+                  security_key: user.security_keys_enabled?,
+                },
+              },
+              status: 403,
+            }
+          )
+        end
+
+        begin
+          RateLimiter.new(nil, "second-factor-min-#{user.username}", 6, 1.minute).performed!
+        rescue RateLimiter::LimitExceeded
+          return { json: { error: "too_many_attempts" }, status: 429 }
+        end
+
+        result = verify_second_factor(user)
+        unless result&.ok
+          log_failed_login(user)
+          return { json: { error: "invalid_2fa" }, status: 401 }
+        end
+
+        if SiteSetting.enforce_second_factor != "no" &&
+             result.used_2fa_method == UserSecondFactor.methods[:backup_codes] &&
+             user.security_keys_enabled?
+          return(
+            { json: { error: "security_key_required", fallback_to_browser: true }, status: 403 }
+          )
+        end
+      elsif enforce_second_factor_for?(user)
+        return(
+          {
+            json: { error: "second_factor_enrollment_required", fallback_to_browser: true },
+            status: 403,
+          }
+        )
+      end
+      nil
+    end
+
+    # Redeem could not save the new account. The only reason worth telling the
+    # user apart from "try again" is the per IP registration cap, which core
+    # surfaces the same way in SessionController#login_code_account_error.
+    def code_account_error(user)
+      ip_error =
+        user.errors.find do |error|
+          error.attribute == :ip_address &&
+            error.type.in?(%i[blocked max_new_accounts_per_registration_ip])
+        end
+      ip_error ? { error: "ip_blocked", message: ip_error.message } : { error: "account_error" }
+    end
+
+    # Five minute, single use handle the approval screen trades for a key via
+    # /auth/login. Shared by the password and code flows so both end the same
+    # way.
+    def approval_payload(user)
+      approval_token = SecureRandom.urlsafe_base64(32)
+      Discourse.redis.setex("#{APPROVAL_PREFIX}#{approval_token}", APPROVAL_TTL_SECS, user.id.to_s)
+
+      {
+        valid: true,
+        approval_token: approval_token,
+        username: user.username,
+        name: user.name,
+        avatar_template: user.avatar_template_url,
+        methods: {
+          totp: user.totp_enabled?,
+          backup_codes: user.backup_codes_enabled?,
+        },
+      }
     end
 
     def mint_user_api_key!(user)
