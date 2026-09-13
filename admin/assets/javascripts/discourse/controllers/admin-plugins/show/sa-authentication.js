@@ -11,6 +11,41 @@ export default class SaAuthenticationController extends Controller {
   @tracked _nativeLogin = null;
   @tracked _loginCode = null;
   @tracked _loginCodeSignup = null;
+  @tracked _appSchemeRedirect = null;
+  @tracked repairingRedirect = false;
+
+  // Whether sysaru://auth_redirect is in core's allowed_user_api_auth_redirects.
+  // The plugin adds it on boot; this shows whether it actually is there now.
+  get appSchemeRedirect() {
+    return this._appSchemeRedirect ?? this.model?.app_scheme_redirect ?? false;
+  }
+
+  @action
+  async repairRedirect() {
+    if (this.repairingRedirect) {
+      return;
+    }
+    this.repairingRedirect = true;
+    try {
+      const result = await ajax(
+        "/admin/plugins/sysaru-app/auth/redirects/repair.json",
+        { type: "POST" },
+      );
+      this._appSchemeRedirect = result.app_scheme_redirect;
+      this.toasts.success({
+        data: {
+          message: result.app_scheme_redirect
+            ? "App redirect scheme added to the allowed redirects."
+            : "The redirect could not be added. Check allowed user api auth redirects in Login settings.",
+        },
+        duration: 3000,
+      });
+    } catch (e) {
+      popupAjaxError(e);
+    } finally {
+      this.repairingRedirect = false;
+    }
+  }
 
   get nativeLoginEnabled() {
     return this._nativeLogin ?? this.model?.native_login ?? false;

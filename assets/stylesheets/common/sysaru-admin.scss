@@ -2360,6 +2360,14 @@
   flex: 0 0 auto;
 }
 
+// A status badge with its repair button under it, right aligned to match a
+// lone toggle in the rows above.
+.sa-row__control--stack {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
 // Benefit lists: a check mark in place of the row dot. The description's
 // indent follows the wider glyph so it still lines up with the title text.
 .sa-fields--checks {

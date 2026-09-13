@@ -47,6 +47,18 @@ module SysaruApp
              }
     end
 
+    # Re-adds the app's redirect entries to core's allowed_user_api_auth_redirects.
+    # The boot hook does the same, but only at boot and only while the plugin
+    # is enabled, so this is the way to fix a forum that has not restarted since
+    # picking up the entry, or where an admin removed it by hand.
+    def repair_redirects
+      added = SysaruApp::NativeLogin.ensure_auth_redirects!
+      render json: {
+               added: added,
+               app_scheme_redirect: SysaruApp::NativeLogin.app_scheme_redirect_allowed?,
+             }
+    end
+
     # Each switch is written only when its key is in the request, so a toggle
     # that sends one key cannot reset the others to false by omission.
     def update

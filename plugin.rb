@@ -32,12 +32,7 @@ after_initialize do
   # and the app chooses its redirect from that, never by assuming.
   ensure_auth_redirect = -> {
     next unless SiteSetting.sysaru_app_enabled
-    required = ["#{Discourse.base_url}/auth_redirect", SysaruApp::NativeLogin::APP_SCHEME_REDIRECT]
-    current = SiteSetting.allowed_user_api_auth_redirects.to_s.split("|").reject(&:blank?)
-    missing = required - current
-    next if missing.empty?
-    SiteSetting.allowed_user_api_auth_redirects = (current + missing).join("|")
-    Rails.logger.info("[SysaruApp] Registered auth redirects: #{missing.join(", ")}")
+    SysaruApp::NativeLogin.ensure_auth_redirects!
   }
   ensure_auth_redirect.call
   DiscourseEvent.on(:site_setting_changed) do |name, _old, new_val|

@@ -46,11 +46,33 @@ module ::SysaruApp
     # plugin build never did, and Discourse's own discourse:// entry is on
     # every site. The app picks its redirect scheme from this answer.
     def self.app_scheme_redirect_allowed?
-      SiteSetting
-        .allowed_user_api_auth_redirects
-        .to_s
-        .split("|")
-        .any? { |u| u.strip == APP_SCHEME_REDIRECT }
+      allowed_redirects.include?(APP_SCHEME_REDIRECT)
+    end
+
+    # The redirects the app's browser sign-in can come back on. The forum's
+    # own https auth_redirect was the original entry; the app scheme is what
+    # keeps the callback in this app rather than Discourse Hub.
+    def self.required_redirects
+      ["#{Discourse.base_url}/auth_redirect", APP_SCHEME_REDIRECT]
+    end
+
+    # Adds whatever is missing to core's allowed_user_api_auth_redirects and
+    # returns the entries it added. Runs on boot from plugin.rb and on demand
+    # from the Auth tab's repair button, because boot alone leaves gaps: a
+    # forum that picked up this build has to restart first, and an admin can
+    # delete the entry in Login settings at any time.
+    def self.ensure_auth_redirects!
+      current = allowed_redirects
+      missing = required_redirects - current
+      return [] if missing.empty?
+
+      SiteSetting.allowed_user_api_auth_redirects = (current + missing).join("|")
+      Rails.logger.info("[SysaruApp] Registered auth redirects: #{missing.join(", ")}")
+      missing
+    end
+
+    def self.allowed_redirects
+      SiteSetting.allowed_user_api_auth_redirects.to_s.split("|").map(&:strip).reject(&:blank?)
     end
   end
 end

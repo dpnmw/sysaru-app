@@ -1,5 +1,6 @@
 import Component from "@glimmer/component";
 import { on } from "@ember/modifier";
+import DButton from "discourse/components/d-button";
 import SaPageLayout from "./sa-page-layout";
 
 export default class SysaruAuthentication extends Component {
@@ -63,6 +64,43 @@ export default class SysaruAuthentication extends Component {
                     />
                     <span class="sa-toggle__track"></span>
                   </label>
+                </div>
+              </div>
+
+              {{! ── App redirect scheme: how browser sign-in gets back to the app ── }}
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">App Redirect Scheme</span>
+                  <span class="sa-row__desc">Lets browser sign-in return to the
+                    Sysaru app on its own
+                    <code>sysaru://</code>
+                    scheme. The plugin adds it to Discourse's allowed user API
+                    redirects when it starts. Without it the app falls back to
+                    Discourse's own scheme, which the Discourse Hub app can
+                    intercept on the same device.</span>
+                  {{#unless @controller.appSchemeRedirect}}
+                    <span class="sa-row__notice sa-row__notice--warn">The scheme
+                      is not in
+                      <a href="/admin/config/login-and-authentication">allowed
+                        user api auth redirects</a>. The forum may not have
+                      restarted since the plugin was updated, or the entry was
+                      removed. Add it now to switch the app over without a
+                      restart.</span>
+                  {{/unless}}
+                </div>
+                <div class="sa-row__control sa-row__control--auto sa-row__control--stack">
+                  {{#if @controller.appSchemeRedirect}}
+                    <span class="sa-auth-badge sa-auth-badge--on">Whitelisted</span>
+                  {{else}}
+                    <span class="sa-auth-badge sa-auth-badge--off">Missing</span>
+                    <DButton
+                      @translatedLabel="Add now"
+                      @icon="wrench"
+                      @isLoading={{@controller.repairingRedirect}}
+                      @action={{@controller.repairRedirect}}
+                      class="btn-primary btn-small"
+                    />
+                  {{/if}}
                 </div>
               </div>
 
