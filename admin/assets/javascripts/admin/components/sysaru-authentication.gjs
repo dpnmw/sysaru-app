@@ -33,7 +33,23 @@ export default class SysaruAuthentication extends Component {
                 <div class="sa-row__label">
                   <span class="sa-row__title">Enable Native Login</span>
                   <span class="sa-row__desc">Disables browser login and uses
-                    native app login instead. Off by default.</span>
+                    native app login instead. Off by default. Only takes
+                    effect while the forum has no other way to sign in:
+                    DiscourseConnect and social logins can only be completed
+                    in a browser, so with any of them on, members use browser
+                    login.</span>
+                  {{#if @controller.nativeLoginEnabled}}
+                    {{#if @controller.nativeLoginBlocked}}
+                      <span class="sa-row__notice sa-row__notice--warn">Native
+                        login is on but not in use: this forum signs members in
+                        with
+                        {{@controller.externalProvidersLabel}}, which the app
+                        can only do through the browser. Members see browser
+                        login until those are turned off under
+                        <a href="/admin/config/login-and-authentication">Login
+                          settings</a>.</span>
+                    {{/if}}
+                  {{/if}}
                 </div>
                 {{! --auto, not the default flex: 1 — a lone toggle does not
                     need half the row, and taking it squeezed the description

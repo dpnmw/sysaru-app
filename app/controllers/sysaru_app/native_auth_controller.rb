@@ -189,7 +189,10 @@ module SysaruApp
 
     def auth_config
       render json: {
-               native_login: SiteSetting.sysaru_app_native_login_enabled,
+               native_login: SysaruApp::NativeLogin.available?,
+               native_login_setting: SysaruApp::NativeLogin.setting_on?,
+               external_providers: SysaruApp::NativeLogin.external_providers,
+               app_scheme_redirect: SysaruApp::NativeLogin.app_scheme_redirect_allowed?,
                login_code: SysaruApp::LoginCode.available?,
                login_code_signup: SysaruApp::LoginCode.signup_available?,
                local_login: SiteSetting.enable_local_logins,
@@ -293,7 +296,7 @@ module SysaruApp
     # in the app, open the approval screen", and the app already acts on the
     # errors that carry it.
     def ensure_native_login_enabled
-      return if SiteSetting.sysaru_app_native_login_enabled
+      return if SysaruApp::NativeLogin.available?
 
       render json: { error: "native_login_disabled", fallback_to_browser: true }, status: 403
     end

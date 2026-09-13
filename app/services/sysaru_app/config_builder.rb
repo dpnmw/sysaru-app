@@ -51,9 +51,17 @@ module SysaruApp
       result[:cinema_sync] = SiteSetting.sysaru_app_cinema_sync_enabled
 
       # Native login. Off unless the forum owner asked for it, so installing
-      # the plugin no longer changes how people sign in. The app reads this
+      # the plugin no longer changes how people sign in, and off regardless
+      # while DiscourseConnect or a social provider is on, because those only
+      # work in a browser (see SysaruApp::NativeLogin). The app reads this
       # before it picks a login screen; the endpoints enforce it too.
-      result[:native_login] = SiteSetting.sysaru_app_native_login_enabled
+      result[:native_login] = SysaruApp::NativeLogin.available?
+
+      # Whether sysaru://auth_redirect is whitelisted here. The app sends the
+      # browser flow's redirect on that scheme only when this is true and falls
+      # back to discourse://, which every site allows, otherwise. A forum on an
+      # older plugin build says false and keeps working.
+      result[:app_scheme_redirect] = SysaruApp::NativeLogin.app_scheme_redirect_allowed?
 
       # Email code login and code signup. Each is the product of the plugin's
       # switch and core's own gates (see SysaruApp::LoginCode), so the app gets

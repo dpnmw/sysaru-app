@@ -18,18 +18,26 @@ add_admin_route "sysaru_app.admin.title",
                 icon: "mobile-screen"
 
 require_relative "lib/sysaru_app"
+require_relative "lib/sysaru_app/native_login"
 require_relative "lib/sysaru_app/login_code"
 
 after_initialize do
   Discourse::Application.routes.append { mount ::SysaruApp::Engine, at: "/sysaru-app" }
 
+  # Whitelists the redirects the app's browser sign-in can come back on. The
+  # app's own scheme is what lets the callback reach this app and not
+  # Discourse Hub when both are installed; discourse:// is core's default and
+  # stays as the fallback for forums that have not picked this build up yet.
+  # /config reports whether the scheme entry is present (app_scheme_redirect)
+  # and the app chooses its redirect from that, never by assuming.
   ensure_auth_redirect = -> {
     next unless SiteSetting.sysaru_app_enabled
-    required = "#{Discourse.base_url}/auth_redirect"
+    required = ["#{Discourse.base_url}/auth_redirect", SysaruApp::NativeLogin::APP_SCHEME_REDIRECT]
     current = SiteSetting.allowed_user_api_auth_redirects.to_s.split("|").reject(&:blank?)
-    next if current.include?(required)
-    SiteSetting.allowed_user_api_auth_redirects = (current + [required]).join("|")
-    Rails.logger.info("[SysaruApp] Registered auth redirect: #{required}")
+    missing = required - current
+    next if missing.empty?
+    SiteSetting.allowed_user_api_auth_redirects = (current + missing).join("|")
+    Rails.logger.info("[SysaruApp] Registered auth redirects: #{missing.join(", ")}")
   }
   ensure_auth_redirect.call
   DiscourseEvent.on(:site_setting_changed) do |name, _old, new_val|

@@ -7,6 +7,13 @@ module SysaruApp
     def status
       render json: {
                native_login: SiteSetting.sysaru_app_native_login_enabled,
+               # The switch above only takes effect while the forum has no
+               # other way in. These say whether it does right now and what
+               # is in the way, so the tab can explain a switch that is on
+               # but doing nothing.
+               native_login_available: SysaruApp::NativeLogin.available?,
+               external_providers: SysaruApp::NativeLogin.external_providers,
+               app_scheme_redirect: SysaruApp::NativeLogin.app_scheme_redirect_allowed?,
                login_code: SiteSetting.sysaru_app_login_code_enabled,
                login_code_signup: SiteSetting.sysaru_app_login_code_signup_enabled,
                # What core contributes to the two switches above. The tab shows

@@ -40,7 +40,7 @@ module ::SysaruApp
     end
 
     def self.available?
-      SiteSetting.sysaru_app_native_login_enabled && SiteSetting.sysaru_app_login_code_enabled &&
+      SysaruApp::NativeLogin.available? && SiteSetting.sysaru_app_login_code_enabled &&
         core_enabled?
     end
 

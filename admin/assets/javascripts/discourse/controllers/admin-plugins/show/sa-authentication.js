@@ -16,6 +16,31 @@ export default class SaAuthenticationController extends Controller {
     return this._nativeLogin ?? this.model?.native_login ?? false;
   }
 
+  // The server's list of other ways in (DiscourseConnect, Google, Apple...).
+  // Any entry means native login is off in the app whatever the switch says,
+  // because those providers can only be completed in a browser.
+  get externalProviders() {
+    return this.model?.external_providers ?? [];
+  }
+
+  get nativeLoginBlocked() {
+    return this.externalProviders.length > 0;
+  }
+
+  get externalProvidersLabel() {
+    const names = {
+      discourse_connect: "DiscourseConnect",
+      google_oauth2: "Google",
+      facebook: "Facebook",
+      apple: "Apple",
+      github: "GitHub",
+      twitter: "X (Twitter)",
+      discord: "Discord",
+      discourse_id: "Discourse ID",
+    };
+    return this.externalProviders.map((n) => names[n] ?? n).join(", ");
+  }
+
   get loginCodeEnabled() {
     return this._loginCode ?? this.model?.login_code ?? false;
   }
