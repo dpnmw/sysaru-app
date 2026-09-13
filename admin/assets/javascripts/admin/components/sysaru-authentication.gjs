@@ -67,43 +67,6 @@ export default class SysaruAuthentication extends Component {
                 </div>
               </div>
 
-              {{! ── App redirect scheme: how browser sign-in gets back to the app ── }}
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title">App Redirect Scheme</span>
-                  <span class="sa-row__desc">Lets browser sign-in return to the
-                    Sysaru app on its own
-                    <code>sysaru://</code>
-                    scheme. The plugin adds it to Discourse's allowed user API
-                    redirects when it starts. Without it the app falls back to
-                    Discourse's own scheme, which the Discourse Hub app can
-                    intercept on the same device.</span>
-                  {{#unless @controller.appSchemeRedirect}}
-                    <span class="sa-row__notice sa-row__notice--warn">The scheme
-                      is not in
-                      <a href="/admin/config/login-and-authentication">allowed
-                        user api auth redirects</a>. The forum may not have
-                      restarted since the plugin was updated, or the entry was
-                      removed. Add it now to switch the app over without a
-                      restart.</span>
-                  {{/unless}}
-                </div>
-                <div class="sa-row__control sa-row__control--auto sa-row__control--stack">
-                  {{#if @controller.appSchemeRedirect}}
-                    <span class="sa-auth-badge sa-auth-badge--on">Whitelisted</span>
-                  {{else}}
-                    <span class="sa-auth-badge sa-auth-badge--off">Missing</span>
-                    <DButton
-                      @translatedLabel="Add now"
-                      @icon="wrench"
-                      @isLoading={{@controller.repairingRedirect}}
-                      @action={{@controller.repairRedirect}}
-                      class="btn-primary btn-small"
-                    />
-                  {{/if}}
-                </div>
-              </div>
-
               {{! ── Email code login: a second tab on the native login screen ── }}
               <div class="sa-row">
                 <div class="sa-row__label">
@@ -184,6 +147,59 @@ export default class SysaruAuthentication extends Component {
                     />
                     <span class="sa-toggle__track"></span>
                   </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{! ── App Redirect Scheme: how browser sign-in gets back to the app ── }}
+        <div class="sa-card sa-card--settings">
+          <div class="sa-card__body">
+            <h3 class="sa-card__heading">
+              <span class="sa-card__heading-icon">
+                <svg viewBox="0 -960 960 960"><path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z" /></svg>
+              </span>
+              App Redirect Scheme
+            </h3>
+            <p class="sa-card__description">
+              How browser sign-in finds its way back to the app.
+            </p>
+
+            <div class="sa-fields">
+              <div class="sa-row">
+                <div class="sa-row__label">
+                  <span class="sa-row__title">Allowed Redirect</span>
+                  <span class="sa-row__desc">Lets browser sign-in return to the
+                    Sysaru app on its own
+                    <code>sysaru://</code>
+                    scheme. The plugin adds it to Discourse's allowed user API
+                    redirects when it starts. Without it the app falls back to
+                    Discourse's own scheme, which the Discourse Hub app can
+                    intercept on the same device.</span>
+                  {{#unless @controller.appSchemeRedirect}}
+                    <span class="sa-row__notice sa-row__notice--warn">The scheme
+                      is not in
+                      <a href="/admin/config/login-and-authentication">allowed
+                        user api auth redirects</a>. The forum may not have
+                      restarted since the plugin was updated, or the entry was
+                      removed. Add it now to switch the app over without a
+                      restart.</span>
+                  {{/unless}}
+                </div>
+                <div class="sa-row__control sa-row__control--auto sa-row__control--stack">
+                  {{#if @controller.appSchemeRedirect}}
+                    <span class="sa-auth-badge sa-auth-badge--on">Whitelisted</span>
+                  {{else}}
+                    <span class="sa-auth-badge sa-auth-badge--off">Missing</span>
+                    <DButton
+                      @translatedLabel="Add now"
+                      @icon="wrench"
+                      @isLoading={{@controller.repairingRedirect}}
+                      @action={{@controller.repairRedirect}}
+                      class="btn-primary btn-small"
+                    />
+                  {{/if}}
                 </div>
               </div>
             </div>
