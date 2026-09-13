@@ -173,10 +173,16 @@ export default class SysaruSupport extends Component {
             <p class="sa-pcard__desc">The plugin is free and open source, and
               bugs in it are fixed at no charge through GitHub. Paid support is
               a one time charge for work on your own forum: setup, migrations,
-              custom changes and upgrade help.</p>
+              custom changes and upgrade help. Before opening a ticket, try
+              Safe Mode and check the error log: this plugin's lines start
+              with <code>[SysaruApp]</code>.</p>
             <div class="sa-licensed__links">
               <a href="/safe-mode" class="sa-licensed__link">
                 <span>Check in Safe Mode First</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
+              <a href="/logs" class="sa-licensed__link">
+                <span>View Error Logs</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
               <a
