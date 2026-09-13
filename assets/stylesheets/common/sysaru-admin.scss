@@ -1930,3 +1930,13 @@
   flex-shrink: 0;
   fill: var(--success);
 }
+
+// Support tab: spacing above the link rows and the muted update label.
+.sa-support__links-gap {
+  margin-top: 0.75rem;
+}
+
+.sa-support__muted {
+  font-size: 0.85rem;
+  color: var(--primary-medium);
+}

@@ -8,35 +8,44 @@ import { popupAjaxError } from "discourse/lib/ajax-error";
 import APP_VERSION from "./sa-version";
 import SaPageLayout from "./sa-page-layout";
 
+const PLUGIN_ID = "sysaru-app";
 const SUPPORT_BASE = "/admin/plugins/sysaru-app/support";
-
 const REPO = "https://github.com/dpnmw/sysaru-app";
 const SUPPORT_PORTAL = "https://portal.dpnmediaworks.com/support";
 
+// Docker Manager's endpoints, the same ones its Update page reads. Absent
+// (a non Docker install, or the plugin removed) they 404 and the card falls
+// back to a plain link.
+const DOCKER_REPOS = "/admin/docker/repos";
+const DOCKER_LATEST = "/admin/docker/latest";
+const UPDATE_PAGE = "/admin/update";
+
 const ICONS = {
-  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
-  about:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+  github:
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
   ticket:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><line x1="13" y1="5" x2="13" y2="19"/></svg>',
+  update:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
 };
 
 function iconHtml(name) {
   return htmlSafe(ICONS[name] || "");
 }
 
-// The plugin is free and public. Bugs are fixed for free through GitHub
-// issues; paid support is one time work on a forum's own setup. This tab
-// says so plainly, so the free tier never reads as bait.
 export default class SysaruSupport extends Component {
   @tracked telemetryEnabled = true;
   @tracked version = APP_VERSION;
-  @tracked latestVersion = null;
-  @tracked loaded = false;
+
+  // Update check state: "checking", "current", "behind", "unavailable".
+  @tracked updateState = "checking";
+  @tracked commitsBehind = null;
+  @tracked repoId = null;
 
   constructor() {
     super(...arguments);
     this.loadStatus();
+    this.checkForUpdates();
   }
 
   async loadStatus() {
@@ -44,12 +53,89 @@ export default class SysaruSupport extends Component {
       const status = await ajax(`${SUPPORT_BASE}/status.json`);
       this.telemetryEnabled = status.telemetry_enabled ?? true;
       this.version = status.version || APP_VERSION;
-      this.latestVersion = status.latest_version || null;
     } catch {
-      // status fetch is best-effort; the tab renders with its defaults
-    } finally {
-      this.loaded = true;
+      // best-effort; the tab renders with its defaults
     }
+  }
+
+  // Mirrors Docker Manager's Update page: list repos, find ours, ask for its
+  // latest remote commit, compare. Every field is guarded because the shape
+  // is Docker Manager's to change.
+  async checkForUpdates() {
+    try {
+      const data = await ajax(`${DOCKER_REPOS}.json`);
+      const repos = data?.repos || [];
+      const repo = repos.find(
+        (r) =>
+          r?.name === PLUGIN_ID ||
+          r?.path?.split("/").pop() === PLUGIN_ID ||
+          (r?.url || "").includes(`dpnmw/${PLUGIN_ID}`),
+      );
+      if (!repo) {
+        this.updateState = "unavailable";
+        return;
+      }
+      this.repoId = repo.id ?? null;
+
+      const latest = await ajax(`${DOCKER_LATEST}.json`, {
+        data: { path: repo.path },
+      });
+      const remote = latest?.latest;
+      if (!remote?.version || !repo.version) {
+        this.updateState = "unavailable";
+        return;
+      }
+      if (remote.version === repo.version) {
+        this.updateState = "current";
+      } else {
+        this.updateState = "behind";
+        const behind = Number(remote.commits_behind);
+        this.commitsBehind = Number.isFinite(behind) && behind > 0 ? behind : null;
+      }
+    } catch {
+      this.updateState = "unavailable";
+    }
+  }
+
+  get updateLabel() {
+    switch (this.updateState) {
+      case "checking":
+        return "Checking…";
+      case "current":
+        return "Up to date";
+      case "behind":
+        return this.commitsBehind
+          ? `${this.commitsBehind} ${this.commitsBehind === 1 ? "commit" : "commits"} behind`
+          : "Update available";
+      default:
+        return "Unavailable";
+    }
+  }
+
+  get updateBadgeClass() {
+    if (this.updateState === "current") {
+      return "sa-auth-badge sa-auth-badge--on";
+    }
+    if (this.updateState === "behind") {
+      return "sa-auth-badge sa-auth-badge--off";
+    }
+    return "sa-support__muted";
+  }
+
+  get updateUnavailable() {
+    return this.updateState === "unavailable";
+  }
+
+  get updatePageUrl() {
+    return this.repoId ? `${UPDATE_PAGE}/${this.repoId}` : UPDATE_PAGE;
+  }
+
+  get readmeUrl() {
+    return `${REPO}#readme`;
+  }
+
+  get releasesUrl() {
+    return `${REPO}/releases`;
   }
 
   @action
@@ -66,41 +152,6 @@ export default class SysaruSupport extends Component {
     }
   }
 
-  get updateAvailable() {
-    return (
-      this.latestVersion !== null &&
-      this.version !== "unknown" &&
-      this.latestVersion !== this.version
-    );
-  }
-
-  get latestLabel() {
-    if (!this.loaded) {
-      return "Checking…";
-    }
-    return this.latestVersion ?? "Unavailable";
-  }
-
-  get safeModeUrl() {
-    return `${window.location.origin}/?safe_mode=no_plugins`;
-  }
-
-  get readmeUrl() {
-    return REPO;
-  }
-
-  get issuesUrl() {
-    return `${REPO}/issues`;
-  }
-
-  get changelogUrl() {
-    return `${REPO}/releases`;
-  }
-
-  get supportPortalUrl() {
-    return SUPPORT_PORTAL;
-  }
-
   <template>
     <SaPageLayout
       @titleLabel="sysaru_app.admin.support.title"
@@ -113,30 +164,19 @@ export default class SysaruSupport extends Component {
       </:icon>
       <:content>
 
-        {{! ── Get Help ── }}
+        {{! ── Paid Support ── }}
         <div class="sa-pcard sa-pcard--support">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "ticket"}}</span>Get Help</h3>
-            <p class="sa-pcard__desc">The Sysaru app plugin is free and open
-              source. Bugs in the plugin are fixed at no charge through GitHub
-              issues. Paid support is a one time charge for work on your own
-              forum: setup, migrations, custom changes and upgrade help. Push
-              notifications and Team Access are separate services with their
-              own tabs.</p>
+              >{{iconHtml "ticket"}}</span>Paid Support</h3>
+            <p class="sa-pcard__desc">The plugin is free and open source, and
+              bugs in it are fixed at no charge through GitHub. Paid support is
+              a one time charge for work on your own forum: setup, migrations,
+              custom changes and upgrade help.</p>
             <div class="sa-licensed__links">
               <a
-                href={{this.issuesUrl}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-licensed__link"
-              >
-                <span>Report a Bug on GitHub</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
-              </a>
-              <a
-                href={{this.supportPortalUrl}}
+                href={{SUPPORT_PORTAL}}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="sa-licensed__link"
@@ -148,41 +188,41 @@ export default class SysaruSupport extends Component {
           </div>
         </div>
 
-        {{! ── Documentation ── }}
+        {{! ── GitHub ── }}
         <div class="sa-pcard sa-pcard--community">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "list"}}</span>Documentation</h3>
+              >{{iconHtml "github"}}</span>Plugin on GitHub</h3>
             <div class="sa-licensed__links">
+              <a
+                href={{REPO}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-licensed__link"
+              >
+                <span>View Plugin on GitHub</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
               <a
                 href={{this.readmeUrl}}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="sa-licensed__link"
               >
-                <span>README</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
-              </a>
-              <a
-                href={{this.changelogUrl}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-licensed__link"
-              >
-                <span>Releases and Changelog</span>
+                <span>Read the README</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
             </div>
           </div>
         </div>
 
-        {{! ── Plugin Info ── }}
+        {{! ── Updates ── }}
         <div class="sa-pcard sa-pcard--support">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "about"}}</span>Plugin Info</h3>
+              >{{iconHtml "update"}}</span>Plugin Updates</h3>
             <div class="sa-prow">
               <div class="sa-prow__label"><span class="sa-prow__title">Installed
                   Version</span></div>
@@ -190,30 +230,15 @@ export default class SysaruSupport extends Component {
             </div>
             <div class="sa-prow">
               <div class="sa-prow__label">
-                <span class="sa-prow__title">Latest Release</span>
-                {{#if this.updateAvailable}}
-                  <span class="sa-prow__desc">An update is available. Pull the
-                    latest release and rebuild to get it.</span>
+                <span class="sa-prow__title">Update Status</span>
+                {{#if this.updateUnavailable}}
+                  <span class="sa-prow__desc">Checked through Docker Manager,
+                    which is not available on this install.</span>
                 {{/if}}
               </div>
               <div class="sa-prow__control">
-                {{#if this.updateAvailable}}
-                  <span class="sa-auth-badge sa-auth-badge--off">{{this.latestLabel}}</span>
-                {{else}}
-                  <span>{{this.latestLabel}}</span>
-                {{/if}}
+                <span class={{this.updateBadgeClass}}>{{this.updateLabel}}</span>
               </div>
-            </div>
-            <div class="sa-prow">
-              <div class="sa-prow__label"><span
-                  class="sa-prow__title"
-                >Identifier</span></div>
-              <div class="sa-prow__control"><span>sysaru-app</span></div>
-            </div>
-            <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">Safe Mode
-                  URL</span></div>
-              <div class="sa-prow__control"><code>{{this.safeModeUrl}}</code></div>
             </div>
             <div class="sa-prow">
               <div class="sa-prow__label">
@@ -232,6 +257,24 @@ export default class SysaruSupport extends Component {
                   <span class="sa-toggle__track"></span>
                 </label>
               </div>
+            </div>
+            <div class="sa-licensed__links sa-support__links-gap">
+              {{#if this.updateUnavailable}}
+                <a
+                  href={{this.releasesUrl}}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sa-licensed__link"
+                >
+                  <span>View Releases on GitHub</span>
+                  <span class="sa-licensed__arrow">&rarr;</span>
+                </a>
+              {{else}}
+                <a href={{this.updatePageUrl}} class="sa-licensed__link">
+                  <span>Open Update Page</span>
+                  <span class="sa-licensed__arrow">&rarr;</span>
+                </a>
+              {{/if}}
             </div>
           </div>
         </div>
