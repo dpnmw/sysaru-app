@@ -82,10 +82,6 @@ en:
           cleanup_complete: "Cleanup complete. %{count} stale token(s) removed."
           removed: "Device removed."
           subscription_missing: "That subscription no longer exists — the device may have re-registered. The list has been refreshed."
-        licensed:
-          title: "Team Access"
-          description: "In app team management and moderation to assigned staff."
-          saved: "Licence settings saved."
         support:
           title: "Support"
-          description: "Documentation, plugin details, and resources for the Sysaru app."
+          description: "Help, documentation and plugin details for the Sysaru app."

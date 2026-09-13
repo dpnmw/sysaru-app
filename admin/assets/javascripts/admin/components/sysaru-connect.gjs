@@ -148,10 +148,10 @@ export default class SysaruConnect extends Component {
               <div class="sa-row">
                 <div class="sa-row__label">
                   <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>Verified badge</span>
-                  <span class="sa-row__desc">Forums with an active Sysaru licence
-                    carry a verified badge across the directory and the in-app
-                    forum switcher, which tells users yours is the official,
-                    licensed community.</span>
+                  <span class="sa-row__desc">Forums with an active push relay
+                    licence carry a verified badge across the directory and the
+                    in-app forum switcher, which tells users yours is the
+                    official community.</span>
                 </div>
               </div>
               <div class="sa-row">

@@ -34,13 +34,6 @@ module SysaruApp
         end
       end
 
-      result[:feature_flags]["SysaruAppEngine"] =
-        begin
-          SysaruApp::LicenseChecker.licensed? ? "syslic" : "sysunl"
-        rescue StandardError
-          "sysunl"
-        end
-
       # Voice Rooms availability. Sysaru Vox is the only backend the app
       # talks to now, so it is the only thing asked.
       result[:voice_rooms] = vox_ready?

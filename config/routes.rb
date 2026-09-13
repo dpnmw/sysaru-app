@@ -38,7 +38,6 @@ Discourse::Application.routes.draw do
       get "/sa-connect" => "sysaru_app/admin#index"
       get "/sa-features" => "sysaru_app/admin#index"
       get "/sa-notifications" => "sysaru_app/admin#index"
-      get "/sa-licensed" => "sysaru_app/admin#index"
       get "/sa-support" => "sysaru_app/admin#index"
     end
 
@@ -64,11 +63,10 @@ Discourse::Application.routes.draw do
       get  "/directory/status" => "sysaru_app/directory#status"
       post "/directory/opt"    => "sysaru_app/directory#opt"
 
-      get  "/license/status"   => "sysaru_app/admin_license#status"
-      post "/license/activate" => "sysaru_app/admin_license#activate"
-      post "/license/check"    => "sysaru_app/admin_license#check"
-      post "/license/reset"    => "sysaru_app/admin_license#reset"
-      put  "/license/telemetry" => "sysaru_app/admin_license#update_telemetry"
+      # Support tab: telemetry switch plus version against the latest
+      # GitHub release. The push relay licence is under /notifications.
+      get "/support/status"    => "sysaru_app/admin_support#status"
+      put "/support/telemetry" => "sysaru_app/admin_support#update_telemetry"
     end
   end
 end

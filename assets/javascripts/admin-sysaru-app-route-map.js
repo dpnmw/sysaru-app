@@ -9,7 +9,6 @@ export default {
     this.route("sa-connect");
     this.route("sa-features");
     this.route("sa-notifications");
-    this.route("sa-licensed");
     this.route("sa-support");
   },
 };

@@ -86,10 +86,12 @@ module SysaruApp
             # updates its directory entry.
             category: SiteSetting.sysaru_app_directory_category,
             location: SiteSetting.sysaru_app_directory_location,
-            # Verified = LICENSED, not merely installed: the Worker stamps the
-            # entry's verified flag from this. Re-listing refreshes it, so a
-            # lapsed license loses the badge on the next sync.
-            licensed: SysaruApp::LicenseChecker.licensed?,
+            # Verified = an active push relay licence, not merely installed:
+            # the Worker stamps the entry's verified flag from this. The plugin
+            # itself is free, so push is the only licence a forum can hold.
+            # Re-listing refreshes it, so a lapsed licence loses the badge on
+            # the next sync.
+            licensed: SysaruApp::PushLicense.activated?,
           }.to_json,
           headers: { "Content-Type" => "application/json" },
           connect_timeout: 5,

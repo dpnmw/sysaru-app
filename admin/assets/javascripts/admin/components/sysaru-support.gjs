@@ -8,7 +8,7 @@ import { popupAjaxError } from "discourse/lib/ajax-error";
 import APP_VERSION from "./sa-version";
 import SaPageLayout from "./sa-page-layout";
 
-const LICENSE_BASE = "/admin/plugins/sysaru-app/license";
+const SUPPORT_BASE = "/admin/plugins/sysaru-app/support";
 
 const REPO = "https://github.com/dpnmw/sysaru-app";
 const SUPPORT_PORTAL = "https://portal.dpnmediaworks.com/support";
@@ -25,20 +25,30 @@ function iconHtml(name) {
   return htmlSafe(ICONS[name] || "");
 }
 
+// The plugin is free and public. Bugs are fixed for free through GitHub
+// issues; paid support is one time work on a forum's own setup. This tab
+// says so plainly, so the free tier never reads as bait.
 export default class SysaruSupport extends Component {
   @tracked telemetryEnabled = true;
+  @tracked version = APP_VERSION;
+  @tracked latestVersion = null;
+  @tracked loaded = false;
 
   constructor() {
     super(...arguments);
-    this.loadTelemetry();
+    this.loadStatus();
   }
 
-  async loadTelemetry() {
+  async loadStatus() {
     try {
-      const status = await ajax(`${LICENSE_BASE}/status.json`);
+      const status = await ajax(`${SUPPORT_BASE}/status.json`);
       this.telemetryEnabled = status.telemetry_enabled ?? true;
+      this.version = status.version || APP_VERSION;
+      this.latestVersion = status.latest_version || null;
     } catch {
-      // status fetch is best-effort; toggle stays at default
+      // status fetch is best-effort; the tab renders with its defaults
+    } finally {
+      this.loaded = true;
     }
   }
 
@@ -46,7 +56,7 @@ export default class SysaruSupport extends Component {
   async toggleTelemetry() {
     const newValue = !this.telemetryEnabled;
     try {
-      await ajax(`${LICENSE_BASE}/telemetry.json`, {
+      await ajax(`${SUPPORT_BASE}/telemetry.json`, {
         type: "PUT",
         data: { telemetry_enabled: newValue },
       });
@@ -56,12 +66,31 @@ export default class SysaruSupport extends Component {
     }
   }
 
+  get updateAvailable() {
+    return (
+      this.latestVersion !== null &&
+      this.version !== "unknown" &&
+      this.latestVersion !== this.version
+    );
+  }
+
+  get latestLabel() {
+    if (!this.loaded) {
+      return "Checking…";
+    }
+    return this.latestVersion ?? "Unavailable";
+  }
+
   get safeModeUrl() {
     return `${window.location.origin}/?safe_mode=no_plugins`;
   }
 
   get readmeUrl() {
     return REPO;
+  }
+
+  get issuesUrl() {
+    return `${REPO}/issues`;
   }
 
   get changelogUrl() {
@@ -84,22 +113,35 @@ export default class SysaruSupport extends Component {
       </:icon>
       <:content>
 
-        {{! ── Submit a Ticket ── }}
+        {{! ── Get Help ── }}
         <div class="sa-pcard sa-pcard--support">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "ticket"}}</span>Submit a Ticket</h3>
-            <p class="sa-pcard__desc">Need help with your license, billing, or
-              the app? Open a support ticket and our team will get back to you.</p>
+              >{{iconHtml "ticket"}}</span>Get Help</h3>
+            <p class="sa-pcard__desc">The Sysaru app plugin is free and open
+              source. Bugs in the plugin are fixed at no charge through GitHub
+              issues. Paid support is a one time charge for work on your own
+              forum: setup, migrations, custom changes and upgrade help. Push
+              notifications and Team Access are separate services with their
+              own tabs.</p>
             <div class="sa-licensed__links">
+              <a
+                href={{this.issuesUrl}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-licensed__link"
+              >
+                <span>Report a Bug on GitHub</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
               <a
                 href={{this.supportPortalUrl}}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="sa-licensed__link"
               >
-                <span>Open Support Portal</span>
+                <span>Request Paid Support</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
             </div>
@@ -128,7 +170,7 @@ export default class SysaruSupport extends Component {
                 rel="noopener noreferrer"
                 class="sa-licensed__link"
               >
-                <span>Changelog</span>
+                <span>Releases and Changelog</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
             </div>
@@ -142,8 +184,25 @@ export default class SysaruSupport extends Component {
                 class="sa-pcard__heading-icon"
               >{{iconHtml "about"}}</span>Plugin Info</h3>
             <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">Version</span></div>
-              <div class="sa-prow__control"><span>{{APP_VERSION}}</span></div>
+              <div class="sa-prow__label"><span class="sa-prow__title">Installed
+                  Version</span></div>
+              <div class="sa-prow__control"><span>{{this.version}}</span></div>
+            </div>
+            <div class="sa-prow">
+              <div class="sa-prow__label">
+                <span class="sa-prow__title">Latest Release</span>
+                {{#if this.updateAvailable}}
+                  <span class="sa-prow__desc">An update is available. Pull the
+                    latest release and rebuild to get it.</span>
+                {{/if}}
+              </div>
+              <div class="sa-prow__control">
+                {{#if this.updateAvailable}}
+                  <span class="sa-auth-badge sa-auth-badge--off">{{this.latestLabel}}</span>
+                {{else}}
+                  <span>{{this.latestLabel}}</span>
+                {{/if}}
+              </div>
             </div>
             <div class="sa-prow">
               <div class="sa-prow__label"><span
@@ -160,8 +219,8 @@ export default class SysaruSupport extends Component {
               <div class="sa-prow__label">
                 <span class="sa-prow__title">Send Anonymous Install Data</span>
                 <span class="sa-prow__desc">Shares your site URL, plugin version
-                  and licence status with DPN Media Works. No user data is
-                  collected.</span>
+                  and whether push is active with DPN Media Works. No user data
+                  is collected.</span>
               </div>
               <div class="sa-prow__control">
                 <label class="sa-toggle">

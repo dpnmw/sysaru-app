@@ -14,8 +14,9 @@ module Jobs
         plugin_version: plugin_version,
         platform: "discourse",
         platform_version: Discourse::VERSION::STRING,
-        license_key: SysaruApp::LicenseChecker.license_key.to_s,
-        licensed: SysaruApp::LicenseChecker.licensed?,
+        # The plugin is free; "licensed" now means the push relay is active,
+        # which is the only licence the plugin holds.
+        licensed: SysaruApp::PushLicense.activated?,
         total_users: User.real.count,
         active_users_30d: User.real.where("last_seen_at > ?", 30.days.ago).count,
       }
