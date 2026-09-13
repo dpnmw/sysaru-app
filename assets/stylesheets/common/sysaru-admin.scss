@@ -2334,3 +2334,22 @@
 .sa-row__control--auto {
   flex: 0 0 auto;
 }
+
+// Benefit lists: a check mark in place of the row dot. The description's
+// indent follows the wider glyph so it still lines up with the title text.
+.sa-fields--checks {
+  .sa-row__title::before {
+    display: none;
+  }
+
+  .sa-row__desc {
+    padding-left: 1.45rem;
+  }
+}
+
+.sa-row__check {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  fill: var(--success);
+}

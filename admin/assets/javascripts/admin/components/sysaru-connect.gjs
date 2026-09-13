@@ -134,10 +134,12 @@ export default class SysaruConnect extends Component {
             </p>
 
             <h4 class="sa-detail-subhead">What you get</h4>
-            <div class="sa-fields">
+            {{! Check marks, not the row dots: these are benefits you get, and
+                the glyph is the app's own CheckCircle. }}
+            <div class="sa-fields sa-fields--checks">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Discovered in Explore</span>
+                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>Discovered in Explore</span>
                   <span class="sa-row__desc">Your forum appears in the app's
                     Explore directory, where users browse communities to join.
                     A steady source of new members you do not have to chase.</span>
@@ -145,7 +147,7 @@ export default class SysaruConnect extends Component {
               </div>
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Verified badge</span>
+                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>Verified badge</span>
                   <span class="sa-row__desc">Forums with an active Sysaru licence
                     carry a verified badge across the directory and the in-app
                     forum switcher, which tells users yours is the official,
@@ -154,7 +156,7 @@ export default class SysaruConnect extends Component {
               </div>
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Instant and reversible</span>
+                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>Instant and reversible</span>
                   <span class="sa-row__desc">One click lists or delists your
                     forum, verified through your own domain. No forms, no
                     waiting, no manual approval, and changes sync to the app
