@@ -20,10 +20,9 @@ export default class SaNotificationsController extends Controller {
   @tracked _licenseKey = "";
   @tracked isActivating = false;
   @tracked _customUrl = null;
-  @tracked _savedCustomUrl = null;
+  @tracked _urlSet = null;
   @tracked _relayToken = null;
-  @tracked _maskedOverride = null;
-  @tracked _cleared = false;
+  @tracked _tokenSet = null;
   @tracked _relayMode = null;
   @tracked _provisioned = null;
   @tracked isRechecking = false;
@@ -139,17 +138,23 @@ export default class SaNotificationsController extends Controller {
     return this.relayMode === "custom";
   }
 
+  // The input starts empty. The saved address is never sent to the page;
+  // the tab only knows whether one is saved.
   get customUrl() {
-    return this._customUrl ?? this.model?.push_relay_custom_url ?? "";
+    return this._customUrl ?? "";
   }
 
-  get savedCustomUrl() {
-    return this._savedCustomUrl ?? this.model?.push_relay_custom_url ?? "";
+  get customRelayReady() {
+    return this._urlSet ?? this.model?.push_relay_custom_url_set ?? false;
+  }
+
+  get relaySettingsSaved() {
+    return this.customRelayReady || this.relayTokenSet;
   }
 
   // Mirrors PushLicense.usable_relay_url? on the server: http(s) with a host.
-  get customRelayReady() {
-    return /^https?:\/\/[^\s/:]+/i.test(this.savedCustomUrl.trim());
+  isUsableRelayUrl(value) {
+    return /^https?:\/\/[^\s/:]+/i.test((value || "").trim());
   }
 
   get relayToken() {
@@ -157,23 +162,11 @@ export default class SaNotificationsController extends Controller {
   }
 
   get relayTokenSet() {
-    if (this._cleared) {
-      return false;
-    }
-    return this._maskedOverride != null || (this.model?.push_relay_token_set ?? false);
-  }
-
-  get relayTokenMasked() {
-    if (this._cleared) {
-      return "";
-    }
-    return this._maskedOverride ?? this.model?.push_relay_token_masked ?? "";
+    return this._tokenSet ?? this.model?.push_relay_token_set ?? false;
   }
 
   get relayTokenPlaceholder() {
-    return this.relayTokenSet
-      ? this.relayTokenMasked
-      : "Bearer token (optional)";
+    return this.relayTokenSet ? "••••••••••••••••" : "your-relay-token";
   }
 
   @action
@@ -314,26 +307,61 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async saveRelay() {
+    const url = (this._customUrl || "").trim();
+    const token = (this._relayToken || "").trim();
+
+    if (url && !this.isUsableRelayUrl(url)) {
+      this.toasts.error({
+        data: { message: i18n("sysaru_app.admin.notifications.relay_url_invalid") },
+        duration: 3500,
+      });
+      return;
+    }
+
+    // Only what was typed is sent, so saving a new token alone keeps the
+    // saved address, and an empty box never wipes it.
+    const data = { push_relay_mode: "custom" };
+    if (url) {
+      data.push_relay_custom_url = url;
+    }
+    if (token) {
+      data.push_relay_token = token;
+    }
+
     try {
       const res = await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
         type: "PUT",
-        data: {
-          push_relay_mode: "custom",
-          push_relay_custom_url: this.customUrl,
-          push_relay_token: this.relayToken,
-        },
+        data,
       });
       this._relayMode = "custom";
-      this._savedCustomUrl = (this.customUrl || "").trim();
+      this._urlSet = res.push_relay_custom_url_set === true;
+      this._tokenSet = res.push_relay_token_set === true;
       this._pushEnabled = res.push_notifications_enabled === true;
-      const t = this._relayToken;
-      if (t && t.length > 8) {
-        this._maskedOverride = `${t.slice(0, 4)}${"*".repeat(24)}${t.slice(-4)}`;
-        this._cleared = false;
-      }
+      this._customUrl = null;
       this._relayToken = null;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.relay_saved") },
+        duration: 2000,
+      });
+    } catch (e) {
+      popupAjaxError(e);
+    }
+  }
+
+  @action
+  async clearRelaySettings() {
+    try {
+      const res = await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
+        type: "PUT",
+        data: { push_relay_custom_url: "", push_relay_token_clear: true },
+      });
+      this._urlSet = false;
+      this._tokenSet = false;
+      this._pushEnabled = res.push_notifications_enabled === true;
+      this._customUrl = null;
+      this._relayToken = null;
+      this.toasts.success({
+        data: { message: i18n("sysaru_app.admin.notifications.relay_cleared") },
         duration: 2000,
       });
     } catch (e) {
@@ -348,8 +376,7 @@ export default class SaNotificationsController extends Controller {
         type: "PUT",
         data: { push_relay_token_clear: true },
       });
-      this._cleared = true;
-      this._maskedOverride = null;
+      this._tokenSet = false;
       this._relayToken = null;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.token_cleared") },

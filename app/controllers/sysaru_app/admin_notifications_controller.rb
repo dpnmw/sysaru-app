@@ -20,9 +20,10 @@ module SysaruApp
         push_quota:                 SysaruApp::PushLicense.quota,
         push_status:                SysaruApp::PushLicense.status.except("relay_url"),
         push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
-        push_relay_custom_url:      SiteSetting.sysaru_app_push_relay_custom_url,
+        # Flags only. The saved relay address and token never reach the page,
+        # so a screenshot of the tab exposes neither.
+        push_relay_custom_url_set:  SysaruApp::PushLicense.self_hosted_url_saved?,
         push_relay_token_set:       SiteSetting.sysaru_app_push_relay_token.present?,
-        push_relay_token_masked:    mask_relay_token(SiteSetting.sysaru_app_push_relay_token),
         stats: {
           total:   model.count,
           ios:     model.where(platform: "ios").count,
@@ -98,6 +99,8 @@ module SysaruApp
       render json: success_json.merge(
         push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
         push_available:             ready,
+        push_relay_custom_url_set:  SysaruApp::PushLicense.self_hosted_url_saved?,
+        push_relay_token_set:       SiteSetting.sysaru_app_push_relay_token.present?,
       )
     end
 
@@ -194,12 +197,6 @@ module SysaruApp
     def mask_token(token)
       return token if token.length <= 16
       "#{token[0..11]}...#{token[-4..]}"
-    end
-
-    def mask_relay_token(token)
-      return nil if token.blank?
-      return "*" * 8 if token.length <= 8
-      "#{token[0..3]}#{"*" * 24}#{token[-4..]}"
     end
   end
 end

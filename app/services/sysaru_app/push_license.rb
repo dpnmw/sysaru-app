@@ -39,8 +39,12 @@ module SysaruApp
       SiteSetting.sysaru_app_push_relay_mode == "custom"
     end
 
+    def self_hosted_url_saved?
+      usable_relay_url?(SiteSetting.sysaru_app_push_relay_custom_url)
+    end
+
     def self_hosted_ready?
-      self_hosted? && usable_relay_url?(SiteSetting.sysaru_app_push_relay_custom_url)
+      self_hosted? && self_hosted_url_saved?
     end
 
     # Whether push may be switched on at all. Managed delivery needs an active

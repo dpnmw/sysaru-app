@@ -72,7 +72,7 @@ export default class SysaruNotifications extends Component {
                     <span class="sa-row__title">Relay URL</span>
                     <span class="sa-row__desc">
                       {{#if @controller.customRelayReady}}
-                        Saved. Notifications are sent to this address.
+                        A relay URL is saved and hidden. Enter a new one to replace it.
                       {{else}}
                         The base address of your relay. Notifications are sent to its /send path.
                       {{/if}}
@@ -98,7 +98,7 @@ export default class SysaruNotifications extends Component {
                     <span class="sa-row__title">Relay token</span>
                     <span class="sa-row__desc">
                       {{#if @controller.relayTokenSet}}
-                        Saved. Type a new token to replace it, or leave it as is.
+                        A token is saved and hidden. Enter a new one to replace it.
                       {{else}}
                         The bearer token your relay requires.
                       {{/if}}
@@ -124,13 +124,21 @@ export default class SysaruNotifications extends Component {
                   </div>
                 </div>
               </div>
-              <div class="sa-cleanup-row">
+              <div class="sa-cleanup-row" style="gap: 8px;">
                 <DButton
                   @label="sysaru_app.admin.notifications.save_relay"
                   @icon="check"
                   {{on "click" @controller.saveRelay}}
                   class="btn-primary btn-small"
                 />
+                {{#if @controller.relaySettingsSaved}}
+                  <DButton
+                    @label="sysaru_app.admin.notifications.clear_relay_settings"
+                    @icon="trash-can"
+                    {{on "click" @controller.clearRelaySettings}}
+                    class="btn-default btn-small"
+                  />
+                {{/if}}
               </div>
             {{else}}
               {{#unless @controller.pushActivated}}
