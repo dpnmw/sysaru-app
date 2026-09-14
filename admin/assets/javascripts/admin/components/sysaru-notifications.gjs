@@ -58,11 +58,6 @@ export default class SysaruNotifications extends Component {
             </div>
 
             {{#if @controller.usingCustomRelay}}
-              <p class="sa-card__description">
-                For Branded Apps only. Your relay sends with your app's own Apple
-                and Firebase keys, so it cannot deliver to the Sysaru app. Self
-                hosted relays are not covered by support.
-              </p>
               <div class="sa-fields">
                 <div
                   class="sa-row"
