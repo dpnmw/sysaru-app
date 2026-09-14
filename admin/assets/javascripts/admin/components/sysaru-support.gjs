@@ -253,9 +253,10 @@ export default class SysaruSupport extends Component {
             <div class="sa-prow">
               <div class="sa-prow__label">
                 <span class="sa-prow__title">Send Anonymous Install Data</span>
-                <span class="sa-prow__desc">Shares your site URL, plugin version
-                  and whether push is active with DPN Media Works. No user data
-                  is collected.</span>
+                <span class="sa-prow__desc">Weekly, shares your site URL, plugin
+                  and Discourse versions, whether push is active, and your total
+                  and 30 day active member counts with DPN Media Works. Counts
+                  only, no member identities.</span>
               </div>
               <div class="sa-prow__control">
                 <label class="sa-toggle">
