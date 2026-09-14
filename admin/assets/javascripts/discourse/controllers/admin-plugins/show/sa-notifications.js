@@ -20,6 +20,7 @@ export default class SaNotificationsController extends Controller {
   @tracked _licenseKey = "";
   @tracked isActivating = false;
   @tracked _customUrl = null;
+  @tracked _savedCustomUrl = null;
   @tracked _relayToken = null;
   @tracked _maskedOverride = null;
   @tracked _cleared = false;
@@ -48,8 +49,19 @@ export default class SaNotificationsController extends Controller {
     return this._activated ?? this.model?.push_activated ?? false;
   }
 
+  // Managed delivery needs an active licence. Self hosted delivery needs a
+  // saved relay address and no licence at all.
+  get pushAvailable() {
+    return this.usingCustomRelay ? this.customRelayReady : this.pushActivated;
+  }
+
   get pushLocked() {
-    return !this.pushActivated;
+    return !this.pushAvailable;
+  }
+
+  // The allowance comes from acmanager, which only knows managed forums.
+  get showAllowance() {
+    return this.pushActivated && !this.usingCustomRelay;
   }
 
   get quota() {
@@ -129,6 +141,15 @@ export default class SaNotificationsController extends Controller {
 
   get customUrl() {
     return this._customUrl ?? this.model?.push_relay_custom_url ?? "";
+  }
+
+  get savedCustomUrl() {
+    return this._savedCustomUrl ?? this.model?.push_relay_custom_url ?? "";
+  }
+
+  // Mirrors PushLicense.usable_relay_url? on the server: http(s) with a host.
+  get customRelayReady() {
+    return /^https?:\/\/[^\s/:]+/i.test(this.savedCustomUrl.trim());
   }
 
   get relayToken() {
@@ -250,9 +271,9 @@ export default class SaNotificationsController extends Controller {
         { type: "POST" }
       );
       this._activated = false;
-      this._customUrl = "";
-      this._maskedOverride = null;
-      this._cleared = true;
+      if (!this.usingCustomRelay) {
+        this._pushEnabled = false;
+      }
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.push_cleared") },
         duration: 2000,
@@ -267,10 +288,11 @@ export default class SaNotificationsController extends Controller {
     const next = mode === "custom" ? "custom" : "provisioned";
     this._relayMode = next;
     try {
-      await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
+      const res = await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
         type: "PUT",
         data: { push_relay_mode: next },
       });
+      this._pushEnabled = res.push_notifications_enabled === true;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.relay_saved") },
         duration: 2000,
@@ -293,7 +315,7 @@ export default class SaNotificationsController extends Controller {
   @action
   async saveRelay() {
     try {
-      await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
+      const res = await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
         type: "PUT",
         data: {
           push_relay_mode: "custom",
@@ -302,6 +324,8 @@ export default class SaNotificationsController extends Controller {
         },
       });
       this._relayMode = "custom";
+      this._savedCustomUrl = (this.customUrl || "").trim();
+      this._pushEnabled = res.push_notifications_enabled === true;
       const t = this._relayToken;
       if (t && t.length > 8) {
         this._maskedOverride = `${t.slice(0, 4)}${"*".repeat(24)}${t.slice(-4)}`;
@@ -338,16 +362,16 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async togglePushNotifications() {
-    if (!this.pushActivated) {
+    if (!this.pushAvailable) {
       return;
     }
     const newValue = !this.pushNotificationsEnabled;
     try {
-      await ajax(
+      const res = await ajax(
         `/admin/plugins/sysaru-app/notifications/settings.json`,
         { type: "PUT", data: { push_notifications_enabled: newValue } }
       );
-      this._pushEnabled = newValue;
+      this._pushEnabled = res.push_notifications_enabled ?? newValue;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.setting_saved") },
         duration: 2000,

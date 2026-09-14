@@ -12,6 +12,9 @@ module Jobs
       return unless SiteSetting.sysaru_app_enabled
       return unless SiteSetting.sysaru_app_push_notifications_enabled
       return unless SysaruApp::PushLicense.activated?
+      # A self hosted relay reports nothing to acmanager, so there is no
+      # allowance to fetch.
+      return if SysaruApp::PushLicense.self_hosted?
 
       SysaruApp::PushLicense.refresh_quota
     rescue StandardError => e

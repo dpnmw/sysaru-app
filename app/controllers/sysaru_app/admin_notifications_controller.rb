@@ -9,6 +9,8 @@ module SysaruApp
       render json: {
         push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
         push_activated:             SysaruApp::PushLicense.activated?,
+        # Managed: an active licence. Self hosted: a saved relay address.
+        push_available:             SysaruApp::PushLicense.delivery_ready?,
         # false = license valid but relay still being provisioned in acmanager;
         # the UI shows "relay pending" and offers Check now (relay/recheck).
         push_provisioned:           SysaruApp::PushLicense.provisioned?,
@@ -63,13 +65,8 @@ module SysaruApp
     end
 
     def update_settings
-      if params.key?(:push_notifications_enabled)
-        requested =
-          ActiveModel::Type::Boolean.new.cast(params[:push_notifications_enabled])
-        SiteSetting.sysaru_app_push_notifications_enabled =
-          requested && SysaruApp::PushLicense.activated?
-      end
-
+      # Delivery settings first, so the enable check below sees the mode and
+      # relay address this same request saved.
       if params.key?(:push_relay_mode)
         mode = params[:push_relay_mode].to_s
         SiteSetting.sysaru_app_push_relay_mode =
@@ -86,7 +83,22 @@ module SysaruApp
         SiteSetting.sysaru_app_push_relay_token = params[:push_relay_token].to_s.strip
       end
 
-      render json: success_json
+      ready = SysaruApp::PushLicense.delivery_ready?
+
+      if params.key?(:push_notifications_enabled)
+        requested =
+          ActiveModel::Type::Boolean.new.cast(params[:push_notifications_enabled])
+        SiteSetting.sysaru_app_push_notifications_enabled = requested && ready
+      end
+
+      # Switching to a mode that cannot deliver (managed with no licence, or
+      # self hosted with no address) must not leave push on and silent.
+      SiteSetting.sysaru_app_push_notifications_enabled = false unless ready
+
+      render json: success_json.merge(
+        push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
+        push_available:             ready,
+      )
     end
 
     def activate_relay

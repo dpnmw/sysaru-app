@@ -31,6 +31,24 @@ module SysaruApp
       activated? && !provisioned?
     end
 
+    # Self hosted delivery: the forum sends to a relay its owner runs, with no
+    # licence involved. This cannot be used to skip paying for Sysaru push: a
+    # relay can only deliver for an app whose Apple and Firebase keys it holds,
+    # so a self hosted relay only ever reaches the owner's own Branded App.
+    def self_hosted?
+      SiteSetting.sysaru_app_push_relay_mode == "custom"
+    end
+
+    def self_hosted_ready?
+      self_hosted? && usable_relay_url?(SiteSetting.sysaru_app_push_relay_custom_url)
+    end
+
+    # Whether push may be switched on at all. Managed delivery needs an active
+    # licence; self hosted delivery needs a saved relay address instead.
+    def delivery_ready?
+      self_hosted? ? self_hosted_ready? : activated?
+    end
+
     def status
       st = store.get(NAMESPACE, STATUS_STORE)
       st.is_a?(Hash) ? st : { "active" => false }
@@ -139,14 +157,16 @@ module SysaruApp
       quota
     end
 
+    # Removes the managed licence only. A forum on self hosted delivery never
+    # needed one, so clearing a leftover key must not switch its push off or
+    # move it back to managed mode.
     def deactivate
       store.remove(NAMESPACE, STATUS_STORE)
       store.remove(NAMESPACE, KEY_STORE)
       store.remove(NAMESPACE, QUOTA_STORE)
       SiteSetting.sysaru_app_push_relay_provisioned_url = ""
       SiteSetting.sysaru_app_push_relay_provisioned_token = ""
-      SiteSetting.sysaru_app_push_relay_mode = "provisioned"
-      SiteSetting.sysaru_app_push_notifications_enabled = false
+      SiteSetting.sysaru_app_push_notifications_enabled = false unless self_hosted?
       { "active" => false }
     end
 
