@@ -136,8 +136,8 @@ export default class SysaruSupport extends Component {
     return this.repoId ? `${UPDATE_PAGE}/${this.repoId}` : UPDATE_PAGE;
   }
 
-  get readmeUrl() {
-    return `${REPO}#readme`;
+  get commitsUrl() {
+    return `${REPO}/commits`;
   }
 
   get releasesUrl() {
@@ -238,12 +238,12 @@ export default class SysaruSupport extends Component {
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
               <a
-                href={{this.readmeUrl}}
+                href={{this.commitsUrl}}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="sa-licensed__link"
               >
-                <span>Read the README</span>
+                <span>View Commit History</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
             </div>
