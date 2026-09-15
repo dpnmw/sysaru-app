@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module Jobs
-  # While a license is active but its relay is still being provisioned in
-  # acmanager, re-check hourly so push lights up within the hour of
-  # provisioning instead of waiting for the daily refresh. No-ops (cheaply,
-  # two PluginStore reads) whenever nothing is pending.
+  # Re-checks hourly while provisioning is pending. Two PluginStore reads and
+  # nothing else when it is not.
   class SysaruPushPendingProvisionCheck < ::Jobs::Scheduled
     every 1.hour
 

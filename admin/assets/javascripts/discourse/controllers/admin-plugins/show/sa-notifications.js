@@ -48,8 +48,7 @@ export default class SaNotificationsController extends Controller {
     return this._activated ?? this.model?.push_activated ?? false;
   }
 
-  // Managed delivery needs an active licence. Self hosted delivery needs a
-  // saved relay address and no licence at all.
+  // Managed needs activation; self hosted needs a saved address.
   get pushAvailable() {
     return this.usingCustomRelay ? this.customRelayReady : this.pushActivated;
   }
@@ -58,7 +57,7 @@ export default class SaNotificationsController extends Controller {
     return !this.pushAvailable;
   }
 
-  // The allowance comes from acmanager, which only knows managed forums.
+  // Only managed delivery reports an allowance.
   get showAllowance() {
     return this.pushActivated && !this.usingCustomRelay;
   }
@@ -67,8 +66,7 @@ export default class SaNotificationsController extends Controller {
     return this._quota ?? this.model?.push_quota ?? {};
   }
 
-  // A daily cap is only meaningful once acmanager has reported one. White-label
-  // and untiered products come back with daily_limit null, meaning uncapped.
+  // A null limit means no cap was reported.
   get quotaCapped() {
     const q = this.quota;
     return q && typeof q.daily_limit === "number" && q.daily_limit > 0;
@@ -89,9 +87,7 @@ export default class SaNotificationsController extends Controller {
     return this.quotaCapped && this.quotaPercent >= 100;
   }
 
-  // Push switched off for this forum at the portal, distinct from a licence that
-  // has lapsed or expired. Worth its own state because the remedy is different:
-  // a lapsed licence needs paying, a pause needs a conversation.
+  // Paused is its own state, separate from lapsed.
   get pushPaused() {
     return this.quota?.paused === true;
   }
@@ -112,8 +108,7 @@ export default class SaNotificationsController extends Controller {
     return this._provisioned ?? this.model?.push_provisioned ?? true;
   }
 
-  // Active license waiting on its managed relay. Custom mode never pends:
-  // the admin supplies the relay themselves.
+  // Self hosted never pends: the address is supplied here.
   get pendingProvisioning() {
     return this.pushActivated && !this.pushProvisioned && !this.usingCustomRelay;
   }
@@ -152,7 +147,7 @@ export default class SaNotificationsController extends Controller {
     return this.customRelayReady || this.relayTokenSet;
   }
 
-  // Mirrors PushLicense.usable_relay_url? on the server: http(s) with a host.
+  // Mirrors the server check: http(s) with a host.
   isUsableRelayUrl(value) {
     return /^https?:\/\/[^\s/:]+/i.test((value || "").trim());
   }

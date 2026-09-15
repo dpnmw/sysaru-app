@@ -6,10 +6,8 @@ plugins:
     default: false
     client: true
     hidden: true
-  # User API key application names that count as the app on the Analytics
-  # tab, lowercase, pipe separated. Native sign-in is always counted by its
-  # client id; browser sign-in is named after the app's slug. A Branded App
-  # adds its own slug here.
+  # User API key application names counted on the Analytics tab, lowercase and
+  # pipe separated. Keys minted by this plugin are matched by client id.
   sysaru_app_analytics_app_names:
     default: "sysaru|sysaru mobile app"
     hidden: true
@@ -36,16 +34,14 @@ plugins:
     default: ""
     hidden: true
     secret: true
-  # Native login: off until an admin turns it on. Installing the plugin used
-  # to opt a forum into in-app password entry with no say in the matter; the
-  # browser approval flow stays the default, and this is the opt-in. Read by
-  # the app AND enforced on the endpoints, since /auth/validate and
-  # /auth/login are public and an older build would keep calling them.
+  # Native login: off until an admin turns it on. The browser approval flow
+  # stays the default. Enforced on /auth/validate and /auth/login, which are
+  # public endpoints.
   sysaru_app_native_login_enabled:
     default: false
     hidden: true
-  # Email code login: a second tab on the app's native login screen. Off by
-  # default and only meaningful while native login is on. It also needs core's
+  # Email code login. Off by default and only meaningful while native login is
+  # on. It also needs core's
   # `enable_local_logins_via_code` upcoming change, because core's mail job
   # sends nothing while that is off; SysaruApp::LoginCode combines the gates.
   sysaru_app_login_code_enabled:
@@ -59,9 +55,8 @@ plugins:
     default: false
     hidden: true
 
-  # Cinema+ playlist sync: off until an admin turns it on, since it stores a
-  # per-user document on the forum and no forum should start doing that
-  # because it updated a plugin.
+  # Watch list sync: off until an admin turns it on, since it stores a
+  # per-user document on the forum.
   sysaru_app_cinema_sync_enabled:
     default: false
     hidden: true
@@ -96,10 +91,8 @@ plugins:
   sysaru_app_directory_worker_url:
     default: "https://connect.sysaru.app"
     hidden: true
-  # Directory placement segments, chosen on the Connect tab and sent with the
-  # opt-in payload. Slugs must stay in sync with the sysaru-connect Worker's
-  # DIRECTORY_CATEGORIES / DIRECTORY_LOCATIONS (the Worker drops anything it
-  # doesn't recognize) and with DirectoryLister::CATEGORIES / LOCATIONS.
+  # Directory placement segments, chosen on the Connect tab. Slugs must match
+  # DirectoryLister::CATEGORIES / LOCATIONS.
   sysaru_app_directory_category:
     default: "general"
     type: enum

@@ -70,9 +70,7 @@ export default class SaConnectController extends Controller {
     await this._saveSegments();
   }
 
-  // Persist the placement. Not listed → plain save (remembered for the
-  // eventual listing). Listed → re-list, which persists AND refreshes the
-  // directory entry so the app sees the new segments.
+  // Store the placement. A listed forum re-lists, which stores and refreshes.
   async _saveSegments() {
     if (this.listed) {
       await this._opt("add", { silent: true });

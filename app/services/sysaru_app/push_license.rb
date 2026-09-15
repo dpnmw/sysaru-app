@@ -18,23 +18,19 @@ module SysaruApp
       st.is_a?(Hash) && st["active"] == true
     end
 
-    # Relay details exist in acmanager (or the status predates the flag, which
-    # counts as provisioned so upgrades don't pause working forums).
+    # Provisioned unless the stored status says otherwise.
     def provisioned?
       st = store.get(NAMESPACE, STATUS_STORE)
       return false unless st.is_a?(Hash) && st["active"] == true
       st["provisioned"] != false
     end
 
-    # Active license still waiting on its relay: the hourly re-check window.
+    # Active, but not provisioned yet.
     def pending_provisioning?
       activated? && !provisioned?
     end
 
-    # Self hosted delivery: the forum sends to a relay its owner runs, with no
-    # licence involved. This cannot be used to skip paying for Sysaru push: a
-    # relay can only deliver for an app whose Apple and Firebase keys it holds,
-    # so a self hosted relay only ever reaches the owner's own Branded App.
+    # Self hosted delivery: this forum's own saved address and token.
     def self_hosted?
       SiteSetting.sysaru_app_push_relay_mode == "custom"
     end
@@ -47,8 +43,7 @@ module SysaruApp
       self_hosted? && self_hosted_url_saved?
     end
 
-    # Whether push may be switched on at all. Managed delivery needs an active
-    # licence; self hosted delivery needs a saved relay address instead.
+    # Whether push may be switched on at all.
     def delivery_ready?
       self_hosted? ? self_hosted_ready? : activated?
     end
@@ -69,12 +64,7 @@ module SysaruApp
       return failure("unreachable") if result.nil?
       return persist(failure(result["error"])) if result["error"]
 
-      # Only adopt a relay_url the server actually sent, AND only when it names
-      # a host. A refresh that omits it (as happened 2026-08-25: active licence,
-      # relay_url nil) must not blank the working URL and silently kill every
-      # push; neither must a hostless string like "https://", which is what a
-      # server concatenating an empty subdomain sends and which is non-blank
-      # enough to pass a presence check. Either way the default stands.
+      # Keep what is stored unless a usable value came back.
       if usable_relay_url?(result["relay_url"])
         SiteSetting.sysaru_app_push_relay_provisioned_url = result["relay_url"].to_s.strip
       end
@@ -85,8 +75,6 @@ module SysaruApp
 
       persist({
         "active"             => result["active"] == true,
-        # License valid but relay not yet provisioned in acmanager: the admin
-        # UI shows "relay pending" and the sender holds fire until this flips.
         "provisioned"        => result["provisioned"] != false,
         "relay_url"          => result["relay_url"],
         "expires_at"         => result["expires_at"],
@@ -101,19 +89,13 @@ module SysaruApp
       activate(key) if key.present?
     end
 
-    # Last known daily-allowance snapshot, refreshed hourly by
-    # Jobs::SysaruPushQuotaRefresh. Read-only and purely informational: nothing
-    # refuses a send at the limit. The allowance is contractual, and a forum that
-    # runs past it is paused by hand at the portal, so this is a number to watch
-    # rather than a countdown to a cut-off.
+    # Last stored allowance snapshot. Display only; nothing here blocks a send.
     def quota
       q = store.get(NAMESPACE, QUOTA_STORE)
       q.is_a?(Hash) ? q : {}
     end
 
-    # Ask acmanager for the current usage. Cheap, read-only, and failures are
-    # swallowed: a quota display that is an hour stale is fine, and it must
-    # never interfere with delivery.
+    # Refresh the allowance snapshot. Failures are swallowed.
     def refresh_quota
       key = store.get(NAMESPACE, KEY_STORE).to_s.strip
       return { } if key.blank?
@@ -134,11 +116,7 @@ module SysaruApp
 
       data = JSON.parse(response.body) rescue nil
 
-      # A 200 is not proof of an answer. A missing rewrite on the portal served
-      # this endpoint's HTML landing page with a 200, which parsed to nothing and
-      # was then stored as a snapshot of zeros — so the admin tab showed a working
-      # quota of nought rather than saying it could not reach anything. Require a
-      # field only the real endpoint returns.
+      # A 200 is not proof of an answer: require a known field before storing.
       return quota unless data.is_a?(Hash) && data.key?("plan")
 
       snapshot = {
@@ -156,14 +134,11 @@ module SysaruApp
       store.set(NAMESPACE, QUOTA_STORE, snapshot)
       snapshot
     rescue Excon::Error, JSON::ParserError, SocketError
-      # Keep the last good reading rather than replacing it with nothing. An
-      # hour-old number is useful; a blank one reads as "you have no quota".
+      # Keep the last good reading.
       quota
     end
 
-    # Removes the managed licence only. A forum on self hosted delivery never
-    # needed one, so clearing a leftover key must not switch its push off or
-    # move it back to managed mode.
+    # Clears the stored key, status and snapshot.
     def deactivate
       store.remove(NAMESPACE, STATUS_STORE)
       store.remove(NAMESPACE, KEY_STORE)
@@ -213,8 +188,7 @@ module SysaruApp
           "relay_pass"  => data["relay_pass"],
           "expires_at"  => data["expires_at"],
           "active"      => data["active"] == true,
-          # Missing (legacy acmanager) counts as provisioned so an old server
-          # that omits the flag doesn't strand forums in pending forever.
+          # A missing flag counts as provisioned.
           "provisioned" => data["provisioned"] != false,
           "ip_mismatch" => data["ip_mismatch"] == true,
         }

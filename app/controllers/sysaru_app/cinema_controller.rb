@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Cinema+ playlist sync.
+  # Watch list sync.
   #
   #   GET  /sysaru-app/cinema/playlists  → the stored document + revision
   #   PUT  /sysaru-app/cinema/playlists  → store, if the revision still matches
@@ -9,10 +9,8 @@ module SysaruApp
   # Signed in only, and scoped to the requesting user: a playlist is personal,
   # and nothing here is readable by anyone else.
   #
-  # Conflicts are answered rather than resolved. The client sends the revision
-  # it started from; if the stored one has moved, the server returns 409 with
-  # the current document and lets the app merge — it is the only side that
-  # knows what a playlist means.
+  # Conflicts are answered rather than resolved: when the stored revision has
+  # moved on, the response is 409 with the current document.
   class CinemaController < ::ApplicationController
     requires_plugin ::SysaruApp::PLUGIN_NAME
     before_action :ensure_logged_in

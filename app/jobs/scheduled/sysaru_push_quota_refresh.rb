@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module Jobs
-  # Hourly pull of the daily-allowance snapshot from acmanager, so the Push
-  # Service tab can tell an admin how much of today's quota is left BEFORE the
-  # relay starts refusing sends. Purely informational: the relay is what
-  # enforces the ceiling, and this job never touches entitlement.
+  # Hourly refresh of the stored allowance snapshot shown on the admin tab.
+  # Informational only: this job changes nothing about delivery.
   class SysaruPushQuotaRefresh < ::Jobs::Scheduled
     every 1.hour
 
@@ -12,8 +10,7 @@ module Jobs
       return unless SiteSetting.sysaru_app_enabled
       return unless SiteSetting.sysaru_app_push_notifications_enabled
       return unless SysaruApp::PushLicense.activated?
-      # A self hosted relay reports nothing to acmanager, so there is no
-      # allowance to fetch.
+      # Self hosted delivery has no snapshot to fetch.
       return if SysaruApp::PushLicense.self_hosted?
 
       SysaruApp::PushLicense.refresh_quota

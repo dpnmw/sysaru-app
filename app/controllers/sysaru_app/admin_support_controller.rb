@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Backs the Support tab. The plugin is free, so there is no licence here:
-  # only the telemetry switch and the installed version. Update checks come
-  # from Docker Manager in the browser, the same source as the Update page.
-  # The push relay licence lives in AdminNotificationsController.
+  # Backs the Support tab: the install report switch and the installed
+  # version. Update checks are made in the browser.
   class AdminSupportController < ::Admin::AdminController
     requires_plugin "sysaru-app"
 

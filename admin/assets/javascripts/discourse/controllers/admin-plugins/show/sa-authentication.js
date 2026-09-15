@@ -51,8 +51,7 @@ export default class SaAuthenticationController extends Controller {
     return this._nativeLogin ?? this.model?.native_login ?? false;
   }
 
-  // The server's list of other ways in (DiscourseConnect, Google, Apple...).
-  // Any entry means native login is off in the app whatever the switch says,
+  // The forum's other ways in. Any entry means native login stays off,
   // because those providers can only be completed in a browser.
   get externalProviders() {
     return this.model?.external_providers ?? [];

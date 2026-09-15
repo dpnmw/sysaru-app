@@ -9,19 +9,14 @@ module SysaruApp
       render json: {
         push_notifications_enabled: SiteSetting.sysaru_app_push_notifications_enabled,
         push_activated:             SysaruApp::PushLicense.activated?,
-        # Managed: an active licence. Self hosted: a saved relay address.
         push_available:             SysaruApp::PushLicense.delivery_ready?,
-        # false = license valid but relay still being provisioned in acmanager;
-        # the UI shows "relay pending" and offers Check now (relay/recheck).
+        # false while provisioning is still pending.
         push_provisioned:           SysaruApp::PushLicense.provisioned?,
-        # Daily allowance snapshot, refreshed hourly from acmanager. Advisory
-        # only: the relay enforces the ceiling, this just lets the admin see it
-        # coming. Empty hash until the first successful fetch.
+        # Stored allowance snapshot. Empty until the first successful fetch.
         push_quota:                 SysaruApp::PushLicense.quota,
         push_status:                SysaruApp::PushLicense.status.except("relay_url"),
         push_relay_mode:            SiteSetting.sysaru_app_push_relay_mode,
-        # Flags only. The saved relay address and token never reach the page,
-        # so a screenshot of the tab exposes neither.
+        # Flags only: the saved address and token never reach the page.
         push_relay_custom_url_set:  SysaruApp::PushLicense.self_hosted_url_saved?,
         push_relay_token_set:       SiteSetting.sysaru_app_push_relay_token.present?,
         stats: {
@@ -67,8 +62,7 @@ module SysaruApp
     end
 
     def update_settings
-      # Delivery settings first, so the enable check below sees the mode and
-      # relay address this same request saved.
+      # Delivery settings first, so the check below sees what this request saved.
       if params.key?(:push_relay_mode)
         mode = params[:push_relay_mode].to_s
         SiteSetting.sysaru_app_push_relay_mode =
@@ -93,8 +87,7 @@ module SysaruApp
         SiteSetting.sysaru_app_push_notifications_enabled = requested && ready
       end
 
-      # Switching to a mode that cannot deliver (managed with no licence, or
-      # self hosted with no address) must not leave push on and silent.
+      # A mode that cannot deliver must not leave push switched on.
       SiteSetting.sysaru_app_push_notifications_enabled = false unless ready
 
       render json: success_json.merge(
@@ -115,9 +108,7 @@ module SysaruApp
       end
     end
 
-    # Check now: re-runs the stored-key activation against acmanager. Used by
-    # the pending-provisioning banner; harmless whenever else it is pressed
-    # (same idempotent call the hourly and nightly jobs make).
+    # Re-runs the stored activation. Idempotent.
     def recheck_relay
       SysaruApp::PushLicense.refresh
       render json: {
@@ -127,8 +118,7 @@ module SysaruApp
       }
     end
 
-    # Pull the allowance snapshot on demand rather than waiting for the hourly
-    # job, for an admin who just cleared a backlog and wants the current number.
+    # Refresh the snapshot on demand rather than waiting for the hourly job.
     def refresh_quota
       quota = SysaruApp::PushLicense.refresh_quota
       render json: { quota: quota }

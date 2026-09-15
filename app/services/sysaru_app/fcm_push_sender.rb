@@ -11,9 +11,7 @@ module SysaruApp
     RETRY_WAIT_SECS  = 3
 
     def self.notify_user(user, title:, body:, data: {})
-      # Activated but the relay isn't provisioned in acmanager yet: nothing can
-      # deliver, so don't fire notifications at the default host with a bearer
-      # it won't accept. The hourly pending re-check flips this off.
+      # Nothing can be delivered while provisioning is pending.
       return if SiteSetting.sysaru_app_push_relay_mode == "provisioned" &&
         PushLicense.pending_provisioning?
 
@@ -37,9 +35,7 @@ module SysaruApp
       record_analytics(data, delivered, failed)
     end
 
-    # Daily totals for the Analytics tab: alerts the relay accepted, by
-    # category, and alerts it refused. Test pushes from the admin tab are left
-    # out so trying the relay does not show up as member activity.
+    # Daily totals for the Analytics tab. Test sends are not counted.
     def self.record_analytics(data, delivered, failed)
       type = (data || {})[:notification_type] || (data || {})["notification_type"]
       return if type.to_s == "test"
@@ -58,11 +54,7 @@ module SysaruApp
       nil
     end
 
-    # The managed relay. Every Sysaru-branded forum posts here and identifies
-    # itself by its own bearer token, so acmanager provisions a token rather
-    # than a host and never needs to send a URL at all. Also the fallback when
-    # the provisioned setting is blank, so a bad licence refresh degrades the
-    # URL without silencing push entirely.
+    # Fallback used when no address is stored.
     DEFAULT_PROVISIONED_URL = "https://pusher.sysaru.app"
 
     def self.relay_base_url

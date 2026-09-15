@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 
 module Jobs
-  # Snapshots today's active app users every 10 minutes.
+  # Snapshots today's active sessions every 10 minutes.
   #
-  # Discourse keeps only each session's LAST use, so yesterday's count can no
-  # longer be read once members open the app again today. The last snapshot of
-  # the day stands as that day's figure, so a member who first opened the app in
-  # the final minutes of a day may be missed by it.
+  # Discourse keeps only each user API key's LAST use, so a day's count cannot
+  # be read back once the same keys are used again the next day. The last
+  # snapshot of the day stands as that day's figure.
   class SysaruRecordAppActivity < ::Jobs::Scheduled
     every 10.minutes
 

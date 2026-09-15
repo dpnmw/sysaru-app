@@ -1,12 +1,9 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Which user API keys belong to the app.
-  #
-  # Native sign-in (password and email code) always uses the plugin's own
-  # client id. Browser sign-in uses a random client id per device, named after
-  # the app's slug, so those are matched on the application name instead. A
-  # Branded App adds its own slug to sysaru_app_analytics_app_names.
+  # Which user API keys this plugin counts as its own: keys it minted, matched
+  # by client id, plus any application name listed in
+  # sysaru_app_analytics_app_names.
   module AppSessions
     module_function
 
@@ -36,8 +33,8 @@ module SysaruApp
       keys.where("user_api_keys.last_used_at >= ?", since).distinct.pluck(:user_id)
     end
 
-    # True when this request was made with one of the app's user API keys.
-    # Memoised on the request env so a controller can ask more than once.
+    # True when the request carries one of those keys. Memoised on the request
+    # env so a controller can ask more than once.
     def from_app?(request)
       env = request.env
       return env["sysaru_app.from_app"] if env.key?("sysaru_app.from_app")

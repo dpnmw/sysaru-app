@@ -18,10 +18,8 @@ module SysaruApp
     def opt
       persist_segments
 
-      # "save" persists the placement segments without touching the Worker —
-      # used while the forum is not listed, so the choice is remembered for the
-      # eventual list. When listed, the client re-lists ("add") instead, which
-      # both persists and refreshes the directory entry.
+      # "save" stores the placement segments only. A listed forum sends "add"
+      # instead, which stores them and re-lists.
       if params[:action_type] == "save"
         render json: { status: "saved", listed: SysaruApp::DirectoryLister.listed? }
         return

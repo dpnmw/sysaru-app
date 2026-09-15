@@ -15,8 +15,7 @@ module SysaruApp
     # in the app because /auth/validate and /auth/login are public and
     # unauthenticated: an older build, or anything else holding the URL, would
     # keep minting keys on a forum that had turned the feature off.
-    # auth_config stays open so the app can read WHY it is being sent to the
-    # browser.
+    # auth_config stays open, so a caller can read why the browser is needed.
     before_action :ensure_native_login_enabled,
                   only: %i[validate login forgot_password code_request code_verify]
     # The code endpoints additionally need the plugin's code switch AND core's
@@ -292,9 +291,7 @@ module SysaruApp
 
     private
 
-    # fallback_to_browser is the existing convention for "this cannot be done
-    # in the app, open the approval screen", and the app already acts on the
-    # errors that carry it.
+    # fallback_to_browser marks an error that has to finish in the browser.
     def ensure_native_login_enabled
       return if SysaruApp::NativeLogin.available?
 
@@ -432,9 +429,8 @@ module SysaruApp
           return render json: gate[:json], status: gate[:status]
         end
       else
-        # Required custom signup fields are a form the app does not render, so
-        # that forum's signup stays in the browser. A required full name is
-        # collected natively as one extra step, the way core's UI does it.
+        # Required custom signup fields keep that forum's signup in the
+        # browser. A required full name is one extra step, as core's UI does.
         if UserField.required.where(show_on_signup: true).exists?
           return(
             render json: { error: "signup_fields_required", fallback_to_browser: true },
@@ -498,8 +494,7 @@ module SysaruApp
 
     # The account level checks /auth/validate runs, as {json:, status:} or nil,
     # so the code flow can run them at two points (before the code is spent
-    # and after the account exists) without repeating the list. Same
-    # responses, same order, so the app's error handling is shared.
+    # and after the account exists) without repeating the list.
     def account_gate_error(user, require_activation:)
       if user.suspended?
         return(

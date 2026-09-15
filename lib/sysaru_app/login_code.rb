@@ -2,7 +2,7 @@
 
 module ::SysaruApp
   # The one place that decides whether email code login is usable on this
-  # forum. Four switches have to agree, and the app only ever sees the result:
+  # forum. Four switches have to agree:
   #
   #   1. the plugin's native login switch (the code tab lives on that screen),
   #   2. the plugin's own login code switch,

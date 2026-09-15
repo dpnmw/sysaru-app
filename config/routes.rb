@@ -66,8 +66,7 @@ Discourse::Application.routes.draw do
       get  "/directory/status" => "sysaru_app/directory#status"
       post "/directory/opt"    => "sysaru_app/directory#opt"
 
-      # Support tab: telemetry switch plus version against the latest
-      # GitHub release. The push relay licence is under /notifications.
+      # Support tab: install report switch and installed version.
       get "/support/status"    => "sysaru_app/admin_support#status"
       put "/support/telemetry" => "sysaru_app/admin_support#update_telemetry"
     end

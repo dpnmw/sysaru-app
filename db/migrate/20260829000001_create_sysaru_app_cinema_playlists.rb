@@ -1,12 +1,10 @@
 # frozen_string_literal: true
 
-# Cinema+ playlist sync.
+# Watch list sync.
 #
-# One row per user per brand, holding the whole playlist document as JSON
-# rather than a normalised playlists/items pair of tables. The document is
-# what the app already keeps in AsyncStorage, the client is the only editor,
-# and nothing on the forum reads INTO it — so a second table and a join would
-# buy nothing but migrations to keep in step with the app's shape.
+# One row per user per brand, holding the whole document as JSON rather than a
+# normalised pair of tables. Nothing on the forum reads INTO the document, so a
+# second table and a join would buy nothing but migrations.
 #
 # `revision` is what makes the sync safe: the client sends the revision it
 # started from, and a mismatch means another device wrote in between, so the

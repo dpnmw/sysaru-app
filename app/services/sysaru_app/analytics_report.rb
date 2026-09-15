@@ -4,9 +4,9 @@ module SysaruApp
   # Everything the Analytics tab shows, for one date range.
   #
   # Two kinds of number live here and the payload says which is which:
-  # figures read from what Discourse already stores (app sessions, push
-  # devices, posts), and daily counters this plugin records from the day it
-  # was installed. A counter has no history before `tracking_since`.
+  # figures Discourse already stores (user API keys, devices, posts), and
+  # daily counters this plugin records from the day it was installed. A
+  # counter has no history before `tracking_since`.
   class AnalyticsReport
     RANGES = [7, 30, 90].freeze
 
@@ -71,8 +71,8 @@ module SysaruApp
       }
     end
 
-    # Of the members whose first app sign-in was 30 to 60 days ago, the share
-    # who used the app in the last 7 days.
+    # Of the members whose first session was 30 to 60 days ago, the share with
+    # a session in the last 7 days.
     def retention
       first_sign_in =
         AppSessions.keys.group("user_api_keys.user_id").minimum("user_api_keys.created_at")
@@ -142,8 +142,7 @@ module SysaruApp
       }
     end
 
-    # Sysaru Web records its own views and store badge clicks. Shown only when
-    # that plugin is installed and has its table.
+    # Shown only when the Sysaru Web plugin is installed and has its table.
     def landing
       installed =
         defined?(::SysaruWeb) && ActiveRecord::Base.connection.data_source_exists?("sysaru_web_daily_stats")

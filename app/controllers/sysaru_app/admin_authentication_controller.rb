@@ -47,7 +47,7 @@ module SysaruApp
              }
     end
 
-    # Re-adds the app's redirect entries to core's allowed_user_api_auth_redirects.
+    # Re-adds this plugin's entries to core's allowed_user_api_auth_redirects.
     # The boot hook does the same, but only at boot and only while the plugin
     # is enabled, so this is the way to fix a forum that has not restarted since
     # picking up the entry, or where an admin removed it by hand.

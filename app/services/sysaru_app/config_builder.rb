@@ -12,11 +12,8 @@ module SysaruApp
         generated_at: Time.current.iso8601,
         brand: brand_key,
         feature_flags: {},
-        # No `legal` block. It used to carry the TOS and Privacy topic IDs,
-        # resolved from Discourse's hidden site settings, so the app could
-        # fetch those topics. The app reads core's own rendered /tos,
-        # /privacy and /guidelines pages now, which works with or without
-        # this plugin, so the IDs were a longer road to the same post.
+        # No `legal` block: core's own /tos, /privacy and /guidelines pages
+        # render those documents, with or without this plugin.
         video_upload: {
           enabled: SiteSetting.sysaru_app_video_thumbnails_enabled,
           min_role: SiteSetting.sysaru_app_video_min_role,
@@ -34,31 +31,24 @@ module SysaruApp
         end
       end
 
-      # Voice Rooms availability. Sysaru Vox is the only backend the app
-      # talks to now, so it is the only thing asked.
+      # Voice Rooms availability.
       result[:voice_rooms] = vox_ready?
 
-      # Cinema+ playlist sync. The app hides its Sync control unless this is
-      # true, so a forum that has not turned it on never shows a button that
-      # would 404.
+      # Watch Mode playlist sync, off unless the forum turned it on.
       result[:cinema_sync] = SiteSetting.sysaru_app_cinema_sync_enabled
 
-      # Native login. Off unless the forum owner asked for it, so installing
-      # the plugin no longer changes how people sign in, and off regardless
+      # Native login. Off unless the forum asked for it, and off regardless
       # while DiscourseConnect or a social provider is on, because those only
-      # work in a browser (see SysaruApp::NativeLogin). The app reads this
-      # before it picks a login screen; the endpoints enforce it too.
+      # work in a browser (see SysaruApp::NativeLogin). The endpoints enforce
+      # this too.
       result[:native_login] = SysaruApp::NativeLogin.available?
 
-      # Whether sysaru://auth_redirect is whitelisted here. The app sends the
-      # browser flow's redirect on that scheme only when this is true and falls
-      # back to discourse://, which every site allows, otherwise. A forum on an
-      # older plugin build says false and keeps working.
+      # Whether sysaru://auth_redirect is in core's allowed redirects. False
+      # is a valid answer: discourse:// is allowed on every site.
       result[:app_scheme_redirect] = SysaruApp::NativeLogin.app_scheme_redirect_allowed?
 
-      # Email code login and code signup. Each is the product of the plugin's
-      # switch and core's own gates (see SysaruApp::LoginCode), so the app gets
-      # one answer and never has to know about core's upcoming change.
+      # Email code login and code signup, each the product of the plugin's
+      # switch and core's own gates (see SysaruApp::LoginCode).
       result[:login_code] = SysaruApp::LoginCode.available?
       result[:login_code_signup] = SysaruApp::LoginCode.signup_available?
 

@@ -1,15 +1,10 @@
 # frozen_string_literal: true
 
 module ::SysaruApp
-  # Whether the app may collect credentials itself, and why not when it may
-  # not. Native login is the plugin's opt-in AND the forum having no other
-  # way in: DiscourseConnect and social providers are configured on the
-  # server and can only be completed in a browser, so a forum that has any of
-  # them sends everyone to the browser flow, where those buttons live. Mixing
-  # the two would show a password form to members who have no password.
-  #
-  # The app reads the result from /config; the endpoints enforce it too, so a
-  # stale build cannot keep using native login after a provider is turned on.
+  # Native login needs the plugin's own switch AND a forum with no other way
+  # in: DiscourseConnect and social providers are configured on the server and
+  # can only be completed in a browser, so a forum with any of them keeps the
+  # browser flow. The endpoints enforce this as well as /config reporting it.
   module NativeLogin
     APP_SCHEME_REDIRECT = "sysaru://auth_redirect"
 
@@ -41,17 +36,13 @@ module ::SysaruApp
       setting_on? && !blocked?
     end
 
-    # Whether the forum lets a user API key redirect back to the app's own
-    # scheme. The plugin whitelists it on boot, but a forum running an older
-    # plugin build never did, and Discourse's own discourse:// entry is on
-    # every site. The app picks its redirect scheme from this answer.
+    # Whether this plugin's scheme is in core's allowed redirects. It is added
+    # on boot; core's own discourse:// entry is present on every site.
     def self.app_scheme_redirect_allowed?
       allowed_redirects.include?(APP_SCHEME_REDIRECT)
     end
 
-    # The redirects the app's browser sign-in can come back on. The forum's
-    # own https auth_redirect was the original entry; the app scheme is what
-    # keeps the callback in this app rather than Discourse Hub.
+    # The redirects this plugin requires in core's allowed list.
     def self.required_redirects
       ["#{Discourse.base_url}/auth_redirect", APP_SCHEME_REDIRECT]
     end

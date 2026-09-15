@@ -9,9 +9,7 @@ module SysaruApp
     VERIFY_TTL_SEC = 600
 
     # Directory placement vocabularies (lowercase slugs). Keep in sync with
-    # settings.yml enum choices and the sysaru-connect Worker's
-    # DIRECTORY_CATEGORIES / DIRECTORY_LOCATIONS — the Worker validates and
-    # drops anything outside its lists.
+    # the settings.yml enum choices.
     CATEGORIES = %w[
       general creators technology gaming music business education lifestyle
       sports news science health finance travel food arts entertainment
@@ -81,16 +79,9 @@ module SysaruApp
             domain: domain,
             action: action,
             token: token,
-            # Placement segments ride every opt payload (ignored on remove).
-            # Re-listing after changing them is how an already-listed forum
-            # updates its directory entry.
+            # Placement segments are sent with every opt payload.
             category: SiteSetting.sysaru_app_directory_category,
             location: SiteSetting.sysaru_app_directory_location,
-            # Verified = an active push relay licence, not merely installed:
-            # the Worker stamps the entry's verified flag from this. The plugin
-            # itself is free, so push is the only licence a forum can hold.
-            # Re-listing refreshes it, so a lapsed licence loses the badge on
-            # the next sync.
             licensed: SysaruApp::PushLicense.activated?,
           }.to_json,
           headers: { "Content-Type" => "application/json" },

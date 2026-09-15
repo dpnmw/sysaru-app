@@ -25,12 +25,7 @@ require_relative "lib/sysaru_app/app_sessions"
 after_initialize do
   Discourse::Application.routes.append { mount ::SysaruApp::Engine, at: "/sysaru-app" }
 
-  # Whitelists the redirects the app's browser sign-in can come back on. The
-  # app's own scheme is what lets the callback reach this app and not
-  # Discourse Hub when both are installed; discourse:// is core's default and
-  # stays as the fallback for forums that have not picked this build up yet.
-  # /config reports whether the scheme entry is present (app_scheme_redirect)
-  # and the app chooses its redirect from that, never by assuming.
+  # Adds this plugin's entries to core's allowed_user_api_auth_redirects.
   ensure_auth_redirect = -> {
     next unless SiteSetting.sysaru_app_enabled
     SysaruApp::NativeLogin.ensure_auth_redirects!
@@ -53,9 +48,8 @@ after_initialize do
   require_relative "app/jobs/scheduled/sysaru_push_quota_refresh"
   require_relative "app/jobs/scheduled/sysaru_record_app_activity"
 
-  # Analytics: count posts and replies made from the app. Only a successful
-  # create made with one of the app's user API keys counts; nothing about the
-  # post or its author is stored, just the day's total.
+  # Analytics: count successful creates made with one of this plugin's user
+  # API keys. Nothing about the post or its author is stored, only the total.
   reloadable_patch do
     ::PostsController.class_eval do
       after_action :sysaru_app_count_post, only: :create
@@ -147,9 +141,8 @@ after_initialize do
         title = "Chat"
         chat_excerpt.present? ? "#{username} in #{channel}: #{chat_excerpt}" : "#{username} in #{channel}"
       else
-        # Sysaru Vox rooms. Recording is called out rather than folded into
-        # "live": someone whose app is closed has no badge to look at, and
-        # being recorded is the part they need told.
+        # Sysaru Vox notifications: recording is called out separately from
+        # live.
         if notification.data_hash[:sysaru_vox]
           room_name = notification.data_hash[:room_name].to_s
           title = room_name.presence || title
@@ -183,8 +176,6 @@ after_initialize do
       chat_thread_id:     notification.data_hash[:chat_thread_id],
       room_id:            notification.data_hash[:room_id],
       room_slug:          notification.data_hash[:slug],
-      # Lets the app open a recording room with the right framing rather than
-      # discovering it after joining.
       is_recording:       notification.data_hash[:recording],
       is_upcoming:        notification.data_hash[:upcoming],
       starts_at:          notification.data_hash[:starts_at],
