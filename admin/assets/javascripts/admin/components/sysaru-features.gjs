@@ -182,8 +182,8 @@ export default class SysaruFeatures extends Component {
                 <label class="sa-toggle">
                   <input
                     type="checkbox"
-                    checked={{@controller.cinemaSyncEnabled}}
-                    {{on "change" @controller.toggleCinemaSync}}
+                    checked={{@controller.watchListSyncEnabled}}
+                    {{on "change" @controller.toggleWatchListSync}}
                   />
                   <span class="sa-toggle__track"></span>
                 </label>

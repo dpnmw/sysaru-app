@@ -35,7 +35,9 @@ module SysaruApp
       result[:voice_rooms] = vox_ready?
 
       # Watch Mode playlist sync, off unless the forum turned it on.
-      result[:cinema_sync] = SiteSetting.sysaru_app_cinema_sync_enabled
+      result[:watch_list_sync] = SiteSetting.sysaru_app_watch_list_sync_enabled
+      # Older clients read the previous key name.
+      result[:cinema_sync] = result[:watch_list_sync]
 
       # Native login. Off unless the forum asked for it, and off regardless
       # while DiscourseConnect or a social provider is on, because those only

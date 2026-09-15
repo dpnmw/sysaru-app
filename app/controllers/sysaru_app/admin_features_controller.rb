@@ -18,7 +18,7 @@ module SysaruApp
             enabled: f.enabled,
           }
         },
-        cinema_sync_enabled: SiteSetting.sysaru_app_cinema_sync_enabled,
+        watch_list_sync_enabled: SiteSetting.sysaru_app_watch_list_sync_enabled,
         video_thumbnails_enabled: SiteSetting.sysaru_app_video_thumbnails_enabled,
         video_min_role: SiteSetting.sysaru_app_video_min_role,
         video_max_size_mb: SiteSetting.sysaru_app_video_max_size_mb,
@@ -45,9 +45,9 @@ module SysaruApp
         end
       end
 
-      if params.key?(:cinema_sync_enabled)
-        SiteSetting.sysaru_app_cinema_sync_enabled =
-          ActiveModel::Type::Boolean.new.cast(params[:cinema_sync_enabled])
+      if params.key?(:watch_list_sync_enabled)
+        SiteSetting.sysaru_app_watch_list_sync_enabled =
+          ActiveModel::Type::Boolean.new.cast(params[:watch_list_sync_enabled])
       end
 
       if params.key?(:video_thumbnails_enabled)

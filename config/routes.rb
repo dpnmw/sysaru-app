@@ -25,9 +25,12 @@ SysaruApp::Engine.routes.draw do
   get "directory/verify" => "directory_verify#verify"
 
   # Watch list sync. Signed-in only, one document per user (see
-  # CinemaController).
-  get "cinema/playlists" => "cinema#show"
-  put "cinema/playlists" => "cinema#update"
+  # WatchListsController). The cinema paths are the previous names, kept for
+  # clients that still call them.
+  get "watch/lists" => "watch_lists#show"
+  put "watch/lists" => "watch_lists#update"
+  get "cinema/playlists" => "watch_lists#show"
+  put "cinema/playlists" => "watch_lists#update"
 end
 
 Discourse::Application.routes.draw do

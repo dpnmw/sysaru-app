@@ -4,8 +4,8 @@ module SysaruApp
   # A user's watch lists, stored as one JSON document per brand with a
   # revision counter. Nothing here reads into the document, so its shape can
   # change without a migration.
-  class CinemaPlaylist < ActiveRecord::Base
-    self.table_name = "sysaru_app_cinema_playlists"
+  class WatchList < ActiveRecord::Base
+    self.table_name = "sysaru_app_watch_lists"
 
     belongs_to :user
 

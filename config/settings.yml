@@ -57,7 +57,7 @@ plugins:
 
   # Watch list sync: off until an admin turns it on, since it stores a
   # per-user document on the forum.
-  sysaru_app_cinema_sync_enabled:
+  sysaru_app_watch_list_sync_enabled:
     default: false
     hidden: true
   sysaru_app_video_thumbnails_enabled:
