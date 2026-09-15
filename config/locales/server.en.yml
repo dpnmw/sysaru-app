@@ -2,7 +2,7 @@ en:
   site_settings:
     sysaru_app_enabled: "Enable the Sysaru Mobile App plugin."
     sysaru_app_push_notifications_enabled: "Enable push notifications for the Sysaru mobile app."
-    sysaru_app_video_thumbnails_enabled: "Automatically set video poster thumbnails as topic images for mobile app uploads."
+    sysaru_app_video_thumbnails_enabled: "Use a video's poster frame as the topic image for app uploads."
   sysaru_app:
     errors:
       not_enabled: "The Sysaru Mobile App plugin is not enabled."
