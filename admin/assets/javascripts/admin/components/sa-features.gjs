@@ -86,7 +86,7 @@ const FlagControl = <template>
   {{/if}}
 </template>;
 
-export default class SysaruFeatures extends Component {
+export default class SaFeatures extends Component {
   <template>
     <SaPageLayout @titleLabel="sysaru_app.admin.features.title" @descriptionLabel="sysaru_app.admin.features.description">
       <:icon>

@@ -1,5 +1,5 @@
-import SysaruAnalytics from "discourse/plugins/sysaru-app/admin/components/sysaru-analytics";
+import SaAnalytics from "discourse/plugins/sysaru-app/admin/components/sa-analytics";
 
 <template>
-  <SysaruAnalytics @model={{@model}} @controller={{@controller}} />
+  <SaAnalytics @model={{@model}} @controller={{@controller}} />
 </template>

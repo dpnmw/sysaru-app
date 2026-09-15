@@ -1,5 +1,5 @@
-import SysaruNotifications from "discourse/plugins/sysaru-app/admin/components/sysaru-notifications";
+import SaNotifications from "discourse/plugins/sysaru-app/admin/components/sa-notifications";
 
 <template>
-  <SysaruNotifications @model={{@model}} @controller={{@controller}} />
+  <SaNotifications @model={{@model}} @controller={{@controller}} />
 </template>

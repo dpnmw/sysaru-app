@@ -1,5 +1,5 @@
-import SysaruAuthentication from "discourse/plugins/sysaru-app/admin/components/sysaru-authentication";
+import SaAuthentication from "discourse/plugins/sysaru-app/admin/components/sa-authentication";
 
 <template>
-  <SysaruAuthentication @model={{@model}} @controller={{@controller}} />
+  <SaAuthentication @model={{@model}} @controller={{@controller}} />
 </template>

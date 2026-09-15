@@ -3,7 +3,7 @@ import { on } from "@ember/modifier";
 import DButton from "discourse/components/d-button";
 import SaPageLayout from "./sa-page-layout";
 
-export default class SysaruAuthentication extends Component {
+export default class SaAuthentication extends Component {
   <template>
     <SaPageLayout
       @titleLabel="sysaru_app.admin.authentication.title"

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  class DirectoryController < ::Admin::AdminController
+  class AdminConnectController < ::Admin::AdminController
     requires_plugin SysaruApp::PLUGIN_NAME
 
     def status

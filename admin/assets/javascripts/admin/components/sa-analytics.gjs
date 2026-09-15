@@ -7,7 +7,7 @@ import SaPageLayout from "./sa-page-layout";
 const fmt = (n) => (typeof n === "number" ? n.toLocaleString() : "0");
 const pct = (n) => (typeof n === "number" ? `${n}%` : "No data");
 
-export default class SysaruAnalytics extends Component {
+export default class SaAnalytics extends Component {
   <template>
     <SaPageLayout
       @titleLabel="sysaru_app.admin.analytics.title"

@@ -66,8 +66,8 @@ Discourse::Application.routes.draw do
       get  "/notifications/search"  => "sysaru_app/admin_notifications#search"
       post "/notifications/cleanup" => "sysaru_app/admin_notifications#cleanup"
 
-      get  "/directory/status" => "sysaru_app/directory#status"
-      post "/directory/opt"    => "sysaru_app/directory#opt"
+      get  "/directory/status" => "sysaru_app/admin_connect#status"
+      post "/directory/opt"    => "sysaru_app/admin_connect#opt"
 
       # Support tab: install report switch and installed version.
       get "/support/status"    => "sysaru_app/admin_support#status"

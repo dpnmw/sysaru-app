@@ -1,5 +1,5 @@
-import SysaruFeatures from "discourse/plugins/sysaru-app/admin/components/sysaru-features";
+import SaFeatures from "discourse/plugins/sysaru-app/admin/components/sa-features";
 
 <template>
-  <SysaruFeatures @model={{@model}} @controller={{@controller}} />
+  <SaFeatures @model={{@model}} @controller={{@controller}} />
 </template>

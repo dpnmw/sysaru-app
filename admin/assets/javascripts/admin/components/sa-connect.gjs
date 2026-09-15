@@ -5,7 +5,7 @@ import { i18n } from "discourse-i18n";
 import { eq } from "discourse/truth-helpers";
 import SaPageLayout from "./sa-page-layout";
 
-export default class SysaruConnect extends Component {
+export default class SaConnect extends Component {
   get listed() {
     return this.args.controller?.listed ?? false;
   }

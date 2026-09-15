@@ -1,5 +1,5 @@
-import SysaruWelcome from "discourse/plugins/sysaru-app/admin/components/sysaru-welcome";
+import SaOverview from "discourse/plugins/sysaru-app/admin/components/sa-overview";
 
 <template>
-  <SysaruWelcome @model={{@model}} @controller={{@controller}} />
+  <SaOverview @model={{@model}} @controller={{@controller}} />
 </template>

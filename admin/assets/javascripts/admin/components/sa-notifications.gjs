@@ -7,7 +7,7 @@ import { i18n } from "discourse-i18n";
 import SaLicenseLock from "./sa-license-lock";
 import SaPageLayout from "./sa-page-layout";
 
-export default class SysaruNotifications extends Component {
+export default class SaNotifications extends Component {
   <template>
     <SaPageLayout
       @titleLabel="sysaru_app.admin.notifications.title"
@@ -210,7 +210,7 @@ export default class SysaruNotifications extends Component {
                       </div>
                       <div class="sa-row__control">
                         <span
-                          class="sa-licensed__expiry"
+                          class="sa-links__expiry"
                         >{{@controller.pushExpiresAt}}</span>
                       </div>
                     </div>

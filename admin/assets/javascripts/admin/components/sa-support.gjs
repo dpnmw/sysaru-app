@@ -38,7 +38,7 @@ function iconHtml(name) {
   return htmlSafe(ICONS[name] || "");
 }
 
-export default class SysaruSupport extends Component {
+export default class SaSupport extends Component {
   @tracked telemetryEnabled = true;
   @tracked version = APP_VERSION;
 
@@ -175,14 +175,14 @@ export default class SysaruSupport extends Component {
             <p class="sa-pcard__desc">The plugin is free and open source, and bugs in it are fixed at no charge. Before opening a ticket, try Safe Mode
               and check the error log: this plugin's lines start with
               <code>[SysaruApp]</code>.</p>
-            <div class="sa-licensed__links">
-              <a href="/safe-mode" class="sa-licensed__link">
+            <div class="sa-links__links">
+              <a href="/safe-mode" class="sa-links__link">
                 <span>Check in Safe Mode First</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
+                <span class="sa-links__arrow">&rarr;</span>
               </a>
-              <a href="/logs" class="sa-licensed__link">
+              <a href="/logs" class="sa-links__link">
                 <span>View Error Logs</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
+                <span class="sa-links__arrow">&rarr;</span>
               </a>
             </div>
           </div>
@@ -196,24 +196,24 @@ export default class SysaruSupport extends Component {
               >{{iconHtml "cart"}}</span>Paid Support</h3>
             <p class="sa-pcard__desc">A one time charge for work on your own
               forum: setup, migrations, custom changes and upgrade help.</p>
-            <div class="sa-licensed__links">
+            <div class="sa-links__links">
               <a
                 href={{PAID_SUPPORT_URL}}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sa-licensed__link"
+                class="sa-links__link"
               >
                 <span>Purchase Paid Support</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
+                <span class="sa-links__arrow">&rarr;</span>
               </a>
               <a
                 href={{SUPPORT_TICKET_URL}}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sa-licensed__link"
+                class="sa-links__link"
               >
                 <span>Open a Support Ticket</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
+                <span class="sa-links__arrow">&rarr;</span>
               </a>
             </div>
           </div>
@@ -225,24 +225,24 @@ export default class SysaruSupport extends Component {
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
               >{{iconHtml "github"}}</span>Plugin Repository</h3>
-            <div class="sa-licensed__links">
+            <div class="sa-links__links">
               <a
                 href={{REPO}}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sa-licensed__link"
+                class="sa-links__link"
               >
                 <span>View Plugin Repository</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
+                <span class="sa-links__arrow">&rarr;</span>
               </a>
               <a
                 href={{this.commitsUrl}}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sa-licensed__link"
+                class="sa-links__link"
               >
                 <span>View Commit History</span>
-                <span class="sa-licensed__arrow">&rarr;</span>
+                <span class="sa-links__arrow">&rarr;</span>
               </a>
             </div>
           </div>
@@ -290,21 +290,21 @@ export default class SysaruSupport extends Component {
                 </label>
               </div>
             </div>
-            <div class="sa-licensed__links sa-support__links-gap">
+            <div class="sa-links__links sa-support__links-gap">
               {{#if this.updateUnavailable}}
                 <a
                   href={{this.releasesUrl}}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="sa-licensed__link"
+                  class="sa-links__link"
                 >
                   <span>View Releases</span>
-                  <span class="sa-licensed__arrow">&rarr;</span>
+                  <span class="sa-links__arrow">&rarr;</span>
                 </a>
               {{else}}
-                <a href={{this.updatePageUrl}} class="sa-licensed__link">
+                <a href={{this.updatePageUrl}} class="sa-links__link">
                   <span>Open Update Page</span>
-                  <span class="sa-licensed__arrow">&rarr;</span>
+                  <span class="sa-links__arrow">&rarr;</span>
                 </a>
               {{/if}}
             </div>

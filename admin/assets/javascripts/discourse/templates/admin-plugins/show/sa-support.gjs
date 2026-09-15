@@ -1,5 +1,5 @@
-import SysaruSupport from "discourse/plugins/sysaru-app/admin/components/sysaru-support";
+import SaSupport from "discourse/plugins/sysaru-app/admin/components/sa-support";
 
 <template>
-  <SysaruSupport @model={{@model}} @controller={{@controller}} />
+  <SaSupport @model={{@model}} @controller={{@controller}} />
 </template>
