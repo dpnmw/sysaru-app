@@ -19,26 +19,26 @@ module SysaruApp
 
       application_name = params[:application_name].presence || "Sysaru"
 
-      FcmSubscription.where(fcm_token: token).destroy_all
+      PushSubscription.where(device_token: token).destroy_all
 
-      subscription = FcmSubscription.create!(
+      subscription = PushSubscription.create!(
         user_id:            current_user.id,
-        fcm_token:          token,
+        device_token:          token,
         platform:           platform,
         application_name:   application_name,
         brand_key:          "sysaru",
         user_api_key_id:    current_user_api_key_id,
       )
 
-      render json: { fcm_token: subscription.fcm_token,
+      render json: { device_token: subscription.device_token,
                      user_id:   subscription.user_id }
     end
 
     def unsubscribe
       token = params.require(:push_notifications_token)
 
-      FcmSubscription
-        .where(fcm_token: token, user_id: current_user.id)
+      PushSubscription
+        .where(device_token: token, user_id: current_user.id)
         .destroy_all
 
       render json: success_json

@@ -35,13 +35,10 @@ after_initialize do
     ensure_auth_redirect.call if name == :sysaru_app_enabled && new_val
   end
 
-  load File.expand_path("app/models/sysaru_app/expo_subscription.rb", __dir__)
-  load File.expand_path("app/models/sysaru_app/fcm_subscription.rb", __dir__)
-  load File.expand_path("app/models/sysaru_app/push_receipt.rb", __dir__)
+  load File.expand_path("app/models/sysaru_app/push_subscription.rb", __dir__)
   load File.expand_path("app/controllers/sysaru_app/push_controller.rb", __dir__)
 
   require_relative "app/jobs/regular/sysaru_send_push_notification"
-  require_relative "app/jobs/scheduled/sysaru_check_push_receipts"
   require_relative "app/jobs/scheduled/sysaru_prune_orphaned_subscriptions"
   require_relative "app/jobs/scheduled/sysaru_push_license_refresh"
   require_relative "app/jobs/scheduled/sysaru_push_pending_provision_check"

@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  class FcmSubscription < ActiveRecord::Base
-    self.table_name = "sysaru_app_fcm_subscriptions"
+  class PushSubscription < ActiveRecord::Base
+    self.table_name = "sysaru_app_push_subscriptions"
 
     belongs_to :user
     belongs_to :user_auth_token, optional: true
     belongs_to :user_api_key, optional: true
 
-    validates :fcm_token, presence: true, uniqueness: true
+    validates :device_token, presence: true, uniqueness: true
     validates :platform, presence: true, inclusion: { in: %w[ios android macos] }
     validates :application_name, presence: true
 

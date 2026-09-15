@@ -8,7 +8,7 @@ module Jobs
       user = User.find_by(id: args[:user_id])
       return unless user
 
-      sender = SysaruApp::FcmPushSender
+      sender = SysaruApp::PushSender
 
       sender.notify_user(
         user,

@@ -3,120 +3,127 @@
 require "net/http"
 require "uri"
 require "json"
-require "zlib"
-require "stringio"
 
 module SysaruApp
   class PushSender
-    EXPO_SEND_URL     = "https://exp.host/--/api/v2/push/send"
-    EXPO_RECEIPTS_URL = "https://exp.host/--/api/v2/push/getReceipts"
-    SEND_BATCH_SIZE    = 100
-    RECEIPT_BATCH_SIZE = 1000
+    SEND_TIMEOUT = 10
+    SEND_RETRIES     = 1
+    RETRY_WAIT_SECS  = 3
 
     def self.notify_user(user, title:, body:, data: {})
-      subscriptions = ExpoSubscription.where(user_id: user.id)
+      # Nothing can be delivered while provisioning is pending.
+      return if SiteSetting.sysaru_app_push_relay_mode == "provisioned" &&
+        PushLicense.pending_provisioning?
+
+      subscriptions = PushSubscription.where(user_id: user.id)
       return if subscriptions.empty?
 
-      messages = subscriptions.map do |sub|
-        {
-          to:        sub.expo_pn_token,
-          title:     title,
-          body:      body,
-          data:      data,
-          sound:     "default",
-          priority:  "high",
-          channelId: "default",
-        }
-      end
+      base = relay_base_url
+      return if base.blank?
+      token = relay_token
+      image = forum_icon_url
 
-      messages.each_slice(SEND_BATCH_SIZE) do |batch|
-        response = post_to_expo(EXPO_SEND_URL, batch)
-        next unless response&.dig("data")
-
-        response["data"].each_with_index do |ticket, idx|
-          token = batch[idx][:to]
-
-          case ticket["status"]
-          when "ok"
-            receipt_id = ticket["id"]
-            PushReceipt.create(token: token, receipt_id: receipt_id) if receipt_id.present?
-          when "error"
-            handle_send_error(ticket, token)
-          end
+      delivered = 0
+      failed = 0
+      subscriptions.each do |sub|
+        if post_to_relay(base, token, sub.device_token, sub.platform, title, body, data, image)
+          delivered += 1
+        else
+          failed += 1
         end
       end
+      record_analytics(data, delivered, failed)
     end
 
-    def self.check_receipts
-      pending = PushReceipt
-                  .where("created_at < ?", 15.minutes.ago)
-                  .where("created_at > ?", 24.hours.ago)
-      return if pending.empty?
+    # Daily totals for the Analytics tab. Test sends are not counted.
+    def self.record_analytics(data, delivered, failed)
+      type = (data || {})[:notification_type] || (data || {})["notification_type"]
+      return if type.to_s == "test"
 
-      pending.find_in_batches(batch_size: RECEIPT_BATCH_SIZE) do |batch|
-        ids = batch.map(&:receipt_id)
-
-        response = post_to_expo(EXPO_RECEIPTS_URL, { ids: ids })
-
-        if response&.dig("data")
-          response["data"].each do |receipt_id, receipt|
-            next unless receipt["status"] == "error"
-
-            if receipt.dig("details", "error") == "DeviceNotRegistered"
-              record = batch.find { |r| r.receipt_id == receipt_id }
-              ExpoSubscription.where(expo_pn_token: record.token).destroy_all if record
-            end
-          end
-        end
-
-        PushReceipt.where(id: batch.map(&:id)).delete_all
-      end
-    end
-
-    private
-
-    def self.handle_send_error(ticket, token)
-      error = ticket.dig("details", "error")
-      if error == "DeviceNotRegistered"
-        ExpoSubscription.where(expo_pn_token: token).destroy_all
-      else
-        Rails.logger.warn(
-          "[SysaruApp::PushSender] Delivery error for token #{token[0..11]}...: #{error}"
-        )
-      end
-    end
-
-    def self.post_to_expo(url, payload)
-      uri     = URI.parse(url)
-      http    = Net::HTTP.new(uri.host, uri.port)
-      http.use_ssl      = true
-      http.open_timeout = 10
-      http.read_timeout = 30
-
-      request = Net::HTTP::Post.new(uri.path)
-      request["Content-Type"]    = "application/json"
-      request["Accept"]          = "application/json"
-      request["Accept-Encoding"] = "gzip, deflate"
-      request.body = payload.to_json
-
-      response = http.request(request)
-
-      unless response.code.to_i == 200
-        Rails.logger.warn(
-          "[SysaruApp::PushSender] Expo returned HTTP #{response.code}"
-        )
-        return nil
-      end
-
-      body = response.body
-      if response["Content-Encoding"] == "gzip"
-        body = Zlib::GzipReader.new(StringIO.new(body)).read
-      end
-
-      JSON.parse(body)
-    rescue StandardError => e
-      Rails.logger.error("[SysaruApp::PushSender] Request failed: #{e.message}")
+      category = SysaruApp::DailyStat.push_category(type)
+      SysaruApp::DailyStat.increment!("push_sent.#{category}", delivered)
+      SysaruApp::DailyStat.increment!("push_failed", failed)
+    rescue StandardError
       nil
+    end
+
+    def self.forum_icon_url
+      url = SiteSetting.site_apple_touch_icon_url
+      url.present? ? UrlHelper.absolute(url) : nil
+    rescue StandardError
+      nil
+    end
+
+    # Fallback used when no address is stored.
+    DEFAULT_PROVISIONED_URL = "https://pusher.sysaru.app"
+
+    def self.relay_base_url
+      url =
+        if SiteSetting.sysaru_app_push_relay_mode == "custom"
+          SiteSetting.sysaru_app_push_relay_custom_url.to_s.strip
+        else
+          SiteSetting.sysaru_app_push_relay_provisioned_url.to_s.strip
+            .presence || DEFAULT_PROVISIONED_URL
+        end
+      url.chomp("/")
+    end
+
+    def self.relay_token
+      if SiteSetting.sysaru_app_push_relay_mode == "custom"
+        SiteSetting.sysaru_app_push_relay_token.to_s
+      else
+        SiteSetting.sysaru_app_push_relay_provisioned_token.to_s
+      end
+    end
+
+    def self.post_to_relay(base, relay_token, device_token, platform, title, body, data, image = nil)
+      uri  = URI.parse("#{base}/send")
+      http = Net::HTTP.new(uri.host, uri.port)
+      http.use_ssl      = uri.scheme == "https"
+      http.open_timeout = SEND_TIMEOUT
+      http.read_timeout = SEND_TIMEOUT
+
+      request = Net::HTTP::Post.new(uri.request_uri, "Content-Type" => "application/json")
+      request["Authorization"] = "Bearer #{relay_token}" if relay_token.present?
+      request.body = {
+        token:    device_token,
+        platform: platform,
+        title:    title,
+        body:     body,
+        data:     data,
+        image:    image,
+      }.to_json
+
+      attempts = 0
+      delivered = false
+      begin
+        attempts += 1
+        response = http.request(request)
+
+        if response.code.to_i >= 500 && attempts <= SEND_RETRIES
+          sleep(RETRY_WAIT_SECS)
+          raise Net::HTTPRetriableError.new("relay #{response.code}", response)
+        end
+
+        delivered = (200..299).cover?(response.code.to_i)
+        unless delivered
+          Rails.logger.warn(
+            "[SysaruApp::PushSender] Relay returned HTTP #{response.code} " \
+            "for token #{device_token.to_s[0..7]}... (attempt #{attempts})"
+          )
+        end
+      rescue Net::HTTPRetriableError
+        retry
+      rescue StandardError => e
+        if attempts <= SEND_RETRIES
+          sleep(RETRY_WAIT_SECS)
+          retry
+        end
+        Rails.logger.error(
+          "[SysaruApp::PushSender] Relay request failed after #{attempts} attempts: #{e.message}"
+        )
+      end
+      delivered
     end
   end
 end

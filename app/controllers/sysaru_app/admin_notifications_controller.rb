@@ -174,15 +174,15 @@ module SysaruApp
     private
 
     def subscription_model
-      FcmSubscription
+      PushSubscription
     end
 
     def token_column
-      :fcm_token
+      :device_token
     end
 
     def push_sender
-      SysaruApp::FcmPushSender
+      SysaruApp::PushSender
     end
 
     def mask_token(token)

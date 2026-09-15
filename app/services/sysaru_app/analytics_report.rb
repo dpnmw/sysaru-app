@@ -92,10 +92,10 @@ module SysaruApp
     end
 
     def push
-      platforms = FcmSubscription.group(:platform).count
+      platforms = PushSubscription.group(:platform).count
       active_ids = AppSessions.active_user_ids(30.days.ago)
       with_push =
-        active_ids.empty? ? 0 : FcmSubscription.where(user_id: active_ids).distinct.count(:user_id)
+        active_ids.empty? ? 0 : PushSubscription.where(user_id: active_ids).distinct.count(:user_id)
 
       by_type =
         DailyStat::PUSH_CATEGORIES.index_with { |c| DailyStat.sum_since("push_sent.#{c}", @since) }
