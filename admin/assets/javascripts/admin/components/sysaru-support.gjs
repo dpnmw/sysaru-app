@@ -226,7 +226,7 @@ export default class SysaruSupport extends Component {
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "repo"}}</span>Plugin Repository</h3>
+              >{{iconHtml "github"}}</span>Plugin Repository</h3>
             <div class="sa-licensed__links">
               <a
                 href={{REPO}}
