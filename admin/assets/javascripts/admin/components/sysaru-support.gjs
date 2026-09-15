@@ -11,7 +11,9 @@ import SaPageLayout from "./sa-page-layout";
 const PLUGIN_ID = "sysaru-app";
 const SUPPORT_BASE = "/admin/plugins/sysaru-app/support";
 const REPO = "https://github.com/dpnmw/sysaru-app";
-const SUPPORT_PORTAL = "https://portal.dpnmediaworks.com/support";
+const PAID_SUPPORT_URL =
+  "https://portal.dpnmediaworks.com/products/plugin/sysaru-plugin-support";
+const SUPPORT_TICKET_URL = "https://portal.dpnmediaworks.com/account/tickets";
 
 // Docker Manager's endpoints, the same ones its Update page reads. Absent
 // (a non Docker install, or the plugin removed) they 404 and the card falls
@@ -21,6 +23,10 @@ const DOCKER_LATEST = "/admin/docker/latest";
 const UPDATE_PAGE = "/admin/update";
 
 const ICONS = {
+  repo:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  cart:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
   github:
     '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
   ticket:
@@ -164,18 +170,15 @@ export default class SysaruSupport extends Component {
       </:icon>
       <:content>
 
-        {{! ── Paid Support ── }}
+        {{! ── Plugin Support ── }}
         <div class="sa-pcard sa-pcard--support">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "ticket"}}</span>Paid Support</h3>
-            <p class="sa-pcard__desc">The plugin is free and open source, and
-              bugs in it are fixed at no charge through GitHub. Paid support is
-              a one time charge for work on your own forum: setup, migrations,
-              custom changes and upgrade help. Before opening a ticket, try
-              Safe Mode and check the error log: this plugin's lines start
-              with <code>[SysaruApp]</code>.</p>
+              >{{iconHtml "ticket"}}</span>Plugin Support</h3>
+            <p class="sa-pcard__desc">The plugin is free and open source, and bugs in it are fixed at no charge. Before opening a ticket, try Safe Mode
+              and check the error log: this plugin's lines start with
+              <code>[SysaruApp]</code>.</p>
             <div class="sa-licensed__links">
               <a href="/safe-mode" class="sa-licensed__link">
                 <span>Check in Safe Mode First</span>
@@ -185,25 +188,47 @@ export default class SysaruSupport extends Component {
                 <span>View Error Logs</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
+            </div>
+          </div>
+        </div>
+
+        {{! ── Paid Support ── }}
+        <div class="sa-pcard sa-pcard--settings">
+          <div class="sa-pcard__body">
+            <h3 class="sa-pcard__heading"><span
+                class="sa-pcard__heading-icon"
+              >{{iconHtml "cart"}}</span>Paid Support</h3>
+            <p class="sa-pcard__desc">A one time charge for work on your own
+              forum: setup, migrations, custom changes and upgrade help.</p>
+            <div class="sa-licensed__links">
               <a
-                href={{SUPPORT_PORTAL}}
+                href={{PAID_SUPPORT_URL}}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="sa-licensed__link"
               >
-                <span>Request Paid Support</span>
+                <span>Purchase Paid Support</span>
+                <span class="sa-licensed__arrow">&rarr;</span>
+              </a>
+              <a
+                href={{SUPPORT_TICKET_URL}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sa-licensed__link"
+              >
+                <span>Open a Support Ticket</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
             </div>
           </div>
         </div>
 
-        {{! ── GitHub ── }}
+        {{! ── Plugin Repository ── }}
         <div class="sa-pcard sa-pcard--community">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "github"}}</span>Plugin on GitHub</h3>
+              >{{iconHtml "repo"}}</span>Plugin Repository</h3>
             <div class="sa-licensed__links">
               <a
                 href={{REPO}}
@@ -211,7 +236,7 @@ export default class SysaruSupport extends Component {
                 rel="noopener noreferrer"
                 class="sa-licensed__link"
               >
-                <span>View Plugin on GitHub</span>
+                <span>View Plugin Repository</span>
                 <span class="sa-licensed__arrow">&rarr;</span>
               </a>
               <a
@@ -277,7 +302,7 @@ export default class SysaruSupport extends Component {
                   rel="noopener noreferrer"
                   class="sa-licensed__link"
                 >
-                  <span>View Releases on GitHub</span>
+                  <span>View Releases</span>
                   <span class="sa-licensed__arrow">&rarr;</span>
                 </a>
               {{else}}

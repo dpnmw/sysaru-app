@@ -53,15 +53,25 @@ export default class SysaruWelcome extends Component {
       {{! ── What is this ── }}
       <div class="sa-welcome__intro">
         <p class="sa-welcome__intro-text">
-          This plugin connects your Discourse forum to Sysaru — a fully native app
-          for online communities across Android (phone &amp; tablet), iOS, iPad, and
-          macOS. Manage authentication, directory listing, features, push, team
-          access, and support right from this panel.
+          This plugin connects your Discourse forum to Sysaru, a fully native app
+          for online communities on Android phones and tablets, iPhone, iPad and
+          macOS. See how members use the app, and manage sign-in, directory
+          listing, features, notifications and support from this panel.
         </p>
       </div>
 
       {{! ── Feature Grid — one card per admin tab ── }}
       <div class="sa-welcome__grid">
+
+        <div class="sa-welcome__feature">
+          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--blue">
+            <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
+              <path d="M120-120v-80l80-80v160h-80Zm160 0v-240l80-80v320h-80Zm160 0v-320l80 81v239h-80Zm160 0v-239l80-80v319h-80Zm160 0v-400l80-80v480h-80ZM120-327v-113l280-280 160 160 280-280v113L560-447 400-607 120-327Z" />
+            </svg>
+          </div>
+          <h3 class="sa-welcome__feature-title">Analytics</h3>
+          <p class="sa-welcome__feature-desc">Active app users, sign-ins, push reach and posts made from the app.</p>
+        </div>
 
         <div class="sa-welcome__feature">
           <div class="sa-welcome__feature-icon sa-welcome__feature-icon--teal">
@@ -70,11 +80,11 @@ export default class SysaruWelcome extends Component {
             </svg>
           </div>
           <h3 class="sa-welcome__feature-title">Authentication</h3>
-          <p class="sa-welcome__feature-desc">Native login setup and the sign-in methods exposed to the app.</p>
+          <p class="sa-welcome__feature-desc">Native sign-in, email code login and the methods the app offers.</p>
         </div>
 
         <div class="sa-welcome__feature">
-          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--blue">
+          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--gold">
             <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
               <path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z" />
             </svg>
@@ -90,7 +100,7 @@ export default class SysaruWelcome extends Component {
             </svg>
           </div>
           <h3 class="sa-welcome__feature-title">Features</h3>
-          <p class="sa-welcome__feature-desc">Toggle feature flags like story layout and video thumbnails.</p>
+          <p class="sa-welcome__feature-desc">Turn app features on or off, and set video thumbnails.</p>
         </div>
 
         <div class="sa-welcome__feature">
@@ -99,18 +109,8 @@ export default class SysaruWelcome extends Component {
               <path d="M160-200v-66.67h80v-296q0-83.66 49.67-149.5Q339.33-778 420-796v-24q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v24q80.67 18 130.33 83.83Q720-646.33 720-562.67v296h80V-200H160Zm320 120q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80Z" />
             </svg>
           </div>
-          <h3 class="sa-welcome__feature-title">Push Service</h3>
-          <p class="sa-welcome__feature-desc">Activate push notifications and manage registered devices.</p>
-        </div>
-
-        <div class="sa-welcome__feature">
-          <div class="sa-welcome__feature-icon sa-welcome__feature-icon--gold">
-            <svg viewBox="0 -960 960 960" width="22" height="22" fill="white">
-              <path d="M480-80.67q-139.67-35-229.83-161.5Q160-368.67 160-520.67v-240l320-120 320 120v240q0 152-90.17 278.5Q619.67-115.67 480-80.67Zm0-69.33q111.33-36.33 182.33-139.67 71-103.33 71-231v-193.66L480-809.67l-253.33 95.34v193.66q0 127.67 71 231Q368.67-186.33 480-150Z" />
-            </svg>
-          </div>
-          <h3 class="sa-welcome__feature-title">Team Access</h3>
-          <p class="sa-welcome__feature-desc">Your licence and the admin operations it unlocks in the app.</p>
+          <h3 class="sa-welcome__feature-title">Notifications</h3>
+          <p class="sa-welcome__feature-desc">Set up push, choose managed or self hosted delivery, and manage devices.</p>
         </div>
 
         <div class="sa-welcome__feature">
@@ -120,7 +120,7 @@ export default class SysaruWelcome extends Component {
             </svg>
           </div>
           <h3 class="sa-welcome__feature-title">Support</h3>
-          <p class="sa-welcome__feature-desc">Documentation, plugin details, and resources.</p>
+          <p class="sa-welcome__feature-desc">Plugin support, paid support, the repository and updates.</p>
         </div>
 
       </div>
@@ -129,7 +129,7 @@ export default class SysaruWelcome extends Component {
       <div class="sa-welcome__footer">
         <div class="sa-welcome__footer-divider"></div>
         <p class="sa-welcome__footer-text">
-          Powered by <a href="https://sysaru.app" target="_blank" rel="noopener noreferrer">Sysaru</a> — A Social App for Online Communities
+          Powered by <a href="https://sysaru.app" target="_blank" rel="noopener noreferrer">Sysaru</a>. A Social App for Online Communities
         </p>
         <p class="sa-welcome__footer-copy">
           &copy; {{this.currentYear}} <a href="https://dpnmediaworks.com" target="_blank" rel="noopener noreferrer">DPN MEDIA WORKS</a>. All rights reserved.
