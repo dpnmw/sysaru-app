@@ -237,7 +237,7 @@ export default class SaAnalyticsController extends Controller {
         ["hot_topics", f.hot_topics || 0],
         ["watch_mode_sync", f.watch_mode_sync || 0],
       ],
-      { hot_topics: "Hot Topics", watch_mode_sync: "Watch Mode sync" }
+      { hot_topics: "Hot Topics", watch_mode_sync: "Watch list sync" }
     );
   }
 
