@@ -85,10 +85,10 @@ plugins:
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true
-  sysaru_app_acmanager_url:
+  sysaru_app_service_url:
     default: "https://portal.dpnmediaworks.com"
     hidden: true
-  sysaru_app_directory_worker_url:
+  sysaru_app_directory_url:
     default: "https://connect.sysaru.app"
     hidden: true
   # Directory placement segments, chosen on the Connect tab. Slugs must match

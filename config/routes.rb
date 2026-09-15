@@ -24,7 +24,7 @@ SysaruApp::Engine.routes.draw do
 
   get "directory/verify" => "directory_verify#verify"
 
-  # Cinema+ playlist sync. Signed-in only, one document per user (see
+  # Watch list sync. Signed-in only, one document per user (see
   # CinemaController).
   get "cinema/playlists" => "cinema#show"
   put "cinema/playlists" => "cinema#update"

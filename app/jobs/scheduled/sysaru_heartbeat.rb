@@ -40,7 +40,7 @@ module Jobs
     private
 
     def telemetry_url
-      base = SiteSetting.sysaru_app_acmanager_url.to_s.chomp("/")
+      base = SiteSetting.sysaru_app_service_url.to_s.chomp("/")
       "#{base}/api/telemetry/heartbeat"
     end
 

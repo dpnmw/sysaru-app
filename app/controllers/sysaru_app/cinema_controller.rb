@@ -57,7 +57,7 @@ module SysaruApp
 
     def ensure_sync_enabled
       return if SiteSetting.sysaru_app_cinema_sync_enabled
-      render_json_error("Cinema+ sync is not enabled on this forum", status: 404)
+      render_json_error("Watch list sync is not enabled on this forum", status: 404)
     end
 
     def serialize(record)

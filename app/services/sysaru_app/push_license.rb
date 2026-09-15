@@ -161,12 +161,12 @@ module SysaruApp
     end
 
     def activate_url
-      base = SiteSetting.sysaru_app_acmanager_url.to_s.chomp("/")
+      base = SiteSetting.sysaru_app_service_url.to_s.chomp("/")
       "#{base}/api/push/activate"
     end
 
     def quota_url
-      base = SiteSetting.sysaru_app_acmanager_url.to_s.chomp("/")
+      base = SiteSetting.sysaru_app_service_url.to_s.chomp("/")
       "#{base}/api/push/quota"
     end
 

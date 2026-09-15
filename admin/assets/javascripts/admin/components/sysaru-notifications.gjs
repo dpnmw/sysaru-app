@@ -253,7 +253,7 @@ export default class SysaruNotifications extends Component {
           </div>
         {{/if}}
 
-        {{! ── Daily allowance, hourly snapshot from acmanager (managed only) ── }}
+        {{! ── Daily allowance, managed delivery only ── }}
         {{#if @controller.showAllowance}}
           <div class="sa-card sa-card--features">
             <div class="sa-card__body">

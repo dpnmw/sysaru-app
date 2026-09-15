@@ -68,7 +68,7 @@ module SysaruApp
     end
 
     def worker_url
-      SiteSetting.sysaru_app_directory_worker_url.to_s.chomp("/")
+      SiteSetting.sysaru_app_directory_url.to_s.chomp("/")
     end
 
     def post_to_worker(domain, action, token)
