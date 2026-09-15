@@ -3,12 +3,15 @@ en:
     sysaru_app:
       admin:
         title: "Sysaru App"
+        analytics:
+          title: "Analytics"
+          description: "How members use the Sysaru app on this forum."
         overview:
           title: "Overview"
           description: "A Social App For Online Communities"
         authentication:
           title: "Authentication"
-          tab: "Auth"
+          tab: "Authentication"
           description: "Native login configuration and status for the Sysaru mobile app."
         connect:
           title: "Connect"
@@ -44,7 +47,7 @@ en:
           saved: "Feature settings saved successfully."
           discard: "Discard Changes"
         notifications:
-          title: "Push Service"
+          title: "Notifications"
           description: "Manage push notification settings and view registered devices."
           registered_devices: "Registered Devices"
           user: "User"

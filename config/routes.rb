@@ -34,6 +34,7 @@ Discourse::Application.routes.draw do
   scope "/admin/plugins/sysaru-app", constraints: AdminConstraint.new do
     scope format: false do
       get "/sa-overview" => "sysaru_app/admin#index"
+      get "/sa-analytics" => "sysaru_app/admin#index"
       get "/sa-authentication" => "sysaru_app/admin#index"
       get "/sa-connect" => "sysaru_app/admin#index"
       get "/sa-features" => "sysaru_app/admin#index"
@@ -42,6 +43,8 @@ Discourse::Application.routes.draw do
     end
 
     scope format: :json do
+      get "/analytics" => "sysaru_app/admin_analytics#show"
+
       get "/auth/status" => "sysaru_app/admin_authentication#status"
       put "/auth/settings" => "sysaru_app/admin_authentication#update"
       post "/auth/redirects/repair" => "sysaru_app/admin_authentication#repair_redirects"

@@ -19,6 +19,7 @@ module SysaruApp
     before_action :ensure_sync_enabled
 
     def show
+      SysaruApp::AppSessions.count_request(request, "feature.watch_mode_sync")
       record = CinemaPlaylist.document_for(current_user.id, brand_key)
       render json: serialize(record)
     end

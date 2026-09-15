@@ -5,6 +5,7 @@ export default {
 
   map() {
     this.route("sa-overview");
+    this.route("sa-analytics");
     this.route("sa-authentication");
     this.route("sa-connect");
     this.route("sa-features");

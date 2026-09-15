@@ -20,6 +20,7 @@ add_admin_route "sysaru_app.admin.title",
 require_relative "lib/sysaru_app"
 require_relative "lib/sysaru_app/native_login"
 require_relative "lib/sysaru_app/login_code"
+require_relative "lib/sysaru_app/app_sessions"
 
 after_initialize do
   Discourse::Application.routes.append { mount ::SysaruApp::Engine, at: "/sysaru-app" }
@@ -50,6 +51,24 @@ after_initialize do
   require_relative "app/jobs/scheduled/sysaru_push_license_refresh"
   require_relative "app/jobs/scheduled/sysaru_push_pending_provision_check"
   require_relative "app/jobs/scheduled/sysaru_push_quota_refresh"
+  require_relative "app/jobs/scheduled/sysaru_record_app_activity"
+
+  # Analytics: count posts and replies made from the app. Only a successful
+  # create made with one of the app's user API keys counts; nothing about the
+  # post or its author is stored, just the day's total.
+  reloadable_patch do
+    ::PostsController.class_eval do
+      after_action :sysaru_app_count_post, only: :create
+
+      def sysaru_app_count_post
+        return unless response.successful?
+        SysaruApp::AppSessions.count_request(request, "posts_from_app")
+      rescue StandardError
+        nil
+      end
+      private :sysaru_app_count_post
+    end
+  end
 
   DiscourseEvent.on(:notification_created) do |notification|
     next unless SiteSetting.sysaru_app_push_notifications_enabled

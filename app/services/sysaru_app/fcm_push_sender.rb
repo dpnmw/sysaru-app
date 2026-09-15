@@ -25,9 +25,30 @@ module SysaruApp
       token = relay_token
       image = forum_icon_url
 
+      delivered = 0
+      failed = 0
       subscriptions.each do |sub|
-        post_to_relay(base, token, sub.fcm_token, sub.platform, title, body, data, image)
+        if post_to_relay(base, token, sub.fcm_token, sub.platform, title, body, data, image)
+          delivered += 1
+        else
+          failed += 1
+        end
       end
+      record_analytics(data, delivered, failed)
+    end
+
+    # Daily totals for the Analytics tab: alerts the relay accepted, by
+    # category, and alerts it refused. Test pushes from the admin tab are left
+    # out so trying the relay does not show up as member activity.
+    def self.record_analytics(data, delivered, failed)
+      type = (data || {})[:notification_type] || (data || {})["notification_type"]
+      return if type.to_s == "test"
+
+      category = SysaruApp::DailyStat.push_category(type)
+      SysaruApp::DailyStat.increment!("push_sent.#{category}", delivered)
+      SysaruApp::DailyStat.increment!("push_failed", failed)
+    rescue StandardError
+      nil
     end
 
     def self.forum_icon_url
@@ -82,6 +103,7 @@ module SysaruApp
       }.to_json
 
       attempts = 0
+      delivered = false
       begin
         attempts += 1
         response = http.request(request)
@@ -91,7 +113,8 @@ module SysaruApp
           raise Net::HTTPRetriableError.new("relay #{response.code}", response)
         end
 
-        unless (200..299).cover?(response.code.to_i)
+        delivered = (200..299).cover?(response.code.to_i)
+        unless delivered
           Rails.logger.warn(
             "[SysaruApp::FcmPushSender] Relay returned HTTP #{response.code} " \
             "for token #{fcm_token.to_s[0..7]}... (attempt #{attempts})"
@@ -108,6 +131,7 @@ module SysaruApp
           "[SysaruApp::FcmPushSender] Relay request failed after #{attempts} attempts: #{e.message}"
         )
       end
+      delivered
     end
   end
 end

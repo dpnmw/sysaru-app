@@ -61,6 +61,7 @@ module SysaruApp
 
     def cleanup
       deleted = subscription_model.prune_orphaned_by_user_api_key
+      SysaruApp::DailyStat.increment!("push_tokens_removed", deleted.to_i)
 
       render json: { deleted: deleted }
     end

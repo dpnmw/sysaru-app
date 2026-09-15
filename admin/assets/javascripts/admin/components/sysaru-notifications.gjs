@@ -31,7 +31,7 @@ export default class SysaruNotifications extends Component {
             <div class="sa-fields sa-push-mode">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Push Delivery</span>
+                  <span class="sa-row__title">Push Service</span>
                   <span class="sa-row__desc">Managed uses Sysaru's push service with a license key. Self hosted uses a relay you run for your Branded App.</span>
                 </div>
                 <div class="sa-row__control sa-row__control--auto" style="gap: 6px;">

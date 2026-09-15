@@ -6,6 +6,15 @@ plugins:
     default: false
     client: true
     hidden: true
+  # User API key application names that count as the app on the Analytics
+  # tab, lowercase, pipe separated. Native sign-in is always counted by its
+  # client id; browser sign-in is named after the app's slug. A Branded App
+  # adds its own slug here.
+  sysaru_app_analytics_app_names:
+    default: "sysaru|sysaru mobile app"
+    hidden: true
+    type: list
+    list_type: simple
   sysaru_app_push_relay_mode:
     default: "provisioned"
     hidden: true

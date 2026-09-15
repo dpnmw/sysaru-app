@@ -9,6 +9,7 @@ module SysaruApp
     DEFAULT_WINDOW = "today"
 
     def index
+      SysaruApp::AppSessions.count_request(request, "feature.hot_topics")
       payload = Discourse.cache.fetch(cache_key(window_param), expires_in: CACHE_TTL) do
         SysaruApp::StoriesBuilder.new(guardian: guardian, window: window_param).call
       end
