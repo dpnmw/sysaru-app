@@ -20,21 +20,21 @@ export default class SysaruNotifications extends Component {
       </:icon>
       <:content>
 
-        {{! ── Push Delivery: managed licence or self hosted relay ── }}
+        {{! ── Push Setup: managed licence or self hosted relay ── }}
         <div class="sa-card sa-card--features sa-push-activate">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">Push Delivery</h3>
+            <h3 class="sa-card__heading">Push Setup</h3>
             <p class="sa-card__description">
               Choose how this forum delivers push notifications.
             </p>
 
-            <div class="sa-fields">
+            <div class="sa-fields sa-push-mode">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Delivery</span>
+                  <span class="sa-row__title">Push Delivery</span>
                   <span class="sa-row__desc">Managed uses Sysaru's push service with a license key. Self hosted uses a relay you run for your Branded App.</span>
                 </div>
-                <div class="sa-row__control" style="gap: 6px;">
+                <div class="sa-row__control sa-row__control--auto" style="gap: 6px;">
                   <DButton
                     @translatedLabel="Managed"
                     @action={{fn @controller.setRelayMode "provisioned"}}

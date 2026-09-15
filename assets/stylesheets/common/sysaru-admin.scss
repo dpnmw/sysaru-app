@@ -1904,6 +1904,17 @@
   flex: 0 0 auto;
 }
 
+// Push Setup: the delivery choice is its own row, divided from the licence
+// key or relay fields that follow it, which sit in a separate field group.
+.sa-push-mode {
+  margin-bottom: 0.9rem;
+
+  .sa-row:last-child {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--primary-very-low);
+  }
+}
+
 // A status badge with its repair button under it, right aligned to match a
 // lone toggle in the rows above.
 .sa-row__control--stack {
