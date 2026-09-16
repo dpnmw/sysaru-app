@@ -5,12 +5,12 @@ en:
         title: "Sysaru App"
         analytics:
           title: "Analytics"
-          description: "How members use the Sysaru app on this forum."
+          description: "How users engage with the Sysaru app on this forum."
           range_label: "Date range"
           range_days: "%{count} days"
           glance:
             title: "At a Glance"
-            description: "Members who used the app, counted from their app sessions."
+            description: "Users who opened the app, counted from their app sessions."
             active_today: "Active today"
             since_midnight: "Since midnight"
             vs_last_week: "vs same day last week"
@@ -18,13 +18,13 @@ en:
             last_7: "Last 7 days"
             active_month: "Active this month"
             last_30: "Last 30 days"
-            share: "Share of active members"
+            share: "Share of active users"
             share_detail: "%{used} of %{total} used the app"
           growth:
             title: "Growth"
-            description: "New app sign ins and the members who keep coming back."
+            description: "New app sign ins and the users who keep coming back."
             active_per_day: "Active app users per day"
-            active_per_day_desc: "Members with an app session that day"
+            active_per_day_desc: "Users with an app session that day"
             empty_history: "Daily history fills in from today, recorded every 10 minutes."
             signins_per_day: "New app sign ins per day"
             signins_total: "%{count} in the last %{days} days"
@@ -68,8 +68,8 @@ en:
           button: "Set up above"
         overview:
           title: "Overview"
-          description: "A Social App For Online Communities"
-          intro: "Connects this forum to Sysaru, a native app for Android, iPhone, iPad and macOS. Manage sign in, listing, features, push and support here."
+          description: "A Social App for Online Communities"
+          intro: "Configure the Sysaru app for this community, and review user activity."
           platforms:
             android: "Android · Phone & Tablet"
             ios: "iOS · iPhone"
@@ -92,10 +92,10 @@ en:
           native_login:
             title: "Enable Native Login"
             description: "Sign in inside the app instead of a browser. Only when DiscourseConnect and social logins are off."
-            blocked: "Native login is on but not in use: this forum signs members in with %{providers}, which the app can only do in a browser. Members see browser login until those are off, under <a href='%{url}'>Login settings</a>."
+            blocked: "Native login is on but not in use: this forum signs users in with %{providers}, which the app can only do in a browser. Users see browser login until those are off, under <a href='%{url}'>Login settings</a>."
           login_code:
             title: "Login with Email Code"
-            description: "Adds an Email Code tab. Members get a six digit code instead of a password. Needs native login."
+            description: "Adds an Email Code tab. Users get a six digit code instead of a password. Needs native login."
             unsupported: "This Discourse version does not have email code login. Update the forum to use it."
             not_sending: "Codes are not being sent. Discourse's own local logins via code is off, or local logins by email are disabled. Turn it on under <a href='%{upcoming_url}'>Upcoming changes</a> and check <a href='%{login_url}'>Login settings</a>."
           signup_code:
@@ -184,9 +184,9 @@ en:
             title: "Other Flags"
           watch_lists:
             title: "Watch Lists"
-            description: "Custom playlists in the app. With sync on, each member's playlists are stored on this forum."
+            description: "Custom playlists in the app. With sync on, each user's playlists are stored on this forum."
             sync_title: "Playlist Sync"
-            sync_description: "Stores one playlist document per member. Off by default; playlists stay on the device."
+            sync_description: "Stores one playlist document per user. Off by default; playlists stay on the device."
           flags:
             show_post_participants:
               label: "Show Post Participants"
@@ -309,7 +309,7 @@ en:
             status: "Update Status"
             unavailable_description: "Checked through Docker Manager, which is not available on this install."
             telemetry_title: "Send Anonymous Install Data"
-            telemetry_description: "Weekly: site URL, plugin and Discourse versions, push status and member counts. Counts only, no identities."
+            telemetry_description: "Weekly: site URL, plugin and Discourse versions, push status and user counts. Counts only, no identities."
           status:
             checking: "Checking…"
             current: "Up to date"

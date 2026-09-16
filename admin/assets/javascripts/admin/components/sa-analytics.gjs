@@ -2,6 +2,7 @@ import Component from "@glimmer/component";
 import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
 import { eq } from "discourse/truth-helpers";
+import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
 
 const fmt = (n) => (typeof n === "number" ? n.toLocaleString() : "0");

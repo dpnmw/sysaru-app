@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # name: sysaru-app
-# about: Sysaru App — Connects you to the forums you love in a fast, fluid, quality app interface.
+# about: A Social App for Online Communities
 # version: 1.0.0
 # authors: DPN Media Works
 # url: https://sysaru.app
