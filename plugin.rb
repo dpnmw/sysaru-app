@@ -17,12 +17,48 @@ add_admin_route "sysaru_app.admin.title",
                 use_new_show_route: true,
                 icon: "mobile-screen"
 
-require_relative "lib/sysaru_app"
-require_relative "lib/sysaru_app/native_login"
-require_relative "lib/sysaru_app/login_code"
-require_relative "lib/sysaru_app/app_sessions"
+# Boot guard. Discourse evaluates this file inside Plugin::Instance#activate!
+# with no rescue of its own, and notify_after_initialize re-raises anything
+# that is not a missing table during a first migration. An exception raised
+# from here therefore fails the whole boot, and a failed boot fails
+# ./launcher rebuild, which stopped the running container before it started
+# bootstrapping. The forum goes down and stays down.
+#
+# So nothing in this file is allowed to raise. What the guard guarantees is
+# that the forum boots: a load failure leaves the plugin completely
+# uninitialised, and a failure part way through after_initialize leaves
+# whatever registered before it in place, because that cannot be unwound.
+# Either way it is a support ticket rather than an outage.
+#
+# ScriptError is named alongside StandardError because a syntax error in a
+# required file is a ScriptError, which would otherwise go straight past the
+# rescue, and a broken file is the likeliest way a bad release lands here.
+#
+# Rails.logger does not exist yet during activate!, which runs from
+# config/application.rb, so the reporter falls back to stderr. Calling it
+# unguarded is itself a way to fail the boot.
+sysaru_app_boot_failed = ->(phase, e) do
+  message = "[SysaruApp] #{phase} failed, plugin inactive: #{e.class}: #{e.message}\n" +
+    Array(e.backtrace).first(10).join("\n")
+  logger = (defined?(Rails) && Rails.respond_to?(:logger)) ? Rails.logger : nil
+  logger ? logger.error(message) : STDERR.puts(message)
+end
+sysaru_app_loaded = true
+
+begin
+  require_relative "lib/sysaru_app"
+  require_relative "lib/sysaru_app/native_login"
+  require_relative "lib/sysaru_app/login_code"
+  require_relative "lib/sysaru_app/app_sessions"
+rescue StandardError, ScriptError => e
+  sysaru_app_loaded = false
+  sysaru_app_boot_failed.call("load", e)
+end
 
 after_initialize do
+  # The required files above did not load, so nothing below can run.
+  next unless sysaru_app_loaded
+
   Discourse::Application.routes.append { mount ::SysaruApp::Engine, at: "/sysaru-app" }
 
   # Adds this plugin's entries to core's allowed_user_api_auth_redirects.
@@ -190,4 +226,6 @@ after_initialize do
   require_relative "lib/sysaru_app/video_thumbnail_patch"
 
   require_relative "app/jobs/scheduled/sysaru_heartbeat"
+rescue StandardError, ScriptError => e
+  sysaru_app_boot_failed.call("initialization", e)
 end
