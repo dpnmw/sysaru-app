@@ -1,7 +1,13 @@
 import Component from "@glimmer/component";
+import { trustHTML } from "@ember/template";
 import DPageSubheader from "discourse/components/d-page-subheader";
 import { i18n } from "discourse-i18n";
 import APP_VERSION from "./sa-version";
+
+// The two links in the footer. Kept out of the locale files so a translator
+// never carries a URL.
+const SYSARU_URL = "https://sysaru.app";
+const DPN_URL = "https://dpnmediaworks.com";
 export default class SaPageLayout extends Component {
   get currentYear() {
     return new Date().getFullYear();
@@ -36,10 +42,16 @@ export default class SaPageLayout extends Component {
       <div class="sa-page__footer">
         <div class="sa-page__footer-divider"></div>
         <p class="sa-page__footer-text">
-          Powered by <a href="https://sysaru.app" target="_blank" rel="noopener noreferrer">Sysaru</a>. A Social App for Online Communities
+          {{trustHTML (i18n "sysaru_app.admin.footer.powered_by" url=SYSARU_URL)}}
         </p>
         <p class="sa-page__footer-copy">
-          &copy; {{this.currentYear}} <a href="https://dpnmediaworks.com" target="_blank" rel="noopener noreferrer">DPN MEDIA WORKS</a>. All rights reserved.
+          {{trustHTML
+            (i18n
+              "sysaru_app.admin.footer.copyright"
+              year=this.currentYear
+              url=DPN_URL
+            )
+          }}
         </p>
       </div>
 
