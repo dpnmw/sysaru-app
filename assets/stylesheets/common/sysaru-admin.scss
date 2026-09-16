@@ -301,6 +301,12 @@
   font-size: 0.9rem;
   line-height: 1.7;
   color: var(--primary-medium);
+  // Centred, as the hero above it and the platform chips are. The line is
+  // short enough not to need a measure cap; if it ever wraps, the max-width
+  // keeps it from running the full width of the page.
+  text-align: center;
+  max-width: 62ch;
+  margin-inline: auto;
 }
 
 .sa-overview__platforms {
