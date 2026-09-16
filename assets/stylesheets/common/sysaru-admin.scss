@@ -30,7 +30,7 @@
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(43, 106, 255, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(127, 63, 152, 0.25) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -157,24 +157,26 @@
     text-decoration: none;
 
     &:hover {
-      color: var(--tertiary);
+      color: var(--sa-green-text);
     }
   }
 }
 
 .sa-page__footer-copy {
+  // Discourse's secondary text colour, not the faintest step dimmed further.
+  // --primary-low-mid at 0.7 was close to invisible on both schemes; this
+  // keeps the hierarchy while staying readable.
   margin: 0.4rem 0 0;
   font-size: 0.7rem;
-  color: var(--primary-low-mid);
-  opacity: 0.7;
+  color: var(--primary-medium);
 
   a {
-    color: var(--primary-low-mid);
+    color: var(--primary-medium);
     text-decoration: none;
     font-weight: 600;
 
     &:hover {
-      color: var(--tertiary);
+      color: var(--sa-green-text);
     }
   }
 }
@@ -211,7 +213,7 @@
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(43, 106, 255, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(127, 63, 152, 0.25) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -420,7 +422,7 @@
   flex-shrink: 0;
 
   &--blue {
-    background: linear-gradient(135deg, #2b6aff, #5588ff);
+    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
   &--teal {
@@ -482,24 +484,26 @@
     text-decoration: none;
 
     &:hover {
-      color: var(--tertiary);
+      color: var(--sa-green-text);
     }
   }
 }
 
 .sa-overview__footer-copy {
+  // Discourse's secondary text colour, not the faintest step dimmed further.
+  // --primary-low-mid at 0.7 was close to invisible on both schemes; this
+  // keeps the hierarchy while staying readable.
   margin: 0.4rem 0 0;
   font-size: 0.7rem;
-  color: var(--primary-low-mid);
-  opacity: 0.7;
+  color: var(--primary-medium);
 
   a {
-    color: var(--primary-low-mid);
+    color: var(--primary-medium);
     text-decoration: none;
     font-weight: 600;
 
     &:hover {
-      color: var(--tertiary);
+      color: var(--sa-green-text);
     }
   }
 }
@@ -530,6 +534,24 @@
 
 :root {
   --sa-card-bg: light-dark(#ffffff, #1a1a1a);
+
+  // Sysaru's two brand colours, the pair the hero gradient and the brand pill
+  // already run between. Everything that used to be an arbitrary blue now
+  // points at one of these.
+  //
+  // Two values each, because one hex cannot serve both schemes. The solid
+  // tokens are for bars, gradients and icon fills, which are non-text and only
+  // need 3:1 against what they sit on. The -text tokens are for anything
+  // carrying words: #00a651 is only about 3.2:1 on white, so text takes the
+  // darker green in light mode and the lighter purple in dark mode, where
+  // #7f3f98 on a near-black card is about 2.6:1 and unreadable.
+  --sa-purple: #7f3f98;
+  --sa-purple-soft: #9a5bb5;
+  --sa-purple-text: light-dark(#7f3f98, #b07cc6);
+  --sa-green: #00a651;
+  --sa-green-soft: #34c172;
+  --sa-green-text: light-dark(#00803e, #22c55e);
+  --sa-green-fill: light-dark(#00803e, #00a651);
 }
 
 .sa-card {
@@ -554,11 +576,11 @@
   }
 
   &--branding::before {
-    background: linear-gradient(90deg, #2b6aff, #5588ff);
+    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
   &--legal::before {
-    background: linear-gradient(90deg, #22c55e, #16a34a);
+    background: linear-gradient(90deg, var(--sa-green), var(--sa-green-soft));
   }
 
   &--features::before {
@@ -574,11 +596,12 @@
   }
 
   &--support::before {
-    background: linear-gradient(90deg, #74b9ff, #3b82f6);
+    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
-  &--playground::before {
-    background: linear-gradient(90deg, #a358df, #8b5cf6);
+  &--playground::before,
+  &--premium::before {
+    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
   &--admin::before {
@@ -619,11 +642,11 @@
   }
 
   .sa-card--branding & {
-    background: linear-gradient(135deg, #2b6aff, #5588ff);
+    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
   .sa-card--legal & {
-    background: linear-gradient(135deg, #22c55e, #16a34a);
+    background: linear-gradient(135deg, var(--sa-green), var(--sa-green-soft));
   }
 
   .sa-card--features & {
@@ -639,11 +662,12 @@
   }
 
   .sa-card--support & {
-    background: linear-gradient(135deg, #74b9ff, #3b82f6);
+    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
-  .sa-card--premium & {
-    background: linear-gradient(135deg, #a358df, #8b5cf6);
+  .sa-card--premium &,
+  .sa-card--playground & {
+    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
   .sa-card--admin & {
@@ -717,11 +741,11 @@
     background: var(--primary-low-mid);
 
     .sa-card--branding & {
-      background: #2b6aff;
+      background: var(--sa-purple);
     }
 
     .sa-card--legal & {
-      background: #22c55e;
+      background: var(--sa-green);
     }
 
     .sa-card--features & {
@@ -737,11 +761,12 @@
     }
 
     .sa-card--support & {
-      background: #74b9ff;
+      background: var(--sa-purple);
     }
 
-    .sa-card--premium & {
-      background: #a358df;
+    .sa-card--premium &,
+    .sa-card--playground & {
+      background: var(--sa-purple);
     }
 
     .sa-card--admin & {
@@ -774,7 +799,7 @@
   color: var(--primary-high);
 
   a {
-    color: var(--tertiary);
+    color: var(--sa-green-text);
     text-decoration: underline;
   }
 
@@ -848,7 +873,7 @@
 
     &:focus {
       outline: none;
-      border-color: var(--tertiary);
+      border-color: var(--sa-green-text);
       box-shadow: 0 0 0 2px rgba(var(--tertiary-rgb), 0.25);
     }
   }
@@ -914,7 +939,7 @@
 
     &:focus {
       outline: none;
-      border-color: var(--tertiary);
+      border-color: var(--sa-green-text);
       box-shadow: 0 0 0 2px rgba(var(--tertiary-rgb), 0.25);
     }
 
@@ -1180,7 +1205,7 @@
 }
 
 .sa-toggle input:checked+.sa-toggle__track {
-  background: #22c55e;
+  background: var(--sa-green);
 
   &::after {
     transform: translateX(16px);
@@ -1428,7 +1453,7 @@
   &__num {
     font-size: 48px;
     font-weight: 700;
-    color: var(--tertiary);
+    color: var(--sa-green-text);
     line-height: 1;
   }
 
@@ -1543,7 +1568,7 @@
   align-items: center;
   padding: 0.45rem 1.25rem;
   border-radius: 8px;
-  background: var(--tertiary);
+  background: var(--sa-green-fill);
   color: var(--secondary);
   font-size: 0.8rem;
   font-weight: 700;
@@ -1565,8 +1590,8 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: color-mix(in srgb, var(--tertiary) 12%, transparent);
-  color: var(--tertiary);
+  background: color-mix(in srgb, var(--sa-green-text) 12%, transparent);
+  color: var(--sa-green-text);
   margin-left: 0.5rem;
   vertical-align: middle;
 }
@@ -1667,7 +1692,7 @@
   }
 
   &--support::before {
-    background: linear-gradient(90deg, #74b9ff, #3b82f6);
+    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
   }
 }
 
@@ -1712,7 +1737,7 @@
   }
 
   .sa-pcard--support & {
-    background: linear-gradient(135deg, #74b9ff, #3b82f6);
+    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
   }
 
   .sa-pcard--trial-connect & {
@@ -1842,7 +1867,7 @@
 }
 
 .sa-links__arrow {
-  color: var(--tertiary);
+  color: var(--sa-green-text);
   font-size: 1rem;
   font-weight: 400;
   transition: transform 0.15s;
@@ -2012,8 +2037,8 @@
   cursor: pointer;
 
   &.is-active {
-    background: var(--tertiary);
-    border-color: var(--tertiary);
+    background: var(--sa-green-fill);
+    border-color: var(--sa-green-text);
     color: var(--secondary);
   }
 
@@ -2121,25 +2146,25 @@
 
 .sa-an-line {
   fill: none;
-  stroke: #2b6aff;
+  stroke: var(--sa-green);
   stroke-width: 2;
   stroke-linejoin: round;
 }
 
 .sa-an-area {
-  fill: rgba(43, 106, 255, 0.12);
+  fill: rgba(0, 166, 81, 0.12);
 }
 
 .sa-an-dot {
-  fill: #2b6aff;
+  fill: var(--sa-green);
 }
 
 .sa-an-bar {
-  fill: color-mix(in srgb, #2b6aff 45%, var(--secondary));
+  fill: color-mix(in srgb, var(--sa-green) 45%, var(--secondary));
 }
 
 .sa-an-bar--today {
-  fill: #06b6d4;
+  fill: var(--sa-purple);
 }
 
 .sa-an-kv {
@@ -2176,7 +2201,7 @@
 }
 
 .sa-an-split__ios {
-  background: #2b6aff;
+  background: var(--sa-purple);
 }
 
 .sa-an-split__android {
@@ -2290,7 +2315,7 @@
   display: inline-block;
   margin-top: 0.9rem;
   font-size: 0.82rem;
-  color: var(--tertiary);
+  color: var(--sa-green-text);
 }
 
 // Buttons on the diagnostic report card, side by side with the confirmation
