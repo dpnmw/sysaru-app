@@ -255,7 +255,7 @@ export default class SaSupport extends Component {
         </div>
 
         {{! ── Diagnostic report ── }}
-        <div class="sa-pcard sa-pcard--admin">
+        <div class="sa-pcard sa-pcard--settings">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
