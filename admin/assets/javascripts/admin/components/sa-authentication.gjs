@@ -1,7 +1,17 @@
 import Component from "@glimmer/component";
 import { on } from "@ember/modifier";
+import { trustHTML } from "@ember/template";
 import DButton from "discourse/components/d-button";
+import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
+
+// Admin paths the notices link to. Kept here rather than in the locale files
+// so a translator never has to carry a URL, and a path that moves is changed
+// once.
+const LOGIN_SETTINGS_URL = "/admin/config/login-and-authentication";
+const UPCOMING_CHANGES_URL = "/admin/config/upcoming-changes";
+// The scheme the app registers. Shown in the redirect description.
+const APP_SCHEME = "sysaru://";
 
 export default class SaAuthentication extends Component {
   <template>
@@ -23,32 +33,32 @@ export default class SaAuthentication extends Component {
               <span class="sa-card__heading-icon">
                 <svg viewBox="0 -960 960 960"><path d="M480-80q-139.67-35-229.83-161.5Q160-368.67 160-520.67v-240l320-120 320 120v240q0 152-90.17 278.5T480-80Z" /></svg>
               </span>
-              App Login Permission
+              {{i18n "sysaru_app.admin.authentication.permission.title"}}
             </h3>
             <p class="sa-card__description">
-              What the app is allowed to do when someone signs in.
+              {{i18n "sysaru_app.admin.authentication.permission.description"}}
             </p>
 
             <div class="sa-fields">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Enable Native Login</span>
-                  <span class="sa-row__desc">Disables browser login and uses
-                    native app login instead. Off by default. Only takes
-                    effect while the forum has no other way to sign in:
-                    DiscourseConnect and social logins can only be completed
-                    in a browser, so with any of them on, members use browser
-                    login.</span>
+                  <span class="sa-row__title">{{i18n
+                      "sysaru_app.admin.authentication.native_login.title"
+                    }}</span>
+                  <span class="sa-row__desc">{{i18n
+                      "sysaru_app.admin.authentication.native_login.description"
+                    }}</span>
                   {{#if @controller.nativeLoginEnabled}}
                     {{#if @controller.nativeLoginBlocked}}
-                      <span class="sa-row__notice sa-row__notice--warn">Native
-                        login is on but not in use: this forum signs members in
-                        with
-                        {{@controller.externalProvidersLabel}}, which the app
-                        can only do through the browser. Members see browser
-                        login until those are turned off under
-                        <a href="/admin/config/login-and-authentication">Login
-                          settings</a>.</span>
+                      {{! The notice carries a link, so the string holds the
+                          anchor and the path is interpolated in. }}
+                      <span class="sa-row__notice sa-row__notice--warn">{{trustHTML
+                          (i18n
+                            "sysaru_app.admin.authentication.native_login.blocked"
+                            providers=@controller.externalProvidersLabel
+                            url=LOGIN_SETTINGS_URL
+                          )
+                        }}</span>
                     {{/if}}
                   {{/if}}
                 </div>
@@ -70,27 +80,26 @@ export default class SaAuthentication extends Component {
               {{! ── Email code login: a second tab on the native login screen ── }}
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Login with Email Code</span>
-                  <span class="sa-row__desc">Adds an Email Code tab beside the
-                    password form. Members enter their address, receive a six
-                    digit code and sign in without a password. Needs native
-                    login.</span>
+                  <span class="sa-row__title">{{i18n
+                      "sysaru_app.admin.authentication.login_code.title"
+                    }}</span>
+                  <span class="sa-row__desc">{{i18n
+                      "sysaru_app.admin.authentication.login_code.description"
+                    }}</span>
                   {{#unless @controller.loginCodeSupported}}
-                    <span class="sa-row__notice sa-row__notice--warn">This
-                      Discourse version does not have email code login. Update
-                      the forum to use it.</span>
+                    <span class="sa-row__notice sa-row__notice--warn">{{i18n
+                        "sysaru_app.admin.authentication.login_code.unsupported"
+                      }}</span>
                   {{else}}
                     {{#if @controller.loginCodeEnabled}}
                       {{#unless @controller.loginCodeCoreEnabled}}
-                        <span class="sa-row__notice sa-row__notice--warn">Codes
-                          are not being sent. Discourse's own "Enable local
-                          logins via code" is off, or local logins via email
-                          are disabled. Turn it on under
-                          <a href="/admin/config/upcoming-changes">Upcoming
-                            changes</a>
-                          and check
-                          <a href="/admin/config/login-and-authentication">Login
-                            settings</a>.</span>
+                        <span class="sa-row__notice sa-row__notice--warn">{{trustHTML
+                            (i18n
+                              "sysaru_app.admin.authentication.login_code.not_sending"
+                              upcoming_url=UPCOMING_CHANGES_URL
+                              login_url=LOGIN_SETTINGS_URL
+                            )
+                          }}</span>
                       {{/unless}}
                     {{/if}}
                   {{/unless}}
@@ -114,20 +123,21 @@ export default class SaAuthentication extends Component {
               {{! ── Code signup: the same code may create an account ── }}
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Create Accounts with Email Code</span>
-                  <span class="sa-row__desc">Lets an address the forum has
-                    never seen sign up from the Email Code tab. The account gets
-                    a random username the member can change later. Off means
-                    unknown addresses receive nothing.</span>
+                  <span class="sa-row__title">{{i18n
+                      "sysaru_app.admin.authentication.signup_code.title"
+                    }}</span>
+                  <span class="sa-row__desc">{{i18n
+                      "sysaru_app.admin.authentication.signup_code.description"
+                    }}</span>
                   {{#if @controller.loginCodeSignupEnabled}}
                     {{#unless @controller.registrationsOpen}}
-                      <span class="sa-row__notice sa-row__notice--warn">Nobody
-                        can sign up this way yet: the forum's
-                        "{{@controller.registrationsBlocker}}" setting blocks new
-                        accounts. Change it under
-                        <a href="/admin/config/login-and-authentication">Login
-                          settings</a>
-                        to allow account creation with a code.</span>
+                      <span class="sa-row__notice sa-row__notice--warn">{{trustHTML
+                          (i18n
+                            "sysaru_app.admin.authentication.signup_code.blocked"
+                            setting=@controller.registrationsBlocker
+                            url=LOGIN_SETTINGS_URL
+                          )
+                        }}</span>
                     {{/unless}}
                   {{/if}}
                 </div>
@@ -160,40 +170,46 @@ export default class SaAuthentication extends Component {
               <span class="sa-card__heading-icon">
                 <svg viewBox="0 -960 960 960"><path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z" /></svg>
               </span>
-              App Redirect Scheme
+              {{i18n "sysaru_app.admin.authentication.redirect.title"}}
             </h3>
             <p class="sa-card__description">
-              How browser sign-in finds its way back to the app.
+              {{i18n "sysaru_app.admin.authentication.redirect.description"}}
             </p>
 
             <div class="sa-fields">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Allowed Redirect</span>
-                  <span class="sa-row__desc">Lets browser sign-in return to the
-                    Sysaru app on its own
-                    <code>sysaru://</code>
-                    scheme. The plugin adds it to Discourse's allowed user API
-                    redirects when it starts. Without it the app falls back to
-                    Discourse's own scheme, which the Discourse Hub app can
-                    intercept on the same device.</span>
+                  <span class="sa-row__title">{{i18n
+                      "sysaru_app.admin.authentication.redirect.allowed_title"
+                    }}</span>
+                  {{! The scheme is shown in a <code> element inside the
+                      sentence, so the string carries the markup. }}
+                  <span class="sa-row__desc">{{trustHTML
+                      (i18n
+                        "sysaru_app.admin.authentication.redirect.allowed_description"
+                        scheme=APP_SCHEME
+                      )
+                    }}</span>
                   {{#unless @controller.appSchemeRedirect}}
-                    <span class="sa-row__notice sa-row__notice--warn">The scheme
-                      is not in
-                      <a href="/admin/config/login-and-authentication">allowed
-                        user api auth redirects</a>. The forum may not have
-                      restarted since the plugin was updated, or the entry was
-                      removed. Add it now to switch the app over without a
-                      restart.</span>
+                    <span class="sa-row__notice sa-row__notice--warn">{{trustHTML
+                        (i18n
+                          "sysaru_app.admin.authentication.redirect.missing"
+                          url=LOGIN_SETTINGS_URL
+                        )
+                      }}</span>
                   {{/unless}}
                 </div>
                 <div class="sa-row__control sa-row__control--auto sa-row__control--stack">
                   {{#if @controller.appSchemeRedirect}}
-                    <span class="sa-auth-badge sa-auth-badge--on">Whitelisted</span>
+                    <span class="sa-auth-badge sa-auth-badge--on">{{i18n
+                        "sysaru_app.admin.authentication.redirect.badge_allowed"
+                      }}</span>
                   {{else}}
-                    <span class="sa-auth-badge sa-auth-badge--off">Missing</span>
+                    <span class="sa-auth-badge sa-auth-badge--off">{{i18n
+                        "sysaru_app.admin.authentication.redirect.badge_missing"
+                      }}</span>
                     <DButton
-                      @translatedLabel="Add now"
+                      @label="sysaru_app.admin.authentication.redirect.add_now"
                       @icon="wrench"
                       @isLoading={{@controller.repairingRedirect}}
                       @action={{@controller.repairRedirect}}
@@ -213,14 +229,16 @@ export default class SaAuthentication extends Component {
               <span class="sa-card__heading-icon">
                 <svg viewBox="0 -960 960 960"><path d="M40-160v-112q0-34 17.5-62.5T104-378q62-31 126-46.5T360-440q66 0 130 15.5T616-378q29 15 46.5 43.5T680-272v112H40Zm720 0v-120q0-44-24.5-84.5T666-434q51 6 96 20.5t84 35.5q36 20 55 44.5t19 53.5v120H760ZM360-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Z" /></svg>
               </span>
-              Active App Sessions
+              {{i18n "sysaru_app.admin.authentication.sessions.title"}}
             </h3>
             <p class="sa-card__description">
-              Devices signed in through native login right now.
+              {{i18n "sysaru_app.admin.authentication.sessions.description"}}
             </p>
             <div class="sa-auth-stat">
               <span class="sa-auth-stat__num">{{@model.active_mobile_keys_count}}</span>
-              <span class="sa-auth-stat__label">active sessions</span>
+              <span class="sa-auth-stat__label">{{i18n
+                  "sysaru_app.admin.authentication.sessions.label"
+                }}</span>
             </div>
           </div>
         </div>

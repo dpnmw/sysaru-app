@@ -13,6 +13,35 @@ en:
           title: "Authentication"
           tab: "Authentication"
           description: "Native login settings and status for the Sysaru app."
+          permission:
+            title: "App Login Permission"
+            description: "What the app may do when someone signs in."
+          native_login:
+            title: "Enable Native Login"
+            description: "Signs members in inside the app instead of a browser. Off by default, and only applies when the forum has no other sign in method, since DiscourseConnect and social logins need a browser."
+            blocked: "Native login is on but not in use: this forum signs members in with %{providers}, which the app can only do in a browser. Members see browser login until those are off, under <a href='%{url}'>Login settings</a>."
+          login_code:
+            title: "Login with Email Code"
+            description: "Adds an Email Code tab to the login form. Members get a six digit code by email instead of a password. Needs native login."
+            unsupported: "This Discourse version does not have email code login. Update the forum to use it."
+            not_sending: "Codes are not being sent. Discourse's own local logins via code is off, or local logins by email are disabled. Turn it on under <a href='%{upcoming_url}'>Upcoming changes</a> and check <a href='%{login_url}'>Login settings</a>."
+          signup_code:
+            title: "Create Accounts with Email Code"
+            description: "Lets a new address sign up from the Email Code tab, with a random username they can change later. Off means unknown addresses get nothing."
+            blocked: "Nobody can sign up this way yet: the forum's %{setting} setting blocks new accounts. Change it under <a href='%{url}'>Login settings</a>."
+          redirect:
+            title: "App Redirect Scheme"
+            description: "How browser sign in finds its way back to the app."
+            allowed_title: "Allowed Redirect"
+            allowed_description: "Lets browser sign in return to the app on its own <code>%{scheme}</code> scheme, which the plugin registers at startup. Without it the Discourse Hub app can intercept the return on the same device."
+            missing: "The scheme is not in <a href='%{url}'>allowed user api auth redirects</a>. The forum may not have restarted since the plugin was updated, or the entry was removed. Add it now to switch the app over without a restart."
+            badge_allowed: "Whitelisted"
+            badge_missing: "Missing"
+            add_now: "Add now"
+          sessions:
+            title: "Active App Sessions"
+            description: "Devices signed in through native login right now."
+            label: "active sessions"
         connect:
           title: "Connect"
           description: "List this community in the Sysaru app's directory."
