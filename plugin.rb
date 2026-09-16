@@ -223,7 +223,7 @@ after_initialize do
     )
   end
 
-  require_relative "lib/sysaru_app/diagnostics"
+  require_relative "lib/sysaru_app/support_report"
   require_relative "lib/sysaru_app/video_thumbnail_patch"
 
   require_relative "app/jobs/scheduled/sysaru_heartbeat"

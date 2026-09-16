@@ -16,7 +16,7 @@ module SysaruApp
     # The whole bundle in one response. Building it touches Redis and the
     # database, so it is a deliberate button press rather than part of #status.
     def diagnostics
-      render json: SysaruApp::Diagnostics.report
+      render json: SysaruApp::SupportReport.report
     end
 
     def update_telemetry

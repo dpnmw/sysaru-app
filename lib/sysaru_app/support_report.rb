@@ -1,7 +1,11 @@
 # frozen_string_literal: true
 
 module SysaruApp
-  # Builds the bundle behind the Support tab's "Copy diagnostic report" button.
+  # Builds the bundle behind the Support tab's "Copy Report" button.
+  #
+  # Named SupportReport rather than Diagnostics because sysaru-kit already
+  # has a SysaruKit::Diagnostics service for LiveKit connection probes, and
+  # all four plugins carry the same file.
   #
   # The point is that a support ticket can be answered without anyone reaching
   # into the forum. An admin presses one button, pastes the result, and it
@@ -16,7 +20,7 @@ module SysaruApp
   #    addresses and usernames in it; only the class, message and backtrace are
   #    taken. A forum owner is trusting a third party plugin here, and a report
   #    that quietly collected member data would deserve to end that trust.
-  module Diagnostics
+  module SupportReport
     PLUGIN_NAMES = %w[sysaru-app sysaru-kit sysaru-vox sysaru-web].freeze
     SETTING_PREFIX = "sysaru_app_"
     TABLES = %w[
