@@ -20,7 +20,7 @@ export default class SaAnalytics extends Component {
       </:icon>
       <:content>
         <div class="sa-an-toolbar">
-          <div class="sa-an-range" role="group" aria-label="Date range">
+          <div class="sa-an-range" role="group" aria-label={{i18n "sysaru_app.admin.analytics.range_label"}}>
             {{#each @controller.ranges as |days|}}
               <button
                 type="button"
@@ -28,7 +28,7 @@ export default class SaAnalytics extends Component {
                 aria-pressed={{if (eq days @controller.days) "true" "false"}}
                 disabled={{@controller.isLoading}}
                 {{on "click" (fn @controller.setRange days)}}
-              >{{days}} days</button>
+              >{{i18n "sysaru_app.admin.analytics.range_days" count=days}}</button>
             {{/each}}
           </div>
           {{#if @controller.trackingNote}}
@@ -39,36 +39,40 @@ export default class SaAnalytics extends Component {
         {{! ── At a Glance ── }}
         <div class="sa-card sa-card--branding">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">At a Glance</h3>
-            <p class="sa-card__description">Members who used the app, counted from their app sessions.</p>
+            <h3 class="sa-card__heading">{{i18n "sysaru_app.admin.analytics.glance.title"}}</h3>
+            <p class="sa-card__description">{{i18n "sysaru_app.admin.analytics.glance.description"}}</p>
             <div class="sa-an-tiles">
               <div class="sa-an-tile">
-                <span class="sa-an-tile__label">Active today</span>
+                <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.glance.active_today"}}</span>
                 <span class="sa-an-tile__value">{{fmt @controller.glance.active_today}}</span>
                 <span class="sa-an-tile__detail">
                   {{#if @controller.todayDelta}}
                     <b class={{if @controller.todayDelta.up "is-up" "is-down"}}>{{@controller.todayDelta.text}}</b>
-                    vs same day last week
+                    {{i18n "sysaru_app.admin.analytics.glance.vs_last_week"}}
                   {{else}}
-                    Since midnight
+                    {{i18n "sysaru_app.admin.analytics.glance.since_midnight"}}
                   {{/if}}
                 </span>
               </div>
               <div class="sa-an-tile">
-                <span class="sa-an-tile__label">Active this week</span>
+                <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.glance.active_week"}}</span>
                 <span class="sa-an-tile__value">{{fmt @controller.glance.active_7d}}</span>
-                <span class="sa-an-tile__detail">Last 7 days</span>
+                <span class="sa-an-tile__detail">{{i18n "sysaru_app.admin.analytics.glance.last_7"}}</span>
               </div>
               <div class="sa-an-tile">
-                <span class="sa-an-tile__label">Active this month</span>
+                <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.glance.active_month"}}</span>
                 <span class="sa-an-tile__value">{{fmt @controller.glance.active_30d}}</span>
-                <span class="sa-an-tile__detail">Last 30 days</span>
+                <span class="sa-an-tile__detail">{{i18n "sysaru_app.admin.analytics.glance.last_30"}}</span>
               </div>
               <div class="sa-an-tile">
-                <span class="sa-an-tile__label">Share of active members</span>
+                <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.glance.share"}}</span>
                 <span class="sa-an-tile__value">{{pct @controller.glance.share_percent}}</span>
                 <span class="sa-an-tile__detail">
-                  {{fmt @controller.glance.active_30d}} of {{fmt @controller.glance.members_active_30d}} used the app
+                  {{i18n
+                    "sysaru_app.admin.analytics.glance.share_detail"
+                    used=(fmt @controller.glance.active_30d)
+                    total=(fmt @controller.glance.members_active_30d)
+                  }}
                 </span>
               </div>
             </div>
@@ -78,30 +82,34 @@ export default class SaAnalytics extends Component {
         {{! ── Growth ── }}
         <div class="sa-card sa-card--community">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">Growth</h3>
-            <p class="sa-card__description">New app sign-ins and the members who keep coming back.</p>
+            <h3 class="sa-card__heading">{{i18n "sysaru_app.admin.analytics.growth.title"}}</h3>
+            <p class="sa-card__description">{{i18n "sysaru_app.admin.analytics.growth.description"}}</p>
             <div class="sa-an-two">
               <div class="sa-an-chart">
-                <span class="sa-an-sub">Active app users per day</span>
-                <span class="sa-an-subdesc">Members with an app session that day</span>
+                <span class="sa-an-sub">{{i18n "sysaru_app.admin.analytics.growth.active_per_day"}}</span>
+                <span class="sa-an-subdesc">{{i18n "sysaru_app.admin.analytics.growth.active_per_day_desc"}}</span>
                 {{#if @controller.hasActiveHistory}}
                   {{@controller.activeChart}}
                 {{else}}
-                  <p class="sa-an-empty">Daily history fills in from today, recorded every 10 minutes.</p>
+                  <p class="sa-an-empty">{{i18n "sysaru_app.admin.analytics.growth.empty_history"}}</p>
                 {{/if}}
               </div>
               <div class="sa-an-chart">
-                <span class="sa-an-sub">New app sign-ins per day</span>
-                <span class="sa-an-subdesc">{{fmt @controller.growth.sign_ins_total}} in the last {{@controller.days}} days</span>
+                <span class="sa-an-sub">{{i18n "sysaru_app.admin.analytics.growth.signins_per_day"}}</span>
+                <span class="sa-an-subdesc">{{i18n
+                  "sysaru_app.admin.analytics.growth.signins_total"
+                  count=(fmt @controller.growth.sign_ins_total)
+                  days=@controller.days
+                }}</span>
                 {{@controller.signInChart}}
               </div>
             </div>
             <div class="sa-an-kv">
-              <span>Still active 30 days after first signing in</span>
+              <span>{{i18n "sysaru_app.admin.analytics.growth.retention"}}</span>
               <span>{{pct @controller.growth.retention.percent}}</span>
             </div>
             <div class="sa-an-kv">
-              <span>Signed out of the app</span>
+              <span>{{i18n "sysaru_app.admin.analytics.growth.sign_outs"}}</span>
               <span>{{fmt @controller.growth.sign_outs}}</span>
             </div>
           </div>
@@ -110,12 +118,15 @@ export default class SaAnalytics extends Component {
         {{! ── Push ── }}
         <div class="sa-card sa-card--features">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">Push</h3>
-            <p class="sa-card__description">Registered devices, how many app users get alerts, and what was sent.</p>
+            <h3 class="sa-card__heading">{{i18n "sysaru_app.admin.analytics.push.title"}}</h3>
+            <p class="sa-card__description">{{i18n "sysaru_app.admin.analytics.push.description"}}</p>
             <div class="sa-an-two">
               <div>
-                <span class="sa-an-sub">Devices by platform</span>
-                <span class="sa-an-subdesc">{{fmt @controller.devices.total}} registered</span>
+                <span class="sa-an-sub">{{i18n "sysaru_app.admin.analytics.push.devices_by_platform"}}</span>
+                <span class="sa-an-subdesc">{{i18n
+                  "sysaru_app.admin.analytics.push.devices_registered"
+                  count=(fmt @controller.devices.total)
+                }}</span>
                 <div class="sa-an-split" aria-hidden="true">
                   <span class="sa-an-split__ios" style={{@controller.devices.iosStyle}}></span>
                   <span class="sa-an-split__android" style={{@controller.devices.androidStyle}}></span>
@@ -133,14 +144,25 @@ export default class SaAnalytics extends Component {
                   </svg>
                   <div>
                     <span class="sa-an-ring__value">{{pct @controller.push.reach.percent}}</span>
-                    <span class="sa-an-subdesc">push reach, {{fmt @controller.push.reach.with_push}} of {{fmt @controller.push.reach.active}} active app users have alerts on</span>
+                    <span class="sa-an-subdesc">{{i18n
+                      "sysaru_app.admin.analytics.push.reach_detail"
+                      with=(fmt @controller.push.reach.with_push)
+                      active=(fmt @controller.push.reach.active)
+                    }}</span>
                   </div>
                 </div>
               </div>
               <div>
-                <span class="sa-an-sub">Alerts sent by type</span>
+                <span class="sa-an-sub">{{i18n "sysaru_app.admin.analytics.push.alerts_by_type"}}</span>
                 <span class="sa-an-subdesc">
-                  {{fmt @controller.push.sent}} in the last {{@controller.days}} days{{#if @controller.push.failed_percent}}, {{@controller.push.failed_percent}}% failed{{/if}}
+                  {{i18n
+                    "sysaru_app.admin.analytics.push.alerts_sent"
+                    count=(fmt @controller.push.sent)
+                    days=@controller.days
+                  }}{{#if @controller.push.failed_percent}}{{i18n
+                      "sysaru_app.admin.analytics.push.alerts_failed"
+                      percent=@controller.push.failed_percent
+                    }}{{/if}}
                 </span>
                 {{#if @controller.pushRows.length}}
                   <div class="sa-an-rows">
@@ -153,10 +175,10 @@ export default class SaAnalytics extends Component {
                     {{/each}}
                   </div>
                 {{else}}
-                  <p class="sa-an-empty">No alerts sent in this range.</p>
+                  <p class="sa-an-empty">{{i18n "sysaru_app.admin.analytics.push.no_alerts"}}</p>
                 {{/if}}
                 <div class="sa-an-kv">
-                  <span>Dead device tokens removed</span>
+                  <span>{{i18n "sysaru_app.admin.analytics.push.tokens_removed"}}</span>
                   <span>{{fmt @controller.push.tokens_removed}}</span>
                 </div>
               </div>
@@ -167,11 +189,11 @@ export default class SaAnalytics extends Component {
         {{! ── Engagement ── }}
         <div class="sa-card sa-card--playground">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">Engagement</h3>
-            <p class="sa-card__description">Posting and feature use from the app, as daily totals only.</p>
+            <h3 class="sa-card__heading">{{i18n "sysaru_app.admin.analytics.engagement.title"}}</h3>
+            <p class="sa-card__description">{{i18n "sysaru_app.admin.analytics.engagement.description"}}</p>
             <div class="sa-an-two">
               <div>
-                <span class="sa-an-sub">Posts made from the app</span>
+                <span class="sa-an-sub">{{i18n "sysaru_app.admin.analytics.engagement.posts_from_app"}}</span>
                 <div class="sa-an-ring">
                   <svg viewBox="0 0 96 96" aria-hidden="true">
                     <circle class="sa-an-ring__track" cx="48" cy="48" r="38" />
@@ -179,13 +201,20 @@ export default class SaAnalytics extends Component {
                   </svg>
                   <div>
                     <span class="sa-an-ring__value">{{pct @controller.engagement.posts_percent}}</span>
-                    <span class="sa-an-subdesc">{{fmt @controller.engagement.posts_from_app}} of {{fmt @controller.engagement.posts_total}} new posts and replies</span>
+                    <span class="sa-an-subdesc">{{i18n
+                      "sysaru_app.admin.analytics.engagement.posts_detail"
+                      from=(fmt @controller.engagement.posts_from_app)
+                      total=(fmt @controller.engagement.posts_total)
+                    }}</span>
                   </div>
                 </div>
               </div>
               <div>
-                <span class="sa-an-sub">Feature use</span>
-                <span class="sa-an-subdesc">Requests from the app in the last {{@controller.days}} days</span>
+                <span class="sa-an-sub">{{i18n "sysaru_app.admin.analytics.engagement.feature_use"}}</span>
+                <span class="sa-an-subdesc">{{i18n
+                  "sysaru_app.admin.analytics.engagement.feature_desc"
+                  days=@controller.days
+                }}</span>
                 <div class="sa-an-rows">
                   {{#each @controller.featureRows as |row|}}
                     <div class="sa-an-hrow">
@@ -204,31 +233,31 @@ export default class SaAnalytics extends Component {
         {{#if @controller.landing.installed}}
           <div class="sa-card sa-card--legal">
             <div class="sa-card__body">
-              <h3 class="sa-card__heading">Landing Page</h3>
-              <p class="sa-card__description">Whether the Sysaru Web landing page brings people to the app.</p>
+              <h3 class="sa-card__heading">{{i18n "sysaru_app.admin.analytics.landing.title"}}</h3>
+              <p class="sa-card__description">{{i18n "sysaru_app.admin.analytics.landing.description"}}</p>
               <div class="sa-an-tiles">
                 <div class="sa-an-tile">
-                  <span class="sa-an-tile__label">Page views</span>
+                  <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.landing.views"}}</span>
                   <span class="sa-an-tile__value">{{fmt @controller.landing.views}}</span>
-                  <span class="sa-an-tile__detail">Visitors, not crawlers</span>
+                  <span class="sa-an-tile__detail">{{i18n "sysaru_app.admin.analytics.landing.views_detail"}}</span>
                 </div>
                 <div class="sa-an-tile">
-                  <span class="sa-an-tile__label">App badge clicks</span>
+                  <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.landing.clicks"}}</span>
                   <span class="sa-an-tile__value">{{fmt @controller.landing.clicks}}</span>
-                  <span class="sa-an-tile__detail">App Store and Google Play</span>
+                  <span class="sa-an-tile__detail">{{i18n "sysaru_app.admin.analytics.landing.clicks_detail"}}</span>
                 </div>
                 <div class="sa-an-tile">
-                  <span class="sa-an-tile__label">Click rate</span>
+                  <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.landing.click_rate"}}</span>
                   <span class="sa-an-tile__value">{{pct @controller.landing.click_percent}}</span>
-                  <span class="sa-an-tile__detail">Clicks per view</span>
+                  <span class="sa-an-tile__detail">{{i18n "sysaru_app.admin.analytics.landing.click_rate_detail"}}</span>
                 </div>
                 <div class="sa-an-tile">
-                  <span class="sa-an-tile__label">New app sign-ins</span>
+                  <span class="sa-an-tile__label">{{i18n "sysaru_app.admin.analytics.landing.signins"}}</span>
                   <span class="sa-an-tile__value">{{fmt @controller.growth.sign_ins_total}}</span>
-                  <span class="sa-an-tile__detail">Same period</span>
+                  <span class="sa-an-tile__detail">{{i18n "sysaru_app.admin.analytics.landing.signins_detail"}}</span>
                 </div>
               </div>
-              <a class="sa-an-link" href="/admin/reports">Open Discourse reports for site traffic</a>
+              <a class="sa-an-link" href="/admin/reports">{{i18n "sysaru_app.admin.analytics.landing.reports_link"}}</a>
             </div>
           </div>
         {{/if}}

@@ -33,13 +33,10 @@ export default class SaConnect extends Component {
               <span class="sa-card__heading-icon">
                 <svg viewBox="0 -960 960 960"><path d="M440-280H280q-83 0-141.5-58.5T80-480q0-83 58.5-141.5T280-680h160v80H280q-50 0-85 35t-35 85q0 50 35 85t85 35h160v80ZM320-440v-80h320v80H320Zm200 160v-80h160q50 0 85-35t35-85q0-50-35-85t-85-35H520v-80h160q83 0 141.5 58.5T880-480q0 83-58.5 141.5T680-280H520Z" /></svg>
               </span>
-              Forum Directory
+              {{i18n "sysaru_app.admin.connect.directory.title"}}
             </h3>
             <p class="sa-card__description">
-              List this community in the Sysaru app's Explore directory, where app
-              users browse and join forums. Listing is one click and self-served,
-              confirmed automatically through your own domain, with no manual
-              review. You can remove it again at any time.
+              {{i18n "sysaru_app.admin.connect.directory.description"}}
             </p>
 
             <div class="sa-connect__status-row">
@@ -48,9 +45,9 @@ export default class SaConnect extends Component {
                   {{if this.listed 'sa-connect__badge--on' 'sa-connect__badge--off'}}"
               >
                 {{#if this.listed}}
-                  ✓ Listed
+                  ✓ {{i18n "sysaru_app.admin.connect.directory.badge_listed"}}
                 {{else}}
-                  Not listed
+                  {{i18n "sysaru_app.admin.connect.directory.badge_not_listed"}}
                 {{/if}}
               </span>
               <span class="sa-connect__status-text">
@@ -68,8 +65,10 @@ export default class SaConnect extends Component {
                 re-lists automatically so the entry updates in place. }}
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Category</span>
-                <span class="sa-row__desc">The Explore segment this community belongs to.</span>
+                <span class="sa-row__title">{{i18n "sysaru_app.admin.connect.category.title"}}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.connect.category.description"
+                  }}</span>
               </div>
               <div class="sa-row__control">
                 <select
@@ -84,8 +83,10 @@ export default class SaConnect extends Component {
             </div>
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Region</span>
-                <span class="sa-row__desc">The region this community serves, for the directory's regional segments. Worldwide communities keep Global.</span>
+                <span class="sa-row__title">{{i18n "sysaru_app.admin.connect.region.title"}}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.connect.region.description"
+                  }}</span>
               </div>
               <div class="sa-row__control">
                 <select
@@ -126,41 +127,38 @@ export default class SaConnect extends Component {
               <span class="sa-card__heading-icon">
                 <svg viewBox="0 -960 960 960"><path d="m354-287 126-76 126 77-33-144 111-96-146-13-58-136-58 135-146 13 111 97-33 143ZM233-120l65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" /></svg>
               </span>
-              Why get listed
+              {{i18n "sysaru_app.admin.connect.why.title"}}
             </h3>
             <p class="sa-card__description">
-              Getting listed puts your community in front of every Sysaru app user
-              and signals that it is the real, official forum.
+              {{i18n "sysaru_app.admin.connect.why.description"}}
             </p>
 
-            <h4 class="sa-detail-subhead">What you get</h4>
+            <h4 class="sa-detail-subhead">{{i18n "sysaru_app.admin.connect.why.subhead"}}</h4>
             {{! Check marks, not the row dots: these are benefits you get, and
                 the glyph is the app's own CheckCircle. }}
             <div class="sa-fields sa-fields--checks">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>Discovered in Explore</span>
-                  <span class="sa-row__desc">Your forum appears in the app's
-                    Explore directory, where users browse communities to join.
-                    A steady source of new members you do not have to chase.</span>
+                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n "sysaru_app.admin.connect.why.explore_title"}}</span>
+                  <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.connect.why.explore_description"
+                  }}</span>
                 </div>
               </div>
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>Verified badge</span>
-                  <span class="sa-row__desc">Forums with an active push relay
-                    licence carry a verified badge across the directory and the
-                    in-app forum switcher, which tells users yours is the
-                    official community.</span>
+                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n "sysaru_app.admin.connect.why.verified_title"}}</span>
+                  <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.connect.why.verified_description"
+                  }}</span>
                 </div>
               </div>
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>Instant and reversible</span>
-                  <span class="sa-row__desc">One click lists or delists your
-                    forum, verified through your own domain. No forms, no
-                    waiting, no manual approval, and changes sync to the app
-                    automatically.</span>
+                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n "sysaru_app.admin.connect.why.instant_title"}}</span>
+                  <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.connect.why.instant_description"
+                  }}</span>
                 </div>
               </div>
             </div>
