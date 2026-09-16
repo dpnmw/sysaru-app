@@ -239,3 +239,35 @@ en:
         support:
           title: "Support"
           description: "Help, documentation and plugin details."
+          plugin_support:
+            title: "Plugin Support"
+            description: "Free and open source, and bugs are fixed at no charge. Try Safe Mode first, and check the log for <code>[SysaruApp]</code> lines."
+          paid:
+            title: "Paid Support"
+            description: "A one time charge for work on your forum: setup, migrations and upgrades."
+          repo:
+            title: "Plugin Repository"
+          updates:
+            title: "Plugin Updates"
+            installed_version: "Installed Version"
+            status: "Update Status"
+            unavailable_description: "Checked through Docker Manager, which is not available on this install."
+            telemetry_title: "Send Anonymous Install Data"
+            telemetry_description: "Weekly: site URL, plugin and Discourse versions, push status and member counts. Counts only, no identities."
+          status:
+            checking: "Checking…"
+            current: "Up to date"
+            behind:
+              one: "%{count} commit behind"
+              other: "%{count} commits behind"
+            update_available: "Update available"
+            unavailable: "Unavailable"
+          links:
+            safe_mode: "Check in Safe Mode First"
+            error_logs: "View Error Logs"
+            purchase: "Purchase Paid Support"
+            ticket: "Open a Support Ticket"
+            repository: "View Plugin Repository"
+            commits: "View Commit History"
+            releases: "View Releases"
+            update_page: "Open Update Page"

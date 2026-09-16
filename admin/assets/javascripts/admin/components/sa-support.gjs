@@ -2,9 +2,10 @@ import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
-import { htmlSafe } from "@ember/template";
+import { htmlSafe, trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
+import { i18n } from "discourse-i18n";
 import APP_VERSION from "./sa-version";
 import SaPageLayout from "./sa-page-layout";
 
@@ -104,15 +105,17 @@ export default class SaSupport extends Component {
   get updateLabel() {
     switch (this.updateState) {
       case "checking":
-        return "Checking…";
+        return i18n("sysaru_app.admin.support.status.checking");
       case "current":
-        return "Up to date";
+        return i18n("sysaru_app.admin.support.status.current");
       case "behind":
+        // i18n picks one or other from the count, so a language with more
+        // plural forms than English gets them.
         return this.commitsBehind
-          ? `${this.commitsBehind} ${this.commitsBehind === 1 ? "commit" : "commits"} behind`
-          : "Update available";
+          ? i18n("sysaru_app.admin.support.status.behind", { count: this.commitsBehind })
+          : i18n("sysaru_app.admin.support.status.update_available");
       default:
-        return "Unavailable";
+        return i18n("sysaru_app.admin.support.status.unavailable");
     }
   }
 
@@ -171,17 +174,17 @@ export default class SaSupport extends Component {
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "ticket"}}</span>Plugin Support</h3>
-            <p class="sa-pcard__desc">The plugin is free and open source, and bugs in it are fixed at no charge. Before opening a ticket, try Safe Mode
-              and check the error log: this plugin's lines start with
-              <code>[SysaruApp]</code>.</p>
+              >{{iconHtml "ticket"}}</span>{{i18n "sysaru_app.admin.support.plugin_support.title"}}</h3>
+            <p class="sa-pcard__desc">{{trustHTML
+                (i18n "sysaru_app.admin.support.plugin_support.description")
+              }}</p>
             <div class="sa-links__links">
               <a href="/safe-mode" class="sa-links__link">
-                <span>Check in Safe Mode First</span>
+                <span>{{i18n "sysaru_app.admin.support.links.safe_mode"}}</span>
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
               <a href="/logs" class="sa-links__link">
-                <span>View Error Logs</span>
+                <span>{{i18n "sysaru_app.admin.support.links.error_logs"}}</span>
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
             </div>
@@ -193,9 +196,8 @@ export default class SaSupport extends Component {
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "cart"}}</span>Paid Support</h3>
-            <p class="sa-pcard__desc">A one time charge for work on your own
-              forum: setup, migrations, custom changes and upgrade help.</p>
+              >{{iconHtml "cart"}}</span>{{i18n "sysaru_app.admin.support.paid.title"}}</h3>
+            <p class="sa-pcard__desc">{{i18n "sysaru_app.admin.support.paid.description"}}</p>
             <div class="sa-links__links">
               <a
                 href={{PAID_SUPPORT_URL}}
@@ -203,7 +205,7 @@ export default class SaSupport extends Component {
                 rel="noopener noreferrer"
                 class="sa-links__link"
               >
-                <span>Purchase Paid Support</span>
+                <span>{{i18n "sysaru_app.admin.support.links.purchase"}}</span>
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
               <a
@@ -212,7 +214,7 @@ export default class SaSupport extends Component {
                 rel="noopener noreferrer"
                 class="sa-links__link"
               >
-                <span>Open a Support Ticket</span>
+                <span>{{i18n "sysaru_app.admin.support.links.ticket"}}</span>
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
             </div>
@@ -224,7 +226,7 @@ export default class SaSupport extends Component {
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "github"}}</span>Plugin Repository</h3>
+              >{{iconHtml "github"}}</span>{{i18n "sysaru_app.admin.support.repo.title"}}</h3>
             <div class="sa-links__links">
               <a
                 href={{REPO}}
@@ -232,7 +234,7 @@ export default class SaSupport extends Component {
                 rel="noopener noreferrer"
                 class="sa-links__link"
               >
-                <span>View Plugin Repository</span>
+                <span>{{i18n "sysaru_app.admin.support.links.repository"}}</span>
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
               <a
@@ -241,7 +243,7 @@ export default class SaSupport extends Component {
                 rel="noopener noreferrer"
                 class="sa-links__link"
               >
-                <span>View Commit History</span>
+                <span>{{i18n "sysaru_app.admin.support.links.commits"}}</span>
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
             </div>
@@ -253,18 +255,20 @@ export default class SaSupport extends Component {
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "update"}}</span>Plugin Updates</h3>
+              >{{iconHtml "update"}}</span>{{i18n "sysaru_app.admin.support.updates.title"}}</h3>
             <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">Installed
-                  Version</span></div>
+              <div class="sa-prow__label"><span class="sa-prow__title">{{i18n
+                    "sysaru_app.admin.support.updates.installed_version"
+                  }}</span></div>
               <div class="sa-prow__control"><span>{{this.version}}</span></div>
             </div>
             <div class="sa-prow">
               <div class="sa-prow__label">
-                <span class="sa-prow__title">Update Status</span>
+                <span class="sa-prow__title">{{i18n "sysaru_app.admin.support.updates.status"}}</span>
                 {{#if this.updateUnavailable}}
-                  <span class="sa-prow__desc">Checked through Docker Manager,
-                    which is not available on this install.</span>
+                  <span class="sa-prow__desc">{{i18n
+                      "sysaru_app.admin.support.updates.unavailable_description"
+                    }}</span>
                 {{/if}}
               </div>
               <div class="sa-prow__control">
@@ -273,11 +277,12 @@ export default class SaSupport extends Component {
             </div>
             <div class="sa-prow">
               <div class="sa-prow__label">
-                <span class="sa-prow__title">Send Anonymous Install Data</span>
-                <span class="sa-prow__desc">Weekly, shares your site URL, plugin
-                  and Discourse versions, whether push is active, and your total
-                  and 30 day active member counts with DPN Media Works. Counts
-                  only, no member identities.</span>
+                <span class="sa-prow__title">{{i18n
+                  "sysaru_app.admin.support.updates.telemetry_title"
+                }}</span>
+                <span class="sa-prow__desc">{{i18n
+                    "sysaru_app.admin.support.updates.telemetry_description"
+                  }}</span>
               </div>
               <div class="sa-prow__control">
                 <label class="sa-toggle">
@@ -298,12 +303,12 @@ export default class SaSupport extends Component {
                   rel="noopener noreferrer"
                   class="sa-links__link"
                 >
-                  <span>View Releases</span>
+                  <span>{{i18n "sysaru_app.admin.support.links.releases"}}</span>
                   <span class="sa-links__arrow">&rarr;</span>
                 </a>
               {{else}}
                 <a href={{this.updatePageUrl}} class="sa-links__link">
-                  <span>Open Update Page</span>
+                  <span>{{i18n "sysaru_app.admin.support.links.update_page"}}</span>
                   <span class="sa-links__arrow">&rarr;</span>
                 </a>
               {{/if}}
