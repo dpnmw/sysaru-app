@@ -3,7 +3,9 @@ import { tracked } from "@glimmer/tracking";
 import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { htmlSafe, trustHTML } from "@ember/template";
+import DButton from "discourse/components/d-button";
 import { ajax } from "discourse/lib/ajax";
+import { clipboardCopy } from "discourse/lib/utilities";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 import APP_VERSION from "./sa-version";
@@ -33,6 +35,8 @@ const ICONS = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><line x1="13" y1="5" x2="13" y2="19"/></svg>',
   update:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+  report:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
 };
 
 function iconHtml(name) {
@@ -145,6 +149,65 @@ export default class SaSupport extends Component {
     return `${REPO}/releases`;
   }
 
+  // "idle", "working", "copied", "downloaded" or "failed".
+  @tracked reportState = "idle";
+
+  // Fetched once per press. The bundle is built server side on demand rather
+  // than kept fresh, because building it reads Redis and the database.
+  async fetchReport() {
+    const report = await ajax(`${SUPPORT_BASE}/diagnostics.json`);
+    return JSON.stringify(report, null, 2);
+  }
+
+  @action
+  async copyReport() {
+    this.reportState = "working";
+    try {
+      await clipboardCopy(await this.fetchReport());
+      this.reportState = "copied";
+    } catch (e) {
+      this.reportState = "failed";
+      popupAjaxError(e);
+    }
+  }
+
+  // Offered alongside copying because a long report is easier to attach to a
+  // ticket as a file, and some browsers refuse a large clipboard write.
+  @action
+  async downloadReport() {
+    this.reportState = "working";
+    try {
+      const url = URL.createObjectURL(
+        new Blob([await this.fetchReport()], { type: "application/json" })
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `sysaru-app-diagnostics-${new Date()
+        .toISOString()
+        .slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      this.reportState = "downloaded";
+    } catch (e) {
+      this.reportState = "failed";
+      popupAjaxError(e);
+    }
+  }
+
+  get reportBusy() {
+    return this.reportState === "working";
+  }
+
+  get reportStateLabel() {
+    return this.reportState === "copied"
+      ? i18n("sysaru_app.admin.support.diagnostics.copied")
+      : i18n("sysaru_app.admin.support.diagnostics.downloaded");
+  }
+
+  get reportDone() {
+    return this.reportState === "copied" || this.reportState === "downloaded";
+  }
+
   @action
   async toggleTelemetry() {
     const newValue = !this.telemetryEnabled;
@@ -188,6 +251,42 @@ export default class SaSupport extends Component {
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
             </div>
+          </div>
+        </div>
+
+        {{! ── Diagnostic report ── }}
+        <div class="sa-pcard sa-pcard--admin">
+          <div class="sa-pcard__body">
+            <h3 class="sa-pcard__heading"><span
+                class="sa-pcard__heading-icon"
+              >{{iconHtml "report"}}</span>{{i18n
+                "sysaru_app.admin.support.diagnostics.title"
+              }}</h3>
+            <p class="sa-pcard__desc">{{i18n
+                "sysaru_app.admin.support.diagnostics.description"
+              }}</p>
+            <div class="sa-support__actions">
+              <DButton
+                @label="sysaru_app.admin.support.diagnostics.copy"
+                @isLoading={{this.reportBusy}}
+                @action={{this.copyReport}}
+                class="btn-primary btn-small"
+              />
+              <DButton
+                @label="sysaru_app.admin.support.diagnostics.download"
+                @isLoading={{this.reportBusy}}
+                @action={{this.downloadReport}}
+                class="btn-default btn-small"
+              />
+              {{#if this.reportDone}}
+                <span
+                  class="sa-auth-badge sa-auth-badge--on"
+                >{{this.reportStateLabel}}</span>
+              {{/if}}
+            </div>
+            <p class="sa-support__muted">{{i18n
+                "sysaru_app.admin.support.diagnostics.privacy"
+              }}</p>
           </div>
         </div>
 

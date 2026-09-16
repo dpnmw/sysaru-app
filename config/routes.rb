@@ -72,6 +72,9 @@ Discourse::Application.routes.draw do
       # Support tab: install report switch and installed version.
       get "/support/status"    => "sysaru_app/admin_support#status"
       put "/support/telemetry" => "sysaru_app/admin_support#update_telemetry"
+      # The bundle an admin pastes into a support ticket, so a question can be
+      # answered without anyone needing access to the forum.
+      get "/support/diagnostics" => "sysaru_app/admin_support#diagnostics"
     end
   end
 end
