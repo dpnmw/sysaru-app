@@ -134,32 +134,32 @@ export default class SaConnect extends Component {
             </p>
 
             <h4 class="sa-detail-subhead">{{i18n "sysaru_app.admin.connect.why.subhead"}}</h4>
-            {{! Check marks, not the row dots: these are benefits you get, and
-                the glyph is the app's own CheckCircle. }}
-            <div class="sa-fields sa-fields--checks">
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n "sysaru_app.admin.connect.why.explore_title"}}</span>
-                  <span class="sa-row__desc">{{i18n
+            {{! Benefits, not settings: no control to operate, so they are
+                cards rather than rows. A row leaves its right half empty. }}
+            <div class="sa-grid">
+              <div class="sa-grid__card">
+                <span class="sa-grid__card-title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n
+                    "sysaru_app.admin.connect.why.explore_title"
+                  }}</span>
+                <p class="sa-grid__card-desc">{{i18n
                     "sysaru_app.admin.connect.why.explore_description"
-                  }}</span>
-                </div>
+                  }}</p>
               </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n "sysaru_app.admin.connect.why.verified_title"}}</span>
-                  <span class="sa-row__desc">{{i18n
+              <div class="sa-grid__card">
+                <span class="sa-grid__card-title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n
+                    "sysaru_app.admin.connect.why.verified_title"
+                  }}</span>
+                <p class="sa-grid__card-desc">{{i18n
                     "sysaru_app.admin.connect.why.verified_description"
-                  }}</span>
-                </div>
+                  }}</p>
               </div>
-              <div class="sa-row">
-                <div class="sa-row__label">
-                  <span class="sa-row__title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n "sysaru_app.admin.connect.why.instant_title"}}</span>
-                  <span class="sa-row__desc">{{i18n
-                    "sysaru_app.admin.connect.why.instant_description"
+              <div class="sa-grid__card">
+                <span class="sa-grid__card-title"><svg class="sa-row__check" viewBox="0 0 28 28"><path d="M11.648 19.852l10.5-10.5-1.641-1.695-8.859 8.859-4.156-4.156-1.641 1.641zM14 2.352q4.813 0 8.23 3.418t3.418 8.23-3.418 8.23-8.23 3.418-8.23-3.418-3.418-8.23 3.418-8.23 8.23-3.418z" /></svg>{{i18n
+                    "sysaru_app.admin.connect.why.instant_title"
                   }}</span>
-                </div>
+                <p class="sa-grid__card-desc">{{i18n
+                    "sysaru_app.admin.connect.why.instant_description"
+                  }}</p>
               </div>
             </div>
           </div>

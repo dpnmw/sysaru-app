@@ -344,6 +344,11 @@
   }
 }
 
+// Shared card grid, for items of equal weight with nothing to operate:
+// the Overview's feature cards and Connect's benefits. Rows (.sa-row) are
+// for settings, which have a control on the right; a row with no control
+// leaves most of its width empty, which is what these used to do.
+.sa-grid,
 .sa-overview__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -358,6 +363,7 @@
   }
 }
 
+.sa-grid__card,
 .sa-overview__feature {
   border: 1px solid var(--sa-card-border);
   border-radius: 12px;
@@ -365,8 +371,6 @@
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
   gap: 0.5rem;
   transition: all 0.2s;
 
@@ -375,6 +379,29 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     transform: translateY(-1px);
   }
+}
+
+// The Overview's cards centre their icon above the text; the benefit cards
+// read left to right, with the tick leading the title.
+.sa-overview__feature {
+  align-items: center;
+  text-align: center;
+}
+
+.sa-grid__card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sa-grid__card-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--primary-medium);
+  line-height: 1.5;
 }
 
 .sa-overview__feature-icon {
