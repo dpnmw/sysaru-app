@@ -163,12 +163,37 @@ en:
           video_min_role: "Minimum Role"
           video_min_role_description: "Lowest role that may upload. Staff is admins and moderators."
           video_max_size_mb: "Max File Size (MB)"
-          video_max_size_mb_description: "Largest video file the app will allow uploading."
+          video_max_size_mb_description: "Largest video file the app will allow. Default 64."
           video_allowed_extensions: "Allowed Extensions"
           video_allowed_extensions_description: "Comma separated. Supported: mp4, mov, m4v, webm, mkv, avi, 3gp. Default mp4."
           save: "Save Features"
           saved: "Feature settings saved successfully."
           discard: "Discard Changes"
+          applies_next_launch: "Applies the next time the app launches."
+          video_thumbnails_row: "Video Thumbnails Enabled"
+          video_thumbnails_row_description: "Extracts the poster frame and shows the upload button in the app."
+          participants:
+            title: "Post Participants"
+            description: "Participant avatars at the bottom of posts on the home feed."
+            row_title: "Show Participants"
+          story_bar:
+            title: "Story Bar"
+            description: "Contributor stories along the top of the home feed."
+            row_title: "Stories to Show"
+          other_flags:
+            title: "Other Flags"
+          watch_lists:
+            title: "Watch Lists"
+            description: "Custom playlists in the app. With sync on, each member's playlists are stored on this forum."
+            sync_title: "Playlist Sync"
+            sync_description: "Stores one playlist document per member. Off by default; playlists stay on the device."
+          flags:
+            show_post_participants:
+              label: "Show Post Participants"
+              description: "Participant avatars at the bottom of posts on the home feed."
+            story_count:
+              label: "Stories to Show"
+              description: "How many contributor stories the app shows in the story bar."
         notifications:
           title: "Notifications"
           description: "Push settings and registered devices."

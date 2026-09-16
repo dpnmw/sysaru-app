@@ -1,24 +1,27 @@
 import Component from "@glimmer/component";
 import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
+import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
 
+// Per-flag metadata. The label and description are locale KEYS, resolved at
+// render, so a flag's wording lives with every other string in the tab.
 const FLAG_META = {
   showPostParticipants: {
-    label: "Show Post Participants",
-    desc: "Display participant avatars at the bottom of posts on the home feed",
+    labelKey: "sysaru_app.admin.features.flags.show_post_participants.label",
+    descKey: "sysaru_app.admin.features.flags.show_post_participants.description",
     type: "boolean",
   },
   storyCount: {
-    label: "Stories to Show",
-    desc: "How many contributor stories the app displays in the story bar.",
+    labelKey: "sysaru_app.admin.features.flags.story_count.label",
+    descKey: "sysaru_app.admin.features.flags.story_count.description",
     type: "select",
     options: ["15", "30"],
   },
 };
 
 function getMeta(flag) {
-  return FLAG_META[flag.config_key] || { label: flag.config_key, desc: "", type: "text" };
+  return FLAG_META[flag.config_key] || { type: "text" };
 }
 
 function isBooleanFlag(flag) {
@@ -101,14 +104,14 @@ export default class SaFeatures extends Component {
         {{#if flag}}
           <div class="sa-card sa-card--community">
             <div class="sa-card__body">
-              <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M38.67-160v-100q0-34.67 17.83-63.17T105.33-366q69.34-31.67 129.67-46.17 60.33-14.5 123.67-14.5 63.33 0 123.33 14.5T611.33-366q31 14.33 49.17 42.83T678.67-260v100h-640Zm706.66 0v-102.67q0-56.66-29.5-97.16t-79.16-66.84q63 7.34 118.66 22.5 55.67 15.17 94 35.5 34 19.34 53 46.17 19 26.83 19 59.83V-160h-176ZM358.67-480.67q-66 0-109.67-43.66Q205.33-568 205.33-634T249-743.67q43.67-43.66 109.67-43.66t109.66 43.66Q512-700 512-634t-43.67 109.67q-43.66 43.66-109.66 43.66ZM732-634q0 66-43.67 109.67-43.66 43.66-109.66 43.66-11 0-25.67-1.83-14.67-1.83-25.67-5.5 25-27.33 38.17-64.67Q578.67-590 578.67-634t-13.17-80q-13.17-36-38.17-66 12-3.67 25.67-5.5 13.67-1.83 25.67-1.83 66 0 109.66 43.66Q732-700 732-634ZM105.33-226.67H612V-260q0-14.33-8.17-27.33-8.16-13-20.5-18.67-66-30.33-117-42.17-51-11.83-107.66-11.83-56.67 0-108 11.83-51.34 11.84-117.34 42.17-12.33 5.67-20.16 18.67-7.84 13-7.84 27.33v33.33Zm253.34-320.66q37 0 61.83-24.84Q445.33-597 445.33-634t-24.83-61.83q-24.83-24.84-61.83-24.84t-61.84 24.84Q272-671 272-634t24.83 61.83q24.84 24.84 61.84 24.84Zm0 320.66Zm0-407.33Z"/></svg></span>Post Participants</h3>
-              <p class="sa-card__description">Participant avatars at the bottom of posts on the home feed.</p>
+              <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M38.67-160v-100q0-34.67 17.83-63.17T105.33-366q69.34-31.67 129.67-46.17 60.33-14.5 123.67-14.5 63.33 0 123.33 14.5T611.33-366q31 14.33 49.17 42.83T678.67-260v100h-640Zm706.66 0v-102.67q0-56.66-29.5-97.16t-79.16-66.84q63 7.34 118.66 22.5 55.67 15.17 94 35.5 34 19.34 53 46.17 19 26.83 19 59.83V-160h-176ZM358.67-480.67q-66 0-109.67-43.66Q205.33-568 205.33-634T249-743.67q43.67-43.66 109.67-43.66t109.66 43.66Q512-700 512-634t-43.67 109.67q-43.66 43.66-109.66 43.66ZM732-634q0 66-43.67 109.67-43.66 43.66-109.66 43.66-11 0-25.67-1.83-14.67-1.83-25.67-5.5 25-27.33 38.17-64.67Q578.67-590 578.67-634t-13.17-80q-13.17-36-38.17-66 12-3.67 25.67-5.5 13.67-1.83 25.67-1.83 66 0 109.66 43.66Q732-700 732-634ZM105.33-226.67H612V-260q0-14.33-8.17-27.33-8.16-13-20.5-18.67-66-30.33-117-42.17-51-11.83-107.66-11.83-56.67 0-108 11.83-51.34 11.84-117.34 42.17-12.33 5.67-20.16 18.67-7.84 13-7.84 27.33v33.33Zm253.34-320.66q37 0 61.83-24.84Q445.33-597 445.33-634t-24.83-61.83q-24.83-24.84-61.83-24.84t-61.84 24.84Q272-671 272-634t24.83 61.83q24.84 24.84 61.84 24.84Zm0 320.66Zm0-407.33Z"/></svg></span>{{i18n "sysaru_app.admin.features.participants.title"}}</h3>
+              <p class="sa-card__description">{{i18n "sysaru_app.admin.features.participants.description"}}</p>
 
               <div class="sa-fields">
                 <div class="sa-row">
                   <div class="sa-row__label">
-                    <span class="sa-row__title">Show Participants</span>
-                    <span class="sa-row__desc">Applies the next time the app launches.</span>
+                    <span class="sa-row__title">{{i18n "sysaru_app.admin.features.participants.row_title"}}</span>
+                    <span class="sa-row__desc">{{i18n "sysaru_app.admin.features.applies_next_launch"}}</span>
                   </div>
                   <div class="sa-row__control">
                     <FlagControl @flag={{flag}} @controller={{@controller}} />
@@ -125,14 +128,14 @@ export default class SaFeatures extends Component {
         {{#if flag}}
           <div class="sa-card sa-card--features">
             <div class="sa-card__body">
-              <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M693.33-146.67v-666.66q29.67 0 48.17 17.5t18.5 49.16v533.34q0 31.66-18.5 49.16-18.5 17.5-48.17 17.5ZM146.67-80q-27.5 0-47.09-19.58Q80-119.17 80-146.67v-666.66q0-27.5 19.58-47.09Q119.17-880 146.67-880h386.66q27.5 0 47.09 19.58Q600-840.83 600-813.33v666.66q0 27.5-19.58 47.09Q560.83-80 533.33-80H146.67Zm706.66-134v-531.33q21.67 0 34.17 11.5t12.5 35.16v438q0 23.67-12.5 35.17T853.33-214Zm-706.66 67.33h386.66v-666.66H146.67v666.66Zm0-666.66v666.66-666.66Z" /></svg></span>Story Bar</h3>
-              <p class="sa-card__description">Contributor stories along the top of the home feed.</p>
+              <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M693.33-146.67v-666.66q29.67 0 48.17 17.5t18.5 49.16v533.34q0 31.66-18.5 49.16-18.5 17.5-48.17 17.5ZM146.67-80q-27.5 0-47.09-19.58Q80-119.17 80-146.67v-666.66q0-27.5 19.58-47.09Q119.17-880 146.67-880h386.66q27.5 0 47.09 19.58Q600-840.83 600-813.33v666.66q0 27.5-19.58 47.09Q560.83-80 533.33-80H146.67Zm706.66-134v-531.33q21.67 0 34.17 11.5t12.5 35.16v438q0 23.67-12.5 35.17T853.33-214Zm-706.66 67.33h386.66v-666.66H146.67v666.66Zm0-666.66v666.66-666.66Z" /></svg></span>{{i18n "sysaru_app.admin.features.story_bar.title"}}</h3>
+              <p class="sa-card__description">{{i18n "sysaru_app.admin.features.story_bar.description"}}</p>
 
               <div class="sa-fields">
                 <div class="sa-row">
                   <div class="sa-row__label">
-                    <span class="sa-row__title">Stories to Show</span>
-                    <span class="sa-row__desc">Applies the next time the app launches.</span>
+                    <span class="sa-row__title">{{i18n "sysaru_app.admin.features.story_bar.row_title"}}</span>
+                    <span class="sa-row__desc">{{i18n "sysaru_app.admin.features.applies_next_launch"}}</span>
                   </div>
                   <div class="sa-row__control">
                     <FlagControl @flag={{flag}} @controller={{@controller}} />
@@ -148,8 +151,8 @@ export default class SaFeatures extends Component {
       {{#if (hasOtherFlags @controller.computedFlags)}}
         <div class="sa-card sa-card--settings">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M160-80v-443.33H80v-233.34h216q-7-11-10.17-23.33-3.16-12.33-3.16-25.33 0-47.78 33.44-81.23Q349.56-920 397.33-920q23.67 0 45.34 9.5 21.66 9.5 37.33 27.17 15.67-18 37.33-27.34Q539-920 562.67-920q47.77 0 81.22 33.44 33.44 33.45 33.44 81.23 0 13-3.33 25.16-3.33 12.17-10 23.5h216v233.34h-80V-80H160Zm368.5-759.55q-13.83 13.79-13.83 34.17 0 20.38 13.78 34.21 13.79 13.84 34.17 13.84 20.38 0 34.21-13.79 13.84-13.79 13.84-34.17 0-20.38-13.79-34.21-13.79-13.83-34.17-13.83-20.38 0-34.21 13.78Zm-179.17 34.17q0 20.38 13.79 34.21 13.79 13.84 34.17 13.84 20.38 0 34.21-13.79 13.83-13.79 13.83-34.17 0-20.38-13.78-34.21-13.79-13.83-34.17-13.83-20.38 0-34.21 13.78-13.84 13.79-13.84 34.17ZM146.67-690v100h300v-100h-300Zm300 543.33v-376.66h-224v376.66h224Zm66.66 0h224v-376.66h-224v376.66Zm300-443.33v-100h-300v100h300Z"/></svg></span>Other Flags</h3>
-            <p class="sa-card__description">Applies the next time the app launches.</p>
+            <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M160-80v-443.33H80v-233.34h216q-7-11-10.17-23.33-3.16-12.33-3.16-25.33 0-47.78 33.44-81.23Q349.56-920 397.33-920q23.67 0 45.34 9.5 21.66 9.5 37.33 27.17 15.67-18 37.33-27.34Q539-920 562.67-920q47.77 0 81.22 33.44 33.44 33.45 33.44 81.23 0 13-3.33 25.16-3.33 12.17-10 23.5h216v233.34h-80V-80H160Zm368.5-759.55q-13.83 13.79-13.83 34.17 0 20.38 13.78 34.21 13.79 13.84 34.17 13.84 20.38 0 34.21-13.79 13.84-13.79 13.84-34.17 0-20.38-13.79-34.21-13.79-13.83-34.17-13.83-20.38 0-34.21 13.78Zm-179.17 34.17q0 20.38 13.79 34.21 13.79 13.84 34.17 13.84 20.38 0 34.21-13.79 13.83-13.79 13.83-34.17 0-20.38-13.78-34.21-13.79-13.83-34.17-13.83-20.38 0-34.21 13.78-13.84 13.79-13.84 34.17ZM146.67-690v100h300v-100h-300Zm300 543.33v-376.66h-224v376.66h224Zm66.66 0h224v-376.66h-224v376.66Zm300-443.33v-100h-300v100h300Z"/></svg></span>{{i18n "sysaru_app.admin.features.other_flags.title"}}</h3>
+            <p class="sa-card__description">{{i18n "sysaru_app.admin.features.applies_next_launch"}}</p>
 
             {{#each (otherFlags @controller.computedFlags) as |flag|}}
               <div class="sa-flag-row">
@@ -169,14 +172,16 @@ export default class SaFeatures extends Component {
       {{! ── Watch Lists Card ── }}
       <div class="sa-card sa-card--branding">
         <div class="sa-card__body">
-          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 0 512 512"><g transform="matrix(0.1,0,0,-0.1,0,512)"><path d="M2095,5048C1584,4991 1095,4755 730,4390C186,3845 -47,3073 106,2312C159,2044 289,1732 444,1502C757,1034 1235,693 1771,556C1989,500 2106,486 2345,486C2688,486 2855,520 2907,599C2950,663 2930,767 2868,811C2826,841 2778,844 2660,825C2029,725 1377,943 935,1401C692,1653 523,1955 441,2285C290,2888 426,3520 810,3999C1302,4613 2091,4872 2859,4673C3252,4572 3657,4304 3901,3985C4238,3546 4380,2995 4295,2460C4285,2403 4280,2339 4283,2318C4293,2242 4357,2190 4443,2190C4583,2190 4634,2343 4634,2770C4635,3013 4621,3128 4565,3347C4465,3737 4272,4076 3981,4374C3609,4754 3118,4992 2588,5049C2474,5062 2209,5061 2095,5048Z"/><path d="M1837,3820C1730,3793 1627,3709 1582,3612L1555,3555L1555,1995L1582,1938C1661,1770 1849,1683 2025,1735C2069,1747 2235,1846 2660,2112C2976,2310 3252,2488 3273,2508C3331,2564 3374,2659 3378,2743C3381,2782 3377,2837 3371,2867C3354,2942 3290,3032 3221,3079C3086,3171 2110,3776 2063,3797C2004,3824 1897,3835 1837,3820ZM2470,3176C2759,2995 3010,2836 3028,2823C3055,2803 3061,2792 3058,2768C3055,2740 3017,2715 2498,2389C2178,2189 1931,2040 1917,2040C1905,2040 1889,2045 1882,2052C1873,2061 1870,2235 1870,2771C1870,3417 1871,3480 1887,3495C1896,3504 1913,3510 1924,3508C1936,3505 2181,3356 2470,3176Z"/><path d="M3976,2058C3954,2045 3927,2019 3916,2000C3896,1967 3895,1947 3892,1598L3889,1231L3522,1228C3173,1225 3153,1224 3120,1204C3068,1174 3038,1116 3043,1057C3048,1003 3070,966 3120,932C3153,910 3156,910 3521,910L3890,910L3890,558C3890,350 3894,190 3900,168C3914,119 3976,64 4029,55C4062,50 4080,53 4117,72C4208,117 4204,100 4210,528L4215,905L4590,910C4863,914 4971,918 4987,927C5044,960 5078,1044 5061,1108C5048,1154 4996,1207 4949,1220C4930,1226 4764,1230 4563,1230L4210,1230L4210,1599C4210,1964 4210,1967 4188,2000C4135,2077 4049,2100 3976,2058Z"/></g></svg></span>Watch Lists</h3>
-          <p class="sa-card__description">Custom playlists in the mobile and desktop app. With sync on, each member's playlists are stored on this forum, so a new device restores them instead of starting empty.</p>
+          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 0 512 512"><g transform="matrix(0.1,0,0,-0.1,0,512)"><path d="M2095,5048C1584,4991 1095,4755 730,4390C186,3845 -47,3073 106,2312C159,2044 289,1732 444,1502C757,1034 1235,693 1771,556C1989,500 2106,486 2345,486C2688,486 2855,520 2907,599C2950,663 2930,767 2868,811C2826,841 2778,844 2660,825C2029,725 1377,943 935,1401C692,1653 523,1955 441,2285C290,2888 426,3520 810,3999C1302,4613 2091,4872 2859,4673C3252,4572 3657,4304 3901,3985C4238,3546 4380,2995 4295,2460C4285,2403 4280,2339 4283,2318C4293,2242 4357,2190 4443,2190C4583,2190 4634,2343 4634,2770C4635,3013 4621,3128 4565,3347C4465,3737 4272,4076 3981,4374C3609,4754 3118,4992 2588,5049C2474,5062 2209,5061 2095,5048Z"/><path d="M1837,3820C1730,3793 1627,3709 1582,3612L1555,3555L1555,1995L1582,1938C1661,1770 1849,1683 2025,1735C2069,1747 2235,1846 2660,2112C2976,2310 3252,2488 3273,2508C3331,2564 3374,2659 3378,2743C3381,2782 3377,2837 3371,2867C3354,2942 3290,3032 3221,3079C3086,3171 2110,3776 2063,3797C2004,3824 1897,3835 1837,3820ZM2470,3176C2759,2995 3010,2836 3028,2823C3055,2803 3061,2792 3058,2768C3055,2740 3017,2715 2498,2389C2178,2189 1931,2040 1917,2040C1905,2040 1889,2045 1882,2052C1873,2061 1870,2235 1870,2771C1870,3417 1871,3480 1887,3495C1896,3504 1913,3510 1924,3508C1936,3505 2181,3356 2470,3176Z"/><path d="M3976,2058C3954,2045 3927,2019 3916,2000C3896,1967 3895,1947 3892,1598L3889,1231L3522,1228C3173,1225 3153,1224 3120,1204C3068,1174 3038,1116 3043,1057C3048,1003 3070,966 3120,932C3153,910 3156,910 3521,910L3890,910L3890,558C3890,350 3894,190 3900,168C3914,119 3976,64 4029,55C4062,50 4080,53 4117,72C4208,117 4204,100 4210,528L4215,905L4590,910C4863,914 4971,918 4987,927C5044,960 5078,1044 5061,1108C5048,1154 4996,1207 4949,1220C4930,1226 4764,1230 4563,1230L4210,1230L4210,1599C4210,1964 4210,1967 4188,2000C4135,2077 4049,2100 3976,2058Z"/></g></svg></span>{{i18n "sysaru_app.admin.features.watch_lists.title"}}</h3>
+          <p class="sa-card__description">{{i18n "sysaru_app.admin.features.watch_lists.description"}}</p>
 
           <div class="sa-fields">
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Playlist Sync</span>
-                <span class="sa-row__desc">Stores one playlist document per member on this forum. Off by default. With it off, the app keeps playlists on the device only, and nothing is stored here.</span>
+                <span class="sa-row__title">{{i18n "sysaru_app.admin.features.watch_lists.sync_title"}}</span>
+                <span class="sa-row__desc">{{i18n
+                  "sysaru_app.admin.features.watch_lists.sync_description"
+                }}</span>
               </div>
               <div class="sa-row__control">
                 <label class="sa-toggle">
@@ -196,14 +201,16 @@ export default class SaFeatures extends Component {
       {{! ── Video Thumbnails Card ── }}
       <div class="sa-card sa-card--branding">
         <div class="sa-card__body">
-          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"/></svg></span>Video Thumbnails</h3>
-          <p class="sa-card__description">Automatically set video poster thumbnails as topic images for mobile app video uploads.</p>
+          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"/></svg></span>{{i18n "sysaru_app.admin.features.video_thumbnails"}}</h3>
+          <p class="sa-card__description">{{i18n "sysaru_app.admin.features.video_thumbnails_description"}}</p>
 
           <div class="sa-fields">
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Video Thumbnails Enabled</span>
-                <span class="sa-row__desc">When enabled, video poster frames are extracted and set as topic thumbnail images. Also shows the video upload button in the mobile app.</span>
+                <span class="sa-row__title">{{i18n "sysaru_app.admin.features.video_thumbnails_row"}}</span>
+                <span class="sa-row__desc">{{i18n
+                  "sysaru_app.admin.features.video_thumbnails_row_description"
+                }}</span>
               </div>
               <div class="sa-row__control">
                 <label class="sa-toggle">
@@ -219,8 +226,10 @@ export default class SaFeatures extends Component {
 
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Minimum Role</span>
-                <span class="sa-row__desc">Lowest forum role allowed to upload videos in the mobile app. Staff = admins + moderators.</span>
+                <span class="sa-row__title">{{i18n "sysaru_app.admin.features.video_min_role"}}</span>
+                <span class="sa-row__desc">{{i18n
+                  "sysaru_app.admin.features.video_min_role_description"
+                }}</span>
               </div>
               <div class="sa-row__control">
                 <select
@@ -236,8 +245,10 @@ export default class SaFeatures extends Component {
 
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Max File Size (MB)</span>
-                <span class="sa-row__desc">Largest video file the app will allow uploading. Default 64.</span>
+                <span class="sa-row__title">{{i18n "sysaru_app.admin.features.video_max_size_mb"}}</span>
+                <span class="sa-row__desc">{{i18n
+                  "sysaru_app.admin.features.video_max_size_mb_description"
+                }}</span>
               </div>
               <div class="sa-row__control">
                 <input
@@ -254,8 +265,10 @@ export default class SaFeatures extends Component {
 
             <div class="sa-row">
               <div class="sa-row__label">
-                <span class="sa-row__title">Allowed Extensions</span>
-                <span class="sa-row__desc">Comma-separated list of file extensions the app will accept. Supported: mp4, mov, m4v, webm, mkv, avi, 3gp. Default mp4.</span>
+                <span class="sa-row__title">{{i18n "sysaru_app.admin.features.video_allowed_extensions"}}</span>
+                <span class="sa-row__desc">{{i18n
+                  "sysaru_app.admin.features.video_allowed_extensions_description"
+                }}</span>
               </div>
               <div class="sa-row__control">
                 <input
@@ -276,12 +289,16 @@ export default class SaFeatures extends Component {
   </template>
 }
 
+// A flag with no entry above has no translation either: it falls back to its
+// own config key, which is what the fallback card is for.
 function getFlagLabel(flag) {
-  return getMeta(flag).label;
+  const key = getMeta(flag).labelKey;
+  return key ? i18n(key) : flag.config_key;
 }
 
 function getFlagDesc(flag) {
-  return getMeta(flag).desc;
+  const key = getMeta(flag).descKey;
+  return key ? i18n(key) : "";
 }
 
 function eq(a, b) {
