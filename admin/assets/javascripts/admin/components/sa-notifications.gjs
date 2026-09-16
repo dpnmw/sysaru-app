@@ -23,20 +23,22 @@ export default class SaNotifications extends Component {
         {{! ── Push Setup: managed licence or self hosted relay ── }}
         <div class="sa-card sa-card--features sa-push-activate">
           <div class="sa-card__body">
-            <h3 class="sa-card__heading">Push Setup</h3>
+            <h3 class="sa-card__heading">{{i18n "sysaru_app.admin.notifications.setup.title"}}</h3>
             <p class="sa-card__description">
-              Choose how this forum delivers push notifications.
+              {{i18n "sysaru_app.admin.notifications.setup.description"}}
             </p>
 
             <div class="sa-fields sa-push-mode">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Push Service</span>
-                  <span class="sa-row__desc">Managed uses Sysaru's push service with a license key. Self hosted uses a relay you run for your Branded App.</span>
+                  <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.setup.service_title"}}</span>
+                  <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.notifications.setup.service_description"
+                  }}</span>
                 </div>
                 <div class="sa-row__control sa-row__control--auto" style="gap: 6px;">
                   <DButton
-                    @translatedLabel="Managed"
+                    @label="sysaru_app.admin.notifications.setup.mode_managed"
                     @action={{fn @controller.setRelayMode "provisioned"}}
                     class={{if
                       @controller.usingCustomRelay
@@ -45,7 +47,7 @@ export default class SaNotifications extends Component {
                     }}
                   />
                   <DButton
-                    @translatedLabel="Self Hosted"
+                    @label="sysaru_app.admin.notifications.setup.mode_self_hosted"
                     @action={{fn @controller.setRelayMode "custom"}}
                     class={{if
                       @controller.usingCustomRelay
@@ -64,12 +66,12 @@ export default class SaNotifications extends Component {
                   style="flex-direction: column; align-items: stretch; gap: 8px;"
                 >
                   <div class="sa-row__label">
-                    <span class="sa-row__title">Relay URL</span>
+                    <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.setup.relay_url_title"}}</span>
                     <span class="sa-row__desc">
                       {{#if @controller.customRelayReady}}
-                        A relay URL is saved and hidden. Enter a new one to replace it.
+                        {{i18n "sysaru_app.admin.notifications.setup.relay_url_saved"}}
                       {{else}}
-                        The base address of your relay. Notifications are sent to its /send path.
+                        {{i18n "sysaru_app.admin.notifications.setup.relay_url_description"}}
                       {{/if}}
                     </span>
                   </div>
@@ -78,7 +80,7 @@ export default class SaNotifications extends Component {
                       type="text"
                       class="sa-input"
                       style="width: 100%;"
-                      placeholder="https://push.example.com"
+                      placeholder={{i18n "sysaru_app.admin.notifications.setup.relay_url_placeholder"}}
                       value={{@controller.customUrl}}
                       {{on "input" @controller.updateCustomUrl}}
                     />
@@ -90,12 +92,12 @@ export default class SaNotifications extends Component {
                   style="flex-direction: column; align-items: stretch; gap: 8px;"
                 >
                   <div class="sa-row__label">
-                    <span class="sa-row__title">Relay token</span>
+                    <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.setup.relay_token_title"}}</span>
                     <span class="sa-row__desc">
                       {{#if @controller.relayTokenSet}}
-                        A token is saved and hidden. Enter a new one to replace it.
+                        {{i18n "sysaru_app.admin.notifications.setup.relay_token_saved"}}
                       {{else}}
-                        The bearer token your relay requires.
+                        {{i18n "sysaru_app.admin.notifications.setup.relay_token_description"}}
                       {{/if}}
                     </span>
                   </div>
@@ -110,7 +112,7 @@ export default class SaNotifications extends Component {
                     />
                     {{#if @controller.relayTokenSet}}
                       <DButton
-                        @translatedLabel="Clear token"
+                        @label="sysaru_app.admin.notifications.setup.clear_token_button"
                         @icon="trash-can"
                         {{on "click" @controller.clearRelayToken}}
                         class="btn-default btn-small"
@@ -143,15 +145,17 @@ export default class SaNotifications extends Component {
                     style="flex-direction: column; align-items: stretch; gap: 8px;"
                   >
                     <div class="sa-row__label">
-                      <span class="sa-row__title">Push license key</span>
-                      <span class="sa-row__desc">From your Sysaru push add-on purchase.</span>
+                      <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.setup.license_key_title"}}</span>
+                      <span class="sa-row__desc">{{i18n
+                        "sysaru_app.admin.notifications.setup.license_key_description"
+                      }}</span>
                     </div>
                     <div class="sa-row__control" style="align-items: stretch;">
                       <input
                         type="text"
                         class="sa-input"
                         style="width: 100%;"
-                        placeholder="Enter push license key"
+                        placeholder={{i18n "sysaru_app.admin.notifications.setup.license_key_placeholder"}}
                         value={{@controller.licenseKey}}
                         {{on "input" @controller.updateLicenseKey}}
                       />
@@ -164,7 +168,7 @@ export default class SaNotifications extends Component {
                     href="https://sysaru.app/#owners"
                     target="_blank"
                     rel="noopener noreferrer"
-                  >Get Push</a>
+                  >{{i18n "sysaru_app.admin.notifications.setup.get_push"}}</a>
                   <DButton
                     @label="sysaru_app.admin.notifications.validate_activate"
                     @icon="unlock"
@@ -177,8 +181,10 @@ export default class SaNotifications extends Component {
                 <div class="sa-fields">
                   <div class="sa-row">
                     <div class="sa-row__label">
-                      <span class="sa-row__title">✓ Push service active</span>
-                      <span class="sa-row__desc">This forum is connected to Sysaru's push service. Notifications can be delivered to registered devices.</span>
+                      <span class="sa-row__title">✓ {{i18n "sysaru_app.admin.notifications.setup.active_title"}}</span>
+                      <span class="sa-row__desc">{{i18n
+                        "sysaru_app.admin.notifications.setup.active_description"
+                      }}</span>
                     </div>
                     <div class="sa-row__control">
                       <DButton
@@ -192,8 +198,10 @@ export default class SaNotifications extends Component {
                   {{#if @controller.pushStatus.license_key_masked}}
                     <div class="sa-row">
                       <div class="sa-row__label">
-                        <span class="sa-row__title">License key</span>
-                        <span class="sa-row__desc">The activated key for this forum.</span>
+                        <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.setup.license_key_label"}}</span>
+                        <span class="sa-row__desc">{{i18n
+                            "sysaru_app.admin.notifications.setup.license_key_active_description"
+                          }}</span>
                       </div>
                       <div class="sa-row__control">
                         <span
@@ -205,8 +213,10 @@ export default class SaNotifications extends Component {
                   {{#if @controller.pushExpiresAt}}
                     <div class="sa-row">
                       <div class="sa-row__label">
-                        <span class="sa-row__title">Expires</span>
-                        <span class="sa-row__desc">When this forum's push add-on expires.</span>
+                        <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.setup.expires_title"}}</span>
+                        <span class="sa-row__desc">{{i18n
+                            "sysaru_app.admin.notifications.setup.expires_description"
+                          }}</span>
                       </div>
                       <div class="sa-row__control">
                         <span
@@ -226,18 +236,18 @@ export default class SaNotifications extends Component {
           <div class="sa-card sa-card--features sa-pending-banner">
             <div class="sa-card__body">
               <h3 class="sa-card__heading">
-                Push relay pending
-                <span class="sa-pending-badge">Preparing</span>
+                {{i18n "sysaru_app.admin.notifications.pending.title"}}
+                <span class="sa-pending-badge">{{i18n "sysaru_app.admin.notifications.pending.badge"}}</span>
               </h3>
               <p class="sa-card__description">
-                Your push license is active. The managed relay for this forum is
-                being prepared; delivery starts automatically as soon as it is
-                assigned. This is checked every hour, or you can check now.
+                {{i18n "sysaru_app.admin.notifications.pending.description"}}
               </p>
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Relay assignment</span>
-                  <span class="sa-row__desc">No pushes are sent while the relay is pending.</span>
+                  <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.pending.assignment_title"}}</span>
+                  <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.notifications.pending.assignment_description"
+                  }}</span>
                 </div>
                 <div class="sa-row__control">
                   <DButton
@@ -258,20 +268,18 @@ export default class SaNotifications extends Component {
           <div class="sa-card sa-card--features">
             <div class="sa-card__body">
               <h3 class="sa-card__heading">
-                Daily Allowance
+                {{i18n "sysaru_app.admin.notifications.allowance.title"}}
                 {{#if @controller.quota.plan}}
                   <span class="sa-lock-badge">{{@controller.quota.plan}}</span>
                 {{/if}}
               </h3>
               <p class="sa-card__description">
-                How much of today's push allowance this forum has used. Refreshed
-                hourly; the allowance resets daily.
+                {{i18n "sysaru_app.admin.notifications.allowance.description"}}
               </p>
 
               {{#if @controller.pushPaused}}
                 <p class="sa-quota__note sa-quota__note--alert">
-                  Push is paused for this forum. Notifications are not being
-                  delivered. Contact support to have it resumed.
+                  {{i18n "sysaru_app.admin.notifications.allowance.paused"}}
                 </p>
               {{/if}}
 
@@ -279,8 +287,14 @@ export default class SaNotifications extends Component {
                 <div class="sa-quota">
                   <div class="sa-quota__head">
                     <span class="sa-quota__count">{{@controller.quota.sends_today}}</span>
-                    <span class="sa-quota__of">of {{@controller.quota.daily_limit}} today</span>
-                    <span class="sa-quota__remaining">{{@controller.quota.remaining}} remaining</span>
+                    <span class="sa-quota__of">{{i18n
+                      "sysaru_app.admin.notifications.allowance.of_today"
+                      limit=@controller.quota.daily_limit
+                    }}</span>
+                    <span class="sa-quota__remaining">{{i18n
+                      "sysaru_app.admin.notifications.allowance.remaining"
+                      count=@controller.quota.remaining
+                    }}</span>
                   </div>
                   <div class="sa-quota__bar">
                     <div
@@ -290,12 +304,11 @@ export default class SaNotifications extends Component {
                   </div>
                   {{#if @controller.quotaExhausted}}
                     <p class="sa-quota__note sa-quota__note--alert">
-                      You are over today's allowance. Upgrade your push plan for a
-                      higher daily allowance.
+                      {{i18n "sysaru_app.admin.notifications.allowance.exhausted"}}
                     </p>
                   {{else if @controller.quotaNearLimit}}
                     <p class="sa-quota__note sa-quota__note--warn">
-                      You are close to today's allowance.
+                      {{i18n "sysaru_app.admin.notifications.allowance.near_limit"}}
                     </p>
                   {{/if}}
                 </div>
@@ -303,7 +316,7 @@ export default class SaNotifications extends Component {
                 <div class="sa-quota">
                   <div class="sa-quota__head">
                     <span class="sa-quota__count">{{@controller.quota.sends_today}}</span>
-                    <span class="sa-quota__of">sent today, no daily limit</span>
+                    <span class="sa-quota__of">{{i18n "sysaru_app.admin.notifications.allowance.no_limit"}}</span>
                   </div>
                 </div>
               {{/if}}
@@ -311,10 +324,13 @@ export default class SaNotifications extends Component {
               <div class="sa-fields">
                 <div class="sa-row">
                   <div class="sa-row__label">
-                    <span class="sa-row__title">Usage</span>
+                    <span class="sa-row__title">{{i18n "sysaru_app.admin.notifications.allowance.usage_title"}}</span>
                     <span class="sa-row__desc">
-                      {{@controller.quota.sends_30d}} sent over 30 days to
-                      {{@controller.quota.devices_30d}} active devices.
+                      {{i18n
+                        "sysaru_app.admin.notifications.allowance.usage_description"
+                        sends=@controller.quota.sends_30d
+                        devices=@controller.quota.devices_30d
+                      }}
                     </span>
                   </div>
                   <div class="sa-row__control">
@@ -336,21 +352,29 @@ export default class SaNotifications extends Component {
         <div class="sa-card sa-card--features">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
-              Push Notifications
+              {{i18n "sysaru_app.admin.notifications.toggle.title"}}
               {{#unless @controller.pushAvailable}}
-                <span class="sa-lock-badge">Setup Required</span>
+                <span class="sa-lock-badge">{{i18n "sysaru_app.admin.notifications.setup_required"}}</span>
               {{/unless}}
             </h3>
             <p class="sa-card__description">
-              Enable or disable push notifications for the mobile app.{{#unless
+              {{i18n "sysaru_app.admin.notifications.toggle.description"}}{{#unless
                 @controller.pushAvailable
-              }}{{#if @controller.usingCustomRelay}} Save your relay URL above to turn this on.{{else}} Activate the push service above to turn this on.{{/if}}{{/unless}}
+              }}{{#if @controller.usingCustomRelay}}{{i18n
+                  "sysaru_app.admin.notifications.toggle.needs_relay"
+                }}{{else}}{{i18n
+                  "sysaru_app.admin.notifications.toggle.needs_activation"
+                }}{{/if}}{{/unless}}
             </p>
             <div class="sa-fields">
               <div class="sa-row">
                 <div class="sa-row__label">
-                  <span class="sa-row__title">Push Notifications Enabled</span>
-                  <span class="sa-row__desc">When enabled, the app can send push notifications to registered devices.</span>
+                  <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.notifications.toggle.enabled_title"
+                  }}</span>
+                  <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.notifications.toggle.enabled_description"
+                  }}</span>
                 </div>
                 <div class="sa-row__control">
                   <label
@@ -376,9 +400,9 @@ export default class SaNotifications extends Component {
         <div class="sa-card sa-card--community">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
-              Registered Devices
+              {{i18n "sysaru_app.admin.notifications.registered_devices"}}
               {{#unless @controller.pushAvailable}}
-                <span class="sa-lock-badge">Setup Required</span>
+                <span class="sa-lock-badge">{{i18n "sysaru_app.admin.notifications.setup_required"}}</span>
               {{/unless}}
             </h3>
             <div class="{{unless @controller.pushAvailable 'sa-locked-body'}}">
@@ -388,7 +412,7 @@ export default class SaNotifications extends Component {
                     <svg viewBox="0 -960 960 960" width="24" height="24" fill="white"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm0-560h400v-40H280v40Z"/></svg>
                   </div>
                   <span class="sa-device-stat__value">{{@controller.computedStats.total}}</span>
-                  <span class="sa-device-stat__label">Total</span>
+                  <span class="sa-device-stat__label">{{i18n "sysaru_app.admin.notifications.devices.stat_total"}}</span>
                 </div>
                 <div class="sa-device-stat">
                   <div class="sa-device-stat__icon sa-device-stat__icon--ios">
@@ -431,12 +455,12 @@ export default class SaNotifications extends Component {
         <div class="sa-card sa-card--community">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
-              Find User Devices
+              {{i18n "sysaru_app.admin.notifications.find.title"}}
               {{#unless @controller.pushAvailable}}
-                <span class="sa-lock-badge">Setup Required</span>
+                <span class="sa-lock-badge">{{i18n "sysaru_app.admin.notifications.setup_required"}}</span>
               {{/unless}}
             </h3>
-            <p class="sa-card__description">Search by username to view and manage a user's registered devices.</p>
+            <p class="sa-card__description">{{i18n "sysaru_app.admin.notifications.find.description"}}</p>
             <div class="{{unless @controller.pushAvailable 'sa-locked-body'}}">
               <div class="sa-search-row">
                 <input
@@ -455,7 +479,7 @@ export default class SaNotifications extends Component {
               </div>
 
               {{#if @controller.isSearching}}
-                <p class="sysaru-admin__empty">Searching...</p>
+                <p class="sysaru-admin__empty">{{i18n "sysaru_app.admin.notifications.find.searching"}}</p>
               {{else if @controller.hasSearched}}
                 {{#if @controller.searchResults.length}}
                   <table class="d-admin-table sysaru-admin__table">
