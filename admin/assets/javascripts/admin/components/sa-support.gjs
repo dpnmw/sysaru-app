@@ -153,36 +153,12 @@ export default class SaSupport extends Component {
     return this.installedCommit ? String(this.installedCommit).slice(0, 7) : null;
   }
 
-  // The version number itself is the link, so it goes wherever the update path
-  // actually lives: Docker Manager's update page when that exists, the GitHub
-  // releases list when it does not.
-  // GitHub's own diff between the commit running here and the one an update
-  // would move to. Only meaningful while behind, and only when both commits
-  // are known (installedCommit is withheld mid-upgrade).
-  get compareUrl() {
-    if (this.updateState !== "behind") {
-      return null;
-    }
-    if (!this.installedCommit || !this.latestCommit) {
-      return null;
-    }
-    return `${REPO}/compare/${this.installedCommit}...${this.latestCommit}`;
-  }
-
-  get versionUrl() {
-    return this.updateUnavailable ? this.releasesUrl : this.updatePageUrl;
-  }
-
   get updatePageUrl() {
     return this.repoId ? `${UPDATE_PAGE}/${this.repoId}` : UPDATE_PAGE;
   }
 
   get commitsUrl() {
     return `${REPO}/commits`;
-  }
-
-  get releasesUrl() {
-    return `${REPO}/releases`;
   }
 
   // "idle", "working", "copied", "downloaded" or "failed".
@@ -330,7 +306,7 @@ export default class SaSupport extends Component {
                       }}</span></div>
                   <div class="sa-prow__control">
                     <a
-                      href={{this.versionUrl}}
+                      href={{this.updatePageUrl}}
                       class="sa-prow__link"
                       aria-label={{i18n "sysaru_app.admin.support.links.update_page"}}
                     >{{this.version}}</a>
