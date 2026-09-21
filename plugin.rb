@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # name: sysaru-app
-# about: A Social App for Online Communities
+# about: A Social App for Online Communities. Developed by DPN MEDIA WORKS
 # version: 1.0.0
 # authors: DPN Media Works
 # url: https://sysaru.app
