@@ -277,7 +277,7 @@ export default class SaSupport extends Component {
                 href={{PAID_SUPPORT_URL}}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-primary btn-small"
+                class="btn btn-success btn-small"
               >{{i18n "sysaru_app.admin.support.links.purchase"}}</a>
               <a
                 href={{SUPPORT_TICKET_URL}}
@@ -389,7 +389,7 @@ export default class SaSupport extends Component {
               <div class="sa-support__actions">
                 <a
                   href="/safe-mode"
-                  class="btn btn-default btn-small"
+                  class="btn btn-primary btn-small"
                 >{{i18n "sysaru_app.admin.support.links.safe_mode"}}</a>
                 <a
                   href="/logs"
