@@ -325,7 +325,7 @@
   align-items: center;
   padding: 4px 12px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #00a651, #7f3f98);
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
   color: #fff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -421,29 +421,11 @@
   justify-content: center;
   flex-shrink: 0;
 
-  &--blue {
-    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  &--teal {
-    background: linear-gradient(135deg, #4ecdc4, #06b6d4);
-  }
-
-  &--orange {
-    background: linear-gradient(135deg, #f5a623, #e8590c);
-  }
-
-  &--pink {
-    background: linear-gradient(135deg, #ff69b4, #ec4899);
-  }
-
-  &--purple {
-    background: linear-gradient(135deg, #a358df, #8b5cf6);
-  }
-
-  &--gold {
-    background: linear-gradient(135deg, #d4a24e, #c4922e);
-  }
+  // Overview's feature tiles were a six-colour row (blue, teal, orange, pink,
+  // purple, gold). They are brand purple now, like every other icon. The
+  // colour-named modifiers are left on the markup as inert hooks rather than
+  // churning the template; nothing reads them.
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
 }
 
 .sa-overview__feature-title {
@@ -566,6 +548,9 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
   transition: box-shadow 0.2s, border-color 0.2s;
 
+  // One accent colour for every card, brand purple. The per-variant green,
+  // amber, teal and red bars are gone; variants still differ by heading-icon
+  // colour, which is what keeps the sections apart.
   &::before {
     content: "";
     position: absolute;
@@ -573,39 +558,7 @@
     left: 0;
     right: 0;
     height: 3px;
-  }
-
-  &--branding::before {
     background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  &--legal::before {
-    background: linear-gradient(90deg, var(--sa-green), var(--sa-green-soft));
-  }
-
-  &--features::before {
-    background: linear-gradient(90deg, #f5a623, #e8590c);
-  }
-
-  &--community::before {
-    background: linear-gradient(90deg, #4ecdc4, #06b6d4);
-  }
-
-  &--settings::before {
-    background: linear-gradient(90deg, #f5a623, #d97706);
-  }
-
-  &--support::before {
-    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  &--playground::before,
-  &--premium::before {
-    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  &--admin::before {
-    background: linear-gradient(90deg, #ef5350, #c62828);
   }
 }
 
@@ -635,43 +588,17 @@
   justify-content: center;
   flex-shrink: 0;
 
+  // Brand purple on every card icon, every tab. The variant modifiers stay on
+  // the markup as grouping hooks, they just no longer carry a colour: the old
+  // green, amber, teal and red made each tab look like a different product.
+  // Colour that still MEANS something is untouched: status badges and the
+  // per-platform device tiles.
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
+
   svg {
     width: 16px;
     height: 16px;
     fill: #fff;
-  }
-
-  .sa-card--branding & {
-    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  .sa-card--legal & {
-    background: linear-gradient(135deg, var(--sa-green), var(--sa-green-soft));
-  }
-
-  .sa-card--features & {
-    background: linear-gradient(135deg, #f5a623, #e8590c);
-  }
-
-  .sa-card--community & {
-    background: linear-gradient(135deg, #4ecdc4, #06b6d4);
-  }
-
-  .sa-card--settings & {
-    background: linear-gradient(135deg, #f5a623, #d97706);
-  }
-
-  .sa-card--support & {
-    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  .sa-card--premium &,
-  .sa-card--playground & {
-    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  .sa-card--admin & {
-    background: linear-gradient(135deg, #ef5350, #c62828);
   }
 }
 
@@ -1631,6 +1558,8 @@
   position: relative;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
 
+  // One accent colour for every card, brand purple. The per-variant amber and
+  // teal bars are gone; the variants now differ only by heading-icon colour.
   &::before {
     content: "";
     position: absolute;
@@ -1638,18 +1567,18 @@
     left: 0;
     right: 0;
     height: 3px;
-  }
-
-  &--settings::before {
-    background: linear-gradient(90deg, #f5a623, #d97706);
-  }
-
-  &--community::before {
-    background: linear-gradient(90deg, #4ecdc4, #06b6d4);
-  }
-
-  &--support::before {
     background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
+  }
+
+  // The one card on the Support tab that sells something. A tinted field and a
+  // thicker accent bar carry the prominence, with no extra shadow.
+  &--paid {
+    border-color: color-mix(in srgb, var(--sa-purple) 35%, transparent);
+    background: color-mix(in srgb, var(--sa-purple) 5%, var(--sa-card-bg));
+  }
+
+  &--paid::before {
+    height: 5px;
   }
 }
 
@@ -1679,26 +1608,13 @@
   border-radius: 7px;
   flex-shrink: 0;
 
+  // Same rule as .sa-card__heading-icon: one brand colour for every card icon.
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
+
   svg {
     width: 16px;
     height: 16px;
     color: #fff;
-  }
-
-  .sa-pcard--settings & {
-    background: linear-gradient(135deg, #f5a623, #d97706);
-  }
-
-  .sa-pcard--community & {
-    background: linear-gradient(135deg, #4ecdc4, #06b6d4);
-  }
-
-  .sa-pcard--support & {
-    background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
-  }
-
-  .sa-pcard--trial-connect & {
-    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
   }
 }
 
@@ -1752,6 +1668,29 @@
   color: var(--primary-medium);
   line-height: 1.4;
   margin-top: 0.15rem;
+}
+
+// A row's VALUE acting as the link (the version number, the commit sha). It
+// has to read as a link on sight, since a bare number gives no other signal.
+.sa-prow__link {
+  color: var(--sa-purple-text);
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// The status badge is clickable while behind. It keeps its own colours, so the
+// anchor only carries the affordance.
+.sa-prow__badge-link {
+  display: inline-flex;
+  text-decoration: none;
+
+  &:hover .sa-auth-badge {
+    filter: brightness(0.95);
+  }
 }
 
 .sa-prow__control {
@@ -1948,6 +1887,41 @@
 .sa-support__links-gap {
   margin-top: 0.75rem;
 }
+
+// Plugin Details carries two concerns, so it puts them side by side. A plugin
+// tab has already spent its vertical space on the hero and the tab bar, while
+// horizontal space inside the content column is free.
+.sa-pcard__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.sa-pcard__split-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  // The subhead leads the column, so it should not also push it down.
+  .sa-detail-subhead:first-child {
+    margin-top: 0;
+  }
+}
+
+// Shared footer under both columns: the troubleshooting note and its links.
+.sa-support__footer {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--primary-very-low);
+}
+
+// The three actions on this card are core `.btn` anchors in a
+// `.sa-support__actions` row, so no link styling of our own is needed.
 
 .sa-support__muted {
   font-size: 0.85rem;

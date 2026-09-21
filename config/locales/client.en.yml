@@ -81,7 +81,7 @@ en:
             connect: "List this community in the app's Explore directory."
             features: "Turn app features on or off, and set video thumbnails."
             notifications: "Set up push delivery and manage registered devices."
-            support: "Plugin support, paid support, the repository and updates."
+            support: "Plugin repository, Paid Support, and plugin details."
         authentication:
           title: "Authentication"
           tab: "Authentication"
@@ -294,10 +294,10 @@ en:
           subscription_missing: "That subscription no longer exists. The list has been refreshed."
         support:
           title: "Support"
-          description: "Help, documentation and plugin details."
-          plugin_support:
-            title: "Plugin Support"
-            description: "Free and open source, and bugs are fixed at no charge. Try Safe Mode first, and check the log for <code>[SysaruApp]</code> lines."
+          description: "Repository, Paid Support, and plugin details."
+          plugin_details:
+            title: "Plugin Details"
+            description: "Safe Mode loads the forum with plugins and themes off, so it shows whether this plugin is the cause. This plugin's own errors are tagged <code>[SysaruApp]</code> in the log."
           diagnostics:
             title: "Diagnostic Report"
             description: "Versions, settings, table counts and recent errors, for a support ticket."
@@ -311,9 +311,11 @@ en:
             description: "A one time charge for work on your forum: setup, migrations and upgrades."
           repo:
             title: "Plugin Repository"
+            description: "Releases and changes for this plugin."
           updates:
             title: "Plugin Updates"
             installed_version: "Installed Version"
+            commit: "Current Commit"
             status: "Update Status"
             unavailable_description: "Checked through Docker Manager, which is not available on this install."
             telemetry_title: "Send Anonymous Install Data"

@@ -51,6 +51,14 @@ export default class SaSupport extends Component {
   @tracked updateState = "checking";
   @tracked commitsBehind = null;
   @tracked repoId = null;
+  // Docker Manager reports the repo's latest LOCAL commit as `version`, EXCEPT
+  // while an upgrade is running, when it swaps in the commit being upgraded TO
+  // (admin_controller.rb: `result[:version] = r.upgrade_version if r.upgrading?`).
+  // Only the former is the current commit, so the upgrading case stores nothing
+  // and the row hides rather than showing a number the label would misdescribe.
+  @tracked installedCommit = null;
+  // The commit an update would move us to (latest_origin_commit).
+  @tracked latestCommit = null;
 
   constructor() {
     super(...arguments);
@@ -85,6 +93,7 @@ export default class SaSupport extends Component {
         return;
       }
       this.repoId = repo.id ?? null;
+      this.installedCommit = repo.upgrading ? null : (repo.version ?? null);
 
       const latest = await ajax(`${DOCKER_LATEST}.json`, {
         data: { path: repo.path },
@@ -98,6 +107,7 @@ export default class SaSupport extends Component {
         this.updateState = "current";
       } else {
         this.updateState = "behind";
+        this.latestCommit = remote.version;
         const behind = Number(remote.commits_behind);
         this.commitsBehind = Number.isFinite(behind) && behind > 0 ? behind : null;
       }
@@ -135,6 +145,32 @@ export default class SaSupport extends Component {
 
   get updateUnavailable() {
     return this.updateState === "unavailable";
+  }
+
+  // Seven characters is the conventional short form, and all a human needs to
+  // match this install against the commit list.
+  get shortCommit() {
+    return this.installedCommit ? String(this.installedCommit).slice(0, 7) : null;
+  }
+
+  // The version number itself is the link, so it goes wherever the update path
+  // actually lives: Docker Manager's update page when that exists, the GitHub
+  // releases list when it does not.
+  // GitHub's own diff between the commit running here and the one an update
+  // would move to. Only meaningful while behind, and only when both commits
+  // are known (installedCommit is withheld mid-upgrade).
+  get compareUrl() {
+    if (this.updateState !== "behind") {
+      return null;
+    }
+    if (!this.installedCommit || !this.latestCommit) {
+      return null;
+    }
+    return `${REPO}/compare/${this.installedCommit}...${this.latestCommit}`;
+  }
+
+  get versionUrl() {
+    return this.updateUnavailable ? this.releasesUrl : this.updatePageUrl;
   }
 
   get updatePageUrl() {
@@ -232,100 +268,13 @@ export default class SaSupport extends Component {
       </:icon>
       <:content>
 
-        {{! ── Plugin Support ── }}
-        <div class="sa-pcard sa-pcard--support">
-          <div class="sa-pcard__body">
-            <h3 class="sa-pcard__heading"><span
-                class="sa-pcard__heading-icon"
-              >{{iconHtml "ticket"}}</span>{{i18n "sysaru_app.admin.support.plugin_support.title"}}</h3>
-            <p class="sa-pcard__desc">{{trustHTML
-                (i18n "sysaru_app.admin.support.plugin_support.description")
-              }}</p>
-            <div class="sa-links__links">
-              <a href="/safe-mode" class="sa-links__link">
-                <span>{{i18n "sysaru_app.admin.support.links.safe_mode"}}</span>
-                <span class="sa-links__arrow">&rarr;</span>
-              </a>
-              <a href="/logs" class="sa-links__link">
-                <span>{{i18n "sysaru_app.admin.support.links.error_logs"}}</span>
-                <span class="sa-links__arrow">&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {{! ── Diagnostic report ── }}
-        <div class="sa-pcard sa-pcard--settings">
-          <div class="sa-pcard__body">
-            <h3 class="sa-pcard__heading"><span
-                class="sa-pcard__heading-icon"
-              >{{iconHtml "report"}}</span>{{i18n
-                "sysaru_app.admin.support.diagnostics.title"
-              }}</h3>
-            <p class="sa-pcard__desc">{{i18n
-                "sysaru_app.admin.support.diagnostics.description"
-              }}</p>
-            <div class="sa-support__actions">
-              <DButton
-                @label="sysaru_app.admin.support.diagnostics.copy"
-                @isLoading={{this.reportBusy}}
-                @action={{this.copyReport}}
-                class="btn-primary btn-small"
-              />
-              <DButton
-                @label="sysaru_app.admin.support.diagnostics.download"
-                @isLoading={{this.reportBusy}}
-                @action={{this.downloadReport}}
-                class="btn-default btn-small"
-              />
-              {{#if this.reportDone}}
-                <span
-                  class="sa-auth-badge sa-auth-badge--on"
-                >{{this.reportStateLabel}}</span>
-              {{/if}}
-            </div>
-            <p class="sa-support__muted">{{i18n
-                "sysaru_app.admin.support.diagnostics.privacy"
-              }}</p>
-          </div>
-        </div>
-
-        {{! ── Paid Support ── }}
-        <div class="sa-pcard sa-pcard--settings">
-          <div class="sa-pcard__body">
-            <h3 class="sa-pcard__heading"><span
-                class="sa-pcard__heading-icon"
-              >{{iconHtml "cart"}}</span>{{i18n "sysaru_app.admin.support.paid.title"}}</h3>
-            <p class="sa-pcard__desc">{{i18n "sysaru_app.admin.support.paid.description"}}</p>
-            <div class="sa-links__links">
-              <a
-                href={{PAID_SUPPORT_URL}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-links__link"
-              >
-                <span>{{i18n "sysaru_app.admin.support.links.purchase"}}</span>
-                <span class="sa-links__arrow">&rarr;</span>
-              </a>
-              <a
-                href={{SUPPORT_TICKET_URL}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-links__link"
-              >
-                <span>{{i18n "sysaru_app.admin.support.links.ticket"}}</span>
-                <span class="sa-links__arrow">&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
         {{! ── Plugin Repository ── }}
         <div class="sa-pcard sa-pcard--community">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
               >{{iconHtml "github"}}</span>{{i18n "sysaru_app.admin.support.repo.title"}}</h3>
+            <p class="sa-pcard__desc">{{i18n "sysaru_app.admin.support.repo.description"}}</p>
             <div class="sa-links__links">
               <a
                 href={{REPO}}
@@ -336,44 +285,149 @@ export default class SaSupport extends Component {
                 <span>{{i18n "sysaru_app.admin.support.links.repository"}}</span>
                 <span class="sa-links__arrow">&rarr;</span>
               </a>
-              <a
-                href={{this.commitsUrl}}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sa-links__link"
-              >
-                <span>{{i18n "sysaru_app.admin.support.links.commits"}}</span>
-                <span class="sa-links__arrow">&rarr;</span>
-              </a>
             </div>
           </div>
         </div>
 
-        {{! ── Updates ── }}
-        <div class="sa-pcard sa-pcard--support">
+        {{! ── Paid Support: the prominent card ── }}
+        <div class="sa-pcard sa-pcard--paid">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
                 class="sa-pcard__heading-icon"
-              >{{iconHtml "update"}}</span>{{i18n "sysaru_app.admin.support.updates.title"}}</h3>
-            <div class="sa-prow">
-              <div class="sa-prow__label"><span class="sa-prow__title">{{i18n
-                    "sysaru_app.admin.support.updates.installed_version"
-                  }}</span></div>
-              <div class="sa-prow__control"><span>{{this.version}}</span></div>
+              >{{iconHtml "cart"}}</span>{{i18n "sysaru_app.admin.support.paid.title"}}</h3>
+            <p class="sa-pcard__desc">{{i18n "sysaru_app.admin.support.paid.description"}}</p>
+            <div class="sa-support__actions">
+              <a
+                href={{PAID_SUPPORT_URL}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-small"
+              >{{i18n "sysaru_app.admin.support.links.purchase"}}</a>
+              <a
+                href={{SUPPORT_TICKET_URL}}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-default btn-small"
+              >{{i18n "sysaru_app.admin.support.links.ticket"}}</a>
             </div>
-            <div class="sa-prow">
-              <div class="sa-prow__label">
-                <span class="sa-prow__title">{{i18n "sysaru_app.admin.support.updates.status"}}</span>
-                {{#if this.updateUnavailable}}
-                  <span class="sa-prow__desc">{{i18n
-                      "sysaru_app.admin.support.updates.unavailable_description"
-                    }}</span>
+          </div>
+        </div>
+
+        {{! ── Plugin Details. Two columns: updates left, diagnostics right,
+             with the troubleshooting note and its links shared underneath. ── }}
+        <div class="sa-pcard sa-pcard--settings">
+          <div class="sa-pcard__body">
+            <h3 class="sa-pcard__heading"><span
+                class="sa-pcard__heading-icon"
+              >{{iconHtml "ticket"}}</span>{{i18n "sysaru_app.admin.support.plugin_details.title"}}</h3>
+
+            <div class="sa-pcard__split">
+              <div class="sa-pcard__split-col">
+                <h4 class="sa-detail-subhead">{{i18n "sysaru_app.admin.support.updates.title"}}</h4>
+                <div class="sa-prow">
+                  <div class="sa-prow__label"><span class="sa-prow__title">{{i18n
+                        "sysaru_app.admin.support.updates.installed_version"
+                      }}</span></div>
+                  <div class="sa-prow__control">
+                    <a
+                      href={{this.versionUrl}}
+                      class="sa-prow__link"
+                      aria-label={{i18n "sysaru_app.admin.support.links.update_page"}}
+                    >{{this.version}}</a>
+                  </div>
+                </div>
+                {{#if this.shortCommit}}
+                  <div class="sa-prow">
+                    <div class="sa-prow__label"><span class="sa-prow__title">{{i18n
+                          "sysaru_app.admin.support.updates.commit"
+                        }}</span></div>
+                    <div class="sa-prow__control">
+                      <a
+                        href={{this.commitsUrl}}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="sa-prow__link"
+                        aria-label={{i18n "sysaru_app.admin.support.links.commits"}}
+                      >{{this.shortCommit}}</a>
+                    </div>
+                  </div>
                 {{/if}}
+                <div class="sa-prow">
+                  <div class="sa-prow__label">
+                    <span class="sa-prow__title">{{i18n "sysaru_app.admin.support.updates.status"}}</span>
+                    {{#if this.updateUnavailable}}
+                      <span class="sa-prow__desc">{{i18n
+                          "sysaru_app.admin.support.updates.unavailable_description"
+                        }}</span>
+                    {{/if}}
+                  </div>
+                  <div class="sa-prow__control">
+                    {{#if this.compareUrl}}
+                      <a
+                        href={{this.compareUrl}}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="sa-prow__badge-link"
+                      ><span class={{this.updateBadgeClass}}>{{this.updateLabel}}</span></a>
+                    {{else}}
+                      <span class={{this.updateBadgeClass}}>{{this.updateLabel}}</span>
+                    {{/if}}
+                  </div>
+                </div>
               </div>
-              <div class="sa-prow__control">
-                <span class={{this.updateBadgeClass}}>{{this.updateLabel}}</span>
+
+              <div class="sa-pcard__split-col">
+                <h4 class="sa-detail-subhead">{{i18n "sysaru_app.admin.support.diagnostics.title"}}</h4>
+                {{! One paragraph, not two: what the report contains and the
+                    caution about sending it are the same message. }}
+                <p class="sa-pcard__desc">{{i18n
+                    "sysaru_app.admin.support.diagnostics.description"
+                  }}
+                  {{i18n "sysaru_app.admin.support.diagnostics.privacy"}}</p>
+                <div class="sa-support__actions">
+                  <DButton
+                    @label="sysaru_app.admin.support.diagnostics.copy"
+                    @isLoading={{this.reportBusy}}
+                    @action={{this.copyReport}}
+                    class="btn-primary btn-small"
+                  />
+                  <DButton
+                    @label="sysaru_app.admin.support.diagnostics.download"
+                    @isLoading={{this.reportBusy}}
+                    @action={{this.downloadReport}}
+                    class="btn-default btn-small"
+                  />
+                  {{#if this.reportDone}}
+                    <span
+                      class="sa-auth-badge sa-auth-badge--on"
+                    >{{this.reportStateLabel}}</span>
+                  {{/if}}
+                </div>
               </div>
             </div>
+
+            <div class="sa-support__footer">
+              <p class="sa-pcard__desc">{{trustHTML
+                  (i18n "sysaru_app.admin.support.plugin_details.description")
+                }}</p>
+              <div class="sa-support__actions">
+                <a
+                  href="/safe-mode"
+                  class="btn btn-default btn-small"
+                >{{i18n "sysaru_app.admin.support.links.safe_mode"}}</a>
+                <a
+                  href="/logs"
+                  class="btn btn-default btn-small"
+                >{{i18n "sysaru_app.admin.support.links.error_logs"}}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{! ── Telemetry. A privacy preference, so it gets its own row rather
+             than trailing the support card. ── }}
+        <div class="sa-pcard sa-pcard--settings">
+          <div class="sa-pcard__body">
             <div class="sa-prow">
               <div class="sa-prow__label">
                 <span class="sa-prow__title">{{i18n
@@ -393,24 +447,6 @@ export default class SaSupport extends Component {
                   <span class="sa-toggle__track"></span>
                 </label>
               </div>
-            </div>
-            <div class="sa-links__links sa-support__links-gap">
-              {{#if this.updateUnavailable}}
-                <a
-                  href={{this.releasesUrl}}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="sa-links__link"
-                >
-                  <span>{{i18n "sysaru_app.admin.support.links.releases"}}</span>
-                  <span class="sa-links__arrow">&rarr;</span>
-                </a>
-              {{else}}
-                <a href={{this.updatePageUrl}} class="sa-links__link">
-                  <span>{{i18n "sysaru_app.admin.support.links.update_page"}}</span>
-                  <span class="sa-links__arrow">&rarr;</span>
-                </a>
-              {{/if}}
             </div>
           </div>
         </div>
