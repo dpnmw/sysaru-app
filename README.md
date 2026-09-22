@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src=".github/assets/banner.svg" width="100%" alt="Sysaru App: A Social App for Online Communities">
+<a href="https://sysaru.app"><img src=".github/assets/banner.svg" width="100%" alt="Sysaru App: A Social App for Online Communities"></a>
 
 <br>
 <br>
