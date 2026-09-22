@@ -1,14 +1,149 @@
-# Sysaru App
+<div align="center">
 
-## If the forum will not start
+<img src=".github/assets/banner.svg" width="100%" alt="Sysaru App: A Social App for Online Communities">
+
+<br>
+<br>
+
+<img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-7f3f98?style=for-the-badge">
+<img alt="Discourse plugin" src="https://img.shields.io/badge/Discourse-plugin-00a651?style=for-the-badge&logo=discourse&logoColor=white">
+<img alt="License: GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-2d2d2d?style=for-the-badge">
+
+<br>
+<br>
+
+<b>
+<a href="#features">Features</a> &nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#requirements">Requirements</a> &nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#installation">Installation</a> &nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#support">Support</a> &nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#troubleshooting">Troubleshooting</a> &nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#license">License</a>
+</b>
+
+</div>
+
+<br>
+
+## Overview
+
+Sysaru App is the server side of the [Sysaru](https://sysaru.app) mobile app for
+iPhone, iPad, Android and macOS. It connects your Discourse forum to the app:
+native sign in, push notifications, a directory listing, feature switches and
+usage analytics, all managed from **Admin → Plugins → Sysaru App**.
+
+## Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<br>
+<b>Analytics</b>
+<p>Active users, sign ins, push reach and posts made from the app.</p>
+</td>
+<td width="50%" valign="top">
+<br>
+<b>Authentication</b>
+<p>Native sign in inside the app, email code login, and the sign in methods offered.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<br>
+<b>Connect</b>
+<p>List this community in the app's Explore directory.</p>
+</td>
+<td width="50%" valign="top">
+<br>
+<b>Features</b>
+<p>Turn app features on or off, and set video thumbnails.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<br>
+<b>Notifications</b>
+<p>Set up push delivery and manage registered devices.</p>
+</td>
+<td width="50%" valign="top">
+<br>
+<b>Support</b>
+<p>Updates, the diagnostic report and troubleshooting.</p>
+</td>
+</tr>
+</table>
+
+### Highlights
+
+- **Push notifications** to iPhone, iPad, Android and macOS through the Sysaru
+  push relay, with a daily allowance set by your push plan.
+- **Safe by design.** A bad release disables the plugin, never the forum.
+- **Admin pages in 48 languages** alongside English.
+
+## Requirements
+
+- A self hosted Discourse forum, installed with the standard Docker setup in
+  `/var/discourse`.
+- The Sysaru app on your members' devices.
+- A Sysaru push plan, for push notifications.
+
+## Installation
+
+Add the plugin to `containers/app.yml`, under `hooks` and `after_code`:
+
+```yaml
+hooks:
+  after_code:
+    - exec:
+        cd: $home/plugins
+        cmd:
+          - git clone https://github.com/dpnmw/sysaru-app.git
+```
+
+Then rebuild the container:
+
+```bash
+cd /var/discourse && ./launcher rebuild app
+```
+
+It is on by default, so open **Admin → Plugins → Sysaru App**.
+
+## Support
+
+The **Support** tab under **Admin → Plugins → Sysaru App** shows the installed
+version and current commit, whether an update is waiting, and builds a
+diagnostic report to attach to a ticket. Secrets in the report are masked.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<br>
+<b>Paid Support</b>
+<p>A one time charge for work on your forum: setup, migrations and upgrades.</p>
+<p><a href="https://portal.dpnmediaworks.com/products/plugin/sysaru-plugin-support"><img alt="Purchase Paid Support" src="https://img.shields.io/badge/Purchase_Paid_Support-00a651?style=for-the-badge"></a></p>
+</td>
+<td width="50%" valign="top">
+<br>
+<b>Support tickets</b>
+<p>Questions and problems, with the diagnostic report attached, go through the DPN Media Works portal.</p>
+<p><a href="https://portal.dpnmediaworks.com/account/tickets"><img alt="Open a Support Ticket" src="https://img.shields.io/badge/Open_a_Support_Ticket-7f3f98?style=for-the-badge"></a></p>
+</td>
+</tr>
+</table>
+
+## Troubleshooting
+
+### If the forum will not start
 
 `./launcher rebuild app` stops the running container **before** it builds the
 new one, so a build that fails leaves the site down rather than falling back.
-Bring it straight back up on the last working build:
 
-```bash
-cd /var/discourse && ./launcher start app
-```
+> [!TIP]
+> Bring the forum straight back up on the last working build:
+>
+> ```bash
+> cd /var/discourse && ./launcher start app
+> ```
 
 The forum is online again in seconds, on the image it was running before, with
 Sysaru App at its previous version. Nothing is lost and there is no rush to fix
@@ -16,23 +151,47 @@ anything. Work out the cause afterwards:
 
 | Symptom | Where to look |
 |---|---|
-| The rebuild failed | Scroll up through the rebuild output, there is often more than one error. `DEBUG=1 ./launcher rebuild app` keeps the failed build as the image `local_discourse/app-debug` so it can be inspected. |
+| The rebuild failed | Scroll up through the rebuild output, as there is often more than one error. `DEBUG=1 ./launcher rebuild app` keeps the failed build as the image `local_discourse/app-debug` so it can be inspected. |
 | Site up, Sysaru App missing entirely | `./launcher logs app`, look for `[SysaruApp] load failed` |
 | Site up, Sysaru App partly working | Admin, Logs (`/logs`), look for `[SysaruApp] initialization failed` |
 | Admin pages broken after an update | Open `/safe-mode?no_unofficial_plugins=true`, which loads the forum without any third party plugin JavaScript |
 
 `./discourse-doctor` checks the common container problems.
 
-Sysaru App will not take the forum down by itself. `plugin.rb` traps anything
-raised while it loads or initialises, records it and leaves the plugin
-inactive, so a bad release costs you the plugin rather than the site.
+> [!NOTE]
+> Sysaru App will not take the forum down by itself. `plugin.rb` traps anything
+> raised while it loads or initialises, records it and leaves the plugin
+> inactive, so a bad release costs you the plugin rather than the site.
 
-To remove it completely, delete this line from `containers/app.yml` and
-rebuild:
+<details>
+<summary><b>Removing Sysaru App</b></summary>
+<br>
 
-```
+Delete this line from `containers/app.yml` and rebuild:
+
+```yaml
 - git clone https://github.com/dpnmw/sysaru-app.git
 ```
 
+</details>
+
 Send `./launcher logs app` output, or the failed rebuild output, with any
 support request.
+
+## License
+
+Sysaru App is free software under the **GNU General Public License, version 2 or
+later**, the same terms as Discourse. See [LICENSE](LICENSE) and
+[COPYRIGHT.md](COPYRIGHT.md).
+
+Sysaru is a trademark of DPN Media Works. The license grants no right to use the
+Sysaru name or logo.
+
+
+<br>
+
+<div align="center">
+<img src=".github/assets/sysaru-logo.svg" width="44" alt="Sysaru">
+<br>
+<sub>Built by <b>DPN Media Works</b> &nbsp;•&nbsp; <a href="https://sysaru.app">sysaru.app</a></sub>
+</div>
