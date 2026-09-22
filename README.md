@@ -3,11 +3,10 @@
 <a href="https://sysaru.app"><img src=".github/assets/banner.svg" width="100%" alt="Sysaru App: A Social App for Online Communities"></a>
 
 <br>
-<br>
 
-<img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-7f3f98?style=for-the-badge">
+<a href="https://github.com/dpnmw/sysaru-app/releases"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-7f3f98?style=for-the-badge"></a>
 <img alt="Discourse plugin" src="https://img.shields.io/badge/Discourse-plugin-00a651?style=for-the-badge&logo=discourse&logoColor=white">
-<img alt="License: GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-2d2d2d?style=for-the-badge">
+<a href="LICENSE"><img alt="License: GPL-2.0-or-later" src="https://img.shields.io/badge/license-GPL--2.0--or--later-2d2d2d?style=for-the-badge"></a>
 
 <br>
 <br>
@@ -27,9 +26,9 @@
 
 ## Overview
 
-Sysaru App is the server side of the [Sysaru](https://sysaru.app) mobile app for
+Sysaru App is the server-side component of the [Sysaru](https://sysaru.app) mobile app for
 iPhone, iPad, Android and macOS. It connects your Discourse forum to the app:
-native sign in, push notifications, a directory listing, feature switches and
+native sign-in, push notifications, a directory listing, feature switches and
 usage analytics, all managed from **Admin → Plugins → Sysaru App**.
 
 ## Features
@@ -39,12 +38,12 @@ usage analytics, all managed from **Admin → Plugins → Sysaru App**.
 <td width="50%" valign="top">
 <br>
 <b>Analytics</b>
-<p>Active users, sign ins, push reach and posts made from the app.</p>
+<p>Active users, sign-ins, push reach and posts made from the app.</p>
 </td>
 <td width="50%" valign="top">
 <br>
 <b>Authentication</b>
-<p>Native sign in inside the app, email code login, and the sign in methods offered.</p>
+<p>Native sign-in inside the app, email-code login and the sign-in methods offered.</p>
 </td>
 </tr>
 <tr>
@@ -82,7 +81,7 @@ usage analytics, all managed from **Admin → Plugins → Sysaru App**.
 
 ## Requirements
 
-- A self hosted Discourse forum, installed with the standard Docker setup in
+- A self-hosted Discourse forum, installed with the standard Docker setup in
   `/var/discourse`.
 - The Sysaru app on your members' devices.
 - A Sysaru push plan, for push notifications.
@@ -108,6 +107,30 @@ cd /var/discourse && ./launcher rebuild app
 
 It is on by default, so open **Admin → Plugins → Sysaru App**.
 
+### Quick start
+
+1. Open **Authentication** and choose the sign-in methods the app may offer.
+2. Open **Connect** if you want to list the community in the Explore directory.
+3. Open **Features** to choose which app capabilities members can use.
+4. Open **Notifications** to activate and test push delivery when you have a
+   Sysaru push plan.
+
+### Updating
+
+Rebuild the container to fetch the latest plugin code and apply any migrations:
+
+```bash
+cd /var/discourse && ./launcher rebuild app
+```
+
+### Telemetry
+
+Sysaru App sends a weekly install heartbeat to DPN Media Works containing the
+site URL, plugin and Discourse versions, push-license status, total user count
+and 30-day active-user count. It does not send user identities or forum
+content. Telemetry is **on by default** and can be switched off from the
+**Support** tab.
+
 ## Support
 
 The **Support** tab under **Admin → Plugins → Sysaru App** shows the installed
@@ -119,7 +142,7 @@ diagnostic report to attach to a ticket. Secrets in the report are masked.
 <td width="50%" valign="top">
 <br>
 <b>Paid Support</b>
-<p>A one time charge for work on your forum: setup, migrations and upgrades.</p>
+<p>A one-time charge for work on your forum: setup, migrations and upgrades.</p>
 <p><a href="https://portal.dpnmediaworks.com/products/plugin/sysaru-plugin-support"><img alt="Purchase Paid Support" src="https://img.shields.io/badge/Purchase_Paid_Support-00a651?style=for-the-badge"></a></p>
 </td>
 <td width="50%" valign="top">
@@ -145,29 +168,29 @@ new one, so a build that fails leaves the site down rather than falling back.
 > cd /var/discourse && ./launcher start app
 > ```
 
-The forum is online again in seconds, on the image it was running before, with
-Sysaru App at its previous version. Nothing is lost and there is no rush to fix
-anything. Work out the cause afterwards:
+If the previous image is still available, this starts the forum with the
+version of Sysaru App it contained. You can then investigate the failed rebuild:
 
 | Symptom | Where to look |
 |---|---|
 | The rebuild failed | Scroll up through the rebuild output, as there is often more than one error. `DEBUG=1 ./launcher rebuild app` keeps the failed build as the image `local_discourse/app-debug` so it can be inspected. |
 | Site up, Sysaru App missing entirely | `./launcher logs app`, look for `[SysaruApp] load failed` |
 | Site up, Sysaru App partly working | Admin, Logs (`/logs`), look for `[SysaruApp] initialization failed` |
-| Admin pages broken after an update | Open `/safe-mode?no_unofficial_plugins=true`, which loads the forum without any third party plugin JavaScript |
+| Admin pages broken after an update | Open `/safe-mode?no_unofficial_plugins=true`, which loads the forum without any third-party plugin JavaScript |
 
 `./discourse-doctor` checks the common container problems.
 
 > [!NOTE]
-> Sysaru App will not take the forum down by itself. `plugin.rb` traps anything
-> raised while it loads or initialises, records it and leaves the plugin
-> inactive, so a bad release costs you the plugin rather than the site.
+> Sysaru App includes a load guard designed to keep Discourse bootable if the
+> plugin fails while loading or initialising. The failure is logged and the
+> affected plugin functionality remains inactive.
 
 <details>
 <summary><b>Removing Sysaru App</b></summary>
 <br>
 
-Delete this line from `containers/app.yml` and rebuild:
+Remove this line from `containers/app.yml`, remove any `exec` block left empty
+by that change, and rebuild:
 
 ```yaml
 - git clone https://github.com/dpnmw/sysaru-app.git
@@ -191,7 +214,7 @@ Sysaru name or logo.
 <br>
 
 <div align="center">
-<a href="https://sysaru.app"><b>© sysaru.app 2026</b></a>
+<a href="https://sysaru.app">© Sysaru.app 2026</a>
 <br>
 <sub>Developed by <b>DPN Media Works</b></sub>
 </div>
