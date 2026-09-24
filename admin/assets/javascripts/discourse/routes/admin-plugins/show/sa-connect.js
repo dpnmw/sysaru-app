@@ -5,4 +5,10 @@ export default class SaConnectRoute extends DiscourseRoute {
   model() {
     return ajax("/admin/plugins/sysaru-app/directory/status.json");
   }
+
+  resetController(controller, isExiting) {
+    if (isExiting) {
+      controller.resetState();
+    }
+  }
 }

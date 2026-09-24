@@ -47,153 +47,115 @@ export default class SaFeaturesController extends Controller {
   }
 
   get videoMinRoleOptions() {
-    return [
-      { value: "staff", label: "Staff (admins + moderators)" },
-      { value: "tl4", label: "Trust Level 4 — Leader" },
-      { value: "tl3", label: "Trust Level 3 — Regular" },
-      { value: "tl2", label: "Trust Level 2 — Member" },
-      { value: "tl1", label: "Trust Level 1 — Basic" },
-      { value: "tl0", label: "Trust Level 0 — New User" },
-    ];
+    return ["staff", "tl4", "tl3", "tl2", "tl1", "tl0"].map((value) => ({
+      value,
+      label: i18n(`sysaru_app.admin.features.video_roles.${value}`),
+    }));
   }
 
-  @action
-  async toggleFlag(flag) {
-    const current = flag.config_value;
-    const newValue = current === "true" ? "false" : "true";
+  resetState() {
+    this.flags = null;
+    this._watchListSync = null;
+    this._videoThumbnails = null;
+    this._videoMinRole = null;
+    this._videoMaxSizeMb = null;
+    this._videoAllowedExtensions = null;
+  }
+
+  async #put(data) {
     try {
       await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
         type: "PUT",
-        data: {
-          flags: [{ config_key: flag.config_key, config_value: newValue }],
-        },
+        data,
       });
-      const updated = this.computedFlags.map((f) =>
-        f.id === flag.id ? { ...f, config_value: newValue } : f
-      );
-      this.flags = updated;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.features.saved") },
         duration: 2000,
       });
+      return true;
     } catch (e) {
       popupAjaxError(e);
+      return false;
+    }
+  }
+
+  @action
+  async toggleFlag(flag, event) {
+    const newValue = flag.config_value === "true" ? "false" : "true";
+    const saved = await this.#put({
+      flags: [{ config_key: flag.config_key, config_value: newValue }],
+    });
+    if (saved) {
+      this.flags = this.computedFlags.map((f) =>
+        f.id === flag.id ? { ...f, config_value: newValue } : f
+      );
+    } else if (event?.target) {
+      event.target.checked = flag.config_value === "true";
     }
   }
 
   @action
   async updateFlagValue(flag, event) {
+    const previous = this.computedFlags;
     const newValue = event.target.value;
-    const updated = this.computedFlags.map((f) =>
+    this.flags = previous.map((f) =>
       f.id === flag.id ? { ...f, config_value: newValue } : f
     );
-    this.flags = updated;
-    try {
-      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
-        type: "PUT",
-        data: {
-          flags: [{ config_key: flag.config_key, config_value: newValue }],
-        },
-      });
-      this.toasts.success({
-        data: { message: i18n("sysaru_app.admin.features.saved") },
-        duration: 2000,
-      });
-    } catch (e) {
-      popupAjaxError(e);
+    const saved = await this.#put({
+      flags: [{ config_key: flag.config_key, config_value: newValue }],
+    });
+    if (!saved) {
+      this.flags = previous;
+      event.target.value = flag.config_value ?? "";
     }
   }
 
   @action
-  async toggleWatchListSync() {
+  async toggleWatchListSync(event) {
     const newValue = !this.watchListSyncEnabled;
-    try {
-      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
-        type: "PUT",
-        data: { watch_list_sync_enabled: newValue },
-      });
+    if (await this.#put({ watch_list_sync_enabled: newValue })) {
       this._watchListSync = newValue;
-      this.toasts.success({
-        data: { message: i18n("sysaru_app.admin.features.saved") },
-        duration: 2000,
-      });
-    } catch (e) {
-      popupAjaxError(e);
     }
+    event.target.checked = this.watchListSyncEnabled;
   }
 
   @action
-  async toggleVideoThumbnails() {
+  async toggleVideoThumbnails(event) {
     const newValue = !this.videoThumbnailsEnabled;
-    try {
-      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
-        type: "PUT",
-        data: { video_thumbnails_enabled: newValue },
-      });
+    if (await this.#put({ video_thumbnails_enabled: newValue })) {
       this._videoThumbnails = newValue;
-      this.toasts.success({
-        data: { message: i18n("sysaru_app.admin.features.saved") },
-        duration: 2000,
-      });
-    } catch (e) {
-      popupAjaxError(e);
     }
+    event.target.checked = this.videoThumbnailsEnabled;
   }
 
   @action
   async updateVideoMinRole(event) {
     const newValue = event.target.value;
-    try {
-      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
-        type: "PUT",
-        data: { video_min_role: newValue },
-      });
+    if (await this.#put({ video_min_role: newValue })) {
       this._videoMinRole = newValue;
-      this.toasts.success({
-        data: { message: i18n("sysaru_app.admin.features.saved") },
-        duration: 2000,
-      });
-    } catch (e) {
-      popupAjaxError(e);
     }
+    event.target.value = this.videoMinRole;
   }
 
   @action
   async updateVideoMaxSizeMb(event) {
     const newValue = parseInt(event.target.value, 10);
     if (Number.isNaN(newValue) || newValue < 1) {
+      event.target.value = this.videoMaxSizeMb;
       return;
     }
-    try {
-      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
-        type: "PUT",
-        data: { video_max_size_mb: newValue },
-      });
+    if (await this.#put({ video_max_size_mb: newValue })) {
       this._videoMaxSizeMb = newValue;
-      this.toasts.success({
-        data: { message: i18n("sysaru_app.admin.features.saved") },
-        duration: 2000,
-      });
-    } catch (e) {
-      popupAjaxError(e);
     }
+    event.target.value = this.videoMaxSizeMb;
   }
 
   @action
   async updateVideoAllowedExtensions(event) {
     const newValue = event.target.value;
-    try {
-      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
-        type: "PUT",
-        data: { video_allowed_extensions: newValue },
-      });
+    if (await this.#put({ video_allowed_extensions: newValue })) {
       this._videoAllowedExtensions = newValue;
-      this.toasts.success({
-        data: { message: i18n("sysaru_app.admin.features.saved") },
-        duration: 2000,
-      });
-    } catch (e) {
-      popupAjaxError(e);
     }
+    event.target.value = this.videoAllowedExtensions;
   }
 }

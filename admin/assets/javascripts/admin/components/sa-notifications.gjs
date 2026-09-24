@@ -1,5 +1,6 @@
-import { fn } from "@ember/helper";
+import { concat, fn } from "@ember/helper";
 import { on } from "@ember/modifier";
+import getURL from "discourse/lib/get-url";
 import DButton from "discourse/ui-kit/d-button";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
 import { i18n } from "discourse-i18n";
@@ -138,6 +139,7 @@ export default <template>
                     <DButton
                       @label="sysaru_app.admin.notifications.setup.clear_token_button"
                       @icon="trash-can"
+                      @disabled={{@controller.isSavingRelay}}
                       {{on "click" @controller.clearRelayToken}}
                       class="btn-default btn-small"
                     />
@@ -149,6 +151,7 @@ export default <template>
               <DButton
                 @label="sysaru_app.admin.notifications.save_relay"
                 @icon="check"
+                @disabled={{@controller.isSavingRelay}}
                 {{on "click" @controller.saveRelay}}
                 class="btn-primary btn-small"
               />
@@ -156,6 +159,7 @@ export default <template>
                 <DButton
                   @label="sysaru_app.admin.notifications.clear_relay_settings"
                   @icon="trash-can"
+                  @disabled={{@controller.isSavingRelay}}
                   {{on "click" @controller.clearRelaySettings}}
                   class="btn-default btn-small"
                 />
@@ -178,6 +182,7 @@ export default <template>
                     <DButton
                       @label="sysaru_app.admin.notifications.clear_relay"
                       @icon="trash-can"
+                      @disabled={{@controller.isSavingRelay}}
                       {{on "click" @controller.clearRelay}}
                       class="btn-small btn-danger"
                     />
@@ -213,7 +218,7 @@ export default <template>
                     <div class="sa-row__control">
                       <span
                         class="sa-links__expiry"
-                      >{{@controller.pushExpiresAt}}</span>
+                      >{{@controller.pushExpiresLabel}}</span>
                     </div>
                   </div>
                 {{/if}}
@@ -535,6 +540,7 @@ export default <template>
               <DButton
                 @label="sysaru_app.admin.notifications.run_cleanup"
                 @icon="trash-can"
+                @isLoading={{@controller.isCleaning}}
                 {{on "click" @controller.runCleanup}}
                 class="btn-small btn-default"
               />
@@ -574,6 +580,7 @@ export default <template>
               <DButton
                 @label="sysaru_app.admin.notifications.search"
                 @icon="magnifying-glass"
+                @isLoading={{@controller.isSearching}}
                 {{on "click" @controller.searchDevices}}
                 class="btn-primary btn-small"
               />
@@ -603,7 +610,11 @@ export default <template>
                       <tr class="d-admin-row__content">
                         <td class="d-admin-row__overview">
                           <a
-                            href="/admin/users/{{sub.user_id}}/{{sub.username}}"
+                            href={{getURL
+                              (concat
+                                "/admin/users/" sub.user_id "/" sub.username
+                              )
+                            }}
                           >
                             {{sub.username}}
                           </a>
@@ -616,6 +627,7 @@ export default <template>
                           <DButton
                             @label="sysaru_app.admin.notifications.test_push"
                             @icon="paper-plane"
+                            @disabled={{@controller.busySubscriptionId}}
                             {{on "click" (fn @controller.sendTestPush sub)}}
                             class="btn-small btn-default"
                           />
@@ -626,6 +638,7 @@ export default <template>
                               "click"
                               (fn @controller.removeSubscription sub)
                             }}
+                            @disabled={{@controller.busySubscriptionId}}
                             class="btn-small btn-danger"
                           />
                         </td>

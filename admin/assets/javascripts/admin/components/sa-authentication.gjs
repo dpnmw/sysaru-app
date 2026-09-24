@@ -1,5 +1,6 @@
 import { on } from "@ember/modifier";
 import { trustHTML } from "@ember/template";
+import getURL from "discourse/lib/get-url";
 import DButton from "discourse/ui-kit/d-button";
 import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
@@ -60,7 +61,7 @@ export default <template>
                         (i18n
                           "sysaru_app.admin.authentication.native_login.blocked"
                           providers=@controller.externalProvidersLabel
-                          url=LOGIN_SETTINGS_URL
+                          url=(getURL LOGIN_SETTINGS_URL)
                         )
                       }}</span>
                   {{/if}}
@@ -98,8 +99,8 @@ export default <template>
                       >{{trustHTML
                           (i18n
                             "sysaru_app.admin.authentication.login_code.not_sending"
-                            upcoming_url=UPCOMING_CHANGES_URL
-                            login_url=LOGIN_SETTINGS_URL
+                            upcoming_url=(getURL UPCOMING_CHANGES_URL)
+                            login_url=(getURL LOGIN_SETTINGS_URL)
                           )
                         }}</span>
                     {{/unless}}
@@ -143,7 +144,7 @@ export default <template>
                         (i18n
                           "sysaru_app.admin.authentication.signup_code.blocked"
                           setting=@controller.registrationsBlocker
-                          url=LOGIN_SETTINGS_URL
+                          url=(getURL LOGIN_SETTINGS_URL)
                         )
                       }}</span>
                   {{/unless}}
@@ -204,7 +205,7 @@ export default <template>
                   <span class="sa-row__notice sa-row__notice--warn">{{trustHTML
                       (i18n
                         "sysaru_app.admin.authentication.redirect.missing"
-                        url=LOGIN_SETTINGS_URL
+                        url=(getURL LOGIN_SETTINGS_URL)
                       )
                     }}</span>
                 {{/unless}}

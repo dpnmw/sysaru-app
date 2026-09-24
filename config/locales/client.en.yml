@@ -4,6 +4,14 @@ en:
       admin:
         title: "Sysaru App"
         analytics:
+          no_data: "No data"
+          tracking_starts_today: "Daily counters start recording today."
+          tracking_started_on: "Daily counters started on %{date}. Earlier days show no data."
+          chart:
+            today: "Today"
+            days_ago:
+              one: "%{count}d ago"
+              other: "%{count}d ago"
           title: "Analytics"
           description: "How users engage with the Sysaru app on this forum."
           range_label: "Date range"
@@ -31,6 +39,14 @@ en:
             retention: "Still active 30 days after first signing in"
             sign_outs: "Signed out of the app"
           push:
+            types:
+              replies: "Replies"
+              mentions: "Mentions"
+              messages: "Messages"
+              likes: "Likes"
+              chat: "Chat"
+              rooms: "Rooms"
+              other: "Other"
             title: "Push"
             description: "Registered devices, alert reach and what was sent."
             devices_by_platform: "Devices by platform"
@@ -42,6 +58,9 @@ en:
             no_alerts: "No alerts sent in this range."
             tokens_removed: "Dead device tokens removed"
           engagement:
+            features:
+              hot_topics: "Hot Topics"
+              watch_mode_sync: "Watch list sync"
             title: "Engagement"
             description: "Posting and feature use from the app, as daily totals."
             posts_from_app: "Posts made from the app"
@@ -99,10 +118,16 @@ en:
             unsupported: "This Discourse version does not have email code login. Update the forum to use it."
             not_sending: "Codes are not being sent. Discourse's own local logins via code is off, or local logins by email are disabled. Turn it on under <a href='%{upcoming_url}'>Upcoming changes</a> and check <a href='%{login_url}'>Login settings</a>."
           signup_code:
+            blockers:
+              allow_new_registrations: "allow new registrations"
+              invite_only: "invite only"
+              require_invite_code: "require invite code"
             title: "Create Accounts with Email Code"
             description: "Lets a new address sign up from the Email Code tab, with a random username they can change."
             blocked: "Nobody can sign up this way yet: the forum's %{setting} setting blocks new accounts. Change it under <a href='%{url}'>Login settings</a>."
           redirect:
+            repaired: "App redirect scheme added to the allowed redirects."
+            repair_failed: "The redirect could not be added. Check allowed user api auth redirects in Login settings."
             title: "App Redirect Scheme"
             description: "How browser sign in finds its way back to the app."
             allowed_title: "Allowed Redirect"
@@ -152,6 +177,13 @@ en:
             unreachable: "Couldn't reach the directory service. Try again."
             verification_failed: "The directory service couldn't verify this forum."
         features:
+          video_roles:
+            staff: "Staff (admins and moderators)"
+            tl4: "Trust Level 4 (Leader)"
+            tl3: "Trust Level 3 (Regular)"
+            tl2: "Trust Level 2 (Member)"
+            tl1: "Trust Level 1 (Basic)"
+            tl0: "Trust Level 0 (New User)"
           title: "Features"
           description: "Manage feature flags and video thumbnail settings."
           flag: "Flag"
@@ -195,6 +227,9 @@ en:
               label: "Stories to Show"
               description: "How many contributor stories the app shows in the story bar."
         notifications:
+          clear_relay_confirm: "Clear the push licence from this forum? Push notifications stop until it is activated again."
+          clear_relay_settings_confirm: "Clear the saved relay address and token? Push notifications stop until new ones are saved."
+          remove_confirm: "Remove the %{platform} device registered to %{username}? It stops receiving push notifications until the app registers again."
           title: "Notifications"
           description: "Push settings and registered devices."
           registered_devices: "Registered Devices"
@@ -234,6 +269,7 @@ en:
           no_devices_for_user: "No registered devices found for this user."
           setup_required: "Setup Required"
           setup:
+            relay_token_placeholder: "your-relay-token"
             title: "Push Setup"
             description: "Choose how this forum delivers push notifications."
             service_title: "Push Service"

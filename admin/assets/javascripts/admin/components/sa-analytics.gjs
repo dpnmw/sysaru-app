@@ -1,11 +1,13 @@
 import { fn } from "@ember/helper";
 import { on } from "@ember/modifier";
+import getURL from "discourse/lib/get-url";
 import { eq } from "discourse/truth-helpers";
 import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
 
 const fmt = (n) => (typeof n === "number" ? n.toLocaleString() : "0");
-const pct = (n) => (typeof n === "number" ? `${n}%` : "No data");
+const pct = (n) =>
+  typeof n === "number" ? `${n}%` : i18n("sysaru_app.admin.analytics.no_data");
 
 export default <template>
   <SaPageLayout
@@ -388,7 +390,7 @@ export default <template>
                   }}</span>
               </div>
             </div>
-            <a class="sa-an-link" href="/admin/reports">{{i18n
+            <a class="sa-an-link" href={{getURL "/admin/reports"}}>{{i18n
                 "sysaru_app.admin.analytics.landing.reports_link"
               }}</a>
           </div>

@@ -6,6 +6,12 @@ import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 
+function syncCheckbox(event, value) {
+  if (event?.target) {
+    event.target.checked = value;
+  }
+}
+
 export default class SaAuthenticationController extends Controller {
   @service toasts;
 
@@ -33,14 +39,23 @@ export default class SaAuthenticationController extends Controller {
         { type: "POST" }
       );
       this._appSchemeRedirect = result.app_scheme_redirect;
-      this.toasts.success({
-        data: {
-          message: result.app_scheme_redirect
-            ? "App redirect scheme added to the allowed redirects."
-            : "The redirect could not be added. Check allowed user api auth redirects in Login settings.",
-        },
-        duration: 3000,
-      });
+      if (result.app_scheme_redirect) {
+        this.toasts.success({
+          data: {
+            message: i18n("sysaru_app.admin.authentication.redirect.repaired"),
+          },
+          duration: 3000,
+        });
+      } else {
+        this.toasts.warning({
+          data: {
+            message: i18n(
+              "sysaru_app.admin.authentication.redirect.repair_failed"
+            ),
+          },
+          duration: 4000,
+        });
+      }
     } catch (e) {
       popupAjaxError(e);
     } finally {
@@ -119,18 +134,24 @@ export default class SaAuthenticationController extends Controller {
       return null;
     }
     if (this.model.allow_new_registrations !== true) {
-      return "allow new registrations";
+      return i18n(
+        "sysaru_app.admin.authentication.signup_code.blockers.allow_new_registrations"
+      );
     }
     if (this.model.invite_only === true) {
-      return "invite only";
+      return i18n(
+        "sysaru_app.admin.authentication.signup_code.blockers.invite_only"
+      );
     }
     if (this.model.require_invite_code === true) {
-      return "require invite code";
+      return i18n(
+        "sysaru_app.admin.authentication.signup_code.blockers.require_invite_code"
+      );
     }
     return null;
   }
 
-  async #save(data) {
+  async #save(data, event, current) {
     try {
       const result = await ajax(
         "/admin/plugins/sysaru-app/auth/settings.json",
@@ -145,27 +166,50 @@ export default class SaAuthenticationController extends Controller {
       });
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      syncCheckbox(event, current());
     }
   }
 
   @action
-  toggleNativeLogin() {
-    return this.#save({ native_login: !this.nativeLoginEnabled });
+  toggleNativeLogin(event) {
+    return this.#save(
+      { native_login: !this.nativeLoginEnabled },
+      event,
+      () => this.nativeLoginEnabled
+    );
   }
 
   @action
-  toggleLoginCode() {
+  toggleLoginCode(event) {
     if (this.loginCodeLocked) {
+      syncCheckbox(event, this.loginCodeEnabled);
       return;
     }
-    return this.#save({ login_code: !this.loginCodeEnabled });
+    return this.#save(
+      { login_code: !this.loginCodeEnabled },
+      event,
+      () => this.loginCodeEnabled
+    );
   }
 
   @action
-  toggleLoginCodeSignup() {
+  toggleLoginCodeSignup(event) {
     if (this.loginCodeSignupLocked) {
+      syncCheckbox(event, this.loginCodeSignupEnabled);
       return;
     }
-    return this.#save({ login_code_signup: !this.loginCodeSignupEnabled });
+    return this.#save(
+      { login_code_signup: !this.loginCodeSignupEnabled },
+      event,
+      () => this.loginCodeSignupEnabled
+    );
+  }
+
+  resetState() {
+    this._nativeLogin = null;
+    this._loginCode = null;
+    this._loginCodeSignup = null;
+    this._appSchemeRedirect = null;
   }
 }

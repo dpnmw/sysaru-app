@@ -4,20 +4,40 @@ import { action } from "@ember/object";
 import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
+import { escapeExpression } from "discourse/lib/utilities";
+import { i18n } from "discourse-i18n";
 
 const W = 460;
 const H = 190;
 const PAD = { left: 38, right: 8, top: 10, bottom: 24 };
 
-const PUSH_LABELS = {
-  replies: "Replies",
-  mentions: "Mentions",
-  messages: "Messages",
-  likes: "Likes",
-  chat: "Chat",
-  rooms: "Rooms",
-  other: "Other",
-};
+const PUSH_TYPES = [
+  "replies",
+  "mentions",
+  "messages",
+  "likes",
+  "chat",
+  "rooms",
+  "other",
+];
+
+function pushLabel(key) {
+  return PUSH_TYPES.includes(key)
+    ? i18n(`sysaru_app.admin.analytics.push.types.${key}`)
+    : key;
+}
+
+function featureLabel(key) {
+  return i18n(`sysaru_app.admin.analytics.engagement.features.${key}`);
+}
+
+function axisLabel(ago) {
+  return escapeExpression(
+    ago === 0
+      ? i18n("sysaru_app.admin.analytics.chart.today")
+      : i18n("sysaru_app.admin.analytics.chart.days_ago", { count: ago })
+  );
+}
 
 // Rounds the axis top so the four gridlines land on whole, readable steps.
 function niceMax(value) {
@@ -44,7 +64,7 @@ function axisFrame(max, count) {
     const x = PAD.left + (count === 1 ? 0 : (w * i) / (count - 1));
     const ago = count - 1 - i;
     const anchor = i === 0 ? "start" : i === count - 1 ? "end" : "middle";
-    out += `<text x="${x}" y="${H - 6}" text-anchor="${anchor}">${ago === 0 ? "Today" : `${ago}d ago`}</text>`;
+    out += `<text x="${x}" y="${H - 6}" text-anchor="${anchor}">${axisLabel(ago)}</text>`;
   });
   return { out, w, h };
 }
@@ -94,7 +114,7 @@ function lineChart(series) {
   }
 
   return trustHTML(
-    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Active app users per day">${out}` +
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeExpression(i18n("sysaru_app.admin.analytics.growth.active_per_day"))}">${out}` +
       `<path class="sa-an-area" d="${area}"/><path class="sa-an-line" d="${path}"/>${last}</svg>`
   );
 }
@@ -113,7 +133,7 @@ function barChart(series) {
     bars += `<rect class="${cls}" x="${x.toFixed(1)}" y="${(PAD.top + h - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5"/>`;
   });
   return trustHTML(
-    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="New app sign-ins per day">${out}${bars}</svg>`
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeExpression(i18n("sysaru_app.admin.analytics.growth.signins_per_day"))}">${out}${bars}</svg>`
   );
 }
 
@@ -123,10 +143,10 @@ function ringDash(percent) {
   return `${filled.toFixed(1)} ${c.toFixed(1)}`;
 }
 
-function rows(entries, labels) {
+function rows(entries, labelFor) {
   const max = Math.max(...entries.map((e) => e[1]), 0);
   return entries.map(([key, value]) => ({
-    label: labels[key] ?? key,
+    label: labelFor(key),
     value,
     style: trustHTML(
       `width: ${max > 0 ? ((value / max) * 100).toFixed(1) : 0}%`
@@ -141,6 +161,10 @@ export default class SaAnalyticsController extends Controller {
 
   get report() {
     return this._report ?? this.model ?? {};
+  }
+
+  resetState() {
+    this._report = null;
   }
 
   get days() {
@@ -173,10 +197,12 @@ export default class SaAnalyticsController extends Controller {
     const since = this.report.tracking_since;
     const first = this.report.dates?.[0];
     if (!since) {
-      return "Daily counters start recording today.";
+      return i18n("sysaru_app.admin.analytics.tracking_starts_today");
     }
     if (first && since > first) {
-      return `Daily counters started on ${since}. Earlier days show no data.`;
+      return i18n("sysaru_app.admin.analytics.tracking_started_on", {
+        date: since,
+      });
     }
     return null;
   }
@@ -229,7 +255,7 @@ export default class SaAnalyticsController extends Controller {
     const entries = Object.entries(byType)
       .filter(([, v]) => v > 0)
       .sort((a, b) => b[1] - a[1]);
-    return rows(entries, PUSH_LABELS);
+    return rows(entries, pushLabel);
   }
 
   get postsDash() {
@@ -243,7 +269,7 @@ export default class SaAnalyticsController extends Controller {
         ["hot_topics", f.hot_topics || 0],
         ["watch_mode_sync", f.watch_mode_sync || 0],
       ],
-      { hot_topics: "Hot Topics", watch_mode_sync: "Watch list sync" }
+      featureLabel
     );
   }
 

@@ -61,25 +61,41 @@ export default class SaConnectController extends Controller {
 
   @action
   async setCategory(event) {
+    const previous = this._category;
     this._category = event.target.value;
-    await this._saveSegments();
+    if (!(await this._saveSegments())) {
+      this._category = previous;
+      event.target.value = this.category;
+    }
   }
 
   @action
   async setLocation(event) {
+    const previous = this._location;
     this._location = event.target.value;
-    await this._saveSegments();
+    if (!(await this._saveSegments())) {
+      this._location = previous;
+      event.target.value = this.location;
+    }
+  }
+
+  resetState() {
+    this._listed = null;
+    this._category = null;
+    this._location = null;
   }
 
   // Store the placement. A listed forum re-lists, which stores and refreshes.
   async _saveSegments() {
     if (this.listed) {
-      await this._opt("add", { silent: true });
-      this.toasts.success({
-        data: { message: i18n("sysaru_app.admin.connect.placement_saved") },
-        duration: 2500,
-      });
-      return;
+      const saved = await this._opt("add", { silent: true });
+      if (saved) {
+        this.toasts.success({
+          data: { message: i18n("sysaru_app.admin.connect.placement_saved") },
+          duration: 2500,
+        });
+      }
+      return saved;
     }
     try {
       await ajax("/admin/plugins/sysaru-app/directory/opt.json", {
@@ -94,17 +110,19 @@ export default class SaConnectController extends Controller {
         data: { message: i18n("sysaru_app.admin.connect.placement_saved") },
         duration: 2500,
       });
+      return true;
     } catch {
       this.toasts.error({
         data: { message: i18n("sysaru_app.admin.connect.error.generic") },
         duration: 4000,
       });
+      return false;
     }
   }
 
   async _opt(actionType, { silent = false } = {}) {
     if (this.isWorking) {
-      return;
+      return false;
     }
     this.isWorking = true;
     try {
@@ -129,6 +147,7 @@ export default class SaConnectController extends Controller {
           duration: 2500,
         });
       }
+      return true;
     } catch (e) {
       const err = e?.jqXHR?.responseJSON?.error;
       this.toasts.error({
@@ -139,6 +158,7 @@ export default class SaConnectController extends Controller {
         },
         duration: 4000,
       });
+      return false;
     } finally {
       this.isWorking = false;
     }

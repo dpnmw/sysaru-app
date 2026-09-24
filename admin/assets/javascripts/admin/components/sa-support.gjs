@@ -5,7 +5,9 @@ import { action } from "@ember/object";
 import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
-import { clipboardCopy } from "discourse/lib/utilities";
+import { deliverBlobDownload } from "discourse/lib/download-blob";
+import getURL from "discourse/lib/get-url";
+import { clipboardCopyAsync } from "discourse/lib/utilities";
 import DButton from "discourse/ui-kit/d-button";
 import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
@@ -55,11 +57,13 @@ export default class SaSupport extends Component {
   // Only the former is the current commit, so the upgrading case stores nothing
   // and the row hides rather than showing a number the label would misdescribe.
   @tracked installedCommit = null;
-  // The commit an update would move us to (latest_origin_commit).
-  @tracked latestCommit = null;
 
   // "idle", "working", "copied", "downloaded" or "failed".
   @tracked reportState = "idle";
+
+  safeModeUrl = getURL("/safe-mode");
+
+  logsUrl = getURL("/logs");
 
   constructor() {
     super(...arguments);
@@ -108,7 +112,6 @@ export default class SaSupport extends Component {
         this.updateState = "current";
       } else {
         this.updateState = "behind";
-        this.latestCommit = remote.version;
         const behind = Number(remote.commits_behind);
         this.commitsBehind =
           Number.isFinite(behind) && behind > 0 ? behind : null;
@@ -160,7 +163,7 @@ export default class SaSupport extends Component {
   }
 
   get updatePageUrl() {
-    return this.repoId ? `${UPDATE_PAGE}/${this.repoId}` : UPDATE_PAGE;
+    return getURL(this.repoId ? `${UPDATE_PAGE}/${this.repoId}` : UPDATE_PAGE);
   }
 
   get commitsUrl() {
@@ -178,7 +181,11 @@ export default class SaSupport extends Component {
   async copyReport() {
     this.reportState = "working";
     try {
-      await clipboardCopy(await this.fetchReport());
+      await clipboardCopyAsync(() =>
+        this.fetchReport().then(
+          (text) => new Blob([text], { type: "text/plain" })
+        )
+      );
       this.reportState = "copied";
     } catch (e) {
       this.reportState = "failed";
@@ -192,16 +199,14 @@ export default class SaSupport extends Component {
   async downloadReport() {
     this.reportState = "working";
     try {
-      const url = URL.createObjectURL(
-        new Blob([await this.fetchReport()], { type: "application/json" })
+      await deliverBlobDownload(
+        new Blob([await this.fetchReport()], { type: "application/json" }),
+        {
+          fallbackFilename: `sysaru-app-diagnostics-${new Date()
+            .toISOString()
+            .slice(0, 10)}.json`,
+        }
       );
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `sysaru-app-diagnostics-${new Date()
-        .toISOString()
-        .slice(0, 10)}.json`;
-      link.click();
-      URL.revokeObjectURL(url);
       this.reportState = "downloaded";
     } catch (e) {
       this.reportState = "failed";
@@ -224,7 +229,7 @@ export default class SaSupport extends Component {
   }
 
   @action
-  async toggleTelemetry() {
+  async toggleTelemetry(event) {
     const newValue = !this.telemetryEnabled;
     try {
       await ajax(`${SUPPORT_BASE}/telemetry.json`, {
@@ -234,6 +239,8 @@ export default class SaSupport extends Component {
       this.telemetryEnabled = newValue;
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      event.target.checked = this.telemetryEnabled;
     }
   }
 
@@ -367,20 +374,9 @@ export default class SaSupport extends Component {
                     {{/if}}
                   </div>
                   <div class="sa-prow__control">
-                    {{#if this.compareUrl}}
-                      <a
-                        href={{this.compareUrl}}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="sa-prow__badge-link"
-                      ><span
-                          class={{this.updateBadgeClass}}
-                        >{{this.updateLabel}}</span></a>
-                    {{else}}
-                      <span
-                        class={{this.updateBadgeClass}}
-                      >{{this.updateLabel}}</span>
-                    {{/if}}
+                    <span
+                      class={{this.updateBadgeClass}}
+                    >{{this.updateLabel}}</span>
                   </div>
                 </div>
               </div>
@@ -422,12 +418,14 @@ export default class SaSupport extends Component {
                   (i18n "sysaru_app.admin.support.plugin_details.description")
                 }}</p>
               <div class="sa-support__actions">
-                <a href="/safe-mode" class="btn btn-primary btn-small">{{i18n
-                    "sysaru_app.admin.support.links.safe_mode"
-                  }}</a>
-                <a href="/logs" class="btn btn-default btn-small">{{i18n
-                    "sysaru_app.admin.support.links.error_logs"
-                  }}</a>
+                <a
+                  href={{this.safeModeUrl}}
+                  class="btn btn-primary btn-small"
+                >{{i18n "sysaru_app.admin.support.links.safe_mode"}}</a>
+                <a
+                  href={{this.logsUrl}}
+                  class="btn btn-default btn-small"
+                >{{i18n "sysaru_app.admin.support.links.error_logs"}}</a>
               </div>
             </div>
           </div>

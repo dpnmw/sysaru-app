@@ -3,11 +3,13 @@ import Controller from "@ember/controller";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { trustHTML } from "@ember/template";
+import moment from "moment";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { i18n } from "discourse-i18n";
 
 export default class SaNotificationsController extends Controller {
+  @service dialog;
   @service toasts;
 
   @tracked stats = null;
@@ -18,6 +20,9 @@ export default class SaNotificationsController extends Controller {
   @tracked isActivating = false;
   @tracked isRechecking = false;
   @tracked isRefreshingQuota = false;
+  @tracked isSavingRelay = false;
+  @tracked isCleaning = false;
+  @tracked busySubscriptionId = null;
   @tracked _pushEnabled = null;
 
   @tracked _activated = null;
@@ -126,6 +131,15 @@ export default class SaNotificationsController extends Controller {
     return this.pushStatus?.expires_at ?? null;
   }
 
+  get pushExpiresLabel() {
+    const value = this.pushExpiresAt;
+    if (!value) {
+      return null;
+    }
+    const date = moment(value);
+    return date.isValid() ? date.format("LL") : value;
+  }
+
   get licenseKey() {
     return this._licenseKey;
   }
@@ -166,7 +180,27 @@ export default class SaNotificationsController extends Controller {
   }
 
   get relayTokenPlaceholder() {
-    return this.relayTokenSet ? "••••••••••••••••" : "your-relay-token";
+    return this.relayTokenSet
+      ? "••••••••••••••••"
+      : i18n("sysaru_app.admin.notifications.setup.relay_token_placeholder");
+  }
+
+  resetState() {
+    this.stats = null;
+    this.searchUsername = "";
+    this.searchResults = [];
+    this.hasSearched = false;
+    this.busySubscriptionId = null;
+    this._pushEnabled = null;
+    this._activated = null;
+    this._licenseKey = "";
+    this._customUrl = null;
+    this._urlSet = null;
+    this._relayToken = null;
+    this._tokenSet = null;
+    this._relayMode = null;
+    this._provisioned = null;
+    this._quota = null;
   }
 
   @action
@@ -265,7 +299,16 @@ export default class SaNotificationsController extends Controller {
   }
 
   @action
-  async clearRelay() {
+  clearRelay() {
+    this.dialog.deleteConfirm({
+      message: i18n("sysaru_app.admin.notifications.clear_relay_confirm"),
+      confirmButtonLabel: "sysaru_app.admin.notifications.clear_relay",
+      didConfirm: () => this.#clearRelay(),
+    });
+  }
+
+  async #clearRelay() {
+    this.isSavingRelay = true;
     try {
       await ajax(`/admin/plugins/sysaru-app/notifications/relay/clear.json`, {
         type: "POST",
@@ -280,12 +323,15 @@ export default class SaNotificationsController extends Controller {
       });
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      this.isSavingRelay = false;
     }
   }
 
   @action
   async setRelayMode(mode) {
     const next = mode === "custom" ? "custom" : "provisioned";
+    const previous = this._relayMode;
     this._relayMode = next;
     try {
       const res = await ajax(
@@ -301,6 +347,7 @@ export default class SaNotificationsController extends Controller {
         duration: 2000,
       });
     } catch (e) {
+      this._relayMode = previous;
       popupAjaxError(e);
     }
   }
@@ -317,6 +364,9 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async saveRelay() {
+    if (this.isSavingRelay) {
+      return;
+    }
     const url = (this._customUrl || "").trim();
     const token = (this._relayToken || "").trim();
 
@@ -340,6 +390,7 @@ export default class SaNotificationsController extends Controller {
       data.push_relay_token = token;
     }
 
+    this.isSavingRelay = true;
     try {
       const res = await ajax(
         `/admin/plugins/sysaru-app/notifications/settings.json`,
@@ -360,11 +411,24 @@ export default class SaNotificationsController extends Controller {
       });
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      this.isSavingRelay = false;
     }
   }
 
   @action
-  async clearRelaySettings() {
+  clearRelaySettings() {
+    this.dialog.deleteConfirm({
+      message: i18n(
+        "sysaru_app.admin.notifications.clear_relay_settings_confirm"
+      ),
+      confirmButtonLabel: "sysaru_app.admin.notifications.clear_relay_settings",
+      didConfirm: () => this.#clearRelaySettings(),
+    });
+  }
+
+  async #clearRelaySettings() {
+    this.isSavingRelay = true;
     try {
       const res = await ajax(
         `/admin/plugins/sysaru-app/notifications/settings.json`,
@@ -384,11 +448,17 @@ export default class SaNotificationsController extends Controller {
       });
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      this.isSavingRelay = false;
     }
   }
 
   @action
   async clearRelayToken() {
+    if (this.isSavingRelay) {
+      return;
+    }
+    this.isSavingRelay = true;
     try {
       await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
         type: "PUT",
@@ -402,11 +472,13 @@ export default class SaNotificationsController extends Controller {
       });
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      this.isSavingRelay = false;
     }
   }
 
   @action
-  async togglePushNotifications() {
+  async togglePushNotifications(event) {
     if (!this.pushAvailable) {
       return;
     }
@@ -423,6 +495,10 @@ export default class SaNotificationsController extends Controller {
       });
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      if (event?.target) {
+        event.target.checked = this.pushNotificationsEnabled;
+      }
     }
   }
 
@@ -453,7 +529,21 @@ export default class SaNotificationsController extends Controller {
   }
 
   @action
-  async removeSubscription(subscription) {
+  removeSubscription(subscription) {
+    if (this.busySubscriptionId) {
+      return;
+    }
+    this.dialog.deleteConfirm({
+      message: i18n("sysaru_app.admin.notifications.remove_confirm", {
+        username: subscription.username,
+        platform: subscription.platform,
+      }),
+      didConfirm: () => this.#removeSubscription(subscription),
+    });
+  }
+
+  async #removeSubscription(subscription) {
+    this.busySubscriptionId = subscription.id;
     try {
       await ajax(
         `/admin/plugins/sysaru-app/notifications/subscriptions/${subscription.id}.json`,
@@ -491,6 +581,7 @@ export default class SaNotificationsController extends Controller {
         popupAjaxError(e);
       }
     } finally {
+      this.busySubscriptionId = null;
       if (this.searchUsername.trim()) {
         try {
           await this.searchDevices();
@@ -501,6 +592,10 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async sendTestPush(subscription) {
+    if (this.busySubscriptionId) {
+      return;
+    }
+    this.busySubscriptionId = subscription.id;
     try {
       await ajax(`/admin/plugins/sysaru-app/notifications/test.json`, {
         type: "POST",
@@ -527,6 +622,7 @@ export default class SaNotificationsController extends Controller {
         popupAjaxError(e);
       }
     } finally {
+      this.busySubscriptionId = null;
       if (this.searchUsername.trim()) {
         try {
           await this.searchDevices();
@@ -537,15 +633,19 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async runCleanup() {
+    if (this.isCleaning) {
+      return;
+    }
+    this.isCleaning = true;
     try {
       const result = await ajax(
         `/admin/plugins/sysaru-app/notifications/cleanup.json`,
         { type: "POST" }
       );
-      this.stats = {
-        ...this.computedStats,
-        total: Math.max(0, this.computedStats.total - result.deleted),
-      };
+      const settings = await ajax(
+        `/admin/plugins/sysaru-app/notifications/settings.json`
+      );
+      this.stats = settings.stats ?? this.computedStats;
       this.toasts.success({
         data: {
           message: i18n("sysaru_app.admin.notifications.cleanup_complete", {
@@ -556,6 +656,8 @@ export default class SaNotificationsController extends Controller {
       });
     } catch (e) {
       popupAjaxError(e);
+    } finally {
+      this.isCleaning = false;
     }
   }
 }
