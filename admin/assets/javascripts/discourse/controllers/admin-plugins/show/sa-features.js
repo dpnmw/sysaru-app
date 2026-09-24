@@ -8,6 +8,7 @@ import { i18n } from "discourse-i18n";
 
 export default class SaFeaturesController extends Controller {
   @service toasts;
+
   @tracked flags = null;
   @tracked _watchListSync = null;
   @tracked _videoThumbnails = null;
@@ -24,7 +25,9 @@ export default class SaFeaturesController extends Controller {
   }
 
   get videoThumbnailsEnabled() {
-    return this._videoThumbnails ?? this.model?.video_thumbnails_enabled ?? true;
+    return (
+      this._videoThumbnails ?? this.model?.video_thumbnails_enabled ?? true
+    );
   }
 
   get videoMinRole() {
@@ -36,7 +39,11 @@ export default class SaFeaturesController extends Controller {
   }
 
   get videoAllowedExtensions() {
-    return this._videoAllowedExtensions ?? this.model?.video_allowed_extensions ?? "mp4";
+    return (
+      this._videoAllowedExtensions ??
+      this.model?.video_allowed_extensions ??
+      "mp4"
+    );
   }
 
   get videoMinRoleOptions() {

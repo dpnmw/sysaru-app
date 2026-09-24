@@ -1,5 +1,5 @@
 import SaAuthentication from "discourse/plugins/sysaru-app/admin/components/sa-authentication";
 
-<template>
+export default <template>
   <SaAuthentication @model={{@model}} @controller={{@controller}} />
 </template>

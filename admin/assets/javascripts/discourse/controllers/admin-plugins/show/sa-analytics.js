@@ -1,7 +1,7 @@
 import { tracked } from "@glimmer/tracking";
 import Controller from "@ember/controller";
 import { action } from "@ember/object";
-import { htmlSafe } from "@ember/template";
+import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 
@@ -68,7 +68,9 @@ function lineChart(series) {
     if (!run.length) {
       return;
     }
-    const d = run.map((p, j) => `${j ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+    const d = run
+      .map((p, j) => `${j ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`)
+      .join(" ");
     path += d + " ";
     area += `${d} L${run[run.length - 1][0].toFixed(1)} ${PAD.top + h} L${run[0][0].toFixed(1)} ${PAD.top + h} Z `;
     run = [];
@@ -91,7 +93,7 @@ function lineChart(series) {
     }
   }
 
-  return htmlSafe(
+  return trustHTML(
     `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Active app users per day">${out}` +
       `<path class="sa-an-area" d="${area}"/><path class="sa-an-line" d="${path}"/>${last}</svg>`
   );
@@ -110,7 +112,7 @@ function barChart(series) {
     const cls = i === count - 1 ? "sa-an-bar sa-an-bar--today" : "sa-an-bar";
     bars += `<rect class="${cls}" x="${x.toFixed(1)}" y="${(PAD.top + h - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5"/>`;
   });
-  return htmlSafe(
+  return trustHTML(
     `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="New app sign-ins per day">${out}${bars}</svg>`
   );
 }
@@ -126,15 +128,16 @@ function rows(entries, labels) {
   return entries.map(([key, value]) => ({
     label: labels[key] ?? key,
     value,
-    style: htmlSafe(`width: ${max > 0 ? ((value / max) * 100).toFixed(1) : 0}%`),
+    style: trustHTML(
+      `width: ${max > 0 ? ((value / max) * 100).toFixed(1) : 0}%`
+    ),
   }));
 }
 
 export default class SaAnalyticsController extends Controller {
-  @tracked _report = null;
   @tracked isLoading = false;
-
   ranges = [7, 30, 90];
+  @tracked _report = null;
 
   get report() {
     return this._report ?? this.model ?? {};
@@ -183,7 +186,9 @@ export default class SaAnalyticsController extends Controller {
     if (typeof before !== "number" || before <= 0) {
       return null;
     }
-    const pct = Math.round(((this.glance.active_today - before) / before) * 100);
+    const pct = Math.round(
+      ((this.glance.active_today - before) / before) * 100
+    );
     return { text: `${pct >= 0 ? "+" : ""}${pct}%`, up: pct >= 0 };
   }
 
@@ -202,7 +207,8 @@ export default class SaAnalyticsController extends Controller {
   get devices() {
     const d = this.push.devices ?? {};
     const total = (d.ios || 0) + (d.android || 0) + (d.macos || 0);
-    const width = (n) => htmlSafe(`width: ${total ? ((n / total) * 100).toFixed(1) : 0}%`);
+    const width = (n) =>
+      trustHTML(`width: ${total ? ((n / total) * 100).toFixed(1) : 0}%`);
     return {
       total,
       ios: d.ios || 0,

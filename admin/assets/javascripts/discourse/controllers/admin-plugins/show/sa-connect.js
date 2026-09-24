@@ -17,8 +17,9 @@ function segmentLabel(slug) {
 export default class SaConnectController extends Controller {
   @service toasts;
 
-  @tracked _listed = null;
   @tracked isWorking = false;
+  @tracked _listed = null;
+
   @tracked _category = null;
   @tracked _location = null;
 

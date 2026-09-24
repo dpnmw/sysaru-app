@@ -2,32 +2,35 @@ import { tracked } from "@glimmer/tracking";
 import Controller from "@ember/controller";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
+import { trustHTML } from "@ember/template";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
-import { htmlSafe } from "@ember/template";
 import { i18n } from "discourse-i18n";
 
 export default class SaNotificationsController extends Controller {
   @service toasts;
 
-  @tracked _pushEnabled = null;
   @tracked stats = null;
   @tracked searchUsername = "";
   @tracked searchResults = [];
   @tracked isSearching = false;
   @tracked hasSearched = false;
+  @tracked isActivating = false;
+  @tracked isRechecking = false;
+  @tracked isRefreshingQuota = false;
+  @tracked _pushEnabled = null;
+
   @tracked _activated = null;
   @tracked _licenseKey = "";
-  @tracked isActivating = false;
+
   @tracked _customUrl = null;
   @tracked _urlSet = null;
   @tracked _relayToken = null;
   @tracked _tokenSet = null;
   @tracked _relayMode = null;
   @tracked _provisioned = null;
-  @tracked isRechecking = false;
+
   @tracked _quota = null;
-  @tracked isRefreshingQuota = false;
 
   get pushNotificationsEnabled() {
     return this._pushEnabled ?? this.model?.push_notifications_enabled ?? false;
@@ -93,7 +96,7 @@ export default class SaNotificationsController extends Controller {
   }
 
   get quotaBarStyle() {
-    return htmlSafe(`width: ${this.quotaPercent}%`);
+    return trustHTML(`width: ${this.quotaPercent}%`);
   }
 
   get quotaBarClass() {
@@ -110,7 +113,9 @@ export default class SaNotificationsController extends Controller {
 
   // Self hosted never pends: the address is supplied here.
   get pendingProvisioning() {
-    return this.pushActivated && !this.pushProvisioned && !this.usingCustomRelay;
+    return (
+      this.pushActivated && !this.pushProvisioned && !this.usingCustomRelay
+    );
   }
 
   get pushStatus() {
@@ -187,7 +192,9 @@ export default class SaNotificationsController extends Controller {
         this._relayMode = "provisioned";
         this._licenseKey = "";
         this.toasts.success({
-          data: { message: i18n("sysaru_app.admin.notifications.push_activated") },
+          data: {
+            message: i18n("sysaru_app.admin.notifications.push_activated"),
+          },
           duration: 2500,
         });
       }
@@ -197,7 +204,9 @@ export default class SaNotificationsController extends Controller {
       this.toasts.error({
         data: {
           message: i18n(key2, {
-            defaultValue: i18n("sysaru_app.admin.notifications.activate_error.generic"),
+            defaultValue: i18n(
+              "sysaru_app.admin.notifications.activate_error.generic"
+            ),
           }),
         },
         duration: 4000,
@@ -219,12 +228,16 @@ export default class SaNotificationsController extends Controller {
       this._provisioned = res.provisioned === true;
       if (res.provisioned) {
         this.toasts.success({
-          data: { message: i18n("sysaru_app.admin.notifications.recheck_ready") },
+          data: {
+            message: i18n("sysaru_app.admin.notifications.recheck_ready"),
+          },
           duration: 3000,
         });
       } else {
         this.toasts.default({
-          data: { message: i18n("sysaru_app.admin.notifications.recheck_pending") },
+          data: {
+            message: i18n("sysaru_app.admin.notifications.recheck_pending"),
+          },
           duration: 3500,
         });
       }
@@ -254,10 +267,9 @@ export default class SaNotificationsController extends Controller {
   @action
   async clearRelay() {
     try {
-      await ajax(
-        `/admin/plugins/sysaru-app/notifications/relay/clear.json`,
-        { type: "POST" }
-      );
+      await ajax(`/admin/plugins/sysaru-app/notifications/relay/clear.json`, {
+        type: "POST",
+      });
       this._activated = false;
       if (!this.usingCustomRelay) {
         this._pushEnabled = false;
@@ -276,10 +288,13 @@ export default class SaNotificationsController extends Controller {
     const next = mode === "custom" ? "custom" : "provisioned";
     this._relayMode = next;
     try {
-      const res = await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
-        type: "PUT",
-        data: { push_relay_mode: next },
-      });
+      const res = await ajax(
+        `/admin/plugins/sysaru-app/notifications/settings.json`,
+        {
+          type: "PUT",
+          data: { push_relay_mode: next },
+        }
+      );
       this._pushEnabled = res.push_notifications_enabled === true;
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.relay_saved") },
@@ -307,7 +322,9 @@ export default class SaNotificationsController extends Controller {
 
     if (url && !this.isUsableRelayUrl(url)) {
       this.toasts.error({
-        data: { message: i18n("sysaru_app.admin.notifications.relay_url_invalid") },
+        data: {
+          message: i18n("sysaru_app.admin.notifications.relay_url_invalid"),
+        },
         duration: 3500,
       });
       return;
@@ -324,10 +341,13 @@ export default class SaNotificationsController extends Controller {
     }
 
     try {
-      const res = await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
-        type: "PUT",
-        data,
-      });
+      const res = await ajax(
+        `/admin/plugins/sysaru-app/notifications/settings.json`,
+        {
+          type: "PUT",
+          data,
+        }
+      );
       this._relayMode = "custom";
       this._urlSet = res.push_relay_custom_url_set === true;
       this._tokenSet = res.push_relay_token_set === true;
@@ -346,10 +366,13 @@ export default class SaNotificationsController extends Controller {
   @action
   async clearRelaySettings() {
     try {
-      const res = await ajax(`/admin/plugins/sysaru-app/notifications/settings.json`, {
-        type: "PUT",
-        data: { push_relay_custom_url: "", push_relay_token_clear: true },
-      });
+      const res = await ajax(
+        `/admin/plugins/sysaru-app/notifications/settings.json`,
+        {
+          type: "PUT",
+          data: { push_relay_custom_url: "", push_relay_token_clear: true },
+        }
+      );
       this._urlSet = false;
       this._tokenSet = false;
       this._pushEnabled = res.push_notifications_enabled === true;
@@ -410,7 +433,9 @@ export default class SaNotificationsController extends Controller {
 
   @action
   async searchDevices() {
-    if (!this.searchUsername.trim()) return;
+    if (!this.searchUsername.trim()) {
+      return;
+    }
     this.isSearching = true;
     this.hasSearched = false;
     try {
@@ -469,8 +494,7 @@ export default class SaNotificationsController extends Controller {
       if (this.searchUsername.trim()) {
         try {
           await this.searchDevices();
-        } catch {
-        }
+        } catch {}
       }
     }
   }
@@ -478,10 +502,10 @@ export default class SaNotificationsController extends Controller {
   @action
   async sendTestPush(subscription) {
     try {
-      await ajax(
-        `/admin/plugins/sysaru-app/notifications/test.json`,
-        { type: "POST", data: { subscription_id: subscription.id } }
-      );
+      await ajax(`/admin/plugins/sysaru-app/notifications/test.json`, {
+        type: "POST",
+        data: { subscription_id: subscription.id },
+      });
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.notifications.test_sent") },
         duration: 2000,
@@ -506,8 +530,7 @@ export default class SaNotificationsController extends Controller {
       if (this.searchUsername.trim()) {
         try {
           await this.searchDevices();
-        } catch {
-        }
+        } catch {}
       }
     }
   }

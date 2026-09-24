@@ -1,5 +1,5 @@
 import SaConnect from "discourse/plugins/sysaru-app/admin/components/sa-connect";
 
-<template>
+export default <template>
   <SaConnect @model={{@model}} @controller={{@controller}} />
 </template>

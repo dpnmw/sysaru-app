@@ -8,11 +8,12 @@ import { i18n } from "discourse-i18n";
 
 export default class SaAuthenticationController extends Controller {
   @service toasts;
+
+  @tracked repairingRedirect = false;
   @tracked _nativeLogin = null;
   @tracked _loginCode = null;
   @tracked _loginCodeSignup = null;
   @tracked _appSchemeRedirect = null;
-  @tracked repairingRedirect = false;
 
   // Whether sysaru://auth_redirect is in core's allowed_user_api_auth_redirects.
   // The plugin adds it on boot; this shows whether it actually is there now.
@@ -29,7 +30,7 @@ export default class SaAuthenticationController extends Controller {
     try {
       const result = await ajax(
         "/admin/plugins/sysaru-app/auth/redirects/repair.json",
-        { type: "POST" },
+        { type: "POST" }
       );
       this._appSchemeRedirect = result.app_scheme_redirect;
       this.toasts.success({
@@ -133,7 +134,7 @@ export default class SaAuthenticationController extends Controller {
     try {
       const result = await ajax(
         "/admin/plugins/sysaru-app/auth/settings.json",
-        { type: "PUT", data },
+        { type: "PUT", data }
       );
       this._nativeLogin = result.native_login;
       this._loginCode = result.login_code;
