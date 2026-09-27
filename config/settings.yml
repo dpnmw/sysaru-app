@@ -86,7 +86,7 @@ plugins:
     default: true
     hidden: true
   sysaru_app_service_url:
-    default: "https://portal.dpnmediaworks.com"
+    default: "https://dpnmediaworks.com"
     hidden: true
   sysaru_app_directory_url:
     default: "https://connect.sysaru.app"

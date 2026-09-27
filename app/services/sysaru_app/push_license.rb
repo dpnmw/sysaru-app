@@ -192,7 +192,7 @@ module SysaruApp
           "provisioned" => data["provisioned"] != false,
           "ip_mismatch" => data["ip_mismatch"] == true,
         }
-      else
+      elsif [400, 401].include?(response.status)
         { "error" => (data["error"].presence || "invalid_license") }
       end
     rescue Excon::Error, JSON::ParserError, SocketError
