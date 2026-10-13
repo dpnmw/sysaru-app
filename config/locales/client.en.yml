@@ -309,6 +309,12 @@ en:
             exhausted: "You are over today's allowance. Upgrade your push plan for a higher one."
             near_limit: "You are close to today's allowance."
             no_limit: "sent today, no daily limit"
+            monthly_title: "Monthly Allowance"
+            monthly_description: "How much of this month's allowance this forum has used. It starts again on the 1st. Refreshed hourly."
+            of_month: "of %{limit} this month"
+            month_exhausted: "You have used this month's allowance. Notifications still go out, but a forum that keeps going over may be paused. A forum that needs more should move to a branded app with its own push service."
+            month_near_limit: "You are close to this month's allowance."
+            fair_use_today: "Today: %{count} of %{limit}, the daily fair use limit."
             usage_title: "Usage"
             usage_description: "%{sends} sent over 30 days to %{devices} active devices."
           toggle:

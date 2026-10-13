@@ -307,18 +307,18 @@ export default <template>
         </div>
       {{/if}}
 
-      {{! ── Daily allowance, managed delivery only ── }}
+      {{! ── Allowance, managed delivery only ── }}
       {{#if @controller.showAllowance}}
         <div class="sa-card sa-card--features">
           <div class="sa-card__body">
             <h3 class="sa-card__heading">
-              {{i18n "sysaru_app.admin.notifications.allowance.title"}}
+              {{@controller.quotaTitle}}
               {{#if @controller.quota.plan}}
                 <span class="sa-lock-badge">{{@controller.quota.plan}}</span>
               {{/if}}
             </h3>
             <p class="sa-card__description">
-              {{i18n "sysaru_app.admin.notifications.allowance.description"}}
+              {{@controller.quotaDescription}}
             </p>
 
             {{#if @controller.pushPaused}}
@@ -332,15 +332,13 @@ export default <template>
                 <div class="sa-quota__head">
                   <span
                     class="sa-quota__count"
-                  >{{@controller.quota.sends_today}}</span>
-                  <span class="sa-quota__of">{{i18n
-                      "sysaru_app.admin.notifications.allowance.of_today"
-                      limit=@controller.quota.daily_limit
-                    }}</span>
-                  <span class="sa-quota__remaining">{{i18n
-                      "sysaru_app.admin.notifications.allowance.remaining"
-                      count=@controller.quota.remaining
-                    }}</span>
+                  >{{@controller.quotaCount}}</span>
+                  <span
+                    class="sa-quota__of"
+                  >{{@controller.quotaOfLabel}}</span>
+                  <span
+                    class="sa-quota__remaining"
+                  >{{@controller.quotaRemainingLabel}}</span>
                 </div>
                 <div class="sa-quota__bar">
                   <div
@@ -350,15 +348,19 @@ export default <template>
                 </div>
                 {{#if @controller.quotaExhausted}}
                   <p class="sa-quota__note sa-quota__note--alert">
-                    {{i18n
-                      "sysaru_app.admin.notifications.allowance.exhausted"
-                    }}
+                    {{@controller.quotaExhaustedLabel}}
                   </p>
                 {{else if @controller.quotaNearLimit}}
                   <p class="sa-quota__note sa-quota__note--warn">
-                    {{i18n
-                      "sysaru_app.admin.notifications.allowance.near_limit"
-                    }}
+                    {{@controller.quotaNearLimitLabel}}
+                  </p>
+                {{/if}}
+                {{#if @controller.fairUseLabel}}
+                  <p
+                    class="sa-quota__note
+                      {{if @controller.fairUseOver 'sa-quota__note--warn'}}"
+                  >
+                    {{@controller.fairUseLabel}}
                   </p>
                 {{/if}}
               </div>

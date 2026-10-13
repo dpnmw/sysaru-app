@@ -74,17 +74,93 @@ export default class SaNotificationsController extends Controller {
     return this._quota ?? this.model?.push_quota ?? {};
   }
 
+  get quotaMonthly() {
+    const q = this.quota;
+    return typeof q?.monthly_limit === "number" && q.monthly_limit > 0;
+  }
+
   // A null limit means no cap was reported.
   get quotaCapped() {
     const q = this.quota;
-    return q && typeof q.daily_limit === "number" && q.daily_limit > 0;
+    return (
+      this.quotaMonthly ||
+      (q && typeof q.daily_limit === "number" && q.daily_limit > 0)
+    );
   }
 
   get quotaPercent() {
     const q = this.quota;
-    return typeof q?.percent_used === "number"
-      ? Math.max(0, Math.min(100, q.percent_used))
-      : 0;
+    const pct = this.quotaMonthly ? q.monthly_percent_used : q?.percent_used;
+    return typeof pct === "number" ? Math.max(0, Math.min(100, pct)) : 0;
+  }
+
+  get quotaCount() {
+    return this.quotaMonthly ? this.quota.sends_month : this.quota.sends_today;
+  }
+
+  get quotaOfLabel() {
+    const q = this.quota;
+    return this.quotaMonthly
+      ? i18n("sysaru_app.admin.notifications.allowance.of_month", {
+          limit: q.monthly_limit,
+        })
+      : i18n("sysaru_app.admin.notifications.allowance.of_today", {
+          limit: q.daily_limit,
+        });
+  }
+
+  get quotaRemainingLabel() {
+    const q = this.quota;
+    return i18n("sysaru_app.admin.notifications.allowance.remaining", {
+      count: this.quotaMonthly ? q.monthly_remaining : q.remaining,
+    });
+  }
+
+  get quotaTitle() {
+    return i18n(
+      this.quotaMonthly
+        ? "sysaru_app.admin.notifications.allowance.monthly_title"
+        : "sysaru_app.admin.notifications.allowance.title"
+    );
+  }
+
+  get quotaDescription() {
+    return i18n(
+      this.quotaMonthly
+        ? "sysaru_app.admin.notifications.allowance.monthly_description"
+        : "sysaru_app.admin.notifications.allowance.description"
+    );
+  }
+
+  get quotaExhaustedLabel() {
+    return i18n(
+      this.quotaMonthly
+        ? "sysaru_app.admin.notifications.allowance.month_exhausted"
+        : "sysaru_app.admin.notifications.allowance.exhausted"
+    );
+  }
+
+  get quotaNearLimitLabel() {
+    return i18n(
+      this.quotaMonthly
+        ? "sysaru_app.admin.notifications.allowance.month_near_limit"
+        : "sysaru_app.admin.notifications.allowance.near_limit"
+    );
+  }
+
+  get fairUseLabel() {
+    const q = this.quota;
+    if (!this.quotaMonthly || typeof q.daily_limit !== "number") {
+      return null;
+    }
+    return i18n("sysaru_app.admin.notifications.allowance.fair_use_today", {
+      count: q.sends_today ?? 0,
+      limit: q.daily_limit,
+    });
+  }
+
+  get fairUseOver() {
+    return this.quotaMonthly && (this.quota.percent_used ?? 0) >= 100;
   }
 
   get quotaNearLimit() {
