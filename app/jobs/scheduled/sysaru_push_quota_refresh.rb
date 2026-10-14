@@ -8,7 +8,6 @@ module Jobs
 
     def execute(_args)
       return unless SiteSetting.sysaru_app_enabled
-      return unless SiteSetting.sysaru_app_push_notifications_enabled
       return unless SysaruApp::PushLicense.activated?
       # Self hosted delivery has no snapshot to fetch.
       return if SysaruApp::PushLicense.self_hosted?

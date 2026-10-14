@@ -74,6 +74,18 @@ export default class SaNotificationsController extends Controller {
     return this._quota ?? this.model?.push_quota ?? {};
   }
 
+  get quotaReported() {
+    return Boolean(this.quota?.checked_at);
+  }
+
+  get quotaPending() {
+    return !this.quotaReported;
+  }
+
+  get quotaDailyOnly() {
+    return this.quotaReported && !this.quotaMonthly;
+  }
+
   get quotaMonthly() {
     const q = this.quota;
     return typeof q?.monthly_limit === "number" && q.monthly_limit > 0;
@@ -118,17 +130,17 @@ export default class SaNotificationsController extends Controller {
 
   get quotaTitle() {
     return i18n(
-      this.quotaMonthly
-        ? "sysaru_app.admin.notifications.allowance.monthly_title"
-        : "sysaru_app.admin.notifications.allowance.title"
+      this.quotaDailyOnly
+        ? "sysaru_app.admin.notifications.allowance.title"
+        : "sysaru_app.admin.notifications.allowance.monthly_title"
     );
   }
 
   get quotaDescription() {
     return i18n(
-      this.quotaMonthly
-        ? "sysaru_app.admin.notifications.allowance.monthly_description"
-        : "sysaru_app.admin.notifications.allowance.description"
+      this.quotaDailyOnly
+        ? "sysaru_app.admin.notifications.allowance.description"
+        : "sysaru_app.admin.notifications.allowance.monthly_description"
     );
   }
 

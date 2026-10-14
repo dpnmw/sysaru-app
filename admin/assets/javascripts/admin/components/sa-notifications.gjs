@@ -327,7 +327,11 @@ export default <template>
               </p>
             {{/if}}
 
-            {{#if @controller.quotaCapped}}
+            {{#if @controller.quotaPending}}
+              <p class="sa-quota__note">
+                {{i18n "sysaru_app.admin.notifications.allowance.not_reported"}}
+              </p>
+            {{else if @controller.quotaCapped}}
               <div class="sa-quota">
                 <div class="sa-quota__head">
                   <span
@@ -383,13 +387,15 @@ export default <template>
                   <span class="sa-row__title">{{i18n
                       "sysaru_app.admin.notifications.allowance.usage_title"
                     }}</span>
-                  <span class="sa-row__desc">
-                    {{i18n
-                      "sysaru_app.admin.notifications.allowance.usage_description"
-                      sends=@controller.quota.sends_30d
-                      devices=@controller.quota.devices_30d
-                    }}
-                  </span>
+                  {{#if @controller.quotaReported}}
+                    <span class="sa-row__desc">
+                      {{i18n
+                        "sysaru_app.admin.notifications.allowance.usage_description"
+                        sends=@controller.quota.sends_30d
+                        devices=@controller.quota.devices_30d
+                      }}
+                    </span>
+                  {{/if}}
                 </div>
                 <div class="sa-row__control">
                   <DButton
