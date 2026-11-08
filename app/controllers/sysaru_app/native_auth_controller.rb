@@ -66,7 +66,10 @@ module SysaruApp
 
       user = User.find_by_username_or_email(params[:login].to_s.strip)
 
-      RateLimiter.new(nil, "second-factor-min-#{user&.username}", 6, 1.minute).performed! if user
+      # The per-account second factor limit is charged in second_factor_gate,
+      # after the password is confirmed, as core's SessionController#create
+      # does. Charging it here would reveal which accounts exist and let wrong
+      # passwords lock the owner out of 2FA, since core shares the key.
 
       if user.blank? || !user.confirm_password?(params[:password].to_s)
         log_failed_login(user)
