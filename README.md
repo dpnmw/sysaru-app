@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://sysaru.app"><img src=".github/assets/banner.svg" width="100%" alt="Sysaru App: A Social App for Online Communities"></a>
+<a href="https://sysaru.com"><img src=".github/assets/banner.svg" width="100%" alt="Sysaru App: A Social App for Online Communities"></a>
 
 <br>
 
@@ -26,7 +26,7 @@
 
 ## Overview
 
-Sysaru App is the server-side component of the [Sysaru](https://sysaru.app) mobile app for
+Sysaru App is the server-side component of the [Sysaru](https://sysaru.com) mobile app for
 iPhone, iPad, Android and macOS. It connects your Discourse forum to the app:
 native sign-in, push notifications, a directory listing, feature switches and
 usage analytics, all managed from **Admin → Plugins → Sysaru App**.
@@ -214,7 +214,7 @@ Sysaru name or logo.
 <br>
 
 <div align="center">
-<a href="https://sysaru.app">© Sysaru.app 2026</a>
+<a href="https://sysaru.com">© Sysaru.com 2026</a>
 <br>
 <sub>Developed by <b>DPN Media Works</b></sub>
 </div>

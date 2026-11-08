@@ -4,7 +4,7 @@
 # about: A Social App for Online Communities. Developed by DPN MEDIA WORKS
 # version: 1.0.0
 # authors: DPN Media Works
-# url: https://sysaru.app
+# url: https://sysaru.com
 
 enabled_site_setting :sysaru_app_enabled
 
