@@ -254,7 +254,7 @@ export default <template>
               <div class="sa-cleanup-row" style="gap: 8px;">
                 <a
                   class="btn btn-default btn-small"
-                  href="https://sysaru.app/#owners"
+                  href="https://sysaru.com/#owners"
                   target="_blank"
                   rel="noopener noreferrer"
                 >{{i18n "sysaru_app.admin.notifications.setup.get_push"}}</a>

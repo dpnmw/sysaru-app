@@ -6,7 +6,7 @@ import appVersion from "./sa-version";
 
 // The two links in the footer. Kept out of the locale files so a translator
 // never carries a URL.
-const SYSARU_URL = "https://sysaru.app";
+const SYSARU_URL = "https://sysaru.com";
 const DPN_URL = "https://dpnmediaworks.com";
 
 export default class SaPageLayout extends Component {
