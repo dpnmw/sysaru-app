@@ -31,6 +31,8 @@ module SysaruApp
     DEFAULT_SCOPES    = %w[read write].freeze
     APPROVAL_TTL_SECS = 300
     APPROVAL_PREFIX   = "sa_approval_"
+    # SessionController::FORGOT_PASSWORD_EMAIL_LIMIT_PER_DAY
+    FORGOT_PASSWORD_PER_DAY = 6
 
     def validate
       params.require(:login)
@@ -108,7 +110,7 @@ module SysaruApp
         return render json: { error: "insufficient_trust_level" }, status: 403
       end
 
-      if user.totp_enabled? || user.security_keys_enabled?
+      if second_factor_required?(user)
         if security_keys_only?(user)
           return(
             render json: { error: "security_key_required", fallback_to_browser: true },
@@ -168,17 +170,28 @@ module SysaruApp
       token = params[:approval_token].to_s
       return render json: { error: "invalid_token" }, status: 401 if token.blank?
 
-      user_id = Discourse.redis.getdel("#{APPROVAL_PREFIX}#{token}")
-      return render json: { error: "invalid_token" }, status: 401 if user_id.blank?
+      payload = parse_approval(Discourse.redis.getdel("#{APPROVAL_PREFIX}#{token}"))
+      return render json: { error: "invalid_token" }, status: 401 if payload.nil?
 
-      user = User.find_by(id: user_id.to_i)
+      user = User.find_by(id: payload["user_id"])
       return render json: { error: "invalid_token" }, status: 401 if user.blank?
 
-      if user.suspended? || !user.active || !user.email_confirmed?
-        return render json: { error: "account_unavailable" }, status: 403
-      end
+      # Core issues every app key under the user's credential lock and checks
+      # the credential it came from again inside it (CurrentUser
+      # #with_revalidated_credential), so a password reset that revokes
+      # connected apps cannot race a key being minted. The approval token is
+      # this flow's credential: it is bound to the password salt at validate
+      # time, the way core binds a one time login token, so a reset in the
+      # five minutes before approval voids it.
+      key =
+        with_credential_lock(user) do |locked|
+          next :invalid unless approval_still_valid?(locked, payload)
+          next :unavailable if locked.suspended? || !locked.active || !locked.email_confirmed?
+          mint_user_api_key!(locked)
+        end
 
-      key = mint_user_api_key!(user)
+      return render json: { error: "invalid_token" }, status: 401 if key == :invalid
+      return render json: { error: "account_unavailable" }, status: 403 if key == :unavailable
 
       render json: {
                user_api_key: key.key,
@@ -217,16 +230,24 @@ module SysaruApp
       login = params[:login].to_s.strip
       return render json: { error: "login_required" }, status: 400 if login.blank?
 
+      # Core's SessionController#forgot_password charges a per-login daily
+      # limit before looking the account up, then a per-account one. The keys
+      # are core's own, so this endpoint and core's share one budget and
+      # neither can be used to get around the other.
+      normalized = User.normalize_username(login.delete_prefix("@").strip)[0..100]
       begin
         RateLimiter
           .new(nil, "sa-forgot-password-#{request.remote_ip}", 6, 1.hour)
+          .performed!
+        RateLimiter
+          .new(nil, "forgot-password-param-day-#{normalized}", FORGOT_PASSWORD_PER_DAY, 1.day)
           .performed!
       rescue RateLimiter::LimitExceeded
         return render json: { error: "too_many_attempts" }, status: 429
       end
 
       user = User.find_by_username_or_email(login)
-      if user && user.active? && !user.staged?
+      if user && user.active? && !user.staged? && forgot_password_account_allowed?(user)
         email_token =
           user.email_tokens.create!(
             email: user.email,
@@ -323,6 +344,17 @@ module SysaruApp
       )
     end
 
+    # Core's SessionController#create asks for a second factor when the
+    # account has TOTP, security keys OR backup codes. Backup codes outlive a
+    # removed authenticator, so checking only TOTP and keys let such an
+    # account in with the password alone.
+    def second_factor_required?(user)
+      if user.respond_to?(:requires_second_factor_for_login?)
+        return user.requires_second_factor_for_login?
+      end
+      user.totp_enabled? || user.security_keys_enabled? || user.backup_codes_enabled?
+    end
+
     def security_keys_only?(user)
       user.security_keys_enabled? && !user.totp_enabled?
     end
@@ -369,6 +401,17 @@ module SysaruApp
         return result if result.ok
       end
       result
+    end
+
+    # The per-account cap. Over it, no email goes out but the answer stays the
+    # same success, so the endpoint never reveals which logins have accounts.
+    def forgot_password_account_allowed?(user)
+      RateLimiter.new(
+        nil,
+        "forgot-password-login-day-#{user.username}",
+        FORGOT_PASSWORD_PER_DAY,
+        1.day,
+      ).performed!(raise_error: false) != false
     end
 
     def ensure_login_code_enabled
@@ -528,7 +571,7 @@ module SysaruApp
     # so TOTP and backup codes are still required; security keys still need
     # the browser.
     def second_factor_gate(user)
-      if user.totp_enabled? || user.security_keys_enabled?
+      if second_factor_required?(user)
         if security_keys_only?(user)
           return(
             { json: { error: "security_key_required", fallback_to_browser: true }, status: 403 }
@@ -598,7 +641,11 @@ module SysaruApp
     # way.
     def approval_payload(user)
       approval_token = SecureRandom.urlsafe_base64(32)
-      Discourse.redis.setex("#{APPROVAL_PREFIX}#{approval_token}", APPROVAL_TTL_SECS, user.id.to_s)
+      Discourse.redis.setex(
+        "#{APPROVAL_PREFIX}#{approval_token}",
+        APPROVAL_TTL_SECS,
+        { user_id: user.id, password_salt: password_salt(user) }.to_json,
+      )
 
       {
         valid: true,
@@ -611,6 +658,40 @@ module SysaruApp
           backup_codes: user.backup_codes_enabled?,
         },
       }
+    end
+
+    # A token stored before the salt was added is a bare user id. Those
+    # expire within APPROVAL_TTL_SECS, so they are simply refused.
+    def parse_approval(raw)
+      return nil if raw.blank?
+      payload = JSON.parse(raw)
+      payload.is_a?(Hash) && payload["user_id"].is_a?(Integer) ? payload : nil
+    rescue JSON::ParserError
+      nil
+    end
+
+    # Changing or removing the password replaces the salt; a code login
+    # account without a password binds to nil, as core's
+    # User#one_time_password_payload does.
+    def password_salt(user)
+      user.respond_to?(:user_password) ? user.user_password&.password_salt : nil
+    end
+
+    def approval_still_valid?(user, payload)
+      payload["user_id"] == user.id && payload["password_salt"] == password_salt(user)
+    end
+
+    # User#with_credential_lock is the lock core's password change revokes
+    # under. An older core has no revocation to race, so a row lock is enough.
+    def with_credential_lock(user)
+      if user.respond_to?(:with_credential_lock)
+        user.with_credential_lock do |identity|
+          next :invalid unless identity&.id == user.id
+          yield User.uncached { User.find(user.id) }
+        end
+      else
+        User.transaction { yield user.lock! }
+      end
     end
 
     def mint_user_api_key!(user)

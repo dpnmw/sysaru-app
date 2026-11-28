@@ -41,7 +41,21 @@ module ::SysaruApp
 
     def self.available?
       SysaruApp::NativeLogin.available? && SiteSetting.sysaru_app_login_code_enabled &&
-        core_enabled?
+        core_enabled? && !captcha_required?
+    end
+
+    # The bundled discourse-captcha plugin makes /session/login-code solve a
+    # CAPTCHA before any code is emailed, so bots cannot use it to mail
+    # arbitrary addresses. The native endpoints have no CAPTCHA step, so with
+    # CAPTCHA on, code login is reported unavailable and stays on core's
+    # login page, where the challenge runs. Same test
+    # as the captcha plugin's SessionControllerPatch#captcha_enabled?.
+    def self.captcha_required?
+      return false unless SiteSetting.respond_to?(:discourse_captcha_enabled)
+      return false unless SiteSetting.discourse_captcha_enabled
+      SiteSetting.discourse_captcha_provider.to_s != "none"
+    rescue StandardError
+      true
     end
 
     # Same three settings EmailLoginCode::Request#deliverable? and
