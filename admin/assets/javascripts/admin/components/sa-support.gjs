@@ -16,7 +16,7 @@ import appVersion from "./sa-version";
 const PLUGIN_ID = "sysaru-app";
 const SUPPORT_BASE = "/admin/plugins/sysaru-app/support";
 const REPO = "https://github.com/dpnmw/sysaru-app";
-const PAID_SUPPORT_URL = "https://sysaru.com/buy/sysaru-app";
+const PAID_SUPPORT_URL = "https://dev.sysaru.com";
 const SUPPORT_TICKET_URL = "https://portal.dpnmediaworks.com/account/tickets";
 
 // Update check endpoints. When they are absent the card falls back to a
