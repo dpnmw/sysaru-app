@@ -80,7 +80,7 @@ en:
             signins_detail: "Same period"
             reports_link: "Open Discourse reports for site traffic"
         footer:
-          powered_by: "Powered by <a href='%{url}' target='_blank' rel='noopener noreferrer'>Sysaru</a>. A social app for online communities"
+          powered_by: "Powered by <a href='%{url}' target='_blank' rel='noopener noreferrer'>Sysaru</a>. A social app for online communities."
           copyright: "© %{year} <a href='%{url}' target='_blank' rel='noopener noreferrer'>DPN MEDIA WORKS</a>. All rights reserved."
         license_lock:
           text: "Requires push setup to unlock"
