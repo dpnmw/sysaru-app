@@ -55,7 +55,7 @@ module SysaruApp
     end
 
     # Fallback used when no address is stored.
-    DEFAULT_PROVISIONED_URL = "https://pusher.sysaru.app"
+    DEFAULT_PROVISIONED_URL = "https://push.sysaru.app"
 
     def self.relay_base_url
       url =

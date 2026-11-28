@@ -21,7 +21,7 @@ plugins:
       - provisioned
       - custom
   sysaru_app_push_relay_provisioned_url:
-    default: "https://pusher.sysaru.app"
+    default: "https://push.sysaru.app"
     hidden: true
   sysaru_app_push_relay_provisioned_token:
     default: ""
