@@ -93,7 +93,7 @@ module SysaruApp
         return render json: { error: "ip_blocked" }, status: 403
       end
 
-      if user.admin? && !Rails.env.development? &&
+      if !Rails.env.development? &&
            ScreenedIpAddress.block_admin_login?(user, request.remote_ip)
         return render json: { error: "admin_ip_blocked" }, status: 403
       end
@@ -423,8 +423,8 @@ module SysaruApp
     # Mirrors SessionController#rate_limit_login_code_request: per IP, then per
     # address so one inbox cannot be flooded from many IPs.
     def rate_limit_code_request
-      RateLimiter.new(nil, "login-code-hour-#{request.remote_ip}", 6, 1.hour).performed!
-      RateLimiter.new(nil, "login-code-min-#{request.remote_ip}", 3, 1.minute).performed!
+      RateLimiter.new(nil, "login-code-hour-#{request.remote_ip}", 30, 1.hour).performed!
+      RateLimiter.new(nil, "login-code-min-#{request.remote_ip}", 6, 1.minute).performed!
 
       email = params[:email].to_s.strip.downcase
       if email.present?
@@ -550,7 +550,7 @@ module SysaruApp
       if ScreenedIpAddress.should_block?(request.remote_ip)
         return { json: { error: "ip_blocked" }, status: 403 }
       end
-      if user.admin? && !Rails.env.development? &&
+      if !Rails.env.development? &&
            ScreenedIpAddress.block_admin_login?(user, request.remote_ip)
         return { json: { error: "admin_ip_blocked" }, status: 403 }
       end
