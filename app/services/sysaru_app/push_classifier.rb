@@ -16,25 +16,48 @@ module SysaruApp
           else
             "New Private Message"
           end
-        return generic(title, type, topic_id: topic&.id, is_pm: true)
+        return(
+          generic(
+            title,
+            type,
+            topic_id: topic&.id,
+            post_number: notification.post_number,
+            is_pm: true,
+          )
+        )
       end
 
       if [types[:chat_mention], types[:chat_message]].include?(type)
         channel_id = notification.data_hash[:chat_channel_id]
         return nil if chat_public?(channel_id)
-        return generic("New Chat Message", type, chat_channel_id: channel_id)
+        return(
+          generic(
+            "New Chat Message",
+            type,
+            post_number: notification.post_number,
+            is_chat: true,
+            chat_channel_id: channel_id,
+            chat_message_id: notification.data_hash[:chat_message_id],
+            chat_thread_id: notification.data_hash[:chat_thread_id],
+          )
+        )
       end
 
       post = post_for(notification)
       if post && !Guardian.new.can_see?(post)
-        return generic("Private Reply", type, topic_id: topic&.id)
+        return(
+          generic("Private Reply", type, topic_id: topic&.id, post_number: notification.post_number)
+        )
       end
 
       nil
     end
 
     def self.generic(title, type, **routing)
-      { title: title, data: { notification_type: type.to_s }.merge(routing).compact }
+      {
+        title: title,
+        data: { notification_type: type.to_s, base_url: Discourse.base_url }.merge(routing).compact,
+      }
     end
 
     def self.post_for(notification)

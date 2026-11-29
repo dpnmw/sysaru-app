@@ -123,6 +123,30 @@ Rebuild the container to fetch the latest plugin code and apply any migrations:
 cd /var/discourse && ./launcher rebuild app
 ```
 
+### Private pushes
+
+A push for a private message, a private chat mention, or a notification about a
+post that signed out visitors cannot see carries a fixed title, an empty body and
+the fields below.
+The app uses them to open the right place. The push carries no message text,
+topic title, channel title or username.
+
+| Field | Value | Sent with |
+|---|---|---|
+| `notification_type` | Discourse notification type number, as text | every private push |
+| `base_url` | the forum's address | every private push |
+| `topic_id` | topic number | private messages and restricted posts |
+| `post_number` | post number in the topic | private messages and restricted posts |
+| `is_pm` | `true` | private messages |
+| `is_chat` | `true` | private chat |
+| `chat_channel_id` | channel number | private chat |
+| `chat_message_id` | message number | private chat |
+| `chat_thread_id` | thread number | private chat in a thread |
+
+A field with no value is left out. A forum sends `base_url`, `post_number`,
+`is_chat`, `chat_message_id` and `chat_thread_id` only after a rebuild has
+fetched this version of the plugin.
+
 ### Telemetry
 
 Sysaru App sends a weekly install heartbeat to DPN Media Works containing the
