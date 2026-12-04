@@ -344,7 +344,7 @@ bs_BA:
           subscription_missing: Ta pretplata više ne postoji. Lista je osvežena.
         support:
           title: Podrška
-          description: Repozitorijum, Plaćena podrška i detalji plugin-a.
+          description: "Potražite podršku putem sljedećih poveznica."
           plugin_details:
             title: Detalji plugin-a
             description: Safe Mode učitava forum sa isključenim pluginovima i temama,
@@ -361,9 +361,8 @@ bs_BA:
             privacy: Tajne su maskirane. Nema podataka zahteva, korisničkih imena
               ili sadržaja teme. Pročitajte pre slanja.
           paid:
-            title: Plaćena podrška
-            description: 'Jednokratna naknada za rad na vašem forumu: podešavanje,
-              migracije i nadogradnje.'
+            title: "Podrška za dodatak"
+            description: "Potražite podršku putem sljedećih poveznica."
           repo:
             title: Plugin repozitorijum
             description: Izdanja i promjene za ovaj plugin.
@@ -387,8 +386,8 @@ bs_BA:
           links:
             safe_mode: Prvo proveri u Safe Modeu
             error_logs: Prikaži logove grešaka
-            purchase: Kupi plaćenu podršku
-            ticket: Otvori tiket podrške
+            purchase: "Forum zajednice Sysaru"
+            ticket: "Vodiči za podršku"
             repository: Prikaži Plugin repozitorijum
             commits: Prikaži istoriju commit-a
             releases: Prikaži verzije

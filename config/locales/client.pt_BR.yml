@@ -351,7 +351,7 @@ pt_BR:
           subscription_missing: Essa assinatura não existe mais. A lista foi atualizada.
         support:
           title: Suporte
-          description: Repositório, Suporte Pago e detalhes do plugin.
+          description: "Obtenha ajuda pelos links abaixo."
           plugin_details:
             title: Detalhes do Plugin
             description: O Safe Mode carrega o fórum com plugins e temas desativados,
@@ -368,9 +368,8 @@ pt_BR:
             privacy: Segredos mascarados. Nenhum dado de solicitação, nome de usuário
               ou conteúdo do tópico. Leia antes de enviar.
           paid:
-            title: Suporte Pago
-            description: 'Uma cobrança única por trabalho no seu fórum: configuração,
-              migrações e atualizações.'
+            title: "Suporte ao plugin"
+            description: "Obtenha ajuda pelos links abaixo."
           repo:
             title: Repositório de Plugins
             description: Lançamentos e alterações deste plugin.
@@ -395,8 +394,8 @@ pt_BR:
           links:
             safe_mode: Verifique no Modo Seguro Primeiro
             error_logs: Visualizar Logs de Erro
-            purchase: Comprar Suporte Pago
-            ticket: Abrir um Ticket de Suporte
+            purchase: "Fórum da comunidade Sysaru"
+            ticket: "Guias de suporte"
             repository: Visualizar Repositório do Plugin
             commits: Visualizar Histórico de Commits
             releases: Visualizar Releases

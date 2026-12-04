@@ -347,7 +347,7 @@ pl_PL:
           subscription_missing: Ta subskrypcja już nie istnieje. Lista została odświeżona.
         support:
           title: Wsparcie
-          description: Repozytorium, Płatne wsparcie i szczegóły wtyczki.
+          description: "Skorzystaj z pomocy dostępnej pod poniższymi linkami."
           plugin_details:
             title: Szczegóły wtyczki
             description: Safe Mode ładuje forum z wyłączonymi wtyczkami i motywami,
@@ -364,9 +364,8 @@ pl_PL:
             privacy: Sekrety są maskowane. Brak danych żądania, nazw użytkowników
               lub treści tematu. Przeczytaj przed wysłaniem.
           paid:
-            title: Płatne wsparcie
-            description: 'Jednorazowa opłata za pracę nad Twoim forum: konfiguracja,
-              migracje i ulepszenia.'
+            title: "Pomoc dotycząca wtyczki"
+            description: "Skorzystaj z pomocy dostępnej pod poniższymi linkami."
           repo:
             title: Repozytorium Wtyczek
             description: Wydania i zmiany dla tej wtyczki.
@@ -390,8 +389,8 @@ pl_PL:
           links:
             safe_mode: Najpierw sprawdź w Trybie Bezpiecznym
             error_logs: Zobacz logi błędów
-            purchase: Kup płatne wsparcie
-            ticket: Otwórz zgłoszenie pomocy technicznej
+            purchase: "Forum społeczności Sysaru"
+            ticket: "Poradniki pomocy"
             repository: Zobacz repozytorium wtyczek
             commits: Zobacz historię commitów
             releases: Zobacz wydania

@@ -341,7 +341,7 @@ nb_NO:
           subscription_missing: Det abonnementet finnes ikke lenger. Listen er oppdatert.
         support:
           title: Support
-          description: Repository, Betalt support og plugin-detaljer.
+          description: "Få hjelp via lenkene nedenfor."
           plugin_details:
             title: Plugin-detaljer
             description: Safe Mode laster forumet uten plugins og temaer, så det viser
@@ -358,9 +358,8 @@ nb_NO:
             privacy: Hemmeligheter er maskert. Ingen forespørselsdata, brukernavn
               eller emneinnhold. Les det før du sender.
           paid:
-            title: Betalt support
-            description: 'Engangsavgift for arbeid på forumet ditt: oppsett, migreringer
-              og oppgraderinger.'
+            title: "Støtte for programtillegget"
+            description: "Få hjelp via lenkene nedenfor."
           repo:
             title: Plugin Repository
             description: Versjoner og endringer for denne pluginen.
@@ -384,8 +383,8 @@ nb_NO:
           links:
             safe_mode: Sjekk i Sikker modus først
             error_logs: Vis feillogger
-            purchase: Kjøp betalt support
-            ticket: Åpne en supportbillett
+            purchase: "Sysarus fellesskapsforum"
+            ticket: "Støtteveiledninger"
             repository: Vis Plugin Repository
             commits: Vis commit-historikk
             releases: Vis utgivelser

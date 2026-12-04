@@ -352,7 +352,7 @@ de:
             wurde aktualisiert.
         support:
           title: Support
-          description: Repository, Bezahlter Support und Plugin-Details.
+          description: "Unter den folgenden Links finden Sie Hilfe."
           plugin_details:
             title: Plugin Details
             description: Safe Mode lädt das Forum ohne Plugins und Themes, um festzustellen,
@@ -369,9 +369,8 @@ de:
             privacy: Geheimnisse sind maskiert. Keine Anforderungsdaten, Benutzernamen
               oder Themainhalte. Lesen Sie es durch, bevor Sie senden.
           paid:
-            title: Bezahlter Support
-            description: 'Einmalige Gebühr für Arbeiten an Ihrem Forum: Einrichtung,
-              Migrationen und Upgrades.'
+            title: "Plugin-Support"
+            description: "Unter den folgenden Links finden Sie Hilfe."
           repo:
             title: Plugin Repository
             description: Versionen und Änderungen für dieses Plugin.
@@ -395,8 +394,8 @@ de:
           links:
             safe_mode: Zuerst im Safe Mode prüfen
             error_logs: Fehlerprotokolle anzeigen
-            purchase: Bezahlten Support erwerben
-            ticket: Support Ticket öffnen
+            purchase: "Sysaru-Community-Forum"
+            ticket: "Support-Anleitungen"
             repository: Plugin Repository anzeigen
             commits: Commit Verlauf anzeigen
             releases: Releases anzeigen

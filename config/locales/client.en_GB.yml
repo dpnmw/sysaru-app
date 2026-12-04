@@ -336,7 +336,7 @@ en_GB:
             refreshed.
         support:
           title: Support
-          description: Repository, Paid Support, and plugin details.
+          description: "Get support at the following links."
           plugin_details:
             title: Plugin Details
             description: Safe Mode loads the forum with plugins and themes off, so
@@ -353,9 +353,8 @@ en_GB:
             privacy: Secrets are masked. No request data, usernames or topic content.
               Read it before sending.
           paid:
-            title: Paid Support
-            description: 'A one time charge for work on your forum: setup, migrations
-              and upgrades.'
+            title: "Plugin Support"
+            description: "Get support at the following links."
           repo:
             title: Plugin Repository
             description: Releases and changes for this plugin.
@@ -379,8 +378,8 @@ en_GB:
           links:
             safe_mode: Check in Safe Mode First
             error_logs: View Error Logs
-            purchase: Purchase Paid Support
-            ticket: Open a Support Ticket
+            purchase: "Sysaru Community Forum"
+            ticket: "Support Guides"
             repository: View Plugin Repository
             commits: View Commit History
             releases: View Releases

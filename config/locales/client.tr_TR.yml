@@ -346,7 +346,7 @@ tr_TR:
           subscription_missing: Bu abonelik artık mevcut değil. Liste yenilendi.
         support:
           title: Destek
-          description: Depo, Ücretli Destek ve eklenti ayrıntıları.
+          description: "Aşağıdaki bağlantılardan destek alın."
           plugin_details:
             title: Eklenti Ayrıntıları
             description: Safe Mode, forumu eklentiler ve temalar kapalı olarak yükler,
@@ -363,9 +363,8 @@ tr_TR:
             privacy: Gizli bilgiler maskelendi. İstek verisi, kullanıcı adları veya
               konu içeriği yok. Göndermeden önce okuyun.
           paid:
-            title: Ücretli Destek
-            description: 'Forumunuz üzerinde yapılan iş için tek seferlik ücret: kurulum,
-              göçler ve yükseltmeler.'
+            title: "Eklenti Desteği"
+            description: "Aşağıdaki bağlantılardan destek alın."
           repo:
             title: Eklenti Deposu
             description: Bu eklentinin sürümleri ve değişiklikleri.
@@ -389,8 +388,8 @@ tr_TR:
           links:
             safe_mode: Önce Güvenli Mod'da Kontrol Edin
             error_logs: Hata Kayıtlarını Görüntüle
-            purchase: Ücretli Destek Satın Al
-            ticket: Bir Destek Bileti Aç
+            purchase: "Sysaru Topluluk Forumu"
+            ticket: "Destek Rehberleri"
             repository: Eklenti Deposunu Görüntüle
             commits: Commit Geçmişini Görüntüle
             releases: Sürümleri Görüntüle

@@ -344,7 +344,7 @@ sr:
           subscription_missing: Ta pretplata više ne postoji. Lista je osvežena.
         support:
           title: Podrška
-          description: Repozitorijum, Plaćena podrška i detalji plugin-a.
+          description: "Потражите помоћ на следећим везама."
           plugin_details:
             title: Detalji plugin-a
             description: Safe Mode učitava forum sa isključenim pluginovima i temama,
@@ -361,9 +361,8 @@ sr:
             privacy: Tajne su maskirane. Nema podataka zahteva, korisničkih imena
               ili sadržaja teme. Pročitajte pre slanja.
           paid:
-            title: Plaćena podrška
-            description: 'Jednokratna naknada za rad na vašem forumu: podešavanje,
-              migracije i nadogradnje.'
+            title: "Подршка за додатак"
+            description: "Потражите помоћ на следећим везама."
           repo:
             title: Plugin repozitorijum
             description: Izdanja i promene za ovaj plugin.
@@ -387,8 +386,8 @@ sr:
           links:
             safe_mode: Prvo proveri u Bezbednom režimu
             error_logs: Prikaži logove grešaka
-            purchase: Kupi plaćenu podršku
-            ticket: Otvori tiket podrške
+            purchase: "Форум заједнице Sysaru"
+            ticket: "Водичи за подршку"
             repository: Prikaži plugin repozitorijum
             commits: Prikaži istoriju commit-a
             releases: Prikaži verzije

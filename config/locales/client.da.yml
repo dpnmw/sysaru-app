@@ -338,7 +338,7 @@ da:
             blevet opdateret.
         support:
           title: Support
-          description: Repository, Betalt Support og pluginoplysninger.
+          description: "Få support via følgende links."
           plugin_details:
             title: Pluginoplysninger
             description: Safe Mode indlæser forummet med plugins og temaer slået fra,
@@ -355,9 +355,8 @@ da:
             privacy: Hemmeligheder er maskeret. Ingen anmodningsdata, brugernavne
               eller emneindhold. Læs det igennem før afsendelse.
           paid:
-            title: Betalt Support
-            description: 'Et engangsgebyr for arbejde på dit forum: opsætning, migreringer
-              og opgraderinger.'
+            title: "Pluginsupport"
+            description: "Få support via følgende links."
           repo:
             title: Plugin Repository
             description: Udgivelser og ændringer for dette plugin.
@@ -381,8 +380,8 @@ da:
           links:
             safe_mode: Tjek i Safe Mode Først
             error_logs: Vis Fejllogs
-            purchase: Køb Betalt Support
-            ticket: Åbn en Supportbillet
+            purchase: "Sysarus fællesskabsforum"
+            ticket: "Supportvejledninger"
             repository: Vis Plugin Repository
             commits: Vis Commit Historik
             releases: Vis Udgivelser

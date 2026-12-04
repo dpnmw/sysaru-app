@@ -348,7 +348,7 @@ fi:
           subscription_missing: Tilaus ei ole enää olemassa. Lista on päivitetty.
         support:
           title: Tuki
-          description: Arkisto, Maksullinen tuki ja lisäosan tiedot.
+          description: "Saat tukea seuraavista linkeistä."
           plugin_details:
             title: Lisäosan tiedot
             description: Safe Mode lataa foorumin ilman lisäosia ja teemoja, joten
@@ -365,8 +365,8 @@ fi:
             privacy: Salaisuudet on maskattu. Ei pyyntödataa, käyttäjätunnuksia tai
               aihepiirin sisältöä. Lue ennen lähettämistä.
           paid:
-            title: Maksullinen tuki
-            description: 'Kertaasia foorumisi työhön: asennus, siirrot ja päivitykset.'
+            title: "Lisäosan tuki"
+            description: "Saat tukea seuraavista linkeistä."
           repo:
             title: Lisäosan arkisto
             description: Tämän lisäosan julkaisut ja muutokset.
@@ -390,8 +390,8 @@ fi:
           links:
             safe_mode: Tarkista ensin turvallisessa tilassa
             error_logs: Näytä virheprotokollat
-            purchase: Osta maksullinen tuki
-            ticket: Avaa tukipyyntö
+            purchase: "Sysarun yhteisöfoorumi"
+            ticket: "Tukioppaat"
             repository: Näytä lisäosan arkisto
             commits: Näytä commit-historia
             releases: Näytä julkaisut

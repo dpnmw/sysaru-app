@@ -300,7 +300,7 @@ ja:
           subscription_missing: そのサブスクリプションは存在しません。リストを更新しました。
         support:
           title: サポート
-          description: リポジトリ、有料サポート、プラグインの詳細。
+          description: "以下のリンクからサポートを受けられます。"
           plugin_details:
             title: プラグインの詳細
             description: Safe Mode はプラグインとテーマを無効にした状態でフォーラムを読み込むため、このプラグインが原因かどうかを表示します。このプラグイン固有のエラーはログに
@@ -314,8 +314,8 @@ ja:
             downloaded: ダウンロードしました
             privacy: シークレットはマスクされています。リクエストデータ、ユーザー名、トピック内容は含まれていません。送信前に読んでください。
           paid:
-            title: 有料サポート
-            description: フォーラムへの作業に対する一度限りの料金です：セットアップ、移行、アップグレード。
+            title: "プラグインのサポート"
+            description: "以下のリンクからサポートを受けられます。"
           repo:
             title: プラグインリポジトリ
             description: このプラグインのリリースと変更点。
@@ -337,8 +337,8 @@ ja:
           links:
             safe_mode: まずセーフモードで確認してください
             error_logs: エラーログを表示
-            purchase: 有料サポートを購入
-            ticket: サポートチケットを開く
+            purchase: "Sysaru コミュニティフォーラム"
+            ticket: "サポートガイド"
             repository: プラグインリポジトリを表示
             commits: コミット履歴を表示
             releases: リリースを表示

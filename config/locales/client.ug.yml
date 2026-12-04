@@ -357,7 +357,7 @@ ug:
           subscription_missing: U obuna mavjud emas. Roʻyxat yangilandi.
         support:
           title: Qoʻllab-quvvatlash
-          description: Repozitoriya, Toʻlovli Qoʻllab-quvvatlash va plugin maʼlumotlari.
+          description: "تۆۋەندىكى ئۇلانمىلار ئارقىلىق ياردەم ئېلىڭ."
           plugin_details:
             title: Plugin Maʼlumotlari
             description: Safe Mode forumni pluginlar va mavzular oʻchirilgan holda
@@ -374,9 +374,8 @@ ug:
             privacy: Maxfiyliklar maskalandi. Soʻrov maʼlumotlari, foydalanuvchi nomlari
               yoki mavzu kontenti yoʻq. Yuborishdan oldin oqing.
           paid:
-            title: Toʻlovli Qoʻllab-quvvatlash
-            description: 'Forumingiz ustida ish uchun bir martalik toʻlov: sozlash,
-              migratsiyalar va yangilashlar.'
+            title: "قىستۇرما قوللىشى"
+            description: "تۆۋەندىكى ئۇلانمىلار ئارقىلىق ياردەم ئېلىڭ."
           repo:
             title: Plugin Repozitoriyasi
             description: Ushbu pluginning chiqarishlari va oʻzgarishlari.
@@ -401,8 +400,8 @@ ug:
           links:
             safe_mode: Avvalo Safe Mode da tekshiring
             error_logs: Xato loglarini koʻrish
-            purchase: Toʻlovli Qoʻllab-quvvatlash sotib olish
-            ticket: Qoʻllab-quvvatlash Tiketini ochish
+            purchase: "Sysaru جامائەت مۇنبىرى"
+            ticket: "قوللاش قوللانمىلىرى"
             repository: Plugin Repozitoriyasini koʻrish
             commits: Commit tarixini koʻrish
             releases: Chiqishlarni koʻrish

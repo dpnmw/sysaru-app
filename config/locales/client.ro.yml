@@ -360,7 +360,7 @@ ro:
           subscription_missing: Această abonare nu mai există. Lista a fost actualizată.
         support:
           title: Suport
-          description: Depozitar, Suport Plătit și detalii plugin.
+          description: "Obțineți ajutor accesând linkurile de mai jos."
           plugin_details:
             title: Detalii Plugin
             description: Safe Mode încarcă forumul cu pluginurile și temele dezactivate,
@@ -377,9 +377,8 @@ ro:
             privacy: Secrete mascate. Nu există date de cerere, nume de utilizator
               sau conținut de subiect. Citește înainte de a trimite.
           paid:
-            title: Suport Plătit
-            description: 'O taxă unică pentru muncă la forumul tău: setare, migrații
-              și upgrade-uri.'
+            title: "Asistență pentru extensie"
+            description: "Obțineți ajutor accesând linkurile de mai jos."
           repo:
             title: Depozitarul Pluginurilor
             description: Versiunile și modificările pentru acest plugin.
@@ -404,8 +403,8 @@ ro:
           links:
             safe_mode: Verifică Înainte în Modul Sigur
             error_logs: Vizualizează Log-urile Erorilor
-            purchase: Achiziționează Suport Plătit
-            ticket: Deschide un Ticket de Suport
+            purchase: "Forumul comunității Sysaru"
+            ticket: "Ghiduri de asistență"
             repository: Vizualizează Depozitarul Pluginurilor
             commits: Vizualizează Istoricul Commit-urilor
             releases: Vizualizează Lansări

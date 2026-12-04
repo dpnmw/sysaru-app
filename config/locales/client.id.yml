@@ -350,7 +350,7 @@ id:
           subscription_missing: Langganan itu tidak ada lagi. Daftar telah disegarkan.
         support:
           title: Dukungan
-          description: Repositori, Dukungan Berbayar, dan detail plugin.
+          description: "Dapatkan dukungan melalui tautan berikut."
           plugin_details:
             title: Detail Plugin
             description: Safe Mode memuat forum tanpa plugin dan tema aktif, jadi
@@ -367,9 +367,8 @@ id:
             privacy: Rahasia telah ditutupi. Tidak ada data permintaan, nama pengguna,
               atau konten topik. Baca sebelum mengirim.
           paid:
-            title: Dukungan Berbayar
-            description: 'Biaya sekali untuk pekerjaan pada forum Anda: pengaturan,
-              migrasi, dan peningkatan.'
+            title: "Dukungan Plugin"
+            description: "Dapatkan dukungan melalui tautan berikut."
           repo:
             title: Repositori Plugin
             description: Rilis dan perubahan untuk plugin ini.
@@ -393,8 +392,8 @@ id:
           links:
             safe_mode: Periksa dalam Safe Mode Terlebih Dahulu
             error_logs: Lihat Log Kesalahan
-            purchase: Beli Dukungan Berbayar
-            ticket: Buka Tiket Dukungan
+            purchase: "Forum Komunitas Sysaru"
+            ticket: "Panduan Dukungan"
             repository: Lihat Repositori Plugin
             commits: Lihat Riwayat Commit
             releases: Lihat Rilis

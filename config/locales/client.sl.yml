@@ -348,7 +348,7 @@ sl:
           subscription_missing: Ta naročnina ne obstaja več. Seznam je osvežen.
         support:
           title: Podpora
-          description: Repozitorij, Naplačna podpora in podatki o dodatku.
+          description: "Pomoč najdete na naslednjih povezavah."
           plugin_details:
             title: Podatki o dodatku
             description: Safe Mode naloži forum brez dodatkov in tem, zato pokaže,
@@ -365,9 +365,8 @@ sl:
             privacy: Razlajene so skrivnosti. Ni podatkov za zahtevo, uporabniških
               imen ali vsebine teme. Preberite pred odagotovljenjem.
           paid:
-            title: Naplačna podpora
-            description: 'Enostaven nakup za delo na vašem forumu: nastavitev, migracije
-              in nadgradnje.'
+            title: "Podpora za vtičnik"
+            description: "Pomoč najdete na naslednjih povezavah."
           repo:
             title: Repozitorij dodatkov
             description: Verzije in spremembe tega dodatka.
@@ -391,8 +390,8 @@ sl:
           links:
             safe_mode: Najprej preveri v varnostnem načinu
             error_logs: Poglej dnevnike napak
-            purchase: Nabili naplačno podporo
-            ticket: Otvori podporni bilet
+            purchase: "Forum skupnosti Sysaru"
+            ticket: "Vodniki za podporo"
             repository: Poglej repozitorij dodatkov
             commits: Poglej zgodovino zasedanj
             releases: Poglej izdaje

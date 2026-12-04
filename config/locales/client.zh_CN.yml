@@ -300,7 +300,7 @@ zh_CN:
           subscription_missing: 该订阅已不存在。列表已刷新。
         support:
           title: 支持
-          description: 仓库、付费支持和插件详情。
+          description: "通过以下链接获取支持。"
           plugin_details:
             title: 插件详情
             description: 安全模式会禁用插件和主题加载论坛，因此它会显示是否是此插件引起的。本插件自身的错误在日志中标记为 <code>[SysaruApp]</code>。
@@ -313,8 +313,8 @@ zh_CN:
             downloaded: 已下载
             privacy: 机密信息已被屏蔽。不包含请求数据、用户名或主题内容。发送前请阅读。
           paid:
-            title: 付费支持
-            description: 为您的论坛提供的服务费用：设置、迁移和升级。
+            title: "插件支持"
+            description: "通过以下链接获取支持。"
           repo:
             title: 插件仓库
             description: 此插件的发布和更改记录。
@@ -336,8 +336,8 @@ zh_CN:
           links:
             safe_mode: 请先在安全模式下检查
             error_logs: 查看错误日志
-            purchase: 购买付费支持
-            ticket: 提交支持工单
+            purchase: "Sysaru 社区论坛"
+            ticket: "支持指南"
             repository: 查看插件仓库
             commits: 查看提交历史记录
             releases: 查看发布版本

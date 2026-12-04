@@ -339,7 +339,7 @@ sv:
             uppdaterats.
         support:
           title: Support
-          description: Repository, Betald support och plugin-detaljer.
+          description: "Få hjälp via länkarna nedan."
           plugin_details:
             title: Plugin-detaljer
             description: Safe Mode laddar forumet med tillägg och teman avstängda,
@@ -356,9 +356,8 @@ sv:
             privacy: Sekretess är maskerad. Inga begärandedata, användarnamn eller
               ämneskaps innehåll. Läs det innan du skickar.
           paid:
-            title: Betald support
-            description: 'En engångsavgift för arbete på ditt forum: uppställning,
-              migreringar och uppgraderingar.'
+            title: "Support för insticksprogrammet"
+            description: "Få hjälp via länkarna nedan."
           repo:
             title: Plugin Repository
             description: Versioner och ändringar för detta plugin.
@@ -382,8 +381,8 @@ sv:
           links:
             safe_mode: Kontrollera i Säker läge först
             error_logs: Visa felprotokoll
-            purchase: Köp betald support
-            ticket: Öppna ett supportärende
+            purchase: "Sysarus communityforum"
+            ticket: "Supportguider"
             repository: Visa Plugin Repository
             commits: Visa commit-historik
             releases: Visa releaser

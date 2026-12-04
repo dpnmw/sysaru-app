@@ -301,7 +301,7 @@ zh_TW:
           subscription_missing: 該訂閱已不存在。清單已刷新。
         support:
           title: 支援
-          description: 儲存庫、付費支援與外掛程式詳情。
+          description: "透過下列連結取得支援。"
           plugin_details:
             title: 外掛程式詳情
             description: Safe Mode 會在關閉外掛程式和主題的情況下載入論壇，因此它會顯示這個外掛程式是否是原因。本外掛程式自身的錯誤會在日誌中標記為
@@ -315,8 +315,8 @@ zh_TW:
             downloaded: 已下載
             privacy: 密碼已被遮蔽。不包含請求資料、使用者名稱或主題內容。發送前請閱讀。
           paid:
-            title: 付費支援
-            description: 為您的論壇提供的服務費用：設定、遷移和升級。
+            title: "外掛支援"
+            description: "透過下列連結取得支援。"
           repo:
             title: 外掛程式儲存庫
             description: 本外掛程式的發布版本與變更。
@@ -338,8 +338,8 @@ zh_TW:
           links:
             safe_mode: 請先在安全模式下檢查
             error_logs: 檢視錯誤日誌
-            purchase: 購買付費支援
-            ticket: 開啟支援工單
+            purchase: "Sysaru 社群論壇"
+            ticket: "支援指南"
             repository: 檢視外掛程式儲存庫
             commits: 檢視提交歷史記錄
             releases: 檢視發佈版本

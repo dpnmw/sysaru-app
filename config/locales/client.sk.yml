@@ -350,7 +350,7 @@ sk:
           subscription_missing: Táto predplatné už neexistuje. Zozbor bol obnovený.
         support:
           title: Podpora
-          description: Repozitár, Platná podpora a podrobnosti pluginu.
+          description: "Pomoc nájdete na nasledujúcich odkazoch."
           plugin_details:
             title: Podrobnosti pluginu
             description: Safe Mode načítava fóra s vypnutými pluginy a témami, takže
@@ -367,9 +367,8 @@ sk:
             privacy: Tajné informácie sú maskované. Žiadné údaje o žiadosku, používateľské
               mená alebo obsah témy. Prečítajte si to pred odoslaním.
           paid:
-            title: Platná podpora
-            description: 'Jednorazový poplatok za prácu na vašom fóre: nastavenie,
-              migrácie a aktualizácie.'
+            title: "Podpora doplnku"
+            description: "Pomoc nájdete na nasledujúcich odkazoch."
           repo:
             title: Plugin Repozitár
             description: Výdavky a zmeny tohto pluginu.
@@ -393,8 +392,8 @@ sk:
           links:
             safe_mode: Skontrolujte najprv v Bezpečnom režime
             error_logs: Zobraziť súbory protokolu chýb
-            purchase: Kúpiť platnú podporu
-            ticket: Otvoriť tiket podpory
+            purchase: "Fórum komunity Sysaru"
+            ticket: "Príručky podpory"
             repository: Zobraziť Plugin Repozitár
             commits: Zobraziť históriu commitov
             releases: Zobraziť vydania

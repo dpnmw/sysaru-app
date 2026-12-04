@@ -336,7 +336,7 @@ lv:
           subscription_missing: Šis abonements vairs neteiro. Saraksts ir atjaunots.
         support:
           title: Atbalsts
-          description: Repozitorijs, Apmaksas atbalsts un pluginu detaļas.
+          description: "Saņemiet atbalstu, izmantojot tālāk norādītās saites."
           plugin_details:
             title: Pluginu detaļas
             description: Safe Mode ładas forumu ar cieņām un tēmām izslēgtiem, tāpēc
@@ -353,9 +353,8 @@ lv:
             privacy: Pašu informācija aizslēgta. Nav nekāda pieprasījuma dati, lietotājvārdi
               vai tēmats vartői. Lasiet to pirms sūtīšanas.
           paid:
-            title: Apmaksas atbalsts
-            description: 'Viens sākotnējais maksājums par darbu ar jūsu forumu: iestatījumi,
-              migrācijas un atjaunošanas.'
+            title: "Spraudņa atbalsts"
+            description: "Saņemiet atbalstu, izmantojot tālāk norādītās saites."
           repo:
             title: Pluginu repozitorijs
             description: Izgatavošana un maiņas šim pluginam.
@@ -379,8 +378,8 @@ lv:
           links:
             safe_mode: Pārbaudiet Visā drošajā režīmā
             error_logs: Skatiet kļūdu žurnālus
-            purchase: Pirkt apmaksas atbalstu
-            ticket: Atvērt atbalsta biļeti
+            purchase: "Sysaru kopienas forums"
+            ticket: "Atbalsta ceļveži"
             repository: Skatiet Pluginu repozitoriju
             commits: Skatiet commits vēsturi
             releases: Skatiet piedziņas

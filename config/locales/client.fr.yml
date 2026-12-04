@@ -366,7 +366,7 @@ fr:
           subscription_missing: Cet abonnement n'existe plus. La liste a été rafraîchie.
         support:
           title: Support
-          description: Dépôt, Support payant et détails du plugin.
+          description: "Obtenez de l’aide en suivant les liens ci-dessous."
           plugin_details:
             title: Détails du plugin
             description: Safe Mode charge le forum sans les plugins ni les thèmes,
@@ -383,9 +383,8 @@ fr:
             privacy: Les secrets sont masqués. Aucune donnée de requête, nom d'utilisateur
               ou contenu de sujet. Lisez avant d'envoyer.
           paid:
-            title: Support payant
-            description: 'Un paiement unique pour le travail sur votre forum : configuration,
-              migrations et mises à niveau.'
+            title: "Assistance pour le plugin"
+            description: "Obtenez de l’aide en suivant les liens ci-dessous."
           repo:
             title: Dépôt de plugins
             description: Versions et changements pour ce plugin.
@@ -410,8 +409,8 @@ fr:
           links:
             safe_mode: Vérifiez en mode sans échec d'abord
             error_logs: Voir les journaux d'erreurs
-            purchase: Acheter le support payant
-            ticket: Ouvrir un ticket de support
+            purchase: "Forum de la communauté Sysaru"
+            ticket: "Guides d’assistance"
             repository: Voir le dépôt des plugins
             commits: Voir l'historique des commits
             releases: Voir les versions

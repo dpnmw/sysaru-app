@@ -309,7 +309,7 @@ ko:
           subscription_missing: 해당 구독은 더 이상 존재하지 않습니다. 목록이 새로 고쳐졌습니다.
         support:
           title: 지원
-          description: 저장소, 유료 지원 및 플러그인 정보.
+          description: "다음 링크에서 도움을 받을 수 있습니다."
           plugin_details:
             title: 플러그인 정보
             description: Safe Mode는 플러그인과 테마가 비활성화된 상태로 포럼을 로드하여 이 플러그인이 문제의 원인인지
@@ -323,8 +323,8 @@ ko:
             downloaded: 다운로드됨
             privacy: 비밀 정보는 마스킹되었습니다. 요청 데이터, 사용자 이름 또는 주제 내용은 없습니다. 보내기 전에 읽어보세요.
           paid:
-            title: 유료 지원
-            description: '포럼 작업을 위한 일회성 요금: 설정, 마이그레이션 및 업그레이드.'
+            title: "플러그인 지원"
+            description: "다음 링크에서 도움을 받을 수 있습니다."
           repo:
             title: 플러그인 저장소
             description: 이 플러그인의 릴리스 및 변경 사항.
@@ -347,8 +347,8 @@ ko:
           links:
             safe_mode: 먼저 안전 모드에서 확인하세요
             error_logs: 오류 로그 보기
-            purchase: 유료 지원 구매
-            ticket: 지원 티켓 열기
+            purchase: "Sysaru 커뮤니티 포럼"
+            ticket: "지원 가이드"
             repository: 플러그인 저장소 보기
             commits: 커밋 기록 보기
             releases: 릴리스 보기

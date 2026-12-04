@@ -357,7 +357,7 @@ sw:
           subscription_missing: Usajili huo haupo tena. Orodha imesasishwa.
         support:
           title: Usaidizi
-          description: Hifadhidata, Usaidizi Kulipia, na maelezo ya plugin.
+          description: "Pata usaidizi kupitia viungo vifuatavyo."
           plugin_details:
             title: Maelezo ya Plugin
             description: Safe Mode inapakia jukwaa bila plugins na mandhari, kwa hivyo
@@ -374,9 +374,8 @@ sw:
             privacy: Siri zimefichishwa. Hakuna data ya ombi, majina ya mtumiaji au
               maudato ya mada. Soma kabla ya kutuma.
           paid:
-            title: Usaidizi Kulipia
-            description: 'Malipo ya mara moja kwa kazi kwenye jukwaa lako: usanidi,
-              uhamaji na masasisho.'
+            title: "Usaidizi wa programu jalizi"
+            description: "Pata usaidizi kupitia viungo vifuatavyo."
           repo:
             title: Hifadhidata ya Plugin
             description: Matoleo na mabadiliko kwa plugin hii.
@@ -400,8 +399,8 @@ sw:
           links:
             safe_mode: Angalia katika Hali Salama Kwanza
             error_logs: Angalia Kumbukumbu za Makosa
-            purchase: Nunua Usaidizi Kulipia
-            ticket: Fungua Tiketi ya Usaidizi
+            purchase: "Jukwaa la jumuiya ya Sysaru"
+            ticket: "Miongozo ya usaidizi"
             repository: Tazama Hifadhidata ya Plugin
             commits: Tazama Historia ya Commit
             releases: Tazama Matoleo

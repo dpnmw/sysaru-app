@@ -343,7 +343,7 @@ cs:
           subscription_missing: Ta předplatná smlouva již neexistuje. Seznam byl obnoven.
         support:
           title: Podpora
-          description: Repozitář, Placená podpora a informace o pluginu.
+          description: "Podporu najdete na následujících odkazech."
           plugin_details:
             title: Podrobnosti pluginu
             description: Safe Mode načte fóra s vypnutými pluginy a témata, takže
@@ -360,9 +360,8 @@ cs:
             privacy: Tajné informace jsou maskovány. Žádná data požadavku, uživatelská
               jména nebo obsah tématu. Čtěte to před odesláním.
           paid:
-            title: Placená podpora
-            description: 'Jednorázová platba za práci na vašem fóru: nastavení, migrace
-              a aktualizace.'
+            title: "Podpora pluginu"
+            description: "Podporu najdete na následujících odkazech."
           repo:
             title: Repozitář pluginů
             description: Uvádění a změny tohoto pluginu.
@@ -386,8 +385,8 @@ cs:
           links:
             safe_mode: Nejprve zkontrolujte v Bezpečném režimu
             error_logs: Zobrazit chyby logy
-            purchase: Koupit placenou podporu
-            ticket: Otevřít servisní tiket
+            purchase: "Komunitní fórum Sysaru"
+            ticket: "Příručky podpory"
             repository: Zobrazit repositář pluginů
             commits: Zobrazit historii commitů
             releases: Zobrazit vydání

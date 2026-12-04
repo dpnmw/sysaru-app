@@ -355,7 +355,7 @@ sq:
           subscription_missing: Abonimi ai nuk ekziston më. Lista është freskuar.
         support:
           title: Mbështetja
-          description: Depozita, Mbështetja e Pagesë dhe detajet e pluginit.
+          description: "Merrni ndihmë përmes lidhjeve të mëposhtme."
           plugin_details:
             title: Detajet e Pluginit
             description: Safe Mode ngarko forumën me pluginet dhe temave fikur, kështu
@@ -372,9 +372,8 @@ sq:
             privacy: Sekretet janë maskuar. Nuk ka të dhëna kërkese, emra përdoruesish
               apo përmbajtje temash. Lexo para se të dërgosh.
           paid:
-            title: Mbështetja e Pagesë
-            description: 'Një tarifë njëherëshe për punën në forumin tuaj: konfigurim,
-              migrime dhe përditësime.'
+            title: "Mbështetje për shtojcën"
+            description: "Merrni ndihmë përmes lidhjeve të mëposhtme."
           repo:
             title: Depozita e Pluginit
             description: Lëshimet dhe ndryshimet për këtë plugin.
@@ -399,8 +398,8 @@ sq:
           links:
             safe_mode: Kontrollo më parë në Safemode
             error_logs: Shiko Lograt e Gabimeve
-            purchase: Blerë Mbështetje të Pagesë
-            ticket: Hap një Tiket Mbështetje
+            purchase: "Forumi i komunitetit Sysaru"
+            ticket: "Udhëzues për mbështetje"
             repository: Shiko Depozitën e Pluginit
             commits: Shiko Historinë e Kompit
             releases: Shiko Linjërat e Lëshimit

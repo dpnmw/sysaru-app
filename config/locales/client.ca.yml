@@ -361,7 +361,7 @@ ca:
             actualitzat.
         support:
           title: Suport
-          description: Repositori, Suport pagat i detalls del plugin.
+          description: "Trobeu ajuda als enllaços següents."
           plugin_details:
             title: Detalls del plugin
             description: Safe Mode carrega el fòrum amb els plugins i els temes desactivats,
@@ -378,9 +378,8 @@ ca:
             privacy: Els secrets estan masquats. Sense dades de sol·licit, noms d'usuari
               o contingut del tema. Llegeix-ho abans de l'enviar.
           paid:
-            title: Suport pagat
-            description: 'Una càrrega única per al treball sobre el teu fòrum: configuració,
-              migracions i actualitzacions.'
+            title: "Suport del connector"
+            description: "Trobeu ajuda als enllaços següents."
           repo:
             title: Repositori de plugins
             description: Llançaments i canvis per a aquest plugin.
@@ -404,8 +403,8 @@ ca:
           links:
             safe_mode: Comprova en Mode Segur primer
             error_logs: Veure registres d'errors
-            purchase: Comprar suport pagat
-            ticket: Obre un tiquetat de suport
+            purchase: "Fòrum de la comunitat de Sysaru"
+            ticket: "Guies de suport"
             repository: Veure el repositori del plugin
             commits: Veure l'historial de commits
             releases: Veure les versions

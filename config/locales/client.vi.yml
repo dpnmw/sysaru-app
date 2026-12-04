@@ -359,7 +359,7 @@ vi:
             mới.
         support:
           title: Hỗ trợ
-          description: Kho, Hỗ trợ Trả phí và chi tiết plugin.
+          description: "Nhận hỗ trợ qua các liên kết sau."
           plugin_details:
             title: Chi tiết Plugin
             description: Safe Mode tải diễn đàn với các plugin và theme tắt, vì vậy
@@ -377,9 +377,8 @@ vi:
             privacy: Các bí mật đã được che. Không có dữ liệu yêu cầu, tên người dùng
               hoặc nội dung chủ đề. Hãy đọc trước khi gửi.
           paid:
-            title: Hỗ trợ Trả phí
-            description: 'Một khoản phí một lần cho công việc trên diễn đàn của bạn:
-              cài đặt, di chuyển và nâng cấp.'
+            title: "Hỗ trợ plugin"
+            description: "Nhận hỗ trợ qua các liên kết sau."
           repo:
             title: Kho Plugin
             description: Các bản phát hành và thay đổi của plugin này.
@@ -404,8 +403,8 @@ vi:
           links:
             safe_mode: Kiểm tra Chế độ An toàn trước
             error_logs: Xem Nhật ký Lỗi
-            purchase: Mua Hỗ trợ Trả phí
-            ticket: Mở Phiếu Hỗ trợ
+            purchase: "Diễn đàn cộng đồng Sysaru"
+            ticket: "Hướng dẫn hỗ trợ"
             repository: Xem Kho Plugin
             commits: Xem Lịch sử Commit
             releases: Xem Bản phát hành

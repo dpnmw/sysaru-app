@@ -352,7 +352,7 @@ it:
             aggiornata.
         support:
           title: Supporto
-          description: Repository, Supporto a Pagamento e dettagli del plugin.
+          description: "Ottieni assistenza tramite i seguenti link."
           plugin_details:
             title: Dettagli Plugin
             description: Safe Mode carica il forum con plugin e temi disattivati,
@@ -369,9 +369,8 @@ it:
             privacy: I segreti sono mascherati. Nessun dato della richiesta, nomi
               utente o contenuto del topic. Leggilo prima di inviare.
           paid:
-            title: Supporto a Pagamento
-            description: 'Una tariffa unica per il lavoro sul tuo forum: configurazione,
-              migrazioni e aggiornamenti.'
+            title: "Supporto del plugin"
+            description: "Ottieni assistenza tramite i seguenti link."
           repo:
             title: Repository Plugin
             description: Rilasci e modifiche per questo plugin.
@@ -395,8 +394,8 @@ it:
           links:
             safe_mode: Controlla prima in Modalità Sicura
             error_logs: Visualizza Log Errori
-            purchase: Acquista Supporto a Pagamento
-            ticket: Apri un Ticket di Supporto
+            purchase: "Forum della community di Sysaru"
+            ticket: "Guide di supporto"
             repository: Visualizza Repository Plugin
             commits: Visualizza Cronologia Commit
             releases: Visualizza Rilasci

@@ -347,7 +347,7 @@ nl:
           subscription_missing: Dat abonnement bestaat niet meer. De lijst is vernieuwd.
         support:
           title: Ondersteuning
-          description: Repository, Betaalde Ondersteuning en plugin details.
+          description: "Krijg hulp via de volgende links."
           plugin_details:
             title: Plugin Details
             description: Safe Mode laadt het forum zonder plugins en thema's, dus
@@ -364,9 +364,8 @@ nl:
             privacy: Gegevens zijn gemaskeerd. Geen aanvraaggegevens, gebruikersnamen
               of onderwerpinhoud. Lees dit voordat u verzendt.
           paid:
-            title: Betaalde Ondersteuning
-            description: 'Eenmalige kosten voor werk aan uw forum: setup, migraties
-              en upgrades.'
+            title: "Ondersteuning voor de plug-in"
+            description: "Krijg hulp via de volgende links."
           repo:
             title: Plugin Repository
             description: Versies en wijzigingen voor deze plugin.
@@ -390,8 +389,8 @@ nl:
           links:
             safe_mode: Eerst in Safe Mode Controleren
             error_logs: Foutlogs Bekijken
-            purchase: Betaalde Ondersteuning Kopen
-            ticket: Support Ticket Openen
+            purchase: "Sysaru-communityforum"
+            ticket: "Ondersteuningsgidsen"
             repository: Plugin Repository Bekijken
             commits: Commitgeschiedenis Bekijken
             releases: Releases Bekijken

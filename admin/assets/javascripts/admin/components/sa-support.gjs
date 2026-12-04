@@ -16,8 +16,8 @@ import appVersion from "./sa-version";
 const PLUGIN_ID = "sysaru-app";
 const SUPPORT_BASE = "/admin/plugins/sysaru-app/support";
 const REPO = "https://github.com/dpnmw/sysaru-app";
-const PAID_SUPPORT_URL = "https://dev.sysaru.com";
-const SUPPORT_TICKET_URL = "https://portal.dpnmediaworks.com/account/tickets";
+const COMMUNITY_FORUM_URL = "https://community.sysaru.com";
+const SUPPORT_GUIDES_URL = "https://sysaru.com/support";
 
 // Update check endpoints. When they are absent the card falls back to a
 // plain link.
@@ -282,7 +282,7 @@ export default class SaSupport extends Component {
           </div>
         </div>
 
-        {{! ── Paid Support: the prominent card ── }}
+        {{! ── Plugin Support ── }}
         <div class="sa-pcard sa-pcard--paid">
           <div class="sa-pcard__body">
             <h3 class="sa-pcard__heading"><span
@@ -295,13 +295,13 @@ export default class SaSupport extends Component {
               }}</p>
             <div class="sa-support__actions">
               <a
-                href={{PAID_SUPPORT_URL}}
+                href={{COMMUNITY_FORUM_URL}}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-success btn-small"
               >{{i18n "sysaru_app.admin.support.links.purchase"}}</a>
               <a
-                href={{SUPPORT_TICKET_URL}}
+                href={{SUPPORT_GUIDES_URL}}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-default btn-small"

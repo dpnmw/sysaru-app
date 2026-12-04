@@ -360,7 +360,7 @@ gl:
           subscription_missing: Aquela suscripción xa non existe. A lista foi actualizada.
         support:
           title: Soporte
-          description: Repositorio, Soporte Pagado e detalles do plugin.
+          description: "Atopa axuda nas seguintes ligazóns."
           plugin_details:
             title: Detalles do Plugin
             description: Safe Mode carrega o fórum sen os plugins e temas activados,
@@ -377,9 +377,8 @@ gl:
             privacy: Os segredos están enmascarados. Ningún dato de petición, nomes
               de usuario ou contido do tema. Léa antes de enviar.
           paid:
-            title: Soporte Pagado
-            description: 'Un cargo único polo traballo no seu fórum: configuración,
-              migracións e actualizacións.'
+            title: "Asistencia para o complemento"
+            description: "Atopa axuda nas seguintes ligazóns."
           repo:
             title: Repositorio do Plugin
             description: Novas versións e sekaliñas para este plugin.
@@ -403,8 +402,8 @@ gl:
           links:
             safe_mode: Comprobar en Modo Seguro Primeiro
             error_logs: Ver Rexistos de Errores
-            purchase: Comprar Soporte Pagado
-            ticket: Abrir un Billete de Soporte
+            purchase: "Foro da comunidade de Sysaru"
+            ticket: "Guías de asistencia"
             repository: Ver Repositorio do Plugin
             commits: Ver Historia de Commits
             releases: Ver Lanzamentos

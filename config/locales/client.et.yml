@@ -345,7 +345,7 @@ et:
           subscription_missing: See abonement ei ole enam olemas. Loog on värskendatud.
         support:
           title: Tugi
-          description: kogude, Makstugaugi ja pluginide üksikasjad.
+          description: "Abi leiate järgmistelt linkidelt."
           plugin_details:
             title: Pluginide üksikasjad
             description: Safe Mode laadib foorumi pluginidega ja teemidega välja lülitatud,
@@ -362,9 +362,8 @@ et:
             privacy: Saladusid on maskitud. Ei taotlete andmeid, kasutajanimi ega
               teema sisu. Lugege seda enne saatmist.
           paid:
-            title: Makstugaugi
-            description: 'Ühekordne tasu teie foorumi töökogustusest: seadistamine,
-              migratsioonid ja uuendused.'
+            title: "Plugina tugi"
+            description: "Abi leiate järgmistelt linkidelt."
           repo:
             title: Pluginide kogude
             description: Seda pluginiga saadetud uued versioonid ja muudatused.
@@ -389,8 +388,8 @@ et:
           links:
             safe_mode: Kontrollige kõigepealt turvaloo režimiga
             error_logs: Vaadake vea logidega
-            purchase: Ostu makstugaugi
-            ticket: Avage tugipolipendioga
+            purchase: "Sysaru kogukonnafoorum"
+            ticket: "Abijuhendid"
             repository: Vaadake pluginide kogude
             commits: Vaadake commiti ajalugu
             releases: Vaadake väljastamiseid

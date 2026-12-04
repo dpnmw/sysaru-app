@@ -347,7 +347,7 @@ lt:
           subscription_missing: Tas prenumerata nebe egzistuoja. Sąrašas atnaujintas.
         support:
           title: Pagalbos
-          description: Sandukai, Mokamoji pagalba ir modulio duomenys.
+          description: "Pagalbos ieškokite naudodamiesi toliau pateiktomis nuorodomis."
           plugin_details:
             title: Modulio duomenys
             description: Safe Mode įkrauna forumą su išjungtais moduliais ir temais,
@@ -364,9 +364,8 @@ lt:
             privacy: Slaptieji paslėpti. Ne duomenų išvesties, vartotojų vardai ar
               temos turinys. Skaitykite prieš siunčiant.
           paid:
-            title: Mokamoji pagalba
-            description: 'vienkartinė išlaidos darbam su jūsų forumu: konfigūravimas,
-              migracijos ir atnaujinimai.'
+            title: "Papildinio palaikymas"
+            description: "Pagalbos ieškokite naudodamiesi toliau pateiktomis nuorodomis."
           repo:
             title: Modulio sandukai
             description: Šio modulio išleidimai ir pakeitimai.
@@ -390,8 +389,8 @@ lt:
           links:
             safe_mode: Pirmiausia patikrinkite Safe Mode
             error_logs: Peržiūrėti klaidos žurnalus
-            purchase: Pirkti mokamą pagalbos
-            ticket: Paleiskite pagalbos bilietą
+            purchase: "„Sysaru“ bendruomenės forumas"
+            ticket: "Pagalbos vadovai"
             repository: Peržiūrėti Modulio sandukai
             commits: Peržiūrėti įsipareigojimų istoriją
             releases: Peržiūrėti išleidimus
