@@ -1,0 +1,44 @@
+# frozen_string_literal: true
+
+module SysaruApp
+  # A user's watch lists, stored as one JSON document per brand with a
+  # revision counter. Nothing here reads into the document, so its shape can
+  # change without a migration.
+  class WatchList < ActiveRecord::Base
+    self.table_name = "sysaru_app_watch_lists"
+
+    belongs_to :user
+
+    validates :user_id, presence: true
+    validates :brand_key, presence: true
+    validates :user_id, uniqueness: { scope: :brand_key }
+
+    # Caps: a client cannot be trusted to enforce its own limits, and this
+    # table is where a runaway document would cost the forum something.
+    MAX_PLAYLISTS = 50
+    MAX_ITEMS = 200
+    MAX_BYTES = 512 * 1024
+
+    def self.document_for(user_id, brand_key)
+      find_by(user_id: user_id, brand_key: brand_key)
+    end
+
+    # Trim rather than reject: one item over the cap is a long watch list, not
+    # an attack. Genuinely oversized payloads are refused by the controller.
+    def self.sanitize(payload)
+      doc = payload.is_a?(Hash) ? payload : {}
+      playlists = doc["playlists"]
+      playlists = [] unless playlists.is_a?(Array)
+
+      trimmed =
+        playlists.first(MAX_PLAYLISTS).map do |playlist|
+          next nil unless playlist.is_a?(Hash)
+          items = playlist["items"]
+          items = [] unless items.is_a?(Array)
+          playlist.merge("items" => items.first(MAX_ITEMS))
+        end.compact
+
+      { "playlists" => trimmed, "activeId" => doc["activeId"] }
+    end
+  end
+end

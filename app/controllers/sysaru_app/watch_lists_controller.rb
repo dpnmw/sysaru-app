@@ -1,0 +1,72 @@
+# frozen_string_literal: true
+
+module SysaruApp
+  # Watch list sync.
+  #
+  #   GET  /sysaru-app/watch/lists  → the stored document + revision
+  #   PUT  /sysaru-app/watch/lists  → store, if the revision still matches
+  #
+  # Signed in only, and scoped to the requesting user: a playlist is personal,
+  # and nothing here is readable by anyone else.
+  #
+  # Conflicts are answered rather than resolved: when the stored revision has
+  # moved on, the response is 409 with the current document.
+  class WatchListsController < ::ApplicationController
+    requires_plugin ::SysaruApp::PLUGIN_NAME
+    before_action :ensure_logged_in
+    before_action :ensure_sync_enabled
+
+    def show
+      SysaruApp::AppSessions.count_request(request, "feature.watch_mode_sync")
+      record = WatchList.document_for(current_user.id, brand_key)
+      render json: serialize(record)
+    end
+
+    def update
+      payload = params[:payload]
+      payload = payload.to_unsafe_h if payload.respond_to?(:to_unsafe_h)
+      return render_json_error("payload must be an object", status: 422) unless payload.is_a?(Hash)
+
+      if payload.to_json.bytesize > WatchList::MAX_BYTES
+        return render_json_error("payload too large", status: 413)
+      end
+
+      record = WatchList.find_or_initialize_by(user_id: current_user.id, brand_key: brand_key)
+
+      # A client that has never synced sends no revision and takes whatever is
+      # there; one that HAS sends the revision it read, and a mismatch means a
+      # different device wrote in between.
+      sent = params[:revision]
+      if record.persisted? && sent.present? && sent.to_i != record.revision
+        return render json: serialize(record).merge(conflict: true), status: 409
+      end
+
+      record.payload = WatchList.sanitize(payload)
+      record.revision = record.persisted? ? record.revision + 1 : 1
+      record.device_id = params[:device_id].to_s.presence
+      record.save!
+
+      render json: serialize(record)
+    end
+
+    private
+
+    def brand_key
+      params[:brand].presence || "sysaru"
+    end
+
+    def ensure_sync_enabled
+      return if SiteSetting.sysaru_app_watch_list_sync_enabled
+      render_json_error("Watch list sync is not enabled on this forum", status: 404)
+    end
+
+    def serialize(record)
+      {
+        payload: record&.payload || { "playlists" => [], "activeId" => nil },
+        revision: record&.revision || 0,
+        device_id: record&.device_id,
+        updated_at: record&.updated_at&.iso8601,
+      }
+    end
+  end
+end

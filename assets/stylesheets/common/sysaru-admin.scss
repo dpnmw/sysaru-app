@@ -1,0 +1,2247 @@
+.sa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 860px;
+  padding-top: 10px;
+}
+
+.sa-page__hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    light-dark(#9c27b0, #18092d) 0%,
+    light-dark(#412362, #3f1764) 34%,
+    light-dark(#16213e, #252949) 50%,
+    light-dark(#2c5a45, #043f28) 70%,
+    light-dark(#4caf50, #01140c) 100%
+  );
+  padding: 2.25rem 2rem 2rem;
+  text-align: center;
+}
+
+.sa-page__hero-glow {
+  position: absolute;
+  top: -60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 63, 152, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.sa-page__hero-content {
+  position: relative;
+  z-index: 1;
+
+  .d-page-subheader {
+    justify-content: center;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .d-page-subheader__title-row {
+    display: block;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .d-page-subheader__title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+
+    h2 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+    }
+  }
+
+  .d-page-subheader__description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-top: 0.35rem;
+
+    p {
+      margin: 0;
+      color: inherit;
+    }
+  }
+}
+
+.sa-page__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+}
+
+.sa-page__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.sa-page__subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.sa-page__version {
+  margin-top: 0.75rem;
+}
+
+.sa-page__version-badge {
+  display: inline-flex;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sa-page__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-page__footer {
+  text-align: center;
+  padding: 0.5rem 0 0;
+}
+
+.sa-page__footer-divider {
+  width: 40px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--primary-low);
+  margin: 0 auto 1rem;
+}
+
+.sa-page__footer-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--primary-low-mid);
+
+  a {
+    color: var(--primary-medium);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--sa-green-text);
+    }
+  }
+}
+
+.sa-page__footer-copy {
+  // Discourse's secondary text colour, not the faintest step dimmed further.
+  // --primary-low-mid at 0.7 was close to invisible on both schemes; this
+  // keeps the hierarchy while staying readable.
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  color: var(--primary-medium);
+
+  a {
+    color: var(--primary-medium);
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      color: var(--sa-green-text);
+    }
+  }
+}
+
+.sa-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 860px;
+  padding-top: 10px;
+}
+
+.sa-overview__hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    light-dark(#9c27b0, #18092d) 0%,
+    light-dark(#412362, #3f1764) 34%,
+    light-dark(#16213e, #252949) 50%,
+    light-dark(#2c5a45, #043f28) 70%,
+    light-dark(#4caf50, #01140c) 100%
+  );
+  padding: 2.25rem 2rem 2rem;
+  text-align: center;
+}
+
+.sa-overview__hero-glow {
+  position: absolute;
+  top: -60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 63, 152, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.sa-overview__hero-content {
+  position: relative;
+  z-index: 1;
+
+  .d-page-subheader {
+    justify-content: center;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .d-page-subheader__title-row {
+    display: block;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .d-page-subheader__title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+
+    h2 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+    }
+  }
+
+  .d-page-subheader__description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-top: 0.35rem;
+
+    p {
+      margin: 0;
+      color: inherit;
+    }
+  }
+}
+
+.sa-overview__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+}
+
+.sa-overview__version {
+  margin-top: 0.75rem;
+}
+
+.sa-overview__version-badge {
+  display: inline-flex;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sa-overview__intro {
+  padding: 0 0.25rem;
+}
+
+.sa-overview__intro-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--primary-medium);
+  // Centred, as the hero above it and the platform chips are. The line is
+  // short enough not to need a measure cap; if it ever wraps, the max-width
+  // keeps it from running the full width of the page.
+  text-align: center;
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.sa-overview__platforms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.sa-overview__platforms-lead {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sa-overview__platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--primary-very-low);
+  border: 1px solid var(--primary-low);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: var(--primary-medium);
+  }
+}
+
+// Shared card grid, for items of equal weight with nothing to operate:
+// the Overview's feature cards and Connect's benefits. Rows (.sa-row) are
+// for settings, which have a control on the right; a row with no control
+// leaves most of its width empty, which is what these used to do.
+.sa-grid,
+.sa-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+
+  @media (max-width: 700px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sa-grid__card,
+.sa-overview__feature {
+  border: 1px solid var(--sa-card-border);
+  border-radius: 12px;
+  background: var(--sa-card-bg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: var(--primary-low-mid);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    transform: translateY(-1px);
+  }
+}
+
+// The Overview's cards centre their icon above the text; the benefit cards
+// read left to right, with the tick leading the title.
+.sa-overview__feature {
+  align-items: center;
+  text-align: center;
+}
+
+.sa-grid__card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sa-grid__card-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--primary-medium);
+  line-height: 1.5;
+}
+
+.sa-overview__feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  // Overview's feature tiles were a six-colour row (blue, teal, orange, pink,
+  // purple, gold). They are brand purple now, like every other icon. The
+  // colour-named modifiers are left on the markup as inert hooks rather than
+  // churning the template; nothing reads them.
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
+}
+
+.sa-overview__feature-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sa-overview__feature-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--primary-medium);
+  line-height: 1.5;
+}
+
+.sa-overview__footer {
+  text-align: center;
+  padding: 0.5rem 0 0;
+}
+
+.sa-overview__footer-divider {
+  width: 40px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--primary-low);
+  margin: 0 auto 1rem;
+}
+
+.sa-overview__footer-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--primary-low-mid);
+
+  a {
+    color: var(--primary-medium);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--sa-green-text);
+    }
+  }
+}
+
+.sa-overview__footer-copy {
+  // Discourse's secondary text colour, not the faintest step dimmed further.
+  // --primary-low-mid at 0.7 was close to invisible on both schemes; this
+  // keeps the hierarchy while staying readable.
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  color: var(--primary-medium);
+
+  a {
+    color: var(--primary-medium);
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      color: var(--sa-green-text);
+    }
+  }
+}
+
+.sysaru-admin {
+  margin-top: 1.5em;
+
+  &__section {
+    margin-bottom: 1.5em;
+  }
+
+  &__table {
+    width: 100%;
+  }
+
+  &__empty {
+    color: var(--primary-medium);
+    padding: 1em 0;
+  }
+
+  &__locale-upload {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 1em;
+  }
+}
+
+:root {
+  --sa-card-bg: light-dark(#ffffff, #1a1a1a);
+
+  // Sysaru's two brand colours, the pair the hero gradient and the brand pill
+  // already run between. Everything that used to be an arbitrary blue now
+  // points at one of these.
+  //
+  // Two values each, because one hex cannot serve both schemes. The solid
+  // tokens are for bars, gradients and icon fills, which are non-text and only
+  // need 3:1 against what they sit on. The -text tokens are for anything
+  // carrying words: #00a651 is only about 3.2:1 on white, so text takes the
+  // darker green in light mode and the lighter purple in dark mode, where
+  // #7f3f98 on a near-black card is about 2.6:1 and unreadable.
+  --sa-purple: #7f3f98;
+  --sa-purple-soft: #9a5bb5;
+  --sa-purple-text: light-dark(#7f3f98, #b07cc6);
+  --sa-green: #00a651;
+  --sa-green-soft: #34c172;
+  --sa-green-text: light-dark(#00803e, #22c55e);
+  --sa-green-fill: light-dark(#00803e, #00a651);
+}
+
+.sa-card {
+  border-radius: 12px;
+  border: 1px solid var(--sa-card-border);
+  background: var(--sa-card-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.2s, border-color 0.2s;
+
+  // One accent colour for every card, brand purple. The per-variant green,
+  // amber, teal and red bars are gone; variants still differ by heading-icon
+  // colour, which is what keeps the sections apart.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
+  }
+}
+
+.sa-card__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-card__heading {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sa-card__heading-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  // Brand purple on every card icon, every tab. The variant modifiers stay on
+  // the markup as grouping hooks, they just no longer carry a colour: the old
+  // green, amber, teal and red made each tab look like a different product.
+  // Colour that still MEANS something is untouched: status badges and the
+  // per-platform device tiles.
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: #fff;
+  }
+}
+
+.sa-card__description {
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--primary-medium);
+  line-height: 1.4;
+}
+
+.sa-card__hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--primary-low-mid);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.sa-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sa-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--primary-very-low);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+.sa-row__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.sa-row__title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.sa-row__desc {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+// A note under a row's description for a setting that is on but not yet
+// effective, because something outside this plugin still stands in the way.
+// Sits in the label column so it stays next to the toggle it explains.
+.sa-row__notice {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-top: 0.4rem;
+  margin-left: 0.95rem; // align with the description
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: var(--primary-very-low);
+  color: var(--primary-high);
+
+  a {
+    color: var(--sa-green-text);
+    text-decoration: underline;
+  }
+
+  &--warn {
+    background: rgba(245, 166, 35, 0.12);
+    border-left: 3px solid #f5a623;
+  }
+}
+
+.sa-row__control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  .sa-field__input,
+  .sa-field__select {
+    width: 100%;
+  }
+
+  .sa-field__textarea {
+    width: 100%;
+  }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  &:has(> .sa-auth-badge:only-child) {
+    flex: 0 0 auto;
+  }
+}
+
+.sa-fields--compact {
+  gap: 0.5rem;
+}
+
+.sa-fields--grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1.25rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  &__label {
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary-medium);
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.5em;
+    border: 1px solid var(--primary-low);
+    border-radius: var(--d-border-radius);
+    background: var(--primary-very-low);
+    color: var(--primary);
+    font-size: var(--font-0);
+
+    &:focus {
+      outline: none;
+      border-color: var(--sa-green-text);
+      box-shadow: 0 0 0 2px rgba(var(--tertiary-rgb), 0.25);
+    }
+  }
+
+  &__color-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__color-picker {
+    width: 42px;
+    height: 36px;
+    padding: 2px;
+    border: 1px solid var(--primary-low);
+    border-radius: var(--d-border-radius);
+    cursor: pointer;
+    background: var(--secondary);
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 2px;
+    }
+
+    &::-webkit-color-swatch {
+      border: none;
+      border-radius: 2px;
+    }
+  }
+
+  &__color-text {
+    width: 120px;
+    padding: 0.5em;
+    border: 1px solid var(--primary-low);
+    border-radius: var(--d-border-radius);
+    background: var(--secondary);
+    color: var(--primary);
+    font-family: monospace;
+    font-size: var(--font-down-1);
+    letter-spacing: 0.04em;
+  }
+
+  &__select {
+    width: 100%;
+    padding: 0.6em 2.25em 0.6em 0.75em;
+    border: 1px solid var(--primary-low);
+    border-radius: 8px;
+    background-color: var(--primary-very-low);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M2.22 4.22a.75.75 0 0 1 1.06 0L6 6.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.28a.75.75 0 0 1 0-1.06z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75em center;
+    background-size: 12px;
+    color: var(--primary);
+    font-size: var(--font-0);
+    font-weight: 500;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      border-color: var(--primary-low-mid);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--sa-green-text);
+      box-shadow: 0 0 0 2px rgba(var(--tertiary-rgb), 0.25);
+    }
+
+    option {
+      padding: 0.5em;
+      background: var(--secondary);
+      color: var(--primary);
+    }
+  }
+}
+
+.sa-field--inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--primary-very-low);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .sa-field__label {
+    text-transform: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    min-width: 140px;
+  }
+
+  .sa-field__input {
+    max-width: 320px;
+  }
+
+  .sa-field__select {
+    max-width: 320px;
+  }
+}
+
+.sa-field__textarea {
+  min-height: 56px;
+  resize: vertical;
+}
+
+.sa-fields--grid .sa-field__input,
+.sa-fields--grid .sa-field__textarea {
+  max-width: none;
+}
+
+.sa-key-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sa-field__input--error {
+  border-color: var(--danger) !important;
+}
+
+.sa-key-hint {
+  font-size: 0.72rem;
+  color: var(--primary-medium);
+  line-height: 1.4;
+
+  &--error {
+    color: var(--danger);
+    font-weight: 600;
+  }
+}
+
+.sa-save-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 0;
+  flex-wrap: wrap;
+
+  .btn {
+    min-width: 180px;
+    padding: 0.65rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+}
+
+.sa-saved-text {
+  width: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.sa-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+
+  @media (max-width: 800px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sa-card--widgets .sa-tile-grid {
+  grid-template-columns: repeat(4, 1fr);
+
+  @media (max-width: 800px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sa-tile {
+  position: relative;
+  border: 1px solid var(--primary-very-low);
+  border-radius: 10px;
+  background: var(--primary-very-low);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: var(--sa-card-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  &--disabled {
+    opacity: 0.45;
+  }
+}
+
+.sa-tile__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sa-tile__icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.sa-tile__title {
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--primary);
+}
+
+.sa-tile__desc {
+  font-size: 0.68rem;
+  color: var(--primary-medium);
+  line-height: 1.3;
+  padding-left: 2.15rem;
+}
+
+.sa-tile__badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.1rem 0.4rem;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-top: 0.15rem;
+
+  &--coming-soon {
+    background: rgba(212, 162, 78, 0.1);
+    color: #d4a24e;
+  }
+
+  &--gated {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+  }
+
+  &--staff {
+    background: rgba(239, 83, 80, 0.1);
+    color: #ef5350;
+  }
+
+  &--feature-on {
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+
+    &::before {
+      content: "\2713 ";
+      margin-right: 0.15rem;
+    }
+  }
+
+  &--feature-off {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+
+    &::before {
+      content: "\2715 ";
+      margin-right: 0.15rem;
+    }
+  }
+}
+
+.sa-toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+}
+
+.sa-toggle__track {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--primary-low);
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.sa-toggle input:checked+.sa-toggle__track {
+  background: var(--sa-green);
+
+  &::after {
+    transform: translateX(16px);
+  }
+}
+
+.sa-toggle--sm {
+  width: 30px;
+  height: 16px;
+
+  .sa-toggle__track {
+    border-radius: 8px;
+
+    &::after {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  input:checked+.sa-toggle__track::after {
+    transform: translateX(14px);
+  }
+}
+
+.sa-toggle--disabled {
+  opacity: 0.4;
+
+  .sa-toggle__track {
+    cursor: not-allowed;
+    background: var(--primary-low);
+
+    &::after {
+      transform: translateX(0);
+    }
+  }
+
+  input:checked+.sa-toggle__track {
+    background: var(--primary-low);
+
+    &::after {
+      transform: translateX(0);
+    }
+  }
+}
+
+.sa-card__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+
+  .sa-card__heading {
+    margin: 0;
+  }
+
+  .sa-card__description {
+    margin: 0;
+  }
+}
+
+.sa-flag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--primary-very-low);
+  border-radius: 10px;
+  background: var(--primary-very-low);
+
+  &+& {
+    margin-top: 0.5rem;
+  }
+}
+
+.sa-flag-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.sa-flag-row__key {
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: monospace;
+  color: var(--primary);
+}
+
+.sa-flag-row__desc {
+  font-size: 0.78rem;
+  color: var(--primary-medium);
+}
+
+.sa-flag-row__control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.sa-category-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0.6rem;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.sa-category-header__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.sa-category-header__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.sa-category-header__count {
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+}
+
+.sa-device-stats {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+  }
+}
+
+.sa-device-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: 12px;
+  background: var(--primary-very-low);
+  border: 1px solid var(--primary-very-low);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: var(--primary-low);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--total {
+      background: linear-gradient(135deg, #4ecdc4, #06b6d4);
+    }
+
+    &--ios {
+      background: linear-gradient(135deg, #555, #333);
+    }
+
+    &--android {
+      background: linear-gradient(135deg, #3ddc84, #2ea76a);
+    }
+
+    &--macos {
+      background: linear-gradient(135deg, #0a84ff, #0060df);
+    }
+  }
+
+  &__value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  &__label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+.sa-search-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.sa-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--primary-low);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.sa-cleanup-row {
+  margin-top: 1rem;
+}
+
+.sa-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--on {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  &--off {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+.sa-auth-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+
+  &__num {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--sa-green-text);
+    line-height: 1;
+  }
+
+  &__label {
+    font-size: 16px;
+    color: var(--primary-medium);
+  }
+}
+
+.sa-detail-subhead {
+  margin: 22px 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary-medium);
+}
+
+.sa-connect__status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+
+.sa-connect__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--on {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  &--off {
+    background: var(--primary-low);
+    color: var(--primary-medium);
+  }
+}
+
+.sa-connect__status-text {
+  font-size: 0.8rem;
+  color: var(--primary-medium);
+}
+
+.sa-connect__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sa-locked-body {
+  position: relative;
+  min-height: 120px;
+
+  > *:not(.sa-license-lock) {
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.sa-license-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--secondary) 45%, transparent);
+  border-radius: inherit;
+}
+
+.sa-license-lock__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+
+.sa-license-lock__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-very-low);
+  border: 1px solid var(--primary-low);
+
+  svg {
+    fill: var(--primary-medium);
+  }
+}
+
+.sa-license-lock__text {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sa-license-lock__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.25rem;
+  border-radius: 8px;
+  background: var(--sa-green-fill);
+  color: var(--secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+}
+
+.sa-lock-badge {
+  display: inline-flex;
+  padding: 0.12rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--sa-green-text) 12%, transparent);
+  color: var(--sa-green-text);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.sa-team__card {
+  background: var(--secondary);
+  border: 1px solid var(--primary-low);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+
+  h3 {
+    margin-top: 0;
+  }
+}
+
+.sa-team__id-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sa-team__id {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 8px 14px;
+  background: var(--primary-very-low);
+  border-radius: 8px;
+  user-select: all;
+}
+
+.sa-team__hint {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+  margin: 8px 0 0;
+}
+
+.sa-team__error {
+  color: var(--danger);
+}
+
+.sa-team__meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+  color: var(--primary-medium);
+}
+
+.sa-team__table {
+  width: 100%;
+  margin-bottom: 12px;
+
+  td,
+  th {
+    padding: 8px 10px;
+  }
+}
+
+.sa-team__add-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+
+  input {
+    flex: 1;
+    max-width: 380px;
+    margin-bottom: 0;
+  }
+}
+
+.sa-pcard {
+  border-radius: 12px;
+  border: 1px solid var(--primary-very-low);
+  background: var(--sa-card-bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  // One accent colour for every card, brand purple. The per-variant amber and
+  // teal bars are gone; the variants now differ only by heading-icon colour.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sa-purple), var(--sa-purple-soft));
+  }
+
+  // The one card on the Support tab that sells something. A tinted field and a
+  // thicker accent bar carry the prominence, with no extra shadow.
+  &--paid {
+    border-color: color-mix(in srgb, var(--sa-purple) 35%, transparent);
+    background: color-mix(in srgb, var(--sa-purple) 5%, var(--sa-card-bg));
+  }
+
+  &--paid::before {
+    height: 5px;
+  }
+}
+
+.sa-pcard__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-pcard__heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sa-pcard__heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  flex-shrink: 0;
+
+  // Same rule as .sa-card__heading-icon: one brand colour for every card icon.
+  background: linear-gradient(135deg, var(--sa-purple), var(--sa-purple-soft));
+
+  svg {
+    width: 16px;
+    height: 16px;
+    color: #fff;
+  }
+}
+
+.sa-pcard__desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--primary-medium);
+  line-height: 1.5;
+}
+
+.sa-prow {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--primary-very-low);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+.sa-prow__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.sa-prow__title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--primary);
+  line-height: 1.3;
+}
+
+.sa-prow__desc {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+// A row's VALUE acting as the link (the version number, the commit sha). It
+// has to read as a link on sight, since a bare number gives no other signal.
+.sa-prow__link {
+  color: var(--sa-purple-text);
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// The status badge is clickable while behind. It keeps its own colours, so the
+// anchor only carries the affordance.
+.sa-prow__badge-link {
+  display: inline-flex;
+  text-decoration: none;
+
+  &:hover .sa-auth-badge {
+    filter: brightness(0.95);
+  }
+}
+
+.sa-prow__control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  .sa-pfield__input {
+    width: 100%;
+  }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+.sa-pfield__input {
+  width: 100%;
+  padding: 0.5em;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  background: var(--primary-very-low);
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+.sa-links__key,
+.sa-links__expiry {
+  font-size: 0.8rem;
+  color: var(--primary-medium);
+}
+
+.sa-links__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sa-links__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--primary-very-low);
+  border-radius: 8px;
+  background: var(--primary-very-low);
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover {
+    border-color: var(--primary-low);
+    background: var(--secondary);
+  }
+}
+
+.sa-links__arrow {
+  color: var(--sa-green-text);
+  font-size: 1rem;
+  font-weight: 400;
+  transition: transform 0.15s;
+
+  .sa-links__link:hover & {
+    transform: translateX(3px);
+  }
+}
+
+.sa-pending-banner {
+  border: 1px solid color-mix(in srgb, var(--highlight-high, #ffb100) 45%, transparent);
+  background: color-mix(in srgb, var(--highlight-high, #ffb100) 6%, var(--secondary));
+}
+
+.sa-pending-badge {
+  display: inline-flex;
+  padding: 0.12rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: color-mix(in srgb, var(--highlight-high, #ffb100) 18%, transparent);
+  color: var(--highlight-high, #b96e00);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.sa-quota {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.sa-quota__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sa-quota__count {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sa-quota__of {
+  color: var(--primary-medium);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sa-quota__remaining {
+  margin-left: auto;
+  color: var(--primary-medium);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.sa-quota__bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--primary-low);
+  overflow: hidden;
+  margin: 0.7rem 0 0.5rem;
+}
+
+.sa-quota__fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+
+  &--ok { background: var(--success); }
+  &--warn { background: var(--highlight-high, #d18616); }
+  &--full { background: var(--danger); }
+}
+
+.sa-quota__note {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--primary-medium);
+  margin: 0;
+
+  &--warn { color: var(--highlight-high, #d18616); }
+  &--alert { color: var(--danger); }
+}
+
+// A control whose row label should keep the full remaining width. The default
+// .sa-row__control takes flex: 1, which is right for a text input or a select
+// but leaves a lone toggle holding half the row while the description wraps
+// into a narrow column beside it.
+.sa-row__control--auto {
+  flex: 0 0 auto;
+}
+
+// Push Setup: the delivery choice is its own row, divided from the fields
+// that follow it in a separate group.
+.sa-push-mode {
+  margin-bottom: 0.9rem;
+
+  .sa-row:last-child {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--primary-very-low);
+  }
+}
+
+// A status badge with its repair button under it, right aligned to match a
+// lone toggle in the rows above.
+.sa-row__control--stack {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+// Benefit lists: a check mark sits before the title instead of nothing. The
+// description's indent follows the wider glyph so it lines up with the title
+// text. There is no longer a row dot to hide here.
+.sa-fields--checks {
+  .sa-row__desc {
+    padding-left: 1.45rem;
+  }
+}
+
+.sa-row__check {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  fill: var(--success);
+}
+
+// Support tab: spacing above the link rows and the muted update label.
+.sa-support__links-gap {
+  margin-top: 0.75rem;
+}
+
+// Plugin Details carries two concerns, so it puts them side by side. A plugin
+// tab has already spent its vertical space on the hero and the tab bar, while
+// horizontal space inside the content column is free.
+.sa-pcard__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.sa-pcard__split-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  // The subhead leads the column, so it should not also push it down.
+  .sa-detail-subhead:first-child {
+    margin-top: 0;
+  }
+}
+
+// Shared footer under both columns: the troubleshooting note and its links.
+.sa-support__footer {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--primary-very-low);
+}
+
+// The three actions on this card are core `.btn` anchors in a
+// `.sa-support__actions` row, so no link styling of our own is needed.
+
+.sa-support__muted {
+  font-size: 0.85rem;
+  color: var(--primary-medium);
+}
+
+// ── Analytics tab ──────────────────────────────────────────────────────────
+.sa-an-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.sa-an-range {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sa-an-range__btn {
+  appearance: none;
+  border: 1px solid var(--sa-card-border);
+  background: var(--sa-card-bg);
+  color: var(--primary-high);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  &.is-active {
+    background: var(--sa-green-fill);
+    border-color: var(--sa-green-text);
+    color: var(--secondary);
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+}
+
+.sa-an-note {
+  font-size: 0.78rem;
+  color: var(--primary-medium);
+}
+
+.sa-an-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.sa-an-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border: 1px solid var(--primary-very-low);
+  border-radius: 10px;
+  padding: 0.85rem;
+}
+
+.sa-an-tile__label {
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+}
+
+.sa-an-tile__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+.sa-an-tile__detail {
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+
+  b.is-up {
+    color: var(--success);
+  }
+
+  b.is-down {
+    color: var(--danger);
+  }
+}
+
+.sa-an-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sa-an-sub {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.sa-an-subdesc {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--primary-medium);
+  margin-bottom: 0.5rem;
+}
+
+.sa-an-empty {
+  margin: 0.5rem 0;
+  font-size: 0.8rem;
+  color: var(--primary-medium);
+}
+
+.sa-an-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  text {
+    fill: var(--primary-medium);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sa-an-grid {
+  stroke: var(--primary-very-low);
+  stroke-width: 1;
+}
+
+.sa-an-line {
+  fill: none;
+  stroke: var(--sa-green);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sa-an-area {
+  fill: rgba(0, 166, 81, 0.12);
+}
+
+.sa-an-dot {
+  fill: var(--sa-green);
+}
+
+.sa-an-bar {
+  fill: color-mix(in srgb, var(--sa-green) 45%, var(--secondary));
+}
+
+.sa-an-bar--today {
+  fill: var(--sa-purple);
+}
+
+.sa-an-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--primary-very-low);
+  font-size: 0.82rem;
+  color: var(--primary-high);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  span:last-child {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+  }
+}
+
+.sa-an-two + .sa-an-kv {
+  margin-top: 0.75rem;
+}
+
+.sa-an-split {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--primary-very-low);
+  margin-bottom: 0.5rem;
+}
+
+.sa-an-split__ios {
+  background: var(--sa-purple);
+}
+
+.sa-an-split__android {
+  background: #06b6d4;
+}
+
+.sa-an-split__macos {
+  background: #8b5cf6;
+}
+
+.sa-an-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--primary-high);
+
+  i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    margin-right: 0.35rem;
+  }
+}
+
+.sa-an-ring {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+
+  svg {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.sa-an-ring__track {
+  fill: none;
+  stroke: var(--primary-very-low);
+  stroke-width: 10;
+}
+
+.sa-an-ring__fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.sa-an-ring__fill--push {
+  stroke: #e8590c;
+}
+
+.sa-an-ring__fill--posts {
+  stroke: #8b5cf6;
+}
+
+.sa-an-ring__value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.sa-an-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 0.5rem;
+}
+
+.sa-an-hrow {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 4rem;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--primary-high);
+}
+
+.sa-an-hrow__track {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--primary-very-low);
+  overflow: hidden;
+}
+
+.sa-an-hrow__fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.sa-an-hrow__fill--push {
+  background: #e8590c;
+}
+
+.sa-an-hrow__fill--posts {
+  background: #8b5cf6;
+}
+
+.sa-an-hrow__n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-an-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--sa-green-text);
+}
+
+// Buttons on the diagnostic report card, side by side with the confirmation
+// badge, wrapping rather than overflowing on a narrow admin column.
+.sa-support__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
