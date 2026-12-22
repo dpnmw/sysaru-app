@@ -31,6 +31,7 @@ module SysaruApp
     DEFAULT_SCOPES    = %w[read write].freeze
     APPROVAL_TTL_SECS = 300
     APPROVAL_PREFIX   = "sa_approval_"
+    MAX_KEYS_PER_MEMBER = 10
     # SessionController::FORGOT_PASSWORD_EMAIL_LIMIT_PER_DAY
     FORGOT_PASSWORD_PER_DAY = 6
 
@@ -715,12 +716,31 @@ module SysaruApp
       client.application_name = APPLICATION_NAME if client.application_name.blank?
       client.save! if client.new_record? || client.changed?
 
-      client.keys.where(user_id: user.id).destroy_all
+      new_key =
+        client.keys.create!(
+          user_id: user.id,
+          scopes: scopes.map { |name| UserApiKeyScope.new(name: name) },
+        )
 
-      client.keys.create!(
-        user_id: user.id,
-        scopes: scopes.map { |name| UserApiKeyScope.new(name: name) },
-      )
+      remove_surplus_keys!(client, user, new_key)
+
+      new_key
+    end
+
+    def remove_surplus_keys!(client, user, new_key)
+      own_keys = client.keys.where(user_id: user.id)
+
+      own_keys.where.not(revoked_at: nil).destroy_all
+
+      surplus_ids =
+        own_keys
+          .where(revoked_at: nil)
+          .where.not(id: new_key.id)
+          .order(last_used_at: :desc, id: :desc)
+          .offset(MAX_KEYS_PER_MEMBER - 1)
+          .pluck(:id)
+
+      own_keys.where(id: surplus_ids).destroy_all if surplus_ids.present?
     end
   end
 end
