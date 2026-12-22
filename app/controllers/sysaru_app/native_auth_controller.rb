@@ -304,7 +304,7 @@ module SysaruApp
     # same code with the extra field is what core's own UI does too.
     def code_verify
       email = params[:email].to_s.strip.downcase
-      code = params[:code].to_s.strip
+      code = (params[:login_code].presence || params[:code]).to_s.strip
 
       EmailLoginCode::Verify.call(params: { email: email, code: code }) do
         on_success { |user:| process_verified_code(email, code, user) }

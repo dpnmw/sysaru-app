@@ -50,6 +50,8 @@ begin
   require_relative "lib/sysaru_app/native_login"
   require_relative "lib/sysaru_app/login_code"
   require_relative "lib/sysaru_app/app_sessions"
+
+  Rails.application.config.filter_parameters += [:login_code, /\Acode\z/]
 rescue StandardError, ScriptError => e
   sysaru_app_loaded = false
   sysaru_app_boot_failed.call("load", e)
