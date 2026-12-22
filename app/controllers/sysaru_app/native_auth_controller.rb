@@ -304,7 +304,7 @@ module SysaruApp
     # same code with the extra field is what core's own UI does too.
     def code_verify
       email = params[:email].to_s.strip.downcase
-      code = (params[:login_code].presence || params[:code]).to_s.strip
+      code = params[:login_code].to_s.strip
 
       EmailLoginCode::Verify.call(params: { email: email, code: code }) do
         on_success { |user:| process_verified_code(email, code, user) }
@@ -492,7 +492,13 @@ module SysaruApp
       # creates the account when there is none, with a random username the way
       # core's passwordless signup does. Nothing before this point spends it.
       EmailLoginCode::Redeem.call(
-        params: { email: email, code: code, name: params[:name].to_s, user_fields: {} },
+        params: {
+          email: email,
+          code: code,
+          name: params[:name].to_s,
+          username: user ? nil : generated_code_username(email),
+          user_fields: {},
+        },
         ip_address: request.remote_ip,
       ) do
         on_success do |user:, existing_user:|
@@ -513,6 +519,14 @@ module SysaruApp
 
     # After Redeem: the account exists and is active. What is left is what the
     # forum lets it do, checked in the same order /auth/validate uses.
+    def generated_code_username(email)
+      5.times do
+        username = RandomUsernameGenerator.generate(allow_when_disabled: true)
+        return username if username.present? && User.username_available?(username, email)
+      end
+      nil
+    end
+
     def finish_code_login(user, created_account:)
       if SiteSetting.must_approve_users? && !user.approved?
         return render json: { error: "not_approved", account_created: created_account }, status: 403
