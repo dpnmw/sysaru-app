@@ -125,17 +125,24 @@ cd /var/discourse && ./launcher rebuild app
 
 ### Private pushes
 
-A push for a private message, a private chat mention, or a notification about a
-post that signed out visitors cannot see carries a fixed title, an empty body and
-the fields below.
+A push for a private message, a private chat message, mention, invitation or
+watched thread, or a notification about a topic or post that signed out
+visitors cannot see carries a fixed title, an empty body and the fields below.
 The app uses them to open the right place. The push carries no message text,
 topic title, channel title or username.
+
+| Title | When |
+|---|---|
+| New Private Message, New Group Message | a private message |
+| New Chat Message | a chat message, mention, invitation or watched thread in a channel that is not open to everyone |
+| Private Reply | a post in a topic that signed out visitors cannot see |
+| New Notification | a notification about such a topic that names no post |
 
 | Field | Value | Sent with |
 |---|---|---|
 | `notification_type` | Discourse notification type number, as text | every private push |
 | `base_url` | the forum's address | every private push |
-| `topic_id` | topic number | private messages and restricted posts |
+| `topic_id` | topic number | private messages and restricted topics |
 | `post_number` | post number in the topic | private messages and restricted posts |
 | `is_pm` | `true` | private messages |
 | `is_chat` | `true` | private chat |

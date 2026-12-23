@@ -2,6 +2,8 @@
 
 module SysaruApp
   class PushClassifier
+    CHAT_TYPES = %i[chat_mention chat_message chat_invitation chat_watched_thread].freeze
+
     def self.private_push(notification)
       type  = notification.notification_type
       topic = notification.topic
@@ -27,7 +29,7 @@ module SysaruApp
         )
       end
 
-      if [types[:chat_mention], types[:chat_message]].include?(type)
+      if CHAT_TYPES.any? { |name| types[name] == type }
         channel_id = notification.data_hash[:chat_channel_id]
         return nil if chat_public?(channel_id)
         return(
@@ -47,6 +49,17 @@ module SysaruApp
       if post && !Guardian.new.can_see?(post)
         return(
           generic("Private Reply", type, topic_id: topic&.id, post_number: notification.post_number)
+        )
+      end
+
+      if post.nil? && topic && !Guardian.new.can_see?(topic)
+        return(
+          generic(
+            "New Notification",
+            type,
+            topic_id: topic.id,
+            post_number: notification.post_number,
+          )
         )
       end
 

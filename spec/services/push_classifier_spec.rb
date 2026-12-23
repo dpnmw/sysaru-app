@@ -91,6 +91,71 @@ describe SysaruApp::PushClassifier do
           },
         )
       end
+
+      it "sends the neutral words for an invitation to a private channel" do
+        notification =
+          notification_for(
+            :chat_invitation,
+            topic: nil,
+            post_number: nil,
+            data: {
+              chat_channel_id: channel.id,
+              chat_channel_title: "Secret channel title",
+              invited_by_username: sender.username,
+            }.to_json,
+          )
+
+        expect(described_class.private_push(notification)).to eq(
+          title: "New Chat Message",
+          data: {
+            notification_type: Notification.types[:chat_invitation].to_s,
+            base_url: Discourse.base_url,
+            is_chat: true,
+            chat_channel_id: channel.id,
+          },
+        )
+      end
+
+      it "sends the neutral words for a watched thread in a private channel" do
+        notification =
+          notification_for(
+            :chat_watched_thread,
+            topic: nil,
+            post_number: nil,
+            data: {
+              chat_channel_id: channel.id,
+              chat_message_id: 4321,
+              chat_thread_id: 87,
+              username: sender.username,
+              description: "The secret thread text",
+            }.to_json,
+          )
+
+        expect(described_class.private_push(notification)).to eq(
+          title: "New Chat Message",
+          data: {
+            notification_type: Notification.types[:chat_watched_thread].to_s,
+            base_url: Discourse.base_url,
+            is_chat: true,
+            chat_channel_id: channel.id,
+            chat_message_id: 4321,
+            chat_thread_id: 87,
+          },
+        )
+      end
+
+      it "leaves an invitation to a public channel to the regular push" do
+        public_channel = Fabricate(:category_channel)
+        notification =
+          notification_for(
+            :chat_invitation,
+            topic: nil,
+            post_number: nil,
+            data: { chat_channel_id: public_channel.id, chat_channel_title: "Open" }.to_json,
+          )
+
+        expect(described_class.private_push(notification)).to be_nil
+      end
     end
 
     it "sends routing fields and no text for a reply in a restricted category" do
@@ -122,6 +187,34 @@ describe SysaruApp::PushClassifier do
       post = Fabricate(:post, topic: topic, user: sender)
 
       expect(described_class.private_push(notification_for(:replied, post: post))).to be_nil
+    end
+
+    it "sends neutral words for a notification about a restricted topic that names no post" do
+      category = Fabricate(:private_category, group: Fabricate(:group))
+      topic = Fabricate(:topic, category: category, title: "Secret members only topic")
+      notification =
+        notification_for(
+          :votes_released,
+          topic: topic,
+          post_number: nil,
+          data: { message: "votes_released", title: "votes_released" }.to_json,
+        )
+
+      expect(described_class.private_push(notification)).to eq(
+        title: "New Notification",
+        data: {
+          notification_type: Notification.types[:votes_released].to_s,
+          base_url: Discourse.base_url,
+          topic_id: topic.id,
+        },
+      )
+    end
+
+    it "leaves a public topic notification that names no post to the regular push" do
+      topic = Fabricate(:topic)
+      notification = notification_for(:votes_released, topic: topic, post_number: nil)
+
+      expect(described_class.private_push(notification)).to be_nil
     end
   end
 end
