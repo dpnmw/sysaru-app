@@ -1,17 +1,12 @@
-import { fn } from "@ember/helper";
+import { fn, hash } from "@ember/helper";
 import { on } from "@ember/modifier";
+import CategoryChooser from "discourse/select-kit/components/category-chooser";
 import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
 
 // Per-flag metadata. The label and description are locale KEYS, resolved at
 // render, so a flag's wording lives with every other string in the tab.
 const FLAG_META = {
-  showPostParticipants: {
-    labelKey: "sysaru_app.admin.features.flags.show_post_participants.label",
-    descKey:
-      "sysaru_app.admin.features.flags.show_post_participants.description",
-    type: "boolean",
-  },
   storyCount: {
     labelKey: "sysaru_app.admin.features.flags.story_count.label",
     descKey: "sysaru_app.admin.features.flags.story_count.description",
@@ -19,6 +14,8 @@ const FLAG_META = {
     options: ["15", "30"],
   },
 };
+
+const HIDDEN_FLAGS = ["showPostParticipants"];
 
 function getMeta(flag) {
   return FLAG_META[flag.config_key] || { type: "text" };
@@ -47,7 +44,9 @@ function flagFor(flags, key) {
 // Flags with no card of their own. Rendered in a fallback card so a flag
 // added server-side still shows up instead of vanishing from the tab.
 function otherFlags(flags) {
-  return flags.filter((f) => !FLAG_META[f.config_key]);
+  return flags.filter(
+    (f) => !FLAG_META[f.config_key] && !HIDDEN_FLAGS.includes(f.config_key)
+  );
 }
 
 function hasOtherFlags(flags) {
@@ -101,44 +100,140 @@ export default <template>
     </:icon>
     <:content>
 
-      {{! ── Post Participants Card ── }}
-      {{#let
-        (flagFor @controller.computedFlags "showPostParticipants")
-        as |flag|
-      }}
-        {{#if flag}}
-          <div class="sa-card sa-card--community">
-            <div class="sa-card__body">
-              <h3 class="sa-card__heading"><span
-                  class="sa-card__heading-icon"
-                ><svg viewBox="0 -960 960 960"><path
-                      d="M38.67-160v-100q0-34.67 17.83-63.17T105.33-366q69.34-31.67 129.67-46.17 60.33-14.5 123.67-14.5 63.33 0 123.33 14.5T611.33-366q31 14.33 49.17 42.83T678.67-260v100h-640Zm706.66 0v-102.67q0-56.66-29.5-97.16t-79.16-66.84q63 7.34 118.66 22.5 55.67 15.17 94 35.5 34 19.34 53 46.17 19 26.83 19 59.83V-160h-176ZM358.67-480.67q-66 0-109.67-43.66Q205.33-568 205.33-634T249-743.67q43.67-43.66 109.67-43.66t109.66 43.66Q512-700 512-634t-43.67 109.67q-43.66 43.66-109.66 43.66ZM732-634q0 66-43.67 109.67-43.66 43.66-109.66 43.66-11 0-25.67-1.83-14.67-1.83-25.67-5.5 25-27.33 38.17-64.67Q578.67-590 578.67-634t-13.17-80q-13.17-36-38.17-66 12-3.67 25.67-5.5 13.67-1.83 25.67-1.83 66 0 109.66 43.66Q732-700 732-634ZM105.33-226.67H612V-260q0-14.33-8.17-27.33-8.16-13-20.5-18.67-66-30.33-117-42.17-51-11.83-107.66-11.83-56.67 0-108 11.83-51.34 11.84-117.34 42.17-12.33 5.67-20.16 18.67-7.84 13-7.84 27.33v33.33Zm253.34-320.66q37 0 61.83-24.84Q445.33-597 445.33-634t-24.83-61.83q-24.83-24.84-61.83-24.84t-61.84 24.84Q272-671 272-634t24.83 61.83q24.84 24.84 61.84 24.84Zm0 320.66Zm0-407.33Z"
-                    /></svg></span>{{i18n
-                  "sysaru_app.admin.features.participants.title"
-                }}</h3>
-              <p class="sa-card__description">{{i18n
-                  "sysaru_app.admin.features.participants.description"
-                }}</p>
+      <div class="sa-card sa-card--community sa-home-slider">
+        <div class="sa-card__body">
+          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg
+                viewBox="0 -960 960 960"
+              ><path
+                  d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-80h480L570-480 450-320l-90-120-120 160Zm-40 80v-560 560Z"
+                /></svg></span>{{i18n
+              "sysaru_app.admin.features.home_slider.title"
+            }}</h3>
+          <p class="sa-card__description">{{i18n
+              "sysaru_app.admin.features.home_slider.description"
+            }}</p>
 
-              <div class="sa-fields">
-                <div class="sa-row">
-                  <div class="sa-row__label">
-                    <span class="sa-row__title">{{i18n
-                        "sysaru_app.admin.features.participants.row_title"
-                      }}</span>
-                    <span class="sa-row__desc">{{i18n
-                        "sysaru_app.admin.features.applies_next_launch"
-                      }}</span>
-                  </div>
-                  <div class="sa-row__control">
-                    <FlagControl @flag={{flag}} @controller={{@controller}} />
-                  </div>
-                </div>
+          <div class="sa-fields">
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.home_slider.show_title"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.home_slider.show_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control sa-row__control--auto">
+                <label class="sa-toggle">
+                  <input
+                    type="checkbox"
+                    checked={{@controller.homeSlider.enabled}}
+                    {{on "change" @controller.toggleHomeSlider}}
+                  />
+                  <span class="sa-toggle__track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sa-row sa-home-slider__style">
+              <span class="sa-row__title" id="sa-home-slider-style">{{i18n
+                  "sysaru_app.admin.features.home_slider.style_title"
+                }}</span>
+              <div
+                class="sa-home-slider__tiles"
+                role="radiogroup"
+                aria-labelledby="sa-home-slider-style"
+              >
+                {{#each @controller.homeSliderStyles as |option|}}
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={{if option.checked "true" "false"}}
+                    class="sa-home-slider__tile {{if option.checked "is-on"}}"
+                    {{on "click" (fn @controller.setHomeSliderStyle option.value)}}
+                  >
+                    <span
+                      class="sa-home-slider__art sa-home-slider__art--{{option.value}}"
+                      aria-hidden="true"
+                    ><i></i><i></i><i></i></span>
+                    <span class="sa-home-slider__tile-text">
+                      <b>{{option.title}}</b>
+                      <small>{{option.description}}</small>
+                    </span>
+                    <span class="sa-home-slider__tick" aria-hidden="true"><svg
+                        viewBox="0 -960 960 960"
+                      ><path
+                          d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                        /></svg></span>
+                  </button>
+                {{/each}}
+              </div>
+            </div>
+
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.home_slider.category_title"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.home_slider.category_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control">
+                <CategoryChooser
+                  @value={{@controller.homeSlider.category_id}}
+                  @onChange={{@controller.setHomeSliderCategory}}
+                  @options={{hash allowUncategorized=false clearable=true}}
+                />
+              </div>
+            </div>
+
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.home_slider.title_title"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.home_slider.title_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control">
+                <input
+                  type="text"
+                  maxlength="60"
+                  value={{@controller.homeSlider.title}}
+                  class="sa-field__input"
+                  {{on "change" @controller.updateHomeSliderTitle}}
+                />
+              </div>
+            </div>
+
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.home_slider.count_title"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.home_slider.count_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control">
+                <select
+                  class="sa-field__select"
+                  {{on "change" @controller.updateHomeSliderCount}}
+                >
+                  {{#each @controller.homeSliderCounts as |opt|}}
+                    <option
+                      value={{opt}}
+                      selected={{eq @controller.homeSlider.count opt}}
+                    >{{opt}}</option>
+                  {{/each}}
+                </select>
               </div>
             </div>
           </div>
-        {{/if}}
-      {{/let}}
+        </div>
+      </div>
 
       {{! ── Story Bar Card ── }}
       {{#let (flagFor @controller.computedFlags "storyCount") as |flag|}}

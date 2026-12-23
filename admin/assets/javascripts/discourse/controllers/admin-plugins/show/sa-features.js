@@ -15,6 +15,7 @@ export default class SaFeaturesController extends Controller {
   @tracked _videoMinRole = null;
   @tracked _videoMaxSizeMb = null;
   @tracked _videoAllowedExtensions = null;
+  @tracked _homeSlider = null;
 
   get computedFlags() {
     return this.flags ?? this.model?.flags ?? [];
@@ -46,6 +47,34 @@ export default class SaFeaturesController extends Controller {
     );
   }
 
+  get homeSlider() {
+    return (
+      this._homeSlider ??
+      this.model?.home_slider ?? {
+        enabled: false,
+        style: "full",
+        category_id: null,
+        title: "",
+        count: 5,
+      }
+    );
+  }
+
+  get homeSliderStyles() {
+    return ["full", "card"].map((value) => ({
+      value,
+      checked: this.homeSlider.style === value,
+      title: i18n(`sysaru_app.admin.features.home_slider.${value}_title`),
+      description: i18n(
+        `sysaru_app.admin.features.home_slider.${value}_description`
+      ),
+    }));
+  }
+
+  get homeSliderCounts() {
+    return [3, 4, 5, 6, 7, 8, 9, 10];
+  }
+
   get videoMinRoleOptions() {
     return ["staff", "tl4", "tl3", "tl2", "tl1", "tl0"].map((value) => ({
       value,
@@ -60,23 +89,35 @@ export default class SaFeaturesController extends Controller {
     this._videoMinRole = null;
     this._videoMaxSizeMb = null;
     this._videoAllowedExtensions = null;
+    this._homeSlider = null;
   }
 
   async #put(data) {
     try {
-      await ajax(`/admin/plugins/sysaru-app/features/flags.json`, {
-        type: "PUT",
-        data,
-      });
+      const response = await ajax(
+        `/admin/plugins/sysaru-app/features/flags.json`,
+        {
+          type: "PUT",
+          data,
+        }
+      );
       this.toasts.success({
         data: { message: i18n("sysaru_app.admin.features.saved") },
         duration: 2000,
       });
-      return true;
+      return response;
     } catch (e) {
       popupAjaxError(e);
-      return false;
+      return null;
     }
+  }
+
+  async #putHomeSlider(changes) {
+    const response = await this.#put({ home_slider: changes });
+    if (response?.home_slider) {
+      this._homeSlider = response.home_slider;
+    }
+    return response;
   }
 
   @action
@@ -157,5 +198,36 @@ export default class SaFeaturesController extends Controller {
       this._videoAllowedExtensions = newValue;
     }
     event.target.value = this.videoAllowedExtensions;
+  }
+
+  @action
+  async toggleHomeSlider(event) {
+    await this.#putHomeSlider({ enabled: !this.homeSlider.enabled });
+    event.target.checked = this.homeSlider.enabled;
+  }
+
+  @action
+  async setHomeSliderStyle(style) {
+    if (this.homeSlider.style === style) {
+      return;
+    }
+    await this.#putHomeSlider({ style });
+  }
+
+  @action
+  async setHomeSliderCategory(categoryId) {
+    await this.#putHomeSlider({ category_id: categoryId ?? "" });
+  }
+
+  @action
+  async updateHomeSliderTitle(event) {
+    await this.#putHomeSlider({ title: event.target.value });
+    event.target.value = this.homeSlider.title;
+  }
+
+  @action
+  async updateHomeSliderCount(event) {
+    await this.#putHomeSlider({ count: event.target.value });
+    event.target.value = this.homeSlider.count;
   }
 }

@@ -2,7 +2,7 @@
 
 module SysaruApp
   class ConfigBuilder
-    def self.build(brand_key)
+    def self.build(brand_key, guardian = nil)
       configs = AppConfig.where(brand_key: brand_key)
 
       version = PluginStore.get("sysaru_app", "config_version:#{brand_key}") || 0
@@ -53,6 +53,8 @@ module SysaruApp
       # switch and core's own gates (see SysaruApp::LoginCode).
       result[:login_code] = SysaruApp::LoginCode.available?
       result[:login_code_signup] = SysaruApp::LoginCode.signup_available?
+
+      result[:home_slider] = SysaruApp::HomeSlider.for_reader(guardian || Guardian.new)
 
       result
     end

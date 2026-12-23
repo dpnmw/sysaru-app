@@ -7,7 +7,7 @@ module SysaruApp
     def show
       brand_key = params[:brand] || "sysaru"
 
-      config = SysaruApp::ConfigBuilder.build(brand_key)
+      config = SysaruApp::ConfigBuilder.build(brand_key, guardian)
       version = PluginStore.get("sysaru_app", "config_version:#{brand_key}") || 0
       # The deploy has to be part of the etag. config_version only moves when
       # an admin toggles a feature, so a rebuild that CHANGES what build()
@@ -15,7 +15,9 @@ module SysaruApp
       # every client revalidated into a 304, and the new payload never
       # reached them. git_version changes on every deploy, which is exactly
       # the signal that was missing.
-      etag = "\"#{brand_key}-v#{version}-#{Discourse.git_version}\""
+      slider = config[:home_slider]
+      slider_tag = slider ? Digest::SHA1.hexdigest(slider.to_json)[0, 10] : "none"
+      etag = "\"#{brand_key}-v#{version}-#{Discourse.git_version}-#{slider_tag}\""
 
       if stale?(etag: etag, public: false)
         response.headers["Cache-Control"] = "private, max-age=0, must-revalidate"

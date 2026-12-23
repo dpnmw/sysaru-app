@@ -23,11 +23,17 @@ module SysaruApp
         video_min_role: SiteSetting.sysaru_app_video_min_role,
         video_max_size_mb: SiteSetting.sysaru_app_video_max_size_mb,
         video_allowed_extensions: SiteSetting.sysaru_app_video_allowed_extensions,
+        home_slider: SysaruApp::HomeSlider.for_admin,
       }
     end
 
     def update
       brand_key = params[:brand] || "sysaru"
+
+      if params.key?(:home_slider)
+        errors = SysaruApp::HomeSlider.update(params[:home_slider])
+        return render_json_error(errors, status: 422) if errors.present?
+      end
 
       if params[:flags].present?
         flags_data = params[:flags]
@@ -78,7 +84,7 @@ module SysaruApp
 
       bump_config_version(brand_key)
 
-      render json: success_json
+      render json: success_json.merge(home_slider: SysaruApp::HomeSlider.for_admin)
     end
 
     private

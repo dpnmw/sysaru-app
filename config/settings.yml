@@ -82,6 +82,29 @@ plugins:
   sysaru_app_video_allowed_extensions:
     default: "mp4"
     hidden: true
+  sysaru_app_home_slider_enabled:
+    default: false
+    hidden: true
+  sysaru_app_home_slider_style:
+    default: "full"
+    hidden: true
+    type: enum
+    choices:
+      - full
+      - card
+  sysaru_app_home_slider_category:
+    default: ""
+    hidden: true
+    type: category
+  sysaru_app_home_slider_title:
+    default: ""
+    hidden: true
+    max: 60
+  sysaru_app_home_slider_count:
+    default: 5
+    hidden: true
+    min: 3
+    max: 10
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true

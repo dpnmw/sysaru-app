@@ -204,10 +204,22 @@ en:
           applies_next_launch: "Applies the next time the app launches."
           video_thumbnails_row: "Video Thumbnails Enabled"
           video_thumbnails_row_description: "Extracts the poster frame and shows the upload button in the app."
-          participants:
-            title: "Post Participants"
-            description: "Participant avatars at the bottom of posts on the home feed."
-            row_title: "Show Participants"
+          home_slider:
+            title: "Home Slider"
+            description: "One category's newest topics, on the app's home feed."
+            show_title: "Show slider"
+            show_description: "Sits under Hot Topics. Off by default."
+            style_title: "Style"
+            full_title: "Full picture"
+            full_description: "Title over a large picture."
+            card_title: "Card"
+            card_description: "Picture beside the title."
+            category_title: "Category"
+            category_description: "Readers who cannot see it get no slider."
+            title_title: "Title"
+            title_description: "Shown above the slider. Empty uses the category name."
+            count_title: "How many"
+            count_description: "From 3 to 10 topics, newest first."
           story_bar:
             title: "Story Bar"
             description: "Contributor stories along the top of the home feed."
@@ -220,9 +232,6 @@ en:
             sync_title: "Playlist Sync"
             sync_description: "Stores one playlist document per user. Off by default; playlists stay on the device."
           flags:
-            show_post_participants:
-              label: "Show Post Participants"
-              description: "Participant avatars at the bottom of posts on the home feed."
             story_count:
               label: "Stories to Show"
               description: "How many contributor stories the app shows in the story bar."
