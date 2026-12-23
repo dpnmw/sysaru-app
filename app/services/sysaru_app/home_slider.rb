@@ -89,7 +89,8 @@ module SysaruApp
     end
 
     def self.plain_title(raw)
-      text = raw.to_s.gsub(%r{<(script|style)\b.*?</\1\s*>}mi, "")
+      text = raw.to_s.gsub(/[[:cntrl:]]/, " ")
+      text = text.gsub(%r{<(script|style)\b.*?</\1\s*>}mi, "")
       text = Rails::Html::FullSanitizer.new.sanitize(text).to_s
       text = CGI.unescapeHTML(text)
       text = text.gsub(/[<>]/, "").gsub(/[[:cntrl:]]/, " ")
