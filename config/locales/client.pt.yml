@@ -222,6 +222,36 @@ pt:
             description: Avatares dos participantes no final das publicações no feed
               principal.
             row_title: Mostrar Participantes
+          home_slider:
+            title: "Carrossel da página inicial"
+            description: "Os tópicos mais recentes de uma categoria, no feed inicial da app."
+            show_title: "Mostrar o carrossel"
+            show_description: "Por baixo dos tópicos em destaque. Desativado por predefinição."
+            style_title: "Estilo"
+            full_title: "Imagem inteira"
+            full_description: "Título sobre uma imagem grande."
+            card_title: "Cartão"
+            card_description: "Imagem ao lado do título."
+            category_title: "Categoria"
+            category_description: "Os leitores que não a conseguem ver não recebem o carrossel."
+            title_title: "Título"
+            title_description: "Mostrado acima do carrossel. Vazio usa o nome da categoria."
+            count_title: "Quantos"
+            count_description: "De 3 a 10 tópicos, os mais recentes primeiro."
+          related_topics:
+            title: "Tópicos relacionados"
+            description: "Mostrados no fim de um tópico na app. O carrossel da página inicial mantém o seu próprio estilo."
+            source_title: "Tópicos a mostrar"
+            suggested_title: "Sugeridos"
+            suggested_description: "O que o Discourse sugere por baixo de um tópico. Predefinição."
+            ai_title: "Relacionados por IA"
+            ai_description: "Tópicos próximos em significado do que está a ser lido."
+            ai_unavailable: "Ative os tópicos relacionados no Discourse AI para escolher isto."
+            style_title: "Estilo"
+            card_title: "Cartão"
+            card_description: "Imagem ao lado do título. Predefinição."
+            full_title: "Imagem inteira"
+            full_description: "Título sobre uma imagem grande."
           story_bar:
             title: Barra da História
             description: Histórias dos colaboradores no topo do feed principal.

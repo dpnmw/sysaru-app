@@ -183,6 +183,36 @@ zh_TW:
             title: 貼文參與者
             description: 主頁資訊流中帖文底部的參與者頭像。
             row_title: 顯示參與者
+          home_slider:
+            title: "首頁滑桿"
+            description: "某個分類的最新主題，顯示在應用程式的首頁動態中。"
+            show_title: "顯示滑桿"
+            show_description: "位於熱門主題下方。預設關閉。"
+            style_title: "樣式"
+            full_title: "整圖"
+            full_description: "標題顯示在大圖上方。"
+            card_title: "卡片"
+            card_description: "圖片在標題旁邊。"
+            category_title: "分類"
+            category_description: "看不到該分類的讀者不會看到滑桿。"
+            title_title: "標題"
+            title_description: "顯示在滑桿上方。留空則使用分類名稱。"
+            count_title: "數量"
+            count_description: "3 到 10 個主題，最新的在前。"
+          related_topics:
+            title: "相關主題"
+            description: "在應用程式中顯示於主題末尾。首頁滑桿保留自己的樣式。"
+            source_title: "要顯示的主題"
+            suggested_title: "推薦"
+            suggested_description: "Discourse 在主題下方推薦的內容。預設。"
+            ai_title: "AI 相關"
+            ai_description: "含義與正在閱讀的主題相近的主題。"
+            ai_unavailable: "要選擇此項，請在 Discourse AI 中開啟相關主題。"
+            style_title: "樣式"
+            card_title: "卡片"
+            card_description: "圖片在標題旁邊。預設。"
+            full_title: "整圖"
+            full_description: "標題顯示在大圖上方。"
           story_bar:
             title: 故事欄
             description: 主頁資訊流頂部的貢獻者故事。

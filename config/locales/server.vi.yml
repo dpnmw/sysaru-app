@@ -18,5 +18,13 @@ vi:
       subscription_missing: Không tìm thấy đăng ký. Thiết bị có thể đã đăng ký lại
         sau khi đăng xuất. Đang làm mới danh sách.
       user_missing: Không tìm thấy người dùng cho đăng ký này.
+      home_slider_invalid: "Không hiểu được cài đặt thanh trượt trang chủ."
+      home_slider_style: "Chọn Ảnh đầy đủ hoặc Thẻ."
+      home_slider_category: "Chọn một danh mục đang tồn tại."
+      home_slider_count: "Bao nhiêu phải là số từ 3 đến 10."
+      related_topics_invalid: "Không hiểu được cài đặt chủ đề liên quan."
+      related_topics_source: "Chọn Được đề xuất hoặc Liên quan theo AI."
+      related_topics_style: "Chọn Thẻ hoặc Ảnh đầy đủ."
+      related_topics_ai_unavailable: "Bật chủ đề liên quan trong Discourse AI để chọn Liên quan theo AI."
     push:
       test_body: Đây là thông báo đẩy thử nghiệm.

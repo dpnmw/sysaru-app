@@ -18,5 +18,13 @@ sq:
       subscription_missing: Nuk u gjet abonimi. Pajisja mund të ketë riregjistruar
         pas një dalje nga kyç. Rifreskimi i listës.
       user_missing: Nxënësi nuk u gjet për këtë abonim.
+      home_slider_invalid: "Cilësimet e slider-it kryesor nuk u kuptuan."
+      home_slider_style: "Zgjidh Foto të plotë ose Kartë."
+      home_slider_category: "Zgjidh një kategori që ekziston."
+      home_slider_count: "Sa duhet të jetë një numër nga 3 deri në 10."
+      related_topics_invalid: "Cilësimet e temave të lidhura nuk u kuptuan."
+      related_topics_source: "Zgjidh Të sugjeruara ose Të lidhura me AI."
+      related_topics_style: "Zgjidh Kartë ose Foto të plotë."
+      related_topics_ai_unavailable: "Aktivizo temat e lidhura në Discourse AI për të zgjedhur Të lidhura me AI."
     push:
       test_body: Kjo është një njoftim push test.

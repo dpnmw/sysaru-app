@@ -216,6 +216,36 @@ id:
             title: Peserta Postingan
             description: Avatar peserta di bagian bawah postingan pada umpan utama.
             row_title: Tampilkan Peserta
+          home_slider:
+            title: "Slider beranda"
+            description: "Topik terbaru dari satu kategori, di feed beranda aplikasi."
+            show_title: "Tampilkan slider"
+            show_description: "Di bawah topik populer. Nonaktif secara bawaan."
+            style_title: "Gaya"
+            full_title: "Gambar penuh"
+            full_description: "Judul di atas gambar besar."
+            card_title: "Kartu"
+            card_description: "Gambar di samping judul."
+            category_title: "Kategori"
+            category_description: "Pembaca yang tidak dapat melihatnya tidak mendapat slider."
+            title_title: "Judul"
+            title_description: "Ditampilkan di atas slider. Kosong memakai nama kategori."
+            count_title: "Berapa banyak"
+            count_description: "3 sampai 10 topik, terbaru lebih dulu."
+          related_topics:
+            title: "Topik Terkait"
+            description: "Ditampilkan di akhir topik di aplikasi. Slider beranda punya gayanya sendiri."
+            source_title: "Topik yang ditampilkan"
+            suggested_title: "Disarankan"
+            suggested_description: "Yang disarankan Discourse di bawah topik. Bawaan."
+            ai_title: "Terkait AI"
+            ai_description: "Topik yang maknanya dekat dengan yang sedang dibaca."
+            ai_unavailable: "Aktifkan topik terkait di Discourse AI untuk memilih ini."
+            style_title: "Gaya"
+            card_title: "Kartu"
+            card_description: "Gambar di samping judul. Bawaan."
+            full_title: "Gambar penuh"
+            full_description: "Judul di atas gambar besar."
           story_bar:
             title: Bilah Cerita
             description: Cerita kontributor di bagian atas umpan utama.

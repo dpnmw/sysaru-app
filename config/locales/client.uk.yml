@@ -214,6 +214,36 @@ uk:
             title: Учасники допису
             description: Аватары учасників внизу дописів у стрічці головної сторінки.
             row_title: Показати учасників
+          home_slider:
+            title: "Слайдер головної"
+            description: "Найновіші теми однієї категорії в стрічці головної сторінки застосунку."
+            show_title: "Показувати слайдер"
+            show_description: "Під популярними темами. Типово вимкнено."
+            style_title: "Стиль"
+            full_title: "Повна картинка"
+            full_description: "Заголовок поверх великої картинки."
+            card_title: "Картка"
+            card_description: "Картинка поруч із заголовком."
+            category_title: "Категорія"
+            category_description: "Читачі, які її не бачать, слайдер не отримують."
+            title_title: "Заголовок"
+            title_description: "Показується над слайдером. Якщо порожньо, береться назва категорії."
+            count_title: "Скільки"
+            count_description: "Від 3 до 10 тем, найновіші першими."
+          related_topics:
+            title: "Схожі теми"
+            description: "Показуються в кінці теми в застосунку. Слайдер головної має свій стиль."
+            source_title: "Які теми показувати"
+            suggested_title: "Запропоновані"
+            suggested_description: "Те, що Discourse пропонує під темою. Типово."
+            ai_title: "Схожі за ШІ"
+            ai_description: "Теми, близькі за змістом до тієї, що читається."
+            ai_unavailable: "Увімкніть схожі теми в Discourse AI, щоб вибрати це."
+            style_title: "Стиль"
+            card_title: "Картка"
+            card_description: "Картинка поруч із заголовком. Типово."
+            full_title: "Повна картинка"
+            full_description: "Заголовок поверх великої картинки."
           story_bar:
             title: Стрічка історій
             description: Історії учасників у верхній частині стрічки головної сторінки.

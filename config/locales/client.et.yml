@@ -212,6 +212,36 @@ et:
             title: Posti osalejad
             description: Osalejate avatarid postide all esimesel jälgimisainemas.
             row_title: Näita osalejad
+          home_slider:
+            title: "Avalehe slaider"
+            description: "Ühe kategooria uusimad teemad rakenduse avalehe voos."
+            show_title: "Näita slaidi"
+            show_description: "Populaarsete teemade all. Vaikimisi väljas."
+            style_title: "Stiil"
+            full_title: "Terve pilt"
+            full_description: "Pealkiri suure pildi peal."
+            card_title: "Kaart"
+            card_description: "Pilt pealkirja kõrval."
+            category_title: "Kategooria"
+            category_description: "Lugejad, kes seda ei näe, slaidi ei saa."
+            title_title: "Pealkiri"
+            title_description: "Näidatakse slaidi kohal. Tühjana kasutatakse kategooria nime."
+            count_title: "Mitu"
+            count_description: "3 kuni 10 teemat, uuemad esimesena."
+          related_topics:
+            title: "Seotud teemad"
+            description: "Näidatakse teema lõpus rakenduses. Avalehe slaidil on oma stiil."
+            source_title: "Näidatavad teemad"
+            suggested_title: "Soovitatud"
+            suggested_description: "See, mida Discourse teema all soovitab. Vaikimisi."
+            ai_title: "AI seotud"
+            ai_description: "Teemad, mis on tähenduselt loetavale lähedal."
+            ai_unavailable: "Lülita Discourse AI-s seotud teemad sisse, et seda valida."
+            style_title: "Stiil"
+            card_title: "Kaart"
+            card_description: "Pilt pealkirja kõrval. Vaikimisi."
+            full_title: "Terve pilt"
+            full_description: "Pealkiri suure pildi peal."
           story_bar:
             title: Lugude väljas
             description: Arutajate lugud esimese jälgimisainema ülaosas.

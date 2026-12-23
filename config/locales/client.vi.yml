@@ -223,6 +223,36 @@ vi:
             description: Ảnh đại diện của người tham gia ở cuối các bài đăng trên
               nguồn cấp dữ liệu chính.
             row_title: Hiển thị Người tham gia
+          home_slider:
+            title: "Thanh trượt trang chủ"
+            description: "Các chủ đề mới nhất của một danh mục, trong bảng tin trang chủ của ứng dụng."
+            show_title: "Hiện thanh trượt"
+            show_description: "Nằm dưới các chủ đề nổi bật. Mặc định tắt."
+            style_title: "Kiểu"
+            full_title: "Ảnh đầy đủ"
+            full_description: "Tiêu đề phủ trên ảnh lớn."
+            card_title: "Thẻ"
+            card_description: "Ảnh bên cạnh tiêu đề."
+            category_title: "Danh mục"
+            category_description: "Người đọc không xem được danh mục sẽ không thấy thanh trượt."
+            title_title: "Tiêu đề"
+            title_description: "Hiện phía trên thanh trượt. Để trống sẽ dùng tên danh mục."
+            count_title: "Bao nhiêu"
+            count_description: "Từ 3 đến 10 chủ đề, mới nhất trước."
+          related_topics:
+            title: "Chủ đề liên quan"
+            description: "Hiện ở cuối chủ đề trong ứng dụng. Thanh trượt trang chủ giữ kiểu riêng."
+            source_title: "Chủ đề sẽ hiện"
+            suggested_title: "Được đề xuất"
+            suggested_description: "Điều Discourse đề xuất bên dưới một chủ đề. Mặc định."
+            ai_title: "Liên quan theo AI"
+            ai_description: "Các chủ đề gần nghĩa với chủ đề đang đọc."
+            ai_unavailable: "Bật chủ đề liên quan trong Discourse AI để chọn mục này."
+            style_title: "Kiểu"
+            card_title: "Thẻ"
+            card_description: "Ảnh bên cạnh tiêu đề. Mặc định."
+            full_title: "Ảnh đầy đủ"
+            full_description: "Tiêu đề phủ trên ảnh lớn."
           story_bar:
             title: Thanh Truyện
             description: Các câu chuyện của người đóng góp ở trên cùng của nguồn cấp

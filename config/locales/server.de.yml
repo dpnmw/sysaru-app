@@ -18,5 +18,13 @@ de:
       subscription_missing: Abonnement nicht gefunden. Das Gerät hat sich möglicherweise
         nach einem Abmelden neu registriert. Liste aktualisieren.
       user_missing: Benutzer für dieses Abonnement nicht gefunden.
+      home_slider_invalid: "Die Einstellungen des Startseiten-Sliders wurden nicht verstanden."
+      home_slider_style: "Wähle Ganzes Bild oder Karte."
+      home_slider_category: "Wähle eine Kategorie, die existiert."
+      home_slider_count: "Wie viele muss eine Zahl von 3 bis 10 sein."
+      related_topics_invalid: "Die Einstellungen für verwandte Themen wurden nicht verstanden."
+      related_topics_source: "Wähle Vorgeschlagen oder KI-verwandt."
+      related_topics_style: "Wähle Karte oder Ganzes Bild."
+      related_topics_ai_unavailable: "Aktiviere verwandte Themen in Discourse AI, um KI-verwandt auszuwählen."
     push:
       test_body: Dies ist eine Test-Push-Benachrichtigung.

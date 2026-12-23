@@ -213,6 +213,36 @@ bs_BA:
             title: Učesnici posta
             description: Avatari učesnika na dnu postova u glavnom feedu.
             row_title: Prikaži učesnike
+          home_slider:
+            title: "Klizač početne"
+            description: "Najnovije teme jedne kategorije, na početnom feedu aplikacije."
+            show_title: "Prikaži klizač"
+            show_description: "Ispod popularnih tema. Isključeno prema zadanim postavkama."
+            style_title: "Stil"
+            full_title: "Cijela slika"
+            full_description: "Naslov preko velike slike."
+            card_title: "Kartica"
+            card_description: "Slika pored naslova."
+            category_title: "Kategorija"
+            category_description: "Čitatelji koji je ne vide ne dobivaju klizač."
+            title_title: "Naslov"
+            title_description: "Prikazuje se iznad klizača. Prazno koristi naziv kategorije."
+            count_title: "Koliko"
+            count_description: "Od 3 do 10 tema, najnovije prve."
+          related_topics:
+            title: "Povezane teme"
+            description: "Prikazuju se na kraju teme u aplikaciji. Klizač početne ima vlastiti stil."
+            source_title: "Teme za prikaz"
+            suggested_title: "Predloženo"
+            suggested_description: "Ono što Discourse predlaže ispod teme. Zadano."
+            ai_title: "AI povezano"
+            ai_description: "Teme slične po značenju onoj koja se čita."
+            ai_unavailable: "Uključite povezane teme u Discourse AI da biste ovo odabrali."
+            style_title: "Stil"
+            card_title: "Kartica"
+            card_description: "Slika pored naslova. Zadano."
+            full_title: "Cijela slika"
+            full_description: "Naslov preko velike slike."
           story_bar:
             title: Story Bar
             description: Priče doprinosača na vrhu glavnog feeda.

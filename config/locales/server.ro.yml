@@ -18,5 +18,13 @@ ro:
       subscription_missing: Abonamentul nu a fost găsit. Dispozitivul ar putea să
         se fi reînregistrat după deconectare. Actualizare listă.
       user_missing: Utilizator nu găsit pentru acest abonament.
+      home_slider_invalid: "Setările slider-ului principal nu au fost înțelese."
+      home_slider_style: "Alege Imagine completă sau Card."
+      home_slider_category: "Alege o categorie care există."
+      home_slider_count: "Câte trebuie să fie un număr de la 3 la 10."
+      related_topics_invalid: "Setările subiectelor similare nu au fost înțelese."
+      related_topics_source: "Alege Sugerate sau Similare prin IA."
+      related_topics_style: "Alege Card sau Imagine completă."
+      related_topics_ai_unavailable: "Activează subiectele similare în Discourse AI pentru a alege Similare prin IA."
     push:
       test_body: Aceasta este o notificare push de test.

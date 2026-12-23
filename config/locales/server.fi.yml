@@ -18,5 +18,13 @@ fi:
       subscription_missing: Tilauetta ei löytynyt. Laite on saattanut rekisteröityä
         uudelleen uloskirjautumisen jälkeen. Listan päivittäminen.
       user_missing: Käyttäjää ei löytynyt tälle tilaukselle.
+      home_slider_invalid: "Etusivun liukusäätimen asetuksia ei ymmärretty."
+      home_slider_style: "Valitse koko kuva tai kortti."
+      home_slider_category: "Valitse olemassa oleva kategoria."
+      home_slider_count: "Määrän on oltava luku kolmesta kymmeneen."
+      related_topics_invalid: "Liittyvien aiheiden asetuksia ei ymmärretty."
+      related_topics_source: "Valitse ehdotetut tai tekoälyn liittämät."
+      related_topics_style: "Valitse kortti tai koko kuva."
+      related_topics_ai_unavailable: "Ota liittyvät aiheet käyttöön Discourse AI:ssa valitaksesi tekoälyn liittämät."
     push:
       test_body: Tämä on testipush-ilmoitus.

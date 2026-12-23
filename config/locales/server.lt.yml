@@ -17,5 +17,13 @@ lt:
       subscription_missing: Prenumerata nerasta. Įrenginys gali būti užregistruotas
         po išsinamdomo. Atnaujinant sąrašą.
       user_missing: Ši prenumerata nėra naudotojas.
+      home_slider_invalid: "Pradžios skaidrių juostos nustatymai nesuprasti."
+      home_slider_style: "Pasirinkite visą paveikslėlį arba kortelę."
+      home_slider_category: "Pasirinkite esamą kategoriją."
+      home_slider_count: "Kiek turi būti skaičius nuo 3 iki 10."
+      related_topics_invalid: "Susijusių temų nustatymai nesuprasti."
+      related_topics_source: "Pasirinkite siūlomas arba susijusias per DI."
+      related_topics_style: "Pasirinkite kortelę arba visą paveikslėlį."
+      related_topics_ai_unavailable: "Įjunkite susijusias temas Discourse AI, kad pasirinktumėte susijusias per DI."
     push:
       test_body: Tai yra išbandymai išjungimas.

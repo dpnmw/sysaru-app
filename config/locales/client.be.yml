@@ -219,6 +219,36 @@ be:
             title: Удзельнікі дапасту
             description: Аватары ўдзельнікаў на ніжэй пры дапастах у галоўным ленце.
             row_title: Паказаць удзельнікаў
+          home_slider:
+            title: "Слайдэр галоўнай"
+            description: "Найноўшыя тэмы адной катэгорыі на галоўнай стужцы праграмы."
+            show_title: "Паказваць слайдэр"
+            show_description: "Пад гарачымі тэмамі. Па змаўчанні выключана."
+            style_title: "Стыль"
+            full_title: "Вялікая карцінка"
+            full_description: "Загаловак на вялікай карцінцы."
+            card_title: "Картка"
+            card_description: "Карцінка побач з загалоўкам."
+            category_title: "Катэгорыя"
+            category_description: "Чытачы, якія яе не бачаць, слайдэра не атрымаюць."
+            title_title: "Загаловак"
+            title_description: "Паказваецца над слайдэрам. Калі пуста, бярэцца назва катэгорыі."
+            count_title: "Колькі"
+            count_description: "Ад 3 да 10 тэм, самыя новыя першымі."
+          related_topics:
+            title: "Звязаныя тэмы"
+            description: "Паказваюцца ў канцы тэмы ў праграме. У слайдэра галоўнай свой стыль."
+            source_title: "Якія тэмы паказваць"
+            suggested_title: "Прапанаваныя"
+            suggested_description: "Што Discourse прапануе пад тэмай. Па змаўчанні."
+            ai_title: "Звязаныя праз ШІ"
+            ai_description: "Тэмы, блізкія па сэнсе да той, што чытаецца."
+            ai_unavailable: "Уключыце звязаныя тэмы ў Discourse AI, каб выбраць гэта."
+            style_title: "Стыль"
+            card_title: "Картка"
+            card_description: "Карцінка побач з загалоўкам. Па змаўчанні."
+            full_title: "Вялікая карцінка"
+            full_description: "Загаловак на вялікай карцінцы."
           story_bar:
             title: Паведамленне
             description: Аповесці ўдзельнікаў у верхам галоўнага ленца.

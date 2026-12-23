@@ -182,6 +182,36 @@ ja:
             title: 投稿参加者
             description: ホームフィードの投稿の下部に参加者のアバターが表示されます。
             row_title: 参加者を表示
+          home_slider:
+            title: "ホームのスライダー"
+            description: "1つのカテゴリの最新トピックを、アプリのホームフィードに表示します。"
+            show_title: "スライダーを表示"
+            show_description: "人気トピックの下に表示されます。初期設定ではオフです。"
+            style_title: "スタイル"
+            full_title: "全面画像"
+            full_description: "大きな画像の上にタイトルを表示します。"
+            card_title: "カード"
+            card_description: "タイトルの横に画像を表示します。"
+            category_title: "カテゴリ"
+            category_description: "見られない読者にはスライダーは表示されません。"
+            title_title: "タイトル"
+            title_description: "スライダーの上に表示されます。空の場合はカテゴリ名を使います。"
+            count_title: "表示数"
+            count_description: "3〜10件、新しい順。"
+          related_topics:
+            title: "関連トピック"
+            description: "アプリでトピックの最後に表示されます。ホームのスライダーは独自のスタイルのままです。"
+            source_title: "表示するトピック"
+            suggested_title: "おすすめ"
+            suggested_description: "Discourse がトピックの下に提案するもの。初期設定です。"
+            ai_title: "AI 関連"
+            ai_description: "読んでいるトピックと意味が近いトピック。"
+            ai_unavailable: "これを選ぶには、Discourse AI で関連トピックをオンにしてください。"
+            style_title: "スタイル"
+            card_title: "カード"
+            card_description: "タイトルの横に画像を表示します。初期設定です。"
+            full_title: "全面画像"
+            full_description: "大きな画像の上にタイトルを表示します。"
           story_bar:
             title: ストーリーバー
             description: ホームフィード上部の貢献者のストーリー。

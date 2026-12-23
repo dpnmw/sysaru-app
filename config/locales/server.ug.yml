@@ -18,5 +18,13 @@ ug:
       subscription_missing: Obuna topilmadi. Qurilma chiqishdan keyin qayta ro'yxatga
         o'rganishi mumkin. Ro'yxatni yangilash.
       user_missing: Bu obuna uchun foydalanuvchi topilmadi.
+      home_slider_invalid: "باش بەت سىلاىدېرىنىڭ تەڭشەكلىرى چۈشىنىلمىدى."
+      home_slider_style: "تولۇق رەسىم ياكى كارتا تاللاڭ."
+      home_slider_category: "مەۋجۇت بىر تۈرنى تاللاڭ."
+      home_slider_count: "قانچە 3 تىن 10 غىچە بولغان سان بولۇشى كېرەك."
+      related_topics_invalid: "مۇناسىۋەتلىك تېمىلارنىڭ تەڭشەكلىرى چۈشىنىلمىدى."
+      related_topics_source: "تەكلىپ قىلىنغان ياكى AI مۇناسىۋەتلىك تاللاڭ."
+      related_topics_style: "كارتا ياكى تولۇق رەسىم تاللاڭ."
+      related_topics_ai_unavailable: "AI مۇناسىۋەتلىك تاللاش ئۈچۈن Discourse AI دا مۇناسىۋەتلىك تېمىلارنى ئېچىڭ."
     push:
       test_body: Bu sinov push bildirishnomasi.

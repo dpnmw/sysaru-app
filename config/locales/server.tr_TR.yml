@@ -18,5 +18,13 @@ tr_TR:
       subscription_missing: Abonelik bulunamadı. Cihaz oturum kapatmadan sonra yeniden
         kaydolmuş olabilir. Listeyi yeniliyorum.
       user_missing: Bu abonelik için kullanıcı bulunamadı.
+      home_slider_invalid: "Ana sayfa kaydırıcısı ayarları anlaşılamadı."
+      home_slider_style: "Tam resim veya Kart seçin."
+      home_slider_category: "Var olan bir kategori seçin."
+      home_slider_count: "Kaç tane, 3 ile 10 arasında bir sayı olmalı."
+      related_topics_invalid: "İlgili konular ayarları anlaşılamadı."
+      related_topics_source: "Önerilen veya Yapay zekâ ilgili seçin."
+      related_topics_style: "Kart veya Tam resim seçin."
+      related_topics_ai_unavailable: "Yapay zekâ ilgili seçmek için Discourse AI'da ilgili konuları açın."
     push:
       test_body: Bu bir test anlık bildirimidir.

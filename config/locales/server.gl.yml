@@ -18,5 +18,13 @@ gl:
       subscription_missing: Suscripción non atopada. O dispositivo poderá ter rexistrado
         de novo despois dun sign out. Refrescando a lista.
       user_missing: Usuario non atopado para esta suscripción.
+      home_slider_invalid: "Non se entenderon os axustes do control deslizante de inicio."
+      home_slider_style: "Escolle imaxe completa ou tarxeta."
+      home_slider_category: "Escolle unha categoría que exista."
+      home_slider_count: "Cantos debe ser un número de 3 a 10."
+      related_topics_invalid: "Non se entenderon os axustes dos temas relacionados."
+      related_topics_source: "Escolle suxeridos ou relacionados por IA."
+      related_topics_style: "Escolle tarxeta ou imaxe completa."
+      related_topics_ai_unavailable: "Activa os temas relacionados en Discourse AI para escoller relacionados por IA."
     push:
       test_body: Esta é unha notificación axeita de proba.

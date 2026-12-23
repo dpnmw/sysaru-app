@@ -18,5 +18,13 @@ pt:
       subscription_missing: Subscrição não encontrada. O dispositivo pode ter se reenquadrado
         após um logout. A lista está a ser atualizada.
       user_missing: Utilizador não encontrado para esta subscrição.
+      home_slider_invalid: "As definições do carrossel da página inicial não foram compreendidas."
+      home_slider_style: "Escolha Imagem inteira ou Cartão."
+      home_slider_category: "Escolha uma categoria que exista."
+      home_slider_count: "Quantos tem de ser um número de 3 a 10."
+      related_topics_invalid: "As definições dos tópicos relacionados não foram compreendidas."
+      related_topics_source: "Escolha Sugeridos ou Relacionados por IA."
+      related_topics_style: "Escolha Cartão ou Imagem inteira."
+      related_topics_ai_unavailable: "Ative os tópicos relacionados no Discourse AI para escolher Relacionados por IA."
     push:
       test_body: Esta é uma notificação push de teste.

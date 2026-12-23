@@ -214,6 +214,36 @@ de:
             title: Beitragsteilnehmer
             description: Avatare der Teilnehmer unten bei Beiträgen im Haupt-Feed.
             row_title: Teilnehmer anzeigen
+          home_slider:
+            title: "Startseiten-Slider"
+            description: "Die neuesten Themen einer Kategorie im Startfeed der App."
+            show_title: "Slider anzeigen"
+            show_description: "Unter den beliebten Themen. Standardmäßig aus."
+            style_title: "Stil"
+            full_title: "Ganzes Bild"
+            full_description: "Titel über einem großen Bild."
+            card_title: "Karte"
+            card_description: "Bild neben dem Titel."
+            category_title: "Kategorie"
+            category_description: "Leser, die sie nicht sehen können, bekommen keinen Slider."
+            title_title: "Titel"
+            title_description: "Wird über dem Slider angezeigt. Leer verwendet den Kategorienamen."
+            count_title: "Wie viele"
+            count_description: "3 bis 10 Themen, die neuesten zuerst."
+          related_topics:
+            title: "Verwandte Themen"
+            description: "Wird am Ende eines Themas in der App angezeigt. Der Startseiten-Slider behält seinen eigenen Stil."
+            source_title: "Anzuzeigende Themen"
+            suggested_title: "Vorgeschlagen"
+            suggested_description: "Was Discourse unter einem Thema vorschlägt. Standard."
+            ai_title: "KI-verwandt"
+            ai_description: "Themen mit ähnlicher Bedeutung wie das gelesene."
+            ai_unavailable: "Aktiviere verwandte Themen in Discourse AI, um dies auszuwählen."
+            style_title: "Stil"
+            card_title: "Karte"
+            card_description: "Bild neben dem Titel. Standard."
+            full_title: "Ganzes Bild"
+            full_description: "Titel über einem großen Bild."
           story_bar:
             title: Story Bar
             description: Beiträge von Mitwirkenden oben im Haupt-Feed.

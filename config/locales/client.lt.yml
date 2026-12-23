@@ -215,6 +215,36 @@ lt:
             title: Postų dalyviai
             description: Dalyvių avatarai postų apačioje esantys pagrindinėje лентоje.
             row_title: Rodyti dalyvius
+          home_slider:
+            title: "Pradžios skaidrių juosta"
+            description: "Naujausios vienos kategorijos temos programėlės pradžios sraute."
+            show_title: "Rodyti skaidrių juostą"
+            show_description: "Po populiariomis temomis. Pagal numatytuosius nustatymus išjungta."
+            style_title: "Stilius"
+            full_title: "Visas paveikslėlis"
+            full_description: "Pavadinimas virš didelio paveikslėlio."
+            card_title: "Kortelė"
+            card_description: "Paveikslėlis šalia pavadinimo."
+            category_title: "Kategorija"
+            category_description: "Skaitytojai, kurie jos nemato, skaidrių juostos negauna."
+            title_title: "Pavadinimas"
+            title_description: "Rodomas virš skaidrių juostos. Tuščias naudoja kategorijos pavadinimą."
+            count_title: "Kiek"
+            count_description: "Nuo 3 iki 10 temų, naujausios pirmiausia."
+          related_topics:
+            title: "Susijusios temos"
+            description: "Rodomos temos pabaigoje programėlėje. Pradžios skaidrių juosta turi savo stilių."
+            source_title: "Rodomos temos"
+            suggested_title: "Siūlomos"
+            suggested_description: "Tai, ką Discourse siūlo po tema. Numatytoji."
+            ai_title: "Susijusios per DI"
+            ai_description: "Temos, savo prasme artimos skaitomai."
+            ai_unavailable: "Įjunkite susijusias temas Discourse AI, kad tai pasirinktumėte."
+            style_title: "Stilius"
+            card_title: "Kortelė"
+            card_description: "Paveikslėlis šalia pavadinimo. Numatytoji."
+            full_title: "Visas paveikslėlis"
+            full_description: "Pavadinimas virš didelio paveikslėlio."
           story_bar:
             title: Pasahitų juosta
             description: Autoriaus istorijos viršuje pagrindinėje ленtoje.

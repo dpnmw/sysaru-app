@@ -201,6 +201,36 @@ he:
             title: משתתפי פוסט
             description: אווטארים של משתתפים בתחתית הפוסטים בפיד הבית.
             row_title: הצג משתתפים
+          home_slider:
+            title: "סליידר דף הבית"
+            description: "הנושאים החדשים ביותר של קטגוריה אחת, בפיד הבית של האפליקציה."
+            show_title: "הצגת הסליידר"
+            show_description: "מתחת לנושאים הפופולריים. כבוי כברירת מחדל."
+            style_title: "סגנון"
+            full_title: "תמונה מלאה"
+            full_description: "כותרת מעל תמונה גדולה."
+            card_title: "כרטיס"
+            card_description: "תמונה לצד הכותרת."
+            category_title: "קטגוריה"
+            category_description: "קוראים שלא יכולים לראות אותה לא מקבלים סליידר."
+            title_title: "כותרת"
+            title_description: "מוצגת מעל הסליידר. אם ריקה, משתמשים בשם הקטגוריה."
+            count_title: "כמה"
+            count_description: "3 עד 10 נושאים, החדשים ראשונים."
+          related_topics:
+            title: "נושאים קשורים"
+            description: "מוצגים בסוף נושא באפליקציה. לסליידר דף הבית יש סגנון משלו."
+            source_title: "נושאים להצגה"
+            suggested_title: "מוצעים"
+            suggested_description: "מה ש-Discourse מציע מתחת לנושא. ברירת מחדל."
+            ai_title: "קשורים לפי AI"
+            ai_description: "נושאים קרובים במשמעותם לנושא הנקרא."
+            ai_unavailable: "כדי לבחור באפשרות זו, הפעילו נושאים קשורים ב-Discourse AI."
+            style_title: "סגנון"
+            card_title: "כרטיס"
+            card_description: "תמונה לצד הכותרת. ברירת מחדל."
+            full_title: "תמונה מלאה"
+            full_description: "כותרת מעל תמונה גדולה."
           story_bar:
             title: סרגל הסיפורים
             description: סיפורי תורמים בחלק העליון של פיד הבית.

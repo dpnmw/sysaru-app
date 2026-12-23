@@ -206,6 +206,36 @@ lv:
             title: Ziņojuma dalībnieki
             description: Dalībnieku avatāri zem ziņojumiem sākuma ekrānā.
             row_title: Rādīt dalībniekus
+          home_slider:
+            title: "Sākumlapas slaidrāde"
+            description: "Vienas kategorijas jaunākās tēmas lietotnes sākuma plūsmā."
+            show_title: "Rādīt slaidrādi"
+            show_description: "Zem populārajām tēmām. Pēc noklusējuma izslēgta."
+            style_title: "Stils"
+            full_title: "Pilns attēls"
+            full_description: "Virsraksts virs liela attēla."
+            card_title: "Kartīte"
+            card_description: "Attēls blakus virsrakstam."
+            category_title: "Kategorija"
+            category_description: "Lasītāji, kas to neredz, slaidrādi nesaņem."
+            title_title: "Virsraksts"
+            title_description: "Tiek rādīts virs slaidrādes. Ja tukšs, izmanto kategorijas nosaukumu."
+            count_title: "Cik daudz"
+            count_description: "No 3 līdz 10 tēmām, jaunākās pirmās."
+          related_topics:
+            title: "Saistītās tēmas"
+            description: "Tiek rādītas tēmas beigās lietotnē. Sākumlapas slaidrādei ir savs stils."
+            source_title: "Rādāmās tēmas"
+            suggested_title: "Ieteiktās"
+            suggested_description: "Ko Discourse iesaka zem tēmas. Noklusējums."
+            ai_title: "Saistītās ar MI"
+            ai_description: "Tēmas, kas pēc nozīmes ir tuvu lasāmajai."
+            ai_unavailable: "Ieslēdziet saistītās tēmas Discourse AI, lai to izvēlētos."
+            style_title: "Stils"
+            card_title: "Kartīte"
+            card_description: "Attēls blakus virsrakstam. Noklusējums."
+            full_title: "Pilns attēls"
+            full_description: "Virsraksts virs liela attēla."
           story_bar:
             title: Stāstnes josla
             description: Kontributoru stāstnes virs sākuma ekrāna.

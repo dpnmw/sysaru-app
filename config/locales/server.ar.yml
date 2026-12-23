@@ -17,5 +17,13 @@ ar:
       subscription_missing: لم يتم العثور على الاشتراك. قد يكون الجهاز قد أعاد التسجيل
         بعد تسجيل الخروج. تحديث القائمة.
       user_missing: لم يتم العثور على المستخدم لهذا الاشتراك.
+      home_slider_invalid: "لم يتم فهم إعدادات شريط الصفحة الرئيسية."
+      home_slider_style: "اختر صورة كاملة أو بطاقة."
+      home_slider_category: "اختر فئة موجودة."
+      home_slider_count: "يجب أن يكون العدد رقمًا من 3 إلى 10."
+      related_topics_invalid: "لم يتم فهم إعدادات المواضيع ذات الصلة."
+      related_topics_source: "اختر مقترحة أو ذات صلة بالذكاء الاصطناعي."
+      related_topics_style: "اختر بطاقة أو صورة كاملة."
+      related_topics_ai_unavailable: "فعّل المواضيع ذات الصلة في Discourse AI لاختيار ذات صلة بالذكاء الاصطناعي."
     push:
       test_body: هذه رسالة دفع اختبارية.

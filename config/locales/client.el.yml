@@ -226,6 +226,36 @@ el:
             description: Αفاتάρ των συμμετεχόντων στο κάτω μέρος των στοά στην αρχική
               ροή.
             row_title: Εμφάνιση Συμμετεχόντων
+          home_slider:
+            title: "Slider αρχικής"
+            description: "Τα νεότερα θέματα μιας κατηγορίας, στη ροή αρχικής της εφαρμογής."
+            show_title: "Εμφάνιση slider"
+            show_description: "Κάτω από τα δημοφιλή θέματα. Απενεργοποιημένο από προεπιλογή."
+            style_title: "Στυλ"
+            full_title: "Πλήρης εικόνα"
+            full_description: "Τίτλος πάνω σε μεγάλη εικόνα."
+            card_title: "Κάρτα"
+            card_description: "Εικόνα δίπλα στον τίτλο."
+            category_title: "Κατηγορία"
+            category_description: "Οι αναγνώστες που δεν τη βλέπουν δεν λαμβάνουν slider."
+            title_title: "Τίτλος"
+            title_description: "Εμφανίζεται πάνω από το slider. Αν είναι κενό, χρησιμοποιείται το όνομα της κατηγορίας."
+            count_title: "Πόσα"
+            count_description: "Από 3 έως 10 θέματα, τα νεότερα πρώτα."
+          related_topics:
+            title: "Σχετικά θέματα"
+            description: "Εμφανίζονται στο τέλος ενός θέματος στην εφαρμογή. Το slider αρχικής έχει δικό του στυλ."
+            source_title: "Θέματα προς εμφάνιση"
+            suggested_title: "Προτεινόμενα"
+            suggested_description: "Ό,τι προτείνει το Discourse κάτω από ένα θέμα. Προεπιλογή."
+            ai_title: "Σχετικά με AI"
+            ai_description: "Θέματα με κοντινό νόημα με αυτό που διαβάζεται."
+            ai_unavailable: "Ενεργοποιήστε τα σχετικά θέματα στο Discourse AI για να το επιλέξετε."
+            style_title: "Στυλ"
+            card_title: "Κάρτα"
+            card_description: "Εικόνα δίπλα στον τίτλο. Προεπιλογή."
+            full_title: "Πλήρης εικόνα"
+            full_description: "Τίτλος πάνω σε μεγάλη εικόνα."
           story_bar:
             title: Μπάρα Ιστορίες
             description: Ιστορίες συνεισφέροντος στην κορυφή της αρχικής ροής.

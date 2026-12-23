@@ -215,6 +215,36 @@ sr:
             title: Učesnici posta
             description: Avatari učesnika na dnu postova na početnom feedu.
             row_title: Prikaži učesnike
+          home_slider:
+            title: "Клизач почетне"
+            description: "Најновије теме једне категорије, у почетном фиду апликације."
+            show_title: "Прикажи клизач"
+            show_description: "Испод популарних тема. Подразумевано искључено."
+            style_title: "Стил"
+            full_title: "Цела слика"
+            full_description: "Наслов преко велике слике."
+            card_title: "Картица"
+            card_description: "Слика поред наслова."
+            category_title: "Категорија"
+            category_description: "Читаоци који је не виде не добијају клизач."
+            title_title: "Наслов"
+            title_description: "Приказује се изнад клизача. Празно користи назив категорије."
+            count_title: "Колико"
+            count_description: "Од 3 до 10 тема, најновије прве."
+          related_topics:
+            title: "Сродне теме"
+            description: "Приказују се на крају теме у апликацији. Клизач почетне има сопствени стил."
+            source_title: "Теме за приказ"
+            suggested_title: "Предложено"
+            suggested_description: "Оно што Discourse предлаже испод теме. Подразумевано."
+            ai_title: "Сродно преко ВИ"
+            ai_description: "Теме по значењу блиске оној која се чита."
+            ai_unavailable: "Укључите сродне теме у Discourse AI да бисте ово изабрали."
+            style_title: "Стил"
+            card_title: "Картица"
+            card_description: "Слика поред наслова. Подразумевано."
+            full_title: "Цела слика"
+            full_description: "Наслов преко велике слике."
           story_bar:
             title: Story Bar
             description: Priče doprinosača na vrhu početnog feeda.

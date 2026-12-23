@@ -18,5 +18,13 @@ pl_PL:
       subscription_missing: Subskrypcja nie znaleziona. Urządzenie mogło ponownie
         się zarejestrować po wylogowaniu. Odświeżanie listy.
       user_missing: Użytkownik nie znaleziony dla tej subskrypcji.
+      home_slider_invalid: "Nie zrozumiano ustawień suwaka strony głównej."
+      home_slider_style: "Wybierz Pełny obraz lub Kartę."
+      home_slider_category: "Wybierz istniejącą kategorię."
+      home_slider_count: "Ile musi być liczbą od 3 do 10."
+      related_topics_invalid: "Nie zrozumiano ustawień powiązanych tematów."
+      related_topics_source: "Wybierz Sugerowane lub Powiązane przez AI."
+      related_topics_style: "Wybierz Kartę lub Pełny obraz."
+      related_topics_ai_unavailable: "Włącz powiązane tematy w Discourse AI, aby wybrać Powiązane przez AI."
     push:
       test_body: To jest testowe powiadomienie push.

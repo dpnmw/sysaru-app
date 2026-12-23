@@ -210,6 +210,36 @@ nb_NO:
             title: Innleggsdeltakere
             description: Profilbilder av deltakere nederst i innlegg på hjemme-feeden.
             row_title: Vis deltakere
+          home_slider:
+            title: "Forsideslider"
+            description: "En kategoris nyeste emner, i appens forsidefeed."
+            show_title: "Vis slider"
+            show_description: "Under populære emner. Av som standard."
+            style_title: "Stil"
+            full_title: "Fullt bilde"
+            full_description: "Tittel over et stort bilde."
+            card_title: "Kort"
+            card_description: "Bilde ved siden av tittelen."
+            category_title: "Kategori"
+            category_description: "Lesere som ikke kan se den, får ingen slider."
+            title_title: "Tittel"
+            title_description: "Vises over slideren. Tom bruker kategoriens navn."
+            count_title: "Hvor mange"
+            count_description: "Fra 3 til 10 emner, nyeste først."
+          related_topics:
+            title: "Relaterte emner"
+            description: "Vises nederst i et emne i appen. Forsidesliderne har sin egen stil."
+            source_title: "Emner som vises"
+            suggested_title: "Foreslåtte"
+            suggested_description: "Det Discourse foreslår under et emne. Standard."
+            ai_title: "AI-relaterte"
+            ai_description: "Emner som ligger nær det som leses i betydning."
+            ai_unavailable: "Slå på relaterte emner i Discourse AI for å velge dette."
+            style_title: "Stil"
+            card_title: "Kort"
+            card_description: "Bilde ved siden av tittelen. Standard."
+            full_title: "Fullt bilde"
+            full_description: "Tittel over et stort bilde."
           story_bar:
             title: Historie-/Story-linje
             description: Bidragsyterhistorier øverst på hjemme-feeden.

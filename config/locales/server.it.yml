@@ -18,5 +18,13 @@ it:
       subscription_missing: Abbonamento non trovato. Il dispositivo potrebbe essersi
         riregistrato dopo un logout. Aggiornamento dell'elenco.
       user_missing: Utente non trovato per questo abbonamento.
+      home_slider_invalid: "Le impostazioni dello slider della home non sono state capite."
+      home_slider_style: "Scegli Immagine intera o Scheda."
+      home_slider_category: "Scegli una categoria che esista."
+      home_slider_count: "Quanti deve essere un numero da 3 a 10."
+      related_topics_invalid: "Le impostazioni dei temi correlati non sono state capite."
+      related_topics_source: "Scegli Suggeriti o Correlati con IA."
+      related_topics_style: "Scegli Scheda o Immagine intera."
+      related_topics_ai_unavailable: "Attiva i temi correlati in Discourse AI per scegliere Correlati con IA."
     push:
       test_body: Questa è una notifica push di prova.

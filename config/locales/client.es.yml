@@ -231,6 +231,36 @@ es:
             description: Avatares de los participantes al pie de las publicaciones
               en el feed principal.
             row_title: Mostrar participantes
+          home_slider:
+            title: "Carrusel de inicio"
+            description: "Los temas más nuevos de una categoría, en el feed de inicio de la app."
+            show_title: "Mostrar el carrusel"
+            show_description: "Bajo los temas populares. Desactivado por defecto."
+            style_title: "Estilo"
+            full_title: "Imagen completa"
+            full_description: "Título sobre una imagen grande."
+            card_title: "Tarjeta"
+            card_description: "Imagen junto al título."
+            category_title: "Categoría"
+            category_description: "Los lectores que no la ven no reciben carrusel."
+            title_title: "Título"
+            title_description: "Se muestra sobre el carrusel. Vacío usa el nombre de la categoría."
+            count_title: "Cuántos"
+            count_description: "De 3 a 10 temas, los más nuevos primero."
+          related_topics:
+            title: "Temas relacionados"
+            description: "Se muestran al final de un tema en la app. El carrusel de inicio mantiene su propio estilo."
+            source_title: "Temas a mostrar"
+            suggested_title: "Sugeridos"
+            suggested_description: "Lo que Discourse sugiere bajo un tema. Predeterminado."
+            ai_title: "Relacionados por IA"
+            ai_description: "Temas cercanos en significado al que se lee."
+            ai_unavailable: "Activa los temas relacionados en Discourse AI para elegir esto."
+            style_title: "Estilo"
+            card_title: "Tarjeta"
+            card_description: "Imagen junto al título. Predeterminado."
+            full_title: "Imagen completa"
+            full_description: "Título sobre una imagen grande."
           story_bar:
             title: Barra de historias
             description: Historias de contribuyentes en la parte superior del feed

@@ -18,5 +18,13 @@ sr:
       subscription_missing: Pretplata nije pronađena. Uređaj je možda ponovo registrovan
         nakon odjave. Osvežavanje liste.
       user_missing: Korisnik nije pronađen za ovu pretplatu.
+      home_slider_invalid: "Подешавања клизача почетне нису разумљива."
+      home_slider_style: "Изаберите целу слику или картицу."
+      home_slider_category: "Изаберите категорију која постоји."
+      home_slider_count: "Колико мора бити број од 3 до 10."
+      related_topics_invalid: "Подешавања сродних тема нису разумљива."
+      related_topics_source: "Изаберите предложено или сродно преко ВИ."
+      related_topics_style: "Изаберите картицу или целу слику."
+      related_topics_ai_unavailable: "Укључите сродне теме у Discourse AI да бисте изабрали сродно преко ВИ."
     push:
       test_body: Ovo je test push obaveštenje.

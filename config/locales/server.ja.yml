@@ -15,5 +15,13 @@ ja:
       config_not_found: 設定エントリが見つかりません。
       subscription_missing: サブスクリプションが見つかりません。ログアウト後にデバイスが再登録された可能性があります。リストを更新しています。
       user_missing: このサブスクリプションのユーザーが見つかりません。
+      home_slider_invalid: "ホームのスライダーの設定を認識できませんでした。"
+      home_slider_style: "全面画像かカードを選んでください。"
+      home_slider_category: "存在するカテゴリを選んでください。"
+      home_slider_count: "表示数は3〜10の数字にしてください。"
+      related_topics_invalid: "関連トピックの設定を認識できませんでした。"
+      related_topics_source: "おすすめか AI 関連を選んでください。"
+      related_topics_style: "カードか全面画像を選んでください。"
+      related_topics_ai_unavailable: "AI 関連を選ぶには、Discourse AI で関連トピックをオンにしてください。"
     push:
       test_body: これはテストプッシュ通知です。

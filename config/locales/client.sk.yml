@@ -218,6 +218,36 @@ sk:
             description: Avatary účastníkov na spodnej časti príspevkov v hlavnom
               kanale.
             row_title: Zobraziť účastníkov
+          home_slider:
+            title: "Slider na úvode"
+            description: "Najnovšie témy jednej kategórie v úvodnom kanáli aplikácie."
+            show_title: "Zobraziť slider"
+            show_description: "Pod populárnymi témami. Predvolene vypnuté."
+            style_title: "Štýl"
+            full_title: "Celý obrázok"
+            full_description: "Nadpis cez veľký obrázok."
+            card_title: "Karta"
+            card_description: "Obrázok vedľa nadpisu."
+            category_title: "Kategória"
+            category_description: "Čitatelia, ktorí ju nevidia, slider nedostanú."
+            title_title: "Nadpis"
+            title_description: "Zobrazí sa nad sliderom. Prázdne použije názov kategórie."
+            count_title: "Koľko"
+            count_description: "3 až 10 tém, najnovšie prvé."
+          related_topics:
+            title: "Súvisiace témy"
+            description: "Zobrazujú sa na konci témy v aplikácii. Slider na úvode má vlastný štýl."
+            source_title: "Témy na zobrazenie"
+            suggested_title: "Navrhované"
+            suggested_description: "Čo Discourse navrhuje pod témou. Predvolené."
+            ai_title: "Súvisiace cez AI"
+            ai_description: "Témy blízke významom tej, ktorá sa číta."
+            ai_unavailable: "Zapnite súvisiace témy v Discourse AI, aby ste to mohli vybrať."
+            style_title: "Štýl"
+            card_title: "Karta"
+            card_description: "Obrázok vedľa nadpisu. Predvolené."
+            full_title: "Celý obrázok"
+            full_description: "Nadpis cez veľký obrázok."
           story_bar:
             title: Story Bar
             description: Príspevky tvorcov na vrchnej časti hlavného kanála.

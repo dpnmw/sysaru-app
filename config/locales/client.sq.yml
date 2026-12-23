@@ -219,6 +219,36 @@ sq:
             description: Avatarët e pjesëmarrësve në fund të postimeve në prezantimin
               kryesor.
             row_title: Tregoni Pjesëmarrësit
+          home_slider:
+            title: "Slider i faqes kryesore"
+            description: "Temat më të reja të një kategorie, në rrjedhën kryesore të aplikacionit."
+            show_title: "Shfaq slider-in"
+            show_description: "Nën temat e njohura. I çaktivizuar si parazgjedhje."
+            style_title: "Stili"
+            full_title: "Foto e plotë"
+            full_description: "Titulli mbi një foto të madhe."
+            card_title: "Kartë"
+            card_description: "Foto pranë titullit."
+            category_title: "Kategoria"
+            category_description: "Lexuesit që nuk e shohin nuk marrin slider."
+            title_title: "Titulli"
+            title_description: "Shfaqet mbi slider-in. I zbrazët përdor emrin e kategorisë."
+            count_title: "Sa"
+            count_description: "Nga 3 deri në 10 tema, më të rejat të parat."
+          related_topics:
+            title: "Tema të lidhura"
+            description: "Shfaqen në fund të një teme në aplikacion. Slider-i kryesor ruan stilin e vet."
+            source_title: "Temat për t'u shfaqur"
+            suggested_title: "Të sugjeruara"
+            suggested_description: "Ajo që Discourse sugjeron nën një temë. Parazgjedhja."
+            ai_title: "Të lidhura me AI"
+            ai_description: "Tema afër në kuptim me atë që lexohet."
+            ai_unavailable: "Aktivizo temat e lidhura në Discourse AI për ta zgjedhur këtë."
+            style_title: "Stili"
+            card_title: "Kartë"
+            card_description: "Foto pranë titullit. Parazgjedhja."
+            full_title: "Foto e plotë"
+            full_description: "Titulli mbi një foto të madhe."
           story_bar:
             title: Shkalla e Tregimit
             description: Tregimet e kontribuuesve në pjesën e sipërme të prezantimit

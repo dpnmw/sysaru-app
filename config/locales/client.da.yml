@@ -206,6 +206,36 @@ da:
             title: Indlægspartnere
             description: Profilbilleder af deltagere nederst på indlæg i hovedfoden.
             row_title: Vis Deltagere
+          home_slider:
+            title: "Forsideslider"
+            description: "En kategoris nyeste emner, i appens forsidefeed."
+            show_title: "Vis slider"
+            show_description: "Under populære emner. Fra som standard."
+            style_title: "Stil"
+            full_title: "Fuldt billede"
+            full_description: "Titel over et stort billede."
+            card_title: "Kort"
+            card_description: "Billede ved siden af titlen."
+            category_title: "Kategori"
+            category_description: "Læsere, der ikke kan se den, får ingen slider."
+            title_title: "Titel"
+            title_description: "Vises over slideren. Tom bruger kategoriens navn."
+            count_title: "Hvor mange"
+            count_description: "Fra 3 til 10 emner, nyeste først."
+          related_topics:
+            title: "Relaterede emner"
+            description: "Vises i bunden af et emne i appen. Forsidesliderne har deres egen stil."
+            source_title: "Emner der vises"
+            suggested_title: "Foreslåede"
+            suggested_description: "Det Discourse foreslår under et emne. Standard."
+            ai_title: "AI-relateret"
+            ai_description: "Emner med lignende betydning som det, der læses."
+            ai_unavailable: "Slå relaterede emner til i Discourse AI for at vælge denne."
+            style_title: "Stil"
+            card_title: "Kort"
+            card_description: "Billede ved siden af titlen. Standard."
+            full_title: "Fuldt billede"
+            full_description: "Titel over et stort billede."
           story_bar:
             title: Story Bar
             description: Bidragyderhistorier øverst på hovedfoden.

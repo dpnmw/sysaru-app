@@ -18,5 +18,13 @@ ur:
       subscription_missing: سبسکرپشن نہیں ملی۔ ڈیوائس لاگ آؤٹ کے بعد دوبارہ رجسٹر
         ہو سکتی ہے۔ فہرست کو تازہ کر رہا ہے۔
       user_missing: اس سبسکرپشن کے لیے صارف نہیں ملا۔
+      home_slider_invalid: "ہوم سلائیڈر کی ترتیبات سمجھ میں نہیں آئیں۔"
+      home_slider_style: "پوری تصویر یا کارڈ منتخب کریں۔"
+      home_slider_category: "کوئی موجود زمرہ منتخب کریں۔"
+      home_slider_count: "کتنے کو 3 سے 10 کے درمیان عدد ہونا چاہیے۔"
+      related_topics_invalid: "متعلقہ موضوعات کی ترتیبات سمجھ میں نہیں آئیں۔"
+      related_topics_source: "تجویز کردہ یا AI سے متعلقہ منتخب کریں۔"
+      related_topics_style: "کارڈ یا پوری تصویر منتخب کریں۔"
+      related_topics_ai_unavailable: "AI سے متعلقہ منتخب کرنے کے لیے Discourse AI میں متعلقہ موضوعات آن کریں۔"
     push:
       test_body: یہ ایک ٹیسٹ پش نوٹیفیکیشن ہے۔

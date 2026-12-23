@@ -223,6 +223,36 @@ gl:
             description: Avatares dos participantes no fondo das publicacións na páxina
               principal.
             row_title: Mostrar Participantes
+          home_slider:
+            title: "Control deslizante de inicio"
+            description: "Os temas máis novos dunha categoría, na canle de inicio da aplicación."
+            show_title: "Mostrar o control deslizante"
+            show_description: "Baixo os temas populares. Desactivado por defecto."
+            style_title: "Estilo"
+            full_title: "Imaxe completa"
+            full_description: "Título sobre unha imaxe grande."
+            card_title: "Tarxeta"
+            card_description: "Imaxe xunto ao título."
+            category_title: "Categoría"
+            category_description: "Os lectores que non a ven non reciben control deslizante."
+            title_title: "Título"
+            title_description: "Móstrase sobre o control deslizante. Baleiro usa o nome da categoría."
+            count_title: "Cantos"
+            count_description: "De 3 a 10 temas, os máis novos primeiro."
+          related_topics:
+            title: "Temas relacionados"
+            description: "Móstranse ao final dun tema na aplicación. O control deslizante de inicio mantén o seu propio estilo."
+            source_title: "Temas a mostrar"
+            suggested_title: "Suxeridos"
+            suggested_description: "O que Discourse suxire baixo un tema. Predeterminado."
+            ai_title: "Relacionados por IA"
+            ai_description: "Temas próximos en significado ao que se le."
+            ai_unavailable: "Activa os temas relacionados en Discourse AI para escoller isto."
+            style_title: "Estilo"
+            card_title: "Tarxeta"
+            card_description: "Imaxe xunto ao título. Predeterminado."
+            full_title: "Imaxe completa"
+            full_description: "Título sobre unha imaxe grande."
           story_bar:
             title: Barra da Historia
             description: Contas dos contribuyentes ao longo da páxina principal.

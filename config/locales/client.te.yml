@@ -216,6 +216,36 @@ te:
             title: పోస్ట్ పాల్గొనేవారు
             description: హోమ్ ఫీడ్‌లోని పోస్ట్‌ల దిగువన పాల్గొనేవారి అవతార్లు.
             row_title: పాల్గొనేవారిని చూపించు
+          home_slider:
+            title: "హోమ్ స్లైడర్"
+            description: "ఒక వర్గంలోని కొత్త అంశాలు, యాప్ హోమ్ ఫీడ్‌లో."
+            show_title: "స్లైడర్ చూపించు"
+            show_description: "ప్రముఖ అంశాల కింద. డిఫాల్ట్‌గా ఆఫ్."
+            style_title: "శైలి"
+            full_title: "పూర్తి చిత్రం"
+            full_description: "పెద్ద చిత్రంపై శీర్షిక."
+            card_title: "కార్డ్"
+            card_description: "శీర్షిక పక్కన చిత్రం."
+            category_title: "వర్గం"
+            category_description: "దాన్ని చూడలేని పాఠకులకు స్లైడర్ రాదు."
+            title_title: "శీర్షిక"
+            title_description: "స్లైడర్ పైన కనిపిస్తుంది. ఖాళీగా ఉంటే వర్గం పేరు వాడతారు."
+            count_title: "ఎన్ని"
+            count_description: "3 నుండి 10 అంశాలు, కొత్తవి ముందు."
+          related_topics:
+            title: "సంబంధిత అంశాలు"
+            description: "యాప్‌లో అంశం చివర కనిపిస్తాయి. హోమ్ స్లైడర్‌కు దాని స్వంత శైలి ఉంటుంది."
+            source_title: "చూపించాల్సిన అంశాలు"
+            suggested_title: "సూచించినవి"
+            suggested_description: "Discourse అంశం కింద సూచించేవి. డిఫాల్ట్."
+            ai_title: "AI సంబంధిత"
+            ai_description: "చదువుతున్న అంశానికి అర్థంలో దగ్గరగా ఉన్న అంశాలు."
+            ai_unavailable: "దీన్ని ఎంచుకోవడానికి Discourse AIలో సంబంధిత అంశాలను ఆన్ చేయండి."
+            style_title: "శైలి"
+            card_title: "కార్డ్"
+            card_description: "శీర్షిక పక్కన చిత్రం. డిఫాల్ట్."
+            full_title: "పూర్తి చిత్రం"
+            full_description: "పెద్ద చిత్రంపై శీర్షిక."
           story_bar:
             title: స్టోరీ బార్
             description: హోమ్ ఫీడ్‌కు పైభాగంలో సహ contributors కథలు.

@@ -18,5 +18,13 @@ bs_BA:
       subscription_missing: Pretplata nije pronađena. Uređaj je možda ponovo registriran
         nakon odjave. Osvježavanje liste.
       user_missing: Korisnik nije pronađen za ovu pretplatu.
+      home_slider_invalid: "Postavke klizača početne nisu razumljive."
+      home_slider_style: "Odaberite cijelu sliku ili karticu."
+      home_slider_category: "Odaberite kategoriju koja postoji."
+      home_slider_count: "Broj mora biti između 3 i 10."
+      related_topics_invalid: "Postavke povezanih tema nisu razumljive."
+      related_topics_source: "Odaberite predloženo ili AI povezano."
+      related_topics_style: "Odaberite karticu ili cijelu sliku."
+      related_topics_ai_unavailable: "Uključite povezane teme u Discourse AI da biste odabrali AI povezano."
     push:
       test_body: Ovo je test push obavijest.

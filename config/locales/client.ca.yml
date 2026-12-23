@@ -222,6 +222,36 @@ ca:
             description: Avatars dels participants al baix de les publicacions a la
               pàgina principal.
             row_title: Mostrar Participants
+          home_slider:
+            title: "Control lliscant d'inici"
+            description: "Els temes més nous d'una categoria, al feed d'inici de l'aplicació."
+            show_title: "Mostra el control lliscant"
+            show_description: "Sota els temes populars. Desactivat per defecte."
+            style_title: "Estil"
+            full_title: "Imatge completa"
+            full_description: "Títol sobre una imatge gran."
+            card_title: "Targeta"
+            card_description: "Imatge al costat del títol."
+            category_title: "Categoria"
+            category_description: "Els lectors que no la veuen no reben cap control lliscant."
+            title_title: "Títol"
+            title_description: "Es mostra sobre el control lliscant. Buit utilitza el nom de la categoria."
+            count_title: "Quants"
+            count_description: "De 3 a 10 temes, els més nous primer."
+          related_topics:
+            title: "Temes relacionats"
+            description: "Es mostren al final d'un tema a l'aplicació. El control lliscant d'inici té el seu propi estil."
+            source_title: "Temes a mostrar"
+            suggested_title: "Suggerits"
+            suggested_description: "El que Discourse suggereix sota un tema. Per defecte."
+            ai_title: "Relacionats amb IA"
+            ai_description: "Temes propers en significat al que es llegeix."
+            ai_unavailable: "Activeu els temes relacionats a Discourse AI per triar-ho."
+            style_title: "Estil"
+            card_title: "Targeta"
+            card_description: "Imatge al costat del títol. Per defecte."
+            full_title: "Imatge completa"
+            full_description: "Títol sobre una imatge gran."
           story_bar:
             title: Barra de càrrega
             description: Històries dels contributors al cim de la pàgina principal.

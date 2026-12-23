@@ -213,6 +213,36 @@ fa_IR:
             title: شرکای پست
             description: آواتارهای شرکت‌کنندگان در پایین پست‌ها در فید اصلی.
             row_title: نمایش شرکت‌کنندگان
+          home_slider:
+            title: "اسلایدر صفحه اصلی"
+            description: "جدیدترین موضوع‌های یک دسته، در فید صفحه اصلی برنامه."
+            show_title: "نمایش اسلایدر"
+            show_description: "زیر موضوع‌های داغ. به‌طور پیش‌فرض خاموش است."
+            style_title: "سبک"
+            full_title: "تصویر کامل"
+            full_description: "عنوان روی یک تصویر بزرگ."
+            card_title: "کارت"
+            card_description: "تصویر کنار عنوان."
+            category_title: "دسته"
+            category_description: "خوانندگانی که آن را نمی‌بینند اسلایدر نمی‌گیرند."
+            title_title: "عنوان"
+            title_description: "بالای اسلایدر نمایش داده می‌شود. خالی یعنی نام دسته."
+            count_title: "تعداد"
+            count_description: "۳ تا ۱۰ موضوع، جدیدترین‌ها اول."
+          related_topics:
+            title: "موضوع‌های مرتبط"
+            description: "در پایان یک موضوع در برنامه نمایش داده می‌شود. اسلایدر صفحه اصلی سبک خودش را دارد."
+            source_title: "موضوع‌های قابل نمایش"
+            suggested_title: "پیشنهادی"
+            suggested_description: "آنچه Discourse زیر یک موضوع پیشنهاد می‌کند. پیش‌فرض."
+            ai_title: "مرتبط با هوش مصنوعی"
+            ai_description: "موضوع‌هایی که از نظر معنا به موضوع در حال خواندن نزدیک‌اند."
+            ai_unavailable: "برای انتخاب این گزینه، موضوع‌های مرتبط را در Discourse AI روشن کنید."
+            style_title: "سبک"
+            card_title: "کارت"
+            card_description: "تصویر کنار عنوان. پیش‌فرض."
+            full_title: "تصویر کامل"
+            full_description: "عنوان روی یک تصویر بزرگ."
           story_bar:
             title: نوار داستانی
             description: داستان‌های مشارکت‌کنندگان در بالای فید اصلی.

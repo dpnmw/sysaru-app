@@ -18,5 +18,13 @@ fr:
       subscription_missing: Abonnement introuvable. L'appareil a peut-être été réenregistré
         après une déconnexion. Actualisation de la liste.
       user_missing: Utilisateur introuvable pour cet abonnement.
+      home_slider_invalid: "Les réglages du carrousel d'accueil n'ont pas été compris."
+      home_slider_style: "Choisissez image complète ou carte."
+      home_slider_category: "Choisissez une catégorie qui existe."
+      home_slider_count: "Combien doit être un nombre de 3 à 10."
+      related_topics_invalid: "Les réglages des sujets associés n'ont pas été compris."
+      related_topics_source: "Choisissez suggérés ou associés par IA."
+      related_topics_style: "Choisissez carte ou image complète."
+      related_topics_ai_unavailable: "Activez les sujets associés dans Discourse AI pour choisir associés par IA."
     push:
       test_body: Ceci est une notification push de test.

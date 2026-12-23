@@ -216,6 +216,36 @@ pt_BR:
             description: Avatares dos participantes na parte inferior dos posts no
               feed inicial.
             row_title: Mostrar Participantes
+          home_slider:
+            title: "Carrossel da página inicial"
+            description: "Os tópicos mais novos de uma categoria, no feed inicial do app."
+            show_title: "Mostrar o carrossel"
+            show_description: "Abaixo dos tópicos em alta. Desativado por padrão."
+            style_title: "Estilo"
+            full_title: "Imagem inteira"
+            full_description: "Título sobre uma imagem grande."
+            card_title: "Cartão"
+            card_description: "Imagem ao lado do título."
+            category_title: "Categoria"
+            category_description: "Leitores que não conseguem vê-la não recebem o carrossel."
+            title_title: "Título"
+            title_description: "Mostrado acima do carrossel. Vazio usa o nome da categoria."
+            count_title: "Quantos"
+            count_description: "De 3 a 10 tópicos, os mais novos primeiro."
+          related_topics:
+            title: "Tópicos relacionados"
+            description: "Mostrados no fim de um tópico no app. O carrossel da página inicial mantém seu próprio estilo."
+            source_title: "Tópicos a mostrar"
+            suggested_title: "Sugeridos"
+            suggested_description: "O que o Discourse sugere abaixo de um tópico. Padrão."
+            ai_title: "Relacionados por IA"
+            ai_description: "Tópicos próximos em significado ao que está sendo lido."
+            ai_unavailable: "Ative os tópicos relacionados no Discourse AI para escolher isto."
+            style_title: "Estilo"
+            card_title: "Cartão"
+            card_description: "Imagem ao lado do título. Padrão."
+            full_title: "Imagem inteira"
+            full_description: "Título sobre uma imagem grande."
           story_bar:
             title: Barra da História
             description: Histórias dos colaboradores no topo do feed inicial.

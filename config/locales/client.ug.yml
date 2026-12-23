@@ -218,6 +218,36 @@ ug:
             title: Пост иштирокчилари
             description: Бош саҳифадаги постларнинг паст қисмида иштирокчилар аватарлари.
             row_title: Иштирокчиларни кўрсатиш
+          home_slider:
+            title: "باش بەت سىلاىدېرى"
+            description: "بىر تۈرنىڭ ئەڭ يېڭى تېمىلىرى، ئەپنىڭ باش بەت ئېقىمىدا."
+            show_title: "سىلاىدېرنى كۆرسەت"
+            show_description: "ئالقىشلانغان تېمىلارنىڭ ئاستىدا. كۆڭۈلدىكىدەك تاقاق."
+            style_title: "ئۇسلۇب"
+            full_title: "تولۇق رەسىم"
+            full_description: "چوڭ رەسىمنىڭ ئۈستىدە ماۋزۇ."
+            card_title: "كارتا"
+            card_description: "ماۋزۇنىڭ يېنىدا رەسىم."
+            category_title: "تۈر"
+            category_description: "ئۇنى كۆرەلمەيدىغان ئوقۇرمەنلەر سىلاىدېر ئالمايدۇ."
+            title_title: "ماۋزۇ"
+            title_description: "سىلاىدېرنىڭ ئۈستىدە كۆرۈنىدۇ. بوش بولسا تۈر ئىسمى ئىشلىتىلىدۇ."
+            count_title: "قانچە"
+            count_description: "3 تىن 10 غىچە تېما، ئەڭ يېڭىلىرى ئالدىدا."
+          related_topics:
+            title: "مۇناسىۋەتلىك تېمىلار"
+            description: "ئەپتە تېمىنىڭ ئاخىرىدا كۆرسىتىلىدۇ. باش بەت سىلاىدېرىنىڭ ئۆز ئۇسلۇبى بار."
+            source_title: "كۆرسىتىلىدىغان تېمىلار"
+            suggested_title: "تەكلىپ قىلىنغان"
+            suggested_description: "Discourse تېما ئاستىدا تەكلىپ قىلىدىغىنى. كۆڭۈلدىكىدەك."
+            ai_title: "AI مۇناسىۋەتلىك"
+            ai_description: "ئوقۇلىۋاتقان تېمىغا مەنىسى يېقىن تېمىلار."
+            ai_unavailable: "بۇنى تاللاش ئۈچۈن Discourse AI دا مۇناسىۋەتلىك تېمىلارنى ئېچىڭ."
+            style_title: "ئۇسلۇب"
+            card_title: "كارتا"
+            card_description: "ماۋزۇنىڭ يېنىدا رەسىم. كۆڭۈلدىكىدەك."
+            full_title: "تولۇق رەسىم"
+            full_description: "چوڭ رەسىمنىڭ ئۈستىدە ماۋزۇ."
           story_bar:
             title: Ҳикоя Бар
             description: Бош саҳифанинг юқори қисмидаги ҳисса қўшувчиларнинг ҳикоялари.

@@ -18,5 +18,13 @@ sw:
       subscription_missing: Usajili haupatikani. Kifaa kinaweza kujisajili tena baada
         ya kutoa simu. Kusasisha orodha.
       user_missing: Mtumiaji hajakapatikana kwa usajili huu.
+      home_slider_invalid: "Mipangilio ya kitelezi cha mwanzo haikueleweka."
+      home_slider_style: "Chagua Picha nzima au Kadi."
+      home_slider_category: "Chagua kategoria iliyopo."
+      home_slider_count: "Ngapi lazima iwe nambari kutoka 3 hadi 10."
+      related_topics_invalid: "Mipangilio ya mada zinazohusiana haikueleweka."
+      related_topics_source: "Chagua Zilizopendekezwa au Zinazohusiana kwa AI."
+      related_topics_style: "Chagua Kadi au Picha nzima."
+      related_topics_ai_unavailable: "Washa mada zinazohusiana katika Discourse AI ili kuchagua Zinazohusiana kwa AI."
     push:
       test_body: Hii ni arifa ya push ya majaribio.

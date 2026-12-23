@@ -217,6 +217,36 @@ ru:
             title: Участники поста
             description: Аватары участников внизу постов в ленте главной страницы.
             row_title: Показать участников
+          home_slider:
+            title: "Слайдер главной"
+            description: "Новейшие темы одной категории в ленте главной страницы приложения."
+            show_title: "Показывать слайдер"
+            show_description: "Под популярными темами. По умолчанию выключен."
+            style_title: "Стиль"
+            full_title: "Полная картинка"
+            full_description: "Заголовок поверх большой картинки."
+            card_title: "Карточка"
+            card_description: "Картинка рядом с заголовком."
+            category_title: "Категория"
+            category_description: "Читатели, которые её не видят, слайдер не получают."
+            title_title: "Заголовок"
+            title_description: "Показывается над слайдером. Если пусто, берётся название категории."
+            count_title: "Сколько"
+            count_description: "От 3 до 10 тем, самые новые первыми."
+          related_topics:
+            title: "Похожие темы"
+            description: "Показываются в конце темы в приложении. У слайдера главной свой стиль."
+            source_title: "Какие темы показывать"
+            suggested_title: "Предлагаемые"
+            suggested_description: "То, что Discourse предлагает под темой. По умолчанию."
+            ai_title: "Похожие по ИИ"
+            ai_description: "Темы, близкие по смыслу к читаемой."
+            ai_unavailable: "Включите похожие темы в Discourse AI, чтобы выбрать это."
+            style_title: "Стиль"
+            card_title: "Карточка"
+            card_description: "Картинка рядом с заголовком. По умолчанию."
+            full_title: "Полная картинка"
+            full_description: "Заголовок поверх большой картинки."
           story_bar:
             title: Лента историй
             description: Истории авторов в верхней части ленты главной страницы.

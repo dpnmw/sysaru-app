@@ -221,6 +221,36 @@ ro:
             description: Avatarurile participanților în partea de jos a postărilor
               din fluxul principal.
             row_title: Arată participanții
+          home_slider:
+            title: "Slider pagina principală"
+            description: "Cele mai noi subiecte dintr-o categorie, în fluxul principal al aplicației."
+            show_title: "Arată slider-ul"
+            show_description: "Sub subiectele populare. Dezactivat implicit."
+            style_title: "Stil"
+            full_title: "Imagine completă"
+            full_description: "Titlu peste o imagine mare."
+            card_title: "Card"
+            card_description: "Imagine lângă titlu."
+            category_title: "Categorie"
+            category_description: "Cititorii care nu o pot vedea nu primesc slider."
+            title_title: "Titlu"
+            title_description: "Afișat deasupra slider-ului. Gol folosește numele categoriei."
+            count_title: "Câte"
+            count_description: "De la 3 la 10 subiecte, cele mai noi primele."
+          related_topics:
+            title: "Subiecte similare"
+            description: "Afișate la finalul unui subiect în aplicație. Slider-ul principal își păstrează stilul propriu."
+            source_title: "Subiecte de afișat"
+            suggested_title: "Sugerate"
+            suggested_description: "Ce sugerează Discourse sub un subiect. Implicit."
+            ai_title: "Similare prin IA"
+            ai_description: "Subiecte apropiate ca sens de cel citit."
+            ai_unavailable: "Activează subiectele similare în Discourse AI pentru a alege aceasta."
+            style_title: "Stil"
+            card_title: "Card"
+            card_description: "Imagine lângă titlu. Implicit."
+            full_title: "Imagine completă"
+            full_description: "Titlu peste o imagine mare."
           story_bar:
             title: Bară Poveste
             description: Povestile contributorilor în partea de sus a fluxului principal.

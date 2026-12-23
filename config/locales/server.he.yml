@@ -18,5 +18,13 @@ he:
       subscription_missing: מנוי לא נמצא. המכשיר עשוי להיות מורשם מחדש לאחר יציאה.
         רענן את הרשימה.
       user_missing: לא נמצא משתמש עבור מנוי זה.
+      home_slider_invalid: "הגדרות סליידר דף הבית לא הובנו."
+      home_slider_style: "בחרו תמונה מלאה או כרטיס."
+      home_slider_category: "בחרו קטגוריה שקיימת."
+      home_slider_count: "הערך כמה חייב להיות מספר בין 3 ל-10."
+      related_topics_invalid: "הגדרות הנושאים הקשורים לא הובנו."
+      related_topics_source: "בחרו מוצעים או קשורים לפי AI."
+      related_topics_style: "בחרו כרטיס או תמונה מלאה."
+      related_topics_ai_unavailable: "כדי לבחור קשורים לפי AI, הפעילו נושאים קשורים ב-Discourse AI."
     push:
       test_body: זוהי התראת Push מבחן.

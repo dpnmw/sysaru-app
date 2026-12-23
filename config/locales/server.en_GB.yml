@@ -18,5 +18,13 @@ en_GB:
       subscription_missing: Subscription not found. The device may have re-registered
         after a logout. Refreshing the list.
       user_missing: User not found for this subscription.
+      home_slider_invalid: "The home slider settings were not understood."
+      home_slider_style: "Choose Full picture or Card."
+      home_slider_category: "Choose a category that exists."
+      home_slider_count: "How many must be a number from 3 to 10."
+      related_topics_invalid: "The related topics settings were not understood."
+      related_topics_source: "Choose Suggested or AI related."
+      related_topics_style: "Choose Card or Full picture."
+      related_topics_ai_unavailable: "Switch on related topics in Discourse AI to pick AI related."
     push:
       test_body: This is a test push notification.

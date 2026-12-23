@@ -206,6 +206,36 @@ sv:
             title: Inläggsdeltagare
             description: Deltagarprofiler längst ner i inlägg på startsidan.
             row_title: Visa deltagare
+          home_slider:
+            title: "Startsidesslider"
+            description: "En kategoris nyaste ämnen, i appens startflöde."
+            show_title: "Visa slidern"
+            show_description: "Under populära ämnen. Av som standard."
+            style_title: "Stil"
+            full_title: "Hel bild"
+            full_description: "Rubrik över en stor bild."
+            card_title: "Kort"
+            card_description: "Bild bredvid rubriken."
+            category_title: "Kategori"
+            category_description: "Läsare som inte kan se den får ingen slider."
+            title_title: "Rubrik"
+            title_description: "Visas ovanför slidern. Tom använder kategorins namn."
+            count_title: "Hur många"
+            count_description: "3 till 10 ämnen, nyaste först."
+          related_topics:
+            title: "Relaterade ämnen"
+            description: "Visas i slutet av ett ämne i appen. Startsidesslidern behåller sin egen stil."
+            source_title: "Ämnen att visa"
+            suggested_title: "Föreslagna"
+            suggested_description: "Det Discourse föreslår under ett ämne. Standard."
+            ai_title: "AI-relaterade"
+            ai_description: "Ämnen som ligger nära det som läses i betydelse."
+            ai_unavailable: "Slå på relaterade ämnen i Discourse AI för att välja detta."
+            style_title: "Stil"
+            card_title: "Kort"
+            card_description: "Bild bredvid rubriken. Standard."
+            full_title: "Hel bild"
+            full_description: "Rubrik över en stor bild."
           story_bar:
             title: Berättelsefält
             description: Bidragsorns berättelser högst upp på startsidan.

@@ -182,6 +182,36 @@ zh_CN:
             title: 帖子参与者
             description: 主页信息流中帖子的底部是参与者的头像。
             row_title: 显示参与者
+          home_slider:
+            title: "首页滑块"
+            description: "某个分类的最新话题，显示在应用的首页信息流中。"
+            show_title: "显示滑块"
+            show_description: "位于热门话题下方。默认关闭。"
+            style_title: "样式"
+            full_title: "整图"
+            full_description: "标题显示在大图上方。"
+            card_title: "卡片"
+            card_description: "图片在标题旁边。"
+            category_title: "分类"
+            category_description: "看不到该分类的读者不会看到滑块。"
+            title_title: "标题"
+            title_description: "显示在滑块上方。留空则使用分类名称。"
+            count_title: "数量"
+            count_description: "3 到 10 个话题，最新的在前。"
+          related_topics:
+            title: "相关话题"
+            description: "在应用中显示于话题末尾。首页滑块保留自己的样式。"
+            source_title: "要显示的话题"
+            suggested_title: "推荐"
+            suggested_description: "Discourse 在话题下方推荐的内容。默认。"
+            ai_title: "AI 相关"
+            ai_description: "含义与正在阅读的话题相近的话题。"
+            ai_unavailable: "要选择此项，请在 Discourse AI 中开启相关话题。"
+            style_title: "样式"
+            card_title: "卡片"
+            card_description: "图片在标题旁边。默认。"
+            full_title: "整图"
+            full_description: "标题显示在大图上方。"
           story_bar:
             title: 故事栏
             description: 主页信息流顶部的贡献者故事。

@@ -220,6 +220,36 @@ sw:
             description: Picha za washiriki chini ya chapisho kwenye mtiririko wa
               nyumbani.
             row_title: Onyesha Washiriki
+          home_slider:
+            title: "Kitelezi cha ukurasa wa mwanzo"
+            description: "Mada mpya zaidi za kategoria moja, kwenye mlisho wa mwanzo wa programu."
+            show_title: "Onyesha kitelezi"
+            show_description: "Chini ya mada maarufu. Imezimwa kwa chaguo-msingi."
+            style_title: "Mtindo"
+            full_title: "Picha nzima"
+            full_description: "Kichwa juu ya picha kubwa."
+            card_title: "Kadi"
+            card_description: "Picha kando ya kichwa."
+            category_title: "Kategoria"
+            category_description: "Wasomaji wasioweza kuiona hawapati kitelezi."
+            title_title: "Kichwa"
+            title_description: "Huonyeshwa juu ya kitelezi. Tupu hutumia jina la kategoria."
+            count_title: "Ngapi"
+            count_description: "Mada 3 hadi 10, mpya zaidi kwanza."
+          related_topics:
+            title: "Mada Zinazohusiana"
+            description: "Huonyeshwa mwishoni mwa mada kwenye programu. Kitelezi cha mwanzo kina mtindo wake."
+            source_title: "Mada za kuonyesha"
+            suggested_title: "Zilizopendekezwa"
+            suggested_description: "Kile Discourse inapendekeza chini ya mada. Chaguo-msingi."
+            ai_title: "Zinazohusiana kwa AI"
+            ai_description: "Mada zilizo karibu kwa maana na inayosomwa."
+            ai_unavailable: "Washa mada zinazohusiana katika Discourse AI ili kuchagua hii."
+            style_title: "Mtindo"
+            card_title: "Kadi"
+            card_description: "Picha kando ya kichwa. Chaguo-msingi."
+            full_title: "Picha nzima"
+            full_description: "Kichwa juu ya picha kubwa."
           story_bar:
             title: Kipindi cha Hadithi
             description: Hadithi za wachangiaji juu ya mtiririko wa nyumbani.

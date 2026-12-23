@@ -17,5 +17,13 @@ nb_NO:
       subscription_missing: Abonnement ikke funnet. Enheten kan ha registrert seg
         på nytt etter utlogging. Oppdaterer listen.
       user_missing: Bruker ikke funnet for dette abonnementet.
+      home_slider_invalid: "Innstillingene for forsidesliderne ble ikke forstått."
+      home_slider_style: "Velg fullt bilde eller kort."
+      home_slider_category: "Velg en kategori som finnes."
+      home_slider_count: "Hvor mange må være et tall fra 3 til 10."
+      related_topics_invalid: "Innstillingene for relaterte emner ble ikke forstått."
+      related_topics_source: "Velg foreslåtte eller AI-relaterte."
+      related_topics_style: "Velg kort eller fullt bilde."
+      related_topics_ai_unavailable: "Slå på relaterte emner i Discourse AI for å velge AI-relaterte."
     push:
       test_body: Dette er et test push varsel.

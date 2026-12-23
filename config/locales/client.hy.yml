@@ -218,6 +218,36 @@ hy:
             title: Հրապարակի մասնակիցներ
             description: Մասնակիցների էավատարները հրապարակումների ներքևում են լոգոներով։
             row_title: Ցուցադրել մասնակիցները
+          home_slider:
+            title: "Գլխավոր սլայդեր"
+            description: "Մեկ կատեգորիայի ամենանոր թեմաները՝ հավելվածի գլխավոր ժապավենում։"
+            show_title: "Ցուցադրել սլայդերը"
+            show_description: "Տաք թեմաների տակ։ Լռելյայն անջատված է։"
+            style_title: "Ոճ"
+            full_title: "Ամբողջ նկար"
+            full_description: "Վերնագիրը մեծ նկարի վրա։"
+            card_title: "Քարտ"
+            card_description: "Նկար վերնագրի կողքին։"
+            category_title: "Կատեգորիա"
+            category_description: "Ընթերցողները, ովքեր չեն տեսնում այն, սլայդեր չեն ստանում։"
+            title_title: "Վերնագիր"
+            title_description: "Ցուցադրվում է սլայդերի վերևում։ Դատարկի դեպքում օգտագործվում է կատեգորիայի անունը։"
+            count_title: "Քանի"
+            count_description: "3-ից 10 թեմա, նորերը՝ առաջինը։"
+          related_topics:
+            title: "Առնչվող թեմաներ"
+            description: "Ցուցադրվում են հավելվածում թեմայի վերջում։ Գլխավոր սլայդերն ունի իր սեփական ոճը։"
+            source_title: "Ցուցադրվող թեմաներ"
+            suggested_title: "Առաջարկվող"
+            suggested_description: "Այն, ինչ Discourse-ը առաջարկում է թեմայի տակ։ Լռելյայն։"
+            ai_title: "AI-ով առնչվող"
+            ai_description: "Իմաստով ընթերցվող թեմային մոտ թեմաներ։"
+            ai_unavailable: "Սա ընտրելու համար միացրեք առնչվող թեմաները Discourse AI-ում։"
+            style_title: "Ոճ"
+            card_title: "Քարտ"
+            card_description: "Նկար վերնագրի կողքին։ Լռելյայն։"
+            full_title: "Ամբողջ նկար"
+            full_description: "Վերնագիրը մեծ նկարի վրա։"
           story_bar:
             title: Պատմության շարան
             description: Նպաստողների պատմություններն են հրապարակման առաջային մասում։

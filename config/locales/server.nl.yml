@@ -18,5 +18,13 @@ nl:
       subscription_missing: Abonnement niet gevonden. Het apparaat heeft mogelijk
         opnieuw geregistreerd na een uitloggen. Lijst vernieuwen.
       user_missing: Gebruiker niet gevonden voor dit abonnement.
+      home_slider_invalid: "De instellingen van de startpagina-slider zijn niet begrepen."
+      home_slider_style: "Kies Hele afbeelding of Kaart."
+      home_slider_category: "Kies een categorie die bestaat."
+      home_slider_count: "Hoeveel moet een getal van 3 tot 10 zijn."
+      related_topics_invalid: "De instellingen voor gerelateerde onderwerpen zijn niet begrepen."
+      related_topics_source: "Kies Voorgesteld of AI-gerelateerd."
+      related_topics_style: "Kies Kaart of Hele afbeelding."
+      related_topics_ai_unavailable: "Zet gerelateerde onderwerpen aan in Discourse AI om AI-gerelateerd te kiezen."
     push:
       test_body: Dit is een test pushmelding.

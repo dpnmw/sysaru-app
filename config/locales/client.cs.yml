@@ -213,6 +213,36 @@ cs:
             title: Učastníci příspěvku
             description: Avatary účastníků na konci příspěvků v hlavním kanálu.
             row_title: Zobrazit účastníky
+          home_slider:
+            title: "Slider na úvodu"
+            description: "Nejnovější témata jedné kategorie na úvodním kanálu aplikace."
+            show_title: "Zobrazit slider"
+            show_description: "Pod populárními tématy. Ve výchozím stavu vypnuto."
+            style_title: "Styl"
+            full_title: "Celý obrázek"
+            full_description: "Nadpis přes velký obrázek."
+            card_title: "Karta"
+            card_description: "Obrázek vedle nadpisu."
+            category_title: "Kategorie"
+            category_description: "Čtenáři, kteří ji nevidí, slider nedostanou."
+            title_title: "Nadpis"
+            title_description: "Zobrazí se nad sliderem. Prázdné použije název kategorie."
+            count_title: "Kolik"
+            count_description: "3 až 10 témat, nejnovější první."
+          related_topics:
+            title: "Související témata"
+            description: "Zobrazují se na konci tématu v aplikaci. Slider na úvodu má vlastní styl."
+            source_title: "Témata k zobrazení"
+            suggested_title: "Navrhovaná"
+            suggested_description: "Co Discourse navrhuje pod tématem. Výchozí."
+            ai_title: "Související přes AI"
+            ai_description: "Témata blízká významem tomu, které se čte."
+            ai_unavailable: "Zapněte související témata v Discourse AI, abyste to mohli zvolit."
+            style_title: "Styl"
+            card_title: "Karta"
+            card_description: "Obrázek vedle nadpisu. Výchozí."
+            full_title: "Celý obrázek"
+            full_description: "Nadpis přes velký obrázek."
           story_bar:
             title: Story Bar
             description: Příběhy přispěvatelů v horní části hlavního kanálu.

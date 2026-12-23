@@ -18,5 +18,13 @@ cs:
       subscription_missing: Abonovanec nenalezen. Zařízení se možná znovu zaregistrovalo
         po odhlášení. Aktualizuji seznam.
       user_missing: Uživatel nenalezen pro toto předplatné.
+      home_slider_invalid: "Nastavení slideru na úvodu nebylo srozumitelné."
+      home_slider_style: "Zvolte celý obrázek nebo kartu."
+      home_slider_category: "Zvolte existující kategorii."
+      home_slider_count: "Kolik musí být číslo od 3 do 10."
+      related_topics_invalid: "Nastavení souvisejících témat nebylo srozumitelné."
+      related_topics_source: "Zvolte navrhovaná nebo související přes AI."
+      related_topics_style: "Zvolte kartu nebo celý obrázek."
+      related_topics_ai_unavailable: "Zapněte související témata v Discourse AI, abyste mohli zvolit související přes AI."
     push:
       test_body: Toto je testovací push notifikace.

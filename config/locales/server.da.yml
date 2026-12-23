@@ -17,5 +17,13 @@ da:
       subscription_missing: Abonnement ikke fundet. Enheden kan have genregistreret
         efter udlogning. Opdaterer listen.
       user_missing: Bruger ikke fundet for dette abonnement.
+      home_slider_invalid: "Indstillingerne for forsidesliderne blev ikke forstået."
+      home_slider_style: "Vælg fuldt billede eller kort."
+      home_slider_category: "Vælg en kategori, der findes."
+      home_slider_count: "Hvor mange skal være et tal fra 3 til 10."
+      related_topics_invalid: "Indstillingerne for relaterede emner blev ikke forstået."
+      related_topics_source: "Vælg foreslåede eller AI-relateret."
+      related_topics_style: "Vælg kort eller fuldt billede."
+      related_topics_ai_unavailable: "Slå relaterede emner til i Discourse AI for at vælge AI-relateret."
     push:
       test_body: Dette er en test push-besked.

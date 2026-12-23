@@ -18,5 +18,13 @@ et:
       subscription_missing: Abiandlus ei leitud. Seade võib olla uuesti registreeritud
         pärast logautumist. Loega värskendamine.
       user_missing: Abiandluse jaoks kasutaja ei leitud.
+      home_slider_invalid: "Avalehe slaidi sätteid ei mõistetud."
+      home_slider_style: "Vali terve pilt või kaart."
+      home_slider_category: "Vali olemasolev kategooria."
+      home_slider_count: "Mitu peab olema arv vahemikus 3 kuni 10."
+      related_topics_invalid: "Seotud teemade sätteid ei mõistetud."
+      related_topics_source: "Vali soovitatud või AI seotud."
+      related_topics_style: "Vali kaart või terve pilt."
+      related_topics_ai_unavailable: "Lülita Discourse AI-s seotud teemad sisse, et valida AI seotud."
     push:
       test_body: See on test tõudiseadeateade.

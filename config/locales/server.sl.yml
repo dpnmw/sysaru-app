@@ -18,5 +18,13 @@ sl:
       subscription_missing: Naročilo ni pronajeno. Napravo je lahko ponovno registrirala
         po odjavljenem. Osvežujem seznam.
       user_missing: Uporabnik ni pronađen za to naročilo.
+      home_slider_invalid: "Nastavitve drsnika na začetni strani niso bile razumljive."
+      home_slider_style: "Izberite celo sliko ali kartico."
+      home_slider_category: "Izberite kategorijo, ki obstaja."
+      home_slider_count: "Koliko mora biti število od 3 do 10."
+      related_topics_invalid: "Nastavitve sorodnih tem niso bile razumljive."
+      related_topics_source: "Izberite predlagano ali sorodno po UI."
+      related_topics_style: "Izberite kartico ali celo sliko."
+      related_topics_ai_unavailable: "Vklopite sorodne teme v Discourse AI, da izberete sorodno po UI."
     push:
       test_body: To je testno potisno obvestilo.

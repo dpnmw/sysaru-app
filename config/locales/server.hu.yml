@@ -18,5 +18,13 @@ hu:
       subscription_missing: Nem található előfizetés. A eszköz újraregisztrált lehet
         kikijelölt után. Frissítjük a listát.
       user_missing: Nem található felhasználó ehhez az előfizetéshez.
+      home_slider_invalid: "A kezdőlapi csúszka beállításait nem értettük."
+      home_slider_style: "Válaszd a Teljes kép vagy a Kártya lehetőséget."
+      home_slider_category: "Válassz egy létező kategóriát."
+      home_slider_count: "A Hány értéke 3 és 10 közötti szám legyen."
+      related_topics_invalid: "A kapcsolódó témák beállításait nem értettük."
+      related_topics_source: "Válaszd a Javasolt vagy az MI által kapcsolódó lehetőséget."
+      related_topics_style: "Válaszd a Kártya vagy a Teljes kép lehetőséget."
+      related_topics_ai_unavailable: "Az MI által kapcsolódó kiválasztásához kapcsold be a kapcsolódó témákat a Discourse AI-ban."
     push:
       test_body: Ez egy teszt push értesítés.

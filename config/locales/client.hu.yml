@@ -219,6 +219,36 @@ hu:
             description: A résztvevők avatarjai a bejegyzések alatt jelennek meg az
               kezdőoldalon.
             row_title: Mutasd meg a Tartalmakat
+          home_slider:
+            title: "Kezdőlapi csúszka"
+            description: "Egy kategória legújabb témái az alkalmazás kezdőlapi hírfolyamában."
+            show_title: "Csúszka megjelenítése"
+            show_description: "A népszerű témák alatt. Alapértelmezetten ki van kapcsolva."
+            style_title: "Stílus"
+            full_title: "Teljes kép"
+            full_description: "Cím egy nagy kép fölött."
+            card_title: "Kártya"
+            card_description: "Kép a cím mellett."
+            category_title: "Kategória"
+            category_description: "Az olvasók, akik nem látják, nem kapnak csúszkát."
+            title_title: "Cím"
+            title_description: "A csúszka fölött jelenik meg. Üresen a kategória neve szerepel."
+            count_title: "Hány"
+            count_description: "3 és 10 közötti téma, a legújabbak elöl."
+          related_topics:
+            title: "Kapcsolódó témák"
+            description: "Az alkalmazásban a téma végén jelennek meg. A kezdőlapi csúszkának saját stílusa van."
+            source_title: "Megjelenítendő témák"
+            suggested_title: "Javasolt"
+            suggested_description: "Amit a Discourse a téma alatt javasol. Alapértelmezett."
+            ai_title: "MI által kapcsolódó"
+            ai_description: "Jelentésben a olvasotthoz közel álló témák."
+            ai_unavailable: "A kiválasztáshoz kapcsold be a kapcsolódó témákat a Discourse AI-ban."
+            style_title: "Stílus"
+            card_title: "Kártya"
+            card_description: "Kép a cím mellett. Alapértelmezett."
+            full_title: "Teljes kép"
+            full_description: "Cím egy nagy kép fölött."
           story_bar:
             title: Történetes Sorra
             description: A kezdőoldal tetején a hozzátulintézők története.

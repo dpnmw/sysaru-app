@@ -15,5 +15,13 @@ zh_TW:
       config_not_found: 找不到配置條目。
       subscription_missing: 找不到訂閱。設備可能在登出後重新註冊了。正在刷新列表。
       user_missing: 找不到此訂閱的使用者。
+      home_slider_invalid: "無法理解首頁滑桿的設定。"
+      home_slider_style: "請選擇整圖或卡片。"
+      home_slider_category: "請選擇一個存在的分類。"
+      home_slider_count: "數量必須是 3 到 10 之間的數字。"
+      related_topics_invalid: "無法理解相關主題的設定。"
+      related_topics_source: "請選擇推薦或 AI 相關。"
+      related_topics_style: "請選擇卡片或整圖。"
+      related_topics_ai_unavailable: "要選擇 AI 相關，請在 Discourse AI 中開啟相關主題。"
     push:
       test_body: 這是一則測試推播通知。

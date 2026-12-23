@@ -15,5 +15,13 @@ zh_CN:
       config_not_found: 找不到配置项。
       subscription_missing: 未找到订阅。设备可能在登出后重新注册了。正在刷新列表。
       user_missing: 找不到此订阅的用户。
+      home_slider_invalid: "无法理解首页滑块的设置。"
+      home_slider_style: "请选择整图或卡片。"
+      home_slider_category: "请选择一个存在的分类。"
+      home_slider_count: "数量必须是 3 到 10 之间的数字。"
+      related_topics_invalid: "无法理解相关话题的设置。"
+      related_topics_source: "请选择推荐或 AI 相关。"
+      related_topics_style: "请选择卡片或整图。"
+      related_topics_ai_unavailable: "要选择 AI 相关，请在 Discourse AI 中开启相关话题。"
     push:
       test_body: 这是一条测试推送通知。

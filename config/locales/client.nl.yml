@@ -214,6 +214,36 @@ nl:
             title: Bericht Deelnemers
             description: Avatar van deelnemers onderaan berichten op de home feed.
             row_title: Deelnemers Tonen
+          home_slider:
+            title: "Startpagina-slider"
+            description: "De nieuwste onderwerpen van één categorie, in de startfeed van de app."
+            show_title: "Slider tonen"
+            show_description: "Onder de populaire onderwerpen. Standaard uit."
+            style_title: "Stijl"
+            full_title: "Hele afbeelding"
+            full_description: "Titel over een grote afbeelding."
+            card_title: "Kaart"
+            card_description: "Afbeelding naast de titel."
+            category_title: "Categorie"
+            category_description: "Lezers die haar niet kunnen zien, krijgen geen slider."
+            title_title: "Titel"
+            title_description: "Wordt boven de slider getoond. Leeg gebruikt de categorienaam."
+            count_title: "Hoeveel"
+            count_description: "3 tot 10 onderwerpen, nieuwste eerst."
+          related_topics:
+            title: "Gerelateerde onderwerpen"
+            description: "Wordt aan het eind van een onderwerp in de app getoond. De startpagina-slider houdt zijn eigen stijl."
+            source_title: "Te tonen onderwerpen"
+            suggested_title: "Voorgesteld"
+            suggested_description: "Wat Discourse onder een onderwerp voorstelt. Standaard."
+            ai_title: "AI-gerelateerd"
+            ai_description: "Onderwerpen die qua betekenis dicht bij het gelezen onderwerp liggen."
+            ai_unavailable: "Zet gerelateerde onderwerpen aan in Discourse AI om dit te kiezen."
+            style_title: "Stijl"
+            card_title: "Kaart"
+            card_description: "Afbeelding naast de titel. Standaard."
+            full_title: "Hele afbeelding"
+            full_description: "Titel over een grote afbeelding."
           story_bar:
             title: Story Bar
             description: Bijdragersverhalen bovenaan de home feed.

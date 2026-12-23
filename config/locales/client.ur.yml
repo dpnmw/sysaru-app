@@ -210,6 +210,36 @@ ur:
             title: پوسٹ کے شرکاء
             description: ہوم فیڈ پر پوسٹس کے نیچے شرکاء کی تصاویر۔
             row_title: شرکاء دکھائیں
+          home_slider:
+            title: "ہوم سلائیڈر"
+            description: "ایک زمرے کے تازہ ترین موضوعات، ایپ کی ہوم فیڈ میں۔"
+            show_title: "سلائیڈر دکھائیں"
+            show_description: "مقبول موضوعات کے نیچے۔ بطور ڈیفالٹ بند ہے۔"
+            style_title: "انداز"
+            full_title: "پوری تصویر"
+            full_description: "بڑی تصویر کے اوپر عنوان۔"
+            card_title: "کارڈ"
+            card_description: "عنوان کے ساتھ تصویر۔"
+            category_title: "زمرہ"
+            category_description: "جو قارئین اسے نہیں دیکھ سکتے انہیں سلائیڈر نہیں ملتا۔"
+            title_title: "عنوان"
+            title_description: "سلائیڈر کے اوپر دکھایا جاتا ہے۔ خالی ہو تو زمرے کا نام استعمال ہوتا ہے۔"
+            count_title: "کتنے"
+            count_description: "3 سے 10 موضوعات، تازہ ترین پہلے۔"
+          related_topics:
+            title: "متعلقہ موضوعات"
+            description: "ایپ میں موضوع کے آخر میں دکھائے جاتے ہیں۔ ہوم سلائیڈر کا اپنا انداز رہتا ہے۔"
+            source_title: "دکھانے کے موضوعات"
+            suggested_title: "تجویز کردہ"
+            suggested_description: "جو Discourse موضوع کے نیچے تجویز کرتا ہے۔ ڈیفالٹ۔"
+            ai_title: "AI سے متعلقہ"
+            ai_description: "وہ موضوعات جو معنی میں پڑھے جانے والے سے قریب ہیں۔"
+            ai_unavailable: "اسے منتخب کرنے کے لیے Discourse AI میں متعلقہ موضوعات آن کریں۔"
+            style_title: "انداز"
+            card_title: "کارڈ"
+            card_description: "عنوان کے ساتھ تصویر۔ ڈیفالٹ۔"
+            full_title: "پوری تصویر"
+            full_description: "بڑی تصویر کے اوپر عنوان۔"
           story_bar:
             title: کہانی بار
             description: ہوم فیڈ کے اوپر شراکت داروں کی کہانیاں۔

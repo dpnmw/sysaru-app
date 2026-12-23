@@ -206,6 +206,36 @@ ar:
             description: صور الملف الشخصي للمشاركين في أسفل المشاركات على موجز الصفحة
               الرئيسية.
             row_title: عرض المشاركين
+          home_slider:
+            title: "شريط الصفحة الرئيسية"
+            description: "أحدث مواضيع فئة واحدة، في الصفحة الرئيسية للتطبيق."
+            show_title: "إظهار الشريط"
+            show_description: "يظهر تحت المواضيع الرائجة. متوقف افتراضيًا."
+            style_title: "النمط"
+            full_title: "صورة كاملة"
+            full_description: "العنوان فوق صورة كبيرة."
+            card_title: "بطاقة"
+            card_description: "صورة بجانب العنوان."
+            category_title: "الفئة"
+            category_description: "القراء الذين لا يستطيعون رؤيتها لا يحصلون على شريط."
+            title_title: "العنوان"
+            title_description: "يظهر فوق الشريط. إذا ترك فارغًا يُستخدم اسم الفئة."
+            count_title: "العدد"
+            count_description: "من 3 إلى 10 مواضيع، الأحدث أولًا."
+          related_topics:
+            title: "مواضيع ذات صلة"
+            description: "يظهر في نهاية الموضوع داخل التطبيق. لشريط الصفحة الرئيسية نمطه الخاص."
+            source_title: "المواضيع المعروضة"
+            suggested_title: "مقترحة"
+            suggested_description: "ما يقترحه Discourse تحت الموضوع. الخيار الافتراضي."
+            ai_title: "ذات صلة بالذكاء الاصطناعي"
+            ai_description: "مواضيع قريبة في المعنى من الموضوع الذي يُقرأ."
+            ai_unavailable: "فعّل المواضيع ذات الصلة في Discourse AI لاختيار هذا."
+            style_title: "النمط"
+            card_title: "بطاقة"
+            card_description: "صورة بجانب العنوان. الخيار الافتراضي."
+            full_title: "صورة كاملة"
+            full_description: "العنوان فوق صورة كبيرة."
           story_bar:
             title: شريط القصص
             description: قصص المساهمين في الجزء العلوي من موجز الصفحة الرئيسية.

@@ -17,5 +17,13 @@ sv:
       subscription_missing: Prenumeration hittades inte. Enheten kan ha registrerat
         sig igen efter utloggning. Uppdaterar listan.
       user_missing: Användare hittades inte för denna prenumeration.
+      home_slider_invalid: "Inställningarna för startsidesslidern förstods inte."
+      home_slider_style: "Välj Hel bild eller Kort."
+      home_slider_category: "Välj en kategori som finns."
+      home_slider_count: "Hur många måste vara ett tal från 3 till 10."
+      related_topics_invalid: "Inställningarna för relaterade ämnen förstods inte."
+      related_topics_source: "Välj Föreslagna eller AI-relaterade."
+      related_topics_style: "Välj Kort eller Hel bild."
+      related_topics_ai_unavailable: "Slå på relaterade ämnen i Discourse AI för att välja AI-relaterade."
     push:
       test_body: Detta är en test pushavisering.

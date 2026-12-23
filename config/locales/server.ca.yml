@@ -18,5 +18,13 @@ ca:
       subscription_missing: Subscripció no trobada. El dispositi pot haver tregut
         de nou després d'un tancament de sessió. Actualitzant la llista.
       user_missing: Usuari no trobat per a aquesta subscripció.
+      home_slider_invalid: "No s'han entès els paràmetres del control lliscant d'inici."
+      home_slider_style: "Trieu imatge completa o targeta."
+      home_slider_category: "Trieu una categoria que existeixi."
+      home_slider_count: "Quants ha de ser un nombre de 3 a 10."
+      related_topics_invalid: "No s'han entès els paràmetres dels temes relacionats."
+      related_topics_source: "Trieu suggerits o relacionats amb IA."
+      related_topics_style: "Trieu targeta o imatge completa."
+      related_topics_ai_unavailable: "Activeu els temes relacionats a Discourse AI per triar relacionats amb IA."
     push:
       test_body: Aquest és un avís push de prova.

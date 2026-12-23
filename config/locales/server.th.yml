@@ -17,5 +17,13 @@ th:
       subscription_missing: ไม่พบการสมัครสมาชิก อุปกรณ์อาจลงทะเบียนใหม่หลังจากการออกจากระบบ
         กำลังรีเฟรชรายการ
       user_missing: ไม่พบผู้ใช้สำหรับการสมัครสมาชิกนี้
+      home_slider_invalid: "ไม่เข้าใจการตั้งค่าสไลเดอร์หน้าแรก"
+      home_slider_style: "เลือกภาพเต็มหรือการ์ด"
+      home_slider_category: "เลือกหมวดหมู่ที่มีอยู่"
+      home_slider_count: "จำนวนต้องเป็นตัวเลขตั้งแต่ 3 ถึง 10"
+      related_topics_invalid: "ไม่เข้าใจการตั้งค่ากระทู้ที่เกี่ยวข้อง"
+      related_topics_source: "เลือกแนะนำหรือเกี่ยวข้องด้วย AI"
+      related_topics_style: "เลือกการ์ดหรือภาพเต็ม"
+      related_topics_ai_unavailable: "เปิดกระทู้ที่เกี่ยวข้องใน Discourse AI เพื่อเลือกเกี่ยวข้องด้วย AI"
     push:
       test_body: นี่คือการแจ้งเตือนแบบพุชทดสอบ

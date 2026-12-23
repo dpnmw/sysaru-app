@@ -18,5 +18,13 @@ fa_IR:
       subscription_missing: اشتراک یافت نشد. دستگاه ممکن است پس از خروج دوباره ثبت
         شده باشد. فهرست در حال به‌روزرسانی است.
       user_missing: کاربر برای این اشتراک یافت نشد.
+      home_slider_invalid: "تنظیمات اسلایدر صفحه اصلی فهمیده نشد."
+      home_slider_style: "تصویر کامل یا کارت را انتخاب کنید."
+      home_slider_category: "دسته‌ای را انتخاب کنید که وجود دارد."
+      home_slider_count: "تعداد باید عددی از ۳ تا ۱۰ باشد."
+      related_topics_invalid: "تنظیمات موضوع‌های مرتبط فهمیده نشد."
+      related_topics_source: "پیشنهادی یا مرتبط با هوش مصنوعی را انتخاب کنید."
+      related_topics_style: "کارت یا تصویر کامل را انتخاب کنید."
+      related_topics_ai_unavailable: "برای انتخاب مرتبط با هوش مصنوعی، موضوع‌های مرتبط را در Discourse AI روشن کنید."
     push:
       test_body: این یک اعلان پوش آزمایشی است.

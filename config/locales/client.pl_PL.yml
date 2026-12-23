@@ -213,6 +213,36 @@ pl_PL:
             title: Uczestnicy posta
             description: Awatary uczestników na dole postów w głównym strumieniu.
             row_title: Pokaż uczestników
+          home_slider:
+            title: "Suwak strony głównej"
+            description: "Najnowsze tematy jednej kategorii w kanale głównym aplikacji."
+            show_title: "Pokaż suwak"
+            show_description: "Pod popularnymi tematami. Domyślnie wyłączony."
+            style_title: "Styl"
+            full_title: "Pełny obraz"
+            full_description: "Tytuł na dużym obrazie."
+            card_title: "Karta"
+            card_description: "Obraz obok tytułu."
+            category_title: "Kategoria"
+            category_description: "Czytelnicy, którzy jej nie widzą, nie dostają suwaka."
+            title_title: "Tytuł"
+            title_description: "Wyświetlany nad suwakiem. Puste użyje nazwy kategorii."
+            count_title: "Ile"
+            count_description: "Od 3 do 10 tematów, najnowsze pierwsze."
+          related_topics:
+            title: "Powiązane tematy"
+            description: "Wyświetlane na końcu tematu w aplikacji. Suwak strony głównej zachowuje własny styl."
+            source_title: "Tematy do pokazania"
+            suggested_title: "Sugerowane"
+            suggested_description: "To, co Discourse sugeruje pod tematem. Domyślne."
+            ai_title: "Powiązane przez AI"
+            ai_description: "Tematy bliskie znaczeniem temu, który się czyta."
+            ai_unavailable: "Włącz powiązane tematy w Discourse AI, aby to wybrać."
+            style_title: "Styl"
+            card_title: "Karta"
+            card_description: "Obraz obok tytułu. Domyślne."
+            full_title: "Pełny obraz"
+            full_description: "Tytuł na dużym obrazie."
           story_bar:
             title: Pasek historii
             description: Historie kontrybutorów na górze głównego strumienia.

@@ -229,6 +229,36 @@ fr:
             description: Avatars des participants au bas des publications sur le fil
               d'accueil.
             row_title: Afficher les participants
+          home_slider:
+            title: "Carrousel d'accueil"
+            description: "Les sujets les plus récents d'une catégorie, dans le fil d'accueil de l'appli."
+            show_title: "Afficher le carrousel"
+            show_description: "Sous les sujets populaires. Désactivé par défaut."
+            style_title: "Style"
+            full_title: "Image complète"
+            full_description: "Titre sur une grande image."
+            card_title: "Carte"
+            card_description: "Image à côté du titre."
+            category_title: "Catégorie"
+            category_description: "Les lecteurs qui ne la voient pas n'ont pas de carrousel."
+            title_title: "Titre"
+            title_description: "Affiché au-dessus du carrousel. Vide, le nom de la catégorie est utilisé."
+            count_title: "Combien"
+            count_description: "De 3 à 10 sujets, les plus récents d'abord."
+          related_topics:
+            title: "Sujets associés"
+            description: "Affichés à la fin d'un sujet dans l'appli. Le carrousel d'accueil garde son propre style."
+            source_title: "Sujets à afficher"
+            suggested_title: "Suggérés"
+            suggested_description: "Ce que Discourse suggère sous un sujet. Par défaut."
+            ai_title: "Associés par IA"
+            ai_description: "Des sujets proches par le sens de celui qu'on lit."
+            ai_unavailable: "Activez les sujets associés dans Discourse AI pour choisir ceci."
+            style_title: "Style"
+            card_title: "Carte"
+            card_description: "Image à côté du titre. Par défaut."
+            full_title: "Image complète"
+            full_description: "Titre sur une grande image."
           story_bar:
             title: Barre de story
             description: Histoires des contributeurs en haut du fil d'accueil.

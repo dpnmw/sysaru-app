@@ -213,6 +213,36 @@ sl:
             title: Učestniki objave
             description: Avatari učesnikov na spodnji strani objav v domači napisi.
             row_title: Pokaži učesnike
+          home_slider:
+            title: "Drsnik na začetni strani"
+            description: "Najnovejše teme ene kategorije v začetnem viru aplikacije."
+            show_title: "Pokaži drsnik"
+            show_description: "Pod priljubljenimi temami. Privzeto izklopljeno."
+            style_title: "Slog"
+            full_title: "Cela slika"
+            full_description: "Naslov čez veliko sliko."
+            card_title: "Kartica"
+            card_description: "Slika ob naslovu."
+            category_title: "Kategorija"
+            category_description: "Bralci, ki je ne vidijo, drsnika ne dobijo."
+            title_title: "Naslov"
+            title_description: "Prikazan nad drsnikom. Prazno uporabi ime kategorije."
+            count_title: "Koliko"
+            count_description: "Od 3 do 10 tem, najnovejše prve."
+          related_topics:
+            title: "Sorodne teme"
+            description: "Prikazane na koncu teme v aplikaciji. Drsnik na začetni strani ima svoj slog."
+            source_title: "Teme za prikaz"
+            suggested_title: "Predlagano"
+            suggested_description: "Kar Discourse predlaga pod temo. Privzeto."
+            ai_title: "Sorodno po UI"
+            ai_description: "Teme, po pomenu blizu tisti, ki se bere."
+            ai_unavailable: "Vklopite sorodne teme v Discourse AI, da izberete to."
+            style_title: "Slog"
+            card_title: "Kartica"
+            card_description: "Slika ob naslovu. Privzeto."
+            full_title: "Cela slika"
+            full_description: "Naslov čez veliko sliko."
           story_bar:
             title: Naročna vrstica
             description: Pričastične zgodbe na vrhu domače napise.

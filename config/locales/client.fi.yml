@@ -217,6 +217,36 @@ fi:
             title: Postauksen osallistujat
             description: Osallistujien avatarit postauksien alaosassa etusivun syötteessä.
             row_title: Näytä osallistujat
+          home_slider:
+            title: "Etusivun liukusäädin"
+            description: "Yhden kategorian uusimmat aiheet sovelluksen etusivun syötteessä."
+            show_title: "Näytä liukusäädin"
+            show_description: "Suosittujen aiheiden alla. Oletuksena pois."
+            style_title: "Tyyli"
+            full_title: "Koko kuva"
+            full_description: "Otsikko ison kuvan päällä."
+            card_title: "Kortti"
+            card_description: "Kuva otsikon vieressä."
+            category_title: "Kategoria"
+            category_description: "Lukijat, jotka eivät näe sitä, eivät saa liukusäädintä."
+            title_title: "Otsikko"
+            title_description: "Näytetään liukusäätimen yläpuolella. Tyhjä käyttää kategorian nimeä."
+            count_title: "Kuinka monta"
+            count_description: "Kolmesta kymmeneen aihetta, uusimmat ensin."
+          related_topics:
+            title: "Liittyvät aiheet"
+            description: "Näytetään aiheen lopussa sovelluksessa. Etusivun liukusäätimellä on oma tyylinsä."
+            source_title: "Näytettävät aiheet"
+            suggested_title: "Ehdotetut"
+            suggested_description: "Se, mitä Discourse ehdottaa aiheen alla. Oletus."
+            ai_title: "Tekoälyn liittämät"
+            ai_description: "Merkitykseltään luettavaa lähellä olevia aiheita."
+            ai_unavailable: "Ota liittyvät aiheet käyttöön Discourse AI:ssa valitaksesi tämän."
+            style_title: "Tyyli"
+            card_title: "Kortti"
+            card_description: "Kuva otsikon vieressä. Oletus."
+            full_title: "Koko kuva"
+            full_description: "Otsikko ison kuvan päällä."
           story_bar:
             title: Tarinapalkki
             description: Luojien tarinat etusivun syötteen yläosassa.

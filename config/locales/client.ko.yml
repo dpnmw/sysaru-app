@@ -190,6 +190,36 @@ ko:
             title: 게시물 참여자
             description: 홈 피드 게시물 하단의 참여자 아바타.
             row_title: 참여자 보기
+          home_slider:
+            title: "홈 슬라이더"
+            description: "한 카테고리의 최신 토픽을 앱 홈 피드에 보여줍니다."
+            show_title: "슬라이더 표시"
+            show_description: "인기 토픽 아래에 표시됩니다. 기본값은 꺼짐입니다."
+            style_title: "스타일"
+            full_title: "전체 이미지"
+            full_description: "큰 이미지 위에 제목을 표시합니다."
+            card_title: "카드"
+            card_description: "제목 옆에 이미지를 표시합니다."
+            category_title: "카테고리"
+            category_description: "볼 수 없는 독자는 슬라이더를 받지 못합니다."
+            title_title: "제목"
+            title_description: "슬라이더 위에 표시됩니다. 비워 두면 카테고리 이름을 사용합니다."
+            count_title: "개수"
+            count_description: "3개에서 10개, 최신순입니다."
+          related_topics:
+            title: "관련 토픽"
+            description: "앱에서 토픽 끝에 표시됩니다. 홈 슬라이더는 자체 스타일을 유지합니다."
+            source_title: "표시할 토픽"
+            suggested_title: "추천"
+            suggested_description: "Discourse가 토픽 아래에 추천하는 것입니다. 기본값입니다."
+            ai_title: "AI 관련"
+            ai_description: "읽고 있는 토픽과 의미가 가까운 토픽입니다."
+            ai_unavailable: "이 옵션을 고르려면 Discourse AI에서 관련 토픽을 켜세요."
+            style_title: "스타일"
+            card_title: "카드"
+            card_description: "제목 옆에 이미지를 표시합니다. 기본값입니다."
+            full_title: "전체 이미지"
+            full_description: "큰 이미지 위에 제목을 표시합니다."
           story_bar:
             title: 스토리 바
             description: 홈 피드 상단의 기여자 스토리.

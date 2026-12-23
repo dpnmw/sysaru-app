@@ -218,6 +218,36 @@ it:
             title: Partecipanti al post
             description: Avatar dei partecipanti in fondo ai post sul feed principale.
             row_title: Mostra Partecipanti
+          home_slider:
+            title: "Slider della home"
+            description: "I temi più recenti di una categoria, nel feed home dell'app."
+            show_title: "Mostra lo slider"
+            show_description: "Sotto i temi popolari. Disattivato per impostazione predefinita."
+            style_title: "Stile"
+            full_title: "Immagine intera"
+            full_description: "Titolo su un'immagine grande."
+            card_title: "Scheda"
+            card_description: "Immagine accanto al titolo."
+            category_title: "Categoria"
+            category_description: "I lettori che non la vedono non ricevono lo slider."
+            title_title: "Titolo"
+            title_description: "Mostrato sopra lo slider. Se vuoto usa il nome della categoria."
+            count_title: "Quanti"
+            count_description: "Da 3 a 10 temi, i più recenti prima."
+          related_topics:
+            title: "Temi correlati"
+            description: "Mostrati alla fine di un tema nell'app. Lo slider della home ha il suo stile."
+            source_title: "Temi da mostrare"
+            suggested_title: "Suggeriti"
+            suggested_description: "Ciò che Discourse suggerisce sotto un tema. Predefinito."
+            ai_title: "Correlati con IA"
+            ai_description: "Temi vicini per significato a quello che si legge."
+            ai_unavailable: "Attiva i temi correlati in Discourse AI per scegliere questa opzione."
+            style_title: "Stile"
+            card_title: "Scheda"
+            card_description: "Immagine accanto al titolo. Predefinito."
+            full_title: "Immagine intera"
+            full_description: "Titolo su un'immagine grande."
           story_bar:
             title: Barra Storie
             description: Storie dei contributori nella parte superiore del feed principale.

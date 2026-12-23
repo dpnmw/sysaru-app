@@ -213,6 +213,36 @@ tr_TR:
             title: Gönderi Katılımcıları
             description: Ana akıştaki gönderilerin altında katılımcı avatarları.
             row_title: Katılımcıları Göster
+          home_slider:
+            title: "Ana sayfa kaydırıcısı"
+            description: "Bir kategorinin en yeni konuları, uygulamanın ana sayfa akışında."
+            show_title: "Kaydırıcıyı göster"
+            show_description: "Popüler konuların altında. Varsayılan olarak kapalı."
+            style_title: "Stil"
+            full_title: "Tam resim"
+            full_description: "Büyük bir resmin üzerinde başlık."
+            card_title: "Kart"
+            card_description: "Başlığın yanında resim."
+            category_title: "Kategori"
+            category_description: "Göremeyen okuyucular kaydırıcı almaz."
+            title_title: "Başlık"
+            title_description: "Kaydırıcının üstünde gösterilir. Boşsa kategori adı kullanılır."
+            count_title: "Kaç tane"
+            count_description: "3 ile 10 arası konu, en yeniler önce."
+          related_topics:
+            title: "İlgili Konular"
+            description: "Uygulamada bir konunun sonunda gösterilir. Ana sayfa kaydırıcısı kendi stilini korur."
+            source_title: "Gösterilecek konular"
+            suggested_title: "Önerilen"
+            suggested_description: "Discourse'un bir konunun altında önerdiği. Varsayılan."
+            ai_title: "Yapay zekâ ilgili"
+            ai_description: "Okunan konuya anlamca yakın konular."
+            ai_unavailable: "Bunu seçmek için Discourse AI'da ilgili konuları açın."
+            style_title: "Stil"
+            card_title: "Kart"
+            card_description: "Başlığın yanında resim. Varsayılan."
+            full_title: "Tam resim"
+            full_description: "Büyük bir resmin üzerinde başlık."
           story_bar:
             title: Hikaye Çubuğu
             description: Ana akışın üst kısmındaki içerik üreticisi hikayeleri.

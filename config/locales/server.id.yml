@@ -18,5 +18,13 @@ id:
       subscription_missing: Langganan tidak ditemukan. Perangkat mungkin telah mendaftar
         ulang setelah keluar. Menyegarkan daftar.
       user_missing: Pengguna tidak ditemukan untuk langganan ini.
+      home_slider_invalid: "Pengaturan slider beranda tidak dipahami."
+      home_slider_style: "Pilih Gambar penuh atau Kartu."
+      home_slider_category: "Pilih kategori yang ada."
+      home_slider_count: "Berapa banyak harus berupa angka dari 3 sampai 10."
+      related_topics_invalid: "Pengaturan topik terkait tidak dipahami."
+      related_topics_source: "Pilih Disarankan atau Terkait AI."
+      related_topics_style: "Pilih Kartu atau Gambar penuh."
+      related_topics_ai_unavailable: "Aktifkan topik terkait di Discourse AI untuk memilih Terkait AI."
     push:
       test_body: Ini adalah notifikasi push uji coba.

@@ -18,5 +18,13 @@ lv:
       subscription_missing: Abonements neatrast. Lietotājs var būt pārisinicis pēc
         atvienošanās. Sagādājot sarakstu.
       user_missing: Šī abonements var piedarināts lietotājs neatrast.
+      home_slider_invalid: "Sākumlapas slaidrādes iestatījumi netika saprasti."
+      home_slider_style: "Izvēlieties pilnu attēlu vai kartīti."
+      home_slider_category: "Izvēlieties esošu kategoriju."
+      home_slider_count: "Cik daudz jābūt skaitlim no 3 līdz 10."
+      related_topics_invalid: "Saistīto tēmu iestatījumi netika saprasti."
+      related_topics_source: "Izvēlieties ieteiktās vai saistītās ar MI."
+      related_topics_style: "Izvēlieties kartīti vai pilnu attēlu."
+      related_topics_ai_unavailable: "Ieslēdziet saistītās tēmas Discourse AI, lai izvēlētos saistītās ar MI."
     push:
       test_body: Šī ir test padešu ziņojums.

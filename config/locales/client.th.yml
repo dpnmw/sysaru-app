@@ -191,6 +191,36 @@ th:
             title: ผู้เข้าร่วมโพสต์
             description: อวาตาร์ของผู้เข้าร่วมที่ด้านล่างของโพสต์ในฟีดหน้าแรก
             row_title: แสดงผู้เข้าร่วม
+          home_slider:
+            title: "สไลเดอร์หน้าแรก"
+            description: "กระทู้ล่าสุดของหนึ่งหมวดหมู่ ในฟีดหน้าแรกของแอป"
+            show_title: "แสดงสไลเดอร์"
+            show_description: "อยู่ใต้กระทู้ยอดนิยม ปิดไว้ตามค่าเริ่มต้น"
+            style_title: "รูปแบบ"
+            full_title: "ภาพเต็ม"
+            full_description: "ชื่อเรื่องทับบนภาพขนาดใหญ่"
+            card_title: "การ์ด"
+            card_description: "ภาพอยู่ข้างชื่อเรื่อง"
+            category_title: "หมวดหมู่"
+            category_description: "ผู้อ่านที่มองไม่เห็นหมวดหมู่นี้จะไม่ได้รับสไลเดอร์"
+            title_title: "ชื่อเรื่อง"
+            title_description: "แสดงเหนือสไลเดอร์ ถ้าเว้นว่างจะใช้ชื่อหมวดหมู่"
+            count_title: "จำนวน"
+            count_description: "3 ถึง 10 กระทู้ ใหม่สุดก่อน"
+          related_topics:
+            title: "กระทู้ที่เกี่ยวข้อง"
+            description: "แสดงที่ท้ายกระทู้ในแอป สไลเดอร์หน้าแรกมีรูปแบบของตัวเอง"
+            source_title: "กระทู้ที่จะแสดง"
+            suggested_title: "แนะนำ"
+            suggested_description: "สิ่งที่ Discourse แนะนำใต้กระทู้ ค่าเริ่มต้น"
+            ai_title: "เกี่ยวข้องด้วย AI"
+            ai_description: "กระทู้ที่ใกล้เคียงในความหมายกับกระทู้ที่กำลังอ่าน"
+            ai_unavailable: "เปิดกระทู้ที่เกี่ยวข้องใน Discourse AI เพื่อเลือกตัวเลือกนี้"
+            style_title: "รูปแบบ"
+            card_title: "การ์ด"
+            card_description: "ภาพอยู่ข้างชื่อเรื่อง ค่าเริ่มต้น"
+            full_title: "ภาพเต็ม"
+            full_description: "ชื่อเรื่องทับบนภาพขนาดใหญ่"
           story_bar:
             title: แถบเรื่องราว
             description: เรื่องราวของผู้มีส่วนร่วมด้านบนของฟีดหน้าแรก
