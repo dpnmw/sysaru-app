@@ -154,6 +154,19 @@ A field with no value is left out. A forum sends `base_url`, `post_number`,
 `is_chat`, `chat_message_id` and `chat_thread_id` only after a rebuild has
 fetched this version of the plugin.
 
+### Direct message pushes
+
+A chat message in a personal or group direct message sends a push even when
+nobody is mentioned, to each member who has the app registered and whom
+Discourse itself would notify: not the sender, not a muted channel, not a
+notification level of mentions only, not do not disturb, not an ignored or muted
+sender, not a member with chat turned off, and not a member reading the channel
+at that moment. The push has the title New Chat Message, an empty body and
+`notification_type`, `base_url`, `is_chat`, `chat_channel_id`,
+`chat_message_id` and, in a thread, `chat_thread_id`. A mention in a direct
+message, and a watched thread, push once. A category channel sends nothing
+unless a member is mentioned.
+
 ### Telemetry
 
 Sysaru App sends a weekly install heartbeat to DPN Media Works containing the

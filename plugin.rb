@@ -105,6 +105,7 @@ after_initialize do
     user = notification.user
     next unless user
     next if user.seen_notification_id.to_i >= notification.id
+    next unless SysaruApp::PushDirectChat.first_for?(user.id, notification)
 
     if (private_push = SysaruApp::PushClassifier.private_push(notification))
       Jobs.enqueue(
@@ -223,6 +224,10 @@ after_initialize do
       body:    body,
       data:    data,
     )
+  end
+
+  DiscourseEvent.on(:push_notification) do |user, payload|
+    SysaruApp::PushDirectChat.deliver(user, payload)
   end
 
   require_relative "lib/sysaru_app/support_report"
