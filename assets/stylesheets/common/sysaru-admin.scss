@@ -2429,3 +2429,77 @@
     }
   }
 }
+
+.sa-related-topics__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.sa-related-topics__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  color: var(--primary);
+  background: var(--sa-card-bg);
+  border: 1px solid var(--primary-low);
+  border-radius: 10px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--primary-medium);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--sa-purple-text);
+    outline-offset: 2px;
+  }
+
+  &.is-on {
+    border-color: var(--sa-purple);
+  }
+
+  &.is-unavailable {
+    background: var(--primary-very-low);
+    cursor: default;
+
+    .sa-related-topics__radio,
+    b {
+      opacity: 0.45;
+    }
+  }
+}
+
+.sa-related-topics__radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-medium);
+  box-sizing: border-box;
+
+  .is-on & {
+    border: 5px solid var(--sa-purple);
+  }
+}
+
+.sa-related-topics__option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+
+  b {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 0.8rem;
+    color: var(--primary-medium);
+  }
+}

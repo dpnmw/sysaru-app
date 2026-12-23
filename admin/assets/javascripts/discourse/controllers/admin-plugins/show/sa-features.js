@@ -16,6 +16,7 @@ export default class SaFeaturesController extends Controller {
   @tracked _videoMaxSizeMb = null;
   @tracked _videoAllowedExtensions = null;
   @tracked _homeSlider = null;
+  @tracked _relatedTopics = null;
 
   get computedFlags() {
     return this.flags ?? this.model?.flags ?? [];
@@ -71,6 +72,42 @@ export default class SaFeaturesController extends Controller {
     }));
   }
 
+  get relatedTopics() {
+    return (
+      this._relatedTopics ??
+      this.model?.related_topics ?? {
+        source: "suggested",
+        style: "card",
+        ai_available: false,
+      }
+    );
+  }
+
+  get relatedTopicsSources() {
+    return ["suggested", "ai"].map((value) => ({
+      value,
+      checked: this.relatedTopics.source === value,
+      unavailable: value === "ai" && !this.relatedTopics.ai_available,
+      title: i18n(`sysaru_app.admin.features.related_topics.${value}_title`),
+      description: i18n(
+        value === "ai" && !this.relatedTopics.ai_available
+          ? "sysaru_app.admin.features.related_topics.ai_unavailable"
+          : `sysaru_app.admin.features.related_topics.${value}_description`
+      ),
+    }));
+  }
+
+  get relatedTopicsStyles() {
+    return ["card", "full"].map((value) => ({
+      value,
+      checked: this.relatedTopics.style === value,
+      title: i18n(`sysaru_app.admin.features.related_topics.${value}_title`),
+      description: i18n(
+        `sysaru_app.admin.features.related_topics.${value}_description`
+      ),
+    }));
+  }
+
   get homeSliderCounts() {
     return [3, 4, 5, 6, 7, 8, 9, 10];
   }
@@ -90,6 +127,7 @@ export default class SaFeaturesController extends Controller {
     this._videoMaxSizeMb = null;
     this._videoAllowedExtensions = null;
     this._homeSlider = null;
+    this._relatedTopics = null;
   }
 
   async #put(data) {
@@ -116,6 +154,14 @@ export default class SaFeaturesController extends Controller {
     const response = await this.#put({ home_slider: changes });
     if (response?.home_slider) {
       this._homeSlider = response.home_slider;
+    }
+    return response;
+  }
+
+  async #putRelatedTopics(changes) {
+    const response = await this.#put({ related_topics: changes });
+    if (response?.related_topics) {
+      this._relatedTopics = response.related_topics;
     }
     return response;
   }
@@ -229,5 +275,21 @@ export default class SaFeaturesController extends Controller {
   async updateHomeSliderCount(event) {
     await this.#putHomeSlider({ count: event.target.value });
     event.target.value = this.homeSlider.count;
+  }
+
+  @action
+  async setRelatedTopicsSource(option) {
+    if (option.unavailable || this.relatedTopics.source === option.value) {
+      return;
+    }
+    await this.#putRelatedTopics({ source: option.value });
+  }
+
+  @action
+  async setRelatedTopicsStyle(style) {
+    if (this.relatedTopics.style === style) {
+      return;
+    }
+    await this.#putRelatedTopics({ style });
   }
 }

@@ -17,7 +17,8 @@ module SysaruApp
       # the signal that was missing.
       slider = config[:home_slider]
       slider_tag = slider ? Digest::SHA1.hexdigest(slider.to_json)[0, 10] : "none"
-      etag = "\"#{brand_key}-v#{version}-#{Discourse.git_version}-#{slider_tag}\""
+      related_tag = Digest::SHA1.hexdigest(config[:related_topics].to_json)[0, 10]
+      etag = "\"#{brand_key}-v#{version}-#{Discourse.git_version}-#{slider_tag}-#{related_tag}\""
 
       if stale?(etag: etag, public: false)
         response.headers["Cache-Control"] = "private, max-age=0, must-revalidate"

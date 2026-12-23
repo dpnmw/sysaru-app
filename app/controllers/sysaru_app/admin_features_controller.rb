@@ -24,6 +24,7 @@ module SysaruApp
         video_max_size_mb: SiteSetting.sysaru_app_video_max_size_mb,
         video_allowed_extensions: SiteSetting.sysaru_app_video_allowed_extensions,
         home_slider: SysaruApp::HomeSlider.for_admin,
+        related_topics: SysaruApp::RelatedTopics.for_admin,
       }
     end
 
@@ -32,6 +33,11 @@ module SysaruApp
 
       if params.key?(:home_slider)
         errors = SysaruApp::HomeSlider.update(params[:home_slider])
+        return render_json_error(errors, status: 422) if errors.present?
+      end
+
+      if params.key?(:related_topics)
+        errors = SysaruApp::RelatedTopics.update(params[:related_topics])
         return render_json_error(errors, status: 422) if errors.present?
       end
 
@@ -84,7 +90,10 @@ module SysaruApp
 
       bump_config_version(brand_key)
 
-      render json: success_json.merge(home_slider: SysaruApp::HomeSlider.for_admin)
+      render json: success_json.merge(
+        home_slider: SysaruApp::HomeSlider.for_admin,
+        related_topics: SysaruApp::RelatedTopics.for_admin,
+      )
     end
 
     private

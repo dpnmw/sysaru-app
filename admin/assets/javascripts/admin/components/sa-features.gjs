@@ -235,6 +235,91 @@ export default <template>
         </div>
       </div>
 
+      <div class="sa-card sa-card--community sa-related-topics">
+        <div class="sa-card__body">
+          <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg
+                viewBox="0 -960 960 960"
+              ><path
+                  d="M280-240q-17 0-28.5-11.5T240-280v-80h520v-360h80q17 0 28.5 11.5T880-680v600L720-240H280ZM80-280v-560q0-17 11.5-28.5T120-880h520q17 0 28.5 11.5T680-840v360q0 17-11.5 28.5T640-440H240L80-280Zm520-240v-280H160v280h440Z"
+                /></svg></span>{{i18n
+              "sysaru_app.admin.features.related_topics.title"
+            }}</h3>
+          <p class="sa-card__description">{{i18n
+              "sysaru_app.admin.features.related_topics.description"
+            }}</p>
+
+          <div class="sa-fields">
+            <div class="sa-row sa-home-slider__style">
+              <span class="sa-row__title" id="sa-related-topics-source">{{i18n
+                  "sysaru_app.admin.features.related_topics.source_title"
+                }}</span>
+              <div
+                class="sa-related-topics__options"
+                role="radiogroup"
+                aria-labelledby="sa-related-topics-source"
+              >
+                {{#each @controller.relatedTopicsSources as |option|}}
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={{if option.checked "true" "false"}}
+                    aria-disabled={{if option.unavailable "true" "false"}}
+                    class="sa-related-topics__option
+                      {{if option.checked "is-on"}}
+                      {{if option.unavailable "is-unavailable"}}"
+                    {{on "click" (fn @controller.setRelatedTopicsSource option)}}
+                  >
+                    <span
+                      class="sa-related-topics__radio"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="sa-related-topics__option-text">
+                      <b>{{option.title}}</b>
+                      <small>{{option.description}}</small>
+                    </span>
+                  </button>
+                {{/each}}
+              </div>
+            </div>
+
+            <div class="sa-row sa-home-slider__style">
+              <span class="sa-row__title" id="sa-related-topics-style">{{i18n
+                  "sysaru_app.admin.features.related_topics.style_title"
+                }}</span>
+              <div
+                class="sa-home-slider__tiles"
+                role="radiogroup"
+                aria-labelledby="sa-related-topics-style"
+              >
+                {{#each @controller.relatedTopicsStyles as |option|}}
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={{if option.checked "true" "false"}}
+                    class="sa-home-slider__tile {{if option.checked "is-on"}}"
+                    {{on "click" (fn @controller.setRelatedTopicsStyle option.value)}}
+                  >
+                    <span
+                      class="sa-home-slider__art sa-home-slider__art--{{option.value}}"
+                      aria-hidden="true"
+                    ><i></i><i></i><i></i></span>
+                    <span class="sa-home-slider__tile-text">
+                      <b>{{option.title}}</b>
+                      <small>{{option.description}}</small>
+                    </span>
+                    <span class="sa-home-slider__tick" aria-hidden="true"><svg
+                        viewBox="0 -960 960 960"
+                      ><path
+                          d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"
+                        /></svg></span>
+                  </button>
+                {{/each}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {{! ── Story Bar Card ── }}
       {{#let (flagFor @controller.computedFlags "storyCount") as |flag|}}
         {{#if flag}}

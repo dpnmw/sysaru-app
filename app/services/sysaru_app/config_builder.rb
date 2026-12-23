@@ -56,6 +56,8 @@ module SysaruApp
 
       result[:home_slider] = SysaruApp::HomeSlider.for_reader(guardian || Guardian.new)
 
+      result[:related_topics] = SysaruApp::RelatedTopics.for_reader
+
       result
     end
 

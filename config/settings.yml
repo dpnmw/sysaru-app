@@ -105,6 +105,20 @@ plugins:
     hidden: true
     min: 3
     max: 10
+  sysaru_app_related_topics_source:
+    default: "suggested"
+    hidden: true
+    type: enum
+    choices:
+      - suggested
+      - ai
+  sysaru_app_related_topics_style:
+    default: "card"
+    hidden: true
+    type: enum
+    choices:
+      - card
+      - full
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true
