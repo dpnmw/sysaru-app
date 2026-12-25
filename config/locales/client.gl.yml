@@ -205,6 +205,10 @@ gl:
           video_min_role: Rol mínimo
           video_min_role_description: O rol máis baixo que pode subir. Os traballadores
             son administradores e moderadores.
+          video_role_for_posts: "Aplicar o rol ás publicacións"
+          video_role_for_posts_description: "Temas e respostas escritos na aplicación."
+          video_role_for_messages: "Aplicar o rol ás mensaxes e ao chat"
+          video_role_for_messages_description: "Vídeos enviados desde a aplicación en mensaxes privadas e no chat."
           video_max_size_mb: Tamaño máximo do ficheiro (MB)
           video_max_size_mb_description: O maior tamaño de vídeo que permitirá a app.
             Predeterminado 64.

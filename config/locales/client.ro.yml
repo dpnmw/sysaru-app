@@ -203,6 +203,10 @@ ro:
           video_min_role: Rol Minim
           video_min_role_description: Cel mai mic rol care poate încărca. Echipa este
             admini și moderatori.
+          video_role_for_posts: "Aplică rolul postărilor"
+          video_role_for_posts_description: "Subiecte și răspunsuri scrise în aplicație."
+          video_role_for_messages: "Aplică rolul mesajelor și chatului"
+          video_role_for_messages_description: "Videoclipuri trimise din aplicație în mesaje private și în chat."
           video_max_size_mb: Dimensiune Max Fișier (MB)
           video_max_size_mb_description: Cea mai mare fișier video pe care aplicația
             o va permite. Implicit 64.

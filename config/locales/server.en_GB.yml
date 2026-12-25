@@ -18,6 +18,7 @@ en_GB:
       subscription_missing: Subscription not found. The device may have re-registered
         after a logout. Refreshing the list.
       user_missing: User not found for this subscription.
+      video_role: "This forum only lets certain members upload videos."
       home_slider_invalid: "The home slider settings were not understood."
       home_slider_style: "Choose Full picture or Card."
       home_slider_category: "Choose a category that exists."

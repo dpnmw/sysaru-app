@@ -190,6 +190,10 @@ lv:
           video_min_role: Minimālā rolla
           video_min_role_description: Vislabākā rolla, kas var auglādet. Darbinie
             ir administratori un moderatori.
+          video_role_for_posts: "Piemērot lomu ierakstiem"
+          video_role_for_posts_description: "Lietotnē uzrakstītās tēmas un atbildes."
+          video_role_for_messages: "Piemērot lomu ziņām un tērzēšanai"
+          video_role_for_messages_description: "No lietotnes privātās ziņās un tērzēšanā nosūtītie video."
           video_max_size_mb: Maksimālā failu izmērs (MB)
           video_max_size_mb_description: Lielākais videokoda faila, ko ļaus aplikācija.
             Nodaļas 64.

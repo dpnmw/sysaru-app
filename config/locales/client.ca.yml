@@ -204,6 +204,10 @@ ca:
           video_min_role: Rol mínim
           video_min_role_description: El rang més baix que pot caricaturar. Personal
             és administrador i moderador.
+          video_role_for_posts: "Aplica el rol a les publicacions"
+          video_role_for_posts_description: "Temes i respostes escrits a l'aplicació."
+          video_role_for_messages: "Aplica el rol als missatges i al xat"
+          video_role_for_messages_description: "Vídeos enviats des de l'aplicació en missatges privats i al xat."
           video_max_size_mb: Màxim de mida del fitxer (MB)
           video_max_size_mb_description: El vídeo més gran que permetrà l'app. Valordauralment
             64.

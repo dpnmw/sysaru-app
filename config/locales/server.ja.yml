@@ -15,6 +15,7 @@ ja:
       config_not_found: 設定エントリが見つかりません。
       subscription_missing: サブスクリプションが見つかりません。ログアウト後にデバイスが再登録された可能性があります。リストを更新しています。
       user_missing: このサブスクリプションのユーザーが見つかりません。
+      video_role: "このフォーラムでは、特定のメンバーだけが動画をアップロードできます。"
       home_slider_invalid: "ホームのスライダーの設定を認識できませんでした。"
       home_slider_style: "全面画像かカードを選んでください。"
       home_slider_category: "存在するカテゴリを選んでください。"

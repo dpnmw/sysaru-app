@@ -17,6 +17,7 @@ nb_NO:
       subscription_missing: Abonnement ikke funnet. Enheten kan ha registrert seg
         på nytt etter utlogging. Oppdaterer listen.
       user_missing: Bruker ikke funnet for dette abonnementet.
+      video_role: "Dette forumet lar bare bestemte medlemmer laste opp videoer."
       home_slider_invalid: "Innstillingene for forsidesliderne ble ikke forstått."
       home_slider_style: "Velg fullt bilde eller kort."
       home_slider_category: "Velg en kategori som finnes."

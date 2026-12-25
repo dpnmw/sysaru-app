@@ -196,6 +196,10 @@ fa_IR:
           video_min_role: حداقل نقش
           video_min_role_description: پایین‌ترین نقشی که می‌تواند آپلود کند. کارکنان
             مدیران و اعضای محترم هستند.
+          video_role_for_posts: "اعمال نقش برای پست‌ها"
+          video_role_for_posts_description: "موضوع‌ها و پاسخ‌هایی که در برنامه نوشته می‌شوند."
+          video_role_for_messages: "اعمال نقش برای پیام‌ها و گفتگو"
+          video_role_for_messages_description: "ویدیوهایی که از برنامه در پیام‌های خصوصی و گفتگو ارسال می‌شوند."
           video_max_size_mb: حداکثر اندازه فایل (مگابایت)
           video_max_size_mb_description: بزرگترین فایل ویدیویی که اپلیکیشن اجازه می‌دهد.
             پیش‌فرض ۶۴.

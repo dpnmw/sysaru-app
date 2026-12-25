@@ -18,6 +18,7 @@ sk:
       subscription_missing: Predplatné nenájdené. zariadenie sa mohlo po odhlásení
         znovu zaregistrovať. Aktualizujem zoznam.
       user_missing: Používateľ nenájdený pre toto predplatné.
+      video_role: "Toto fórum dovoľuje nahrávať videá iba určitým členom."
       home_slider_invalid: "Nastavenia slidera na úvode neboli zrozumiteľné."
       home_slider_style: "Vyberte celý obrázok alebo kartu."
       home_slider_category: "Vyberte existujúcu kategóriu."

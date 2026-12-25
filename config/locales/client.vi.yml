@@ -205,6 +205,10 @@ vi:
           video_min_role: Vai trò tối thiểu
           video_min_role_description: Vai trò thấp nhất có thể tải lên. Nhân viên
             là quản trị viên và người điều hành.
+          video_role_for_posts: "Áp dụng vai trò cho bài viết"
+          video_role_for_posts_description: "Chủ đề và phản hồi được viết trong ứng dụng."
+          video_role_for_messages: "Áp dụng vai trò cho tin nhắn và trò chuyện"
+          video_role_for_messages_description: "Video gửi từ ứng dụng trong tin nhắn riêng và trò chuyện."
           video_max_size_mb: Kích thước tệp tối đa (MB)
           video_max_size_mb_description: Tệp video lớn nhất mà ứng dụng cho phép.
             Mặc định là 64.

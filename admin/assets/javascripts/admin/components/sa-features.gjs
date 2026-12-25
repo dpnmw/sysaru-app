@@ -492,6 +492,48 @@ export default <template>
             <div class="sa-row">
               <div class="sa-row__label">
                 <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.video_role_for_posts"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.video_role_for_posts_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control">
+                <label class="sa-toggle">
+                  <input
+                    type="checkbox"
+                    checked={{@controller.videoRoleForPosts}}
+                    {{on "change" @controller.toggleVideoRoleForPosts}}
+                  />
+                  <span class="sa-toggle__track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.video_role_for_messages"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.video_role_for_messages_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control">
+                <label class="sa-toggle">
+                  <input
+                    type="checkbox"
+                    checked={{@controller.videoRoleForMessages}}
+                    {{on "change" @controller.toggleVideoRoleForMessages}}
+                  />
+                  <span class="sa-toggle__track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
                     "sysaru_app.admin.features.video_max_size_mb"
                   }}</span>
                 <span class="sa-row__desc">{{i18n

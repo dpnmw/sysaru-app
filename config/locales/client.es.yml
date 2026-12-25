@@ -213,6 +213,10 @@ es:
           video_min_role: Rol mínimo
           video_min_role_description: El rol más bajo que puede subir. Staff son administradores
             y moderadores.
+          video_role_for_posts: "Aplicar el rol a las publicaciones"
+          video_role_for_posts_description: "Temas y respuestas escritos en la app."
+          video_role_for_messages: "Aplicar el rol a los mensajes y al chat"
+          video_role_for_messages_description: "Vídeos enviados desde la app en mensajes privados y en el chat."
           video_max_size_mb: Tamaño máximo del archivo (MB)
           video_max_size_mb_description: El archivo de video más grande que permitirá
             la app. Predeterminado 64.

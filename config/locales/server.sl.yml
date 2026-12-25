@@ -18,6 +18,7 @@ sl:
       subscription_missing: Naročilo ni pronajeno. Napravo je lahko ponovno registrirala
         po odjavljenem. Osvežujem seznam.
       user_missing: Uporabnik ni pronađen za to naročilo.
+      video_role: "Ta forum omogoča nalaganje videov samo določenim članom."
       home_slider_invalid: "Nastavitve drsnika na začetni strani niso bile razumljive."
       home_slider_style: "Izberite celo sliko ali kartico."
       home_slider_category: "Izberite kategorijo, ki obstaja."

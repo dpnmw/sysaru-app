@@ -199,6 +199,10 @@ id:
           video_min_role: Peran Minimum
           video_min_role_description: Peran terendah yang dapat mengunggah. Staf adalah
             admin dan moderator.
+          video_role_for_posts: "Terapkan peran ke kiriman"
+          video_role_for_posts_description: "Topik dan balasan yang ditulis di aplikasi."
+          video_role_for_messages: "Terapkan peran ke pesan dan obrolan"
+          video_role_for_messages_description: "Video yang dikirim dari aplikasi lewat pesan pribadi dan obrolan."
           video_max_size_mb: Ukuran File Maks (MB)
           video_max_size_mb_description: File video terbesar yang diizinkan aplikasi.
             Default 64.

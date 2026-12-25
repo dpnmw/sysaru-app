@@ -175,6 +175,10 @@ ko:
           video_upload_button_description: 앱의 새 게시물 화면에 업로드 버튼을 표시합니다.
           video_min_role: 최소 역할
           video_min_role_description: 업로드할 수 있는 가장 낮은 역할. 스태프는 관리자와 모더레이터입니다.
+          video_role_for_posts: "게시물에 역할 적용"
+          video_role_for_posts_description: "앱에서 작성한 주제와 답글입니다."
+          video_role_for_messages: "메시지와 채팅에 역할 적용"
+          video_role_for_messages_description: "앱에서 개인 메시지와 채팅으로 보내는 동영상입니다."
           video_max_size_mb: 최대 파일 크기 (MB)
           video_max_size_mb_description: 앱이 허용하는 최대 비디오 파일 크기. 기본값은 64입니다.
           video_allowed_extensions: 허용된 확장자

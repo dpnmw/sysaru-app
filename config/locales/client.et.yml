@@ -195,6 +195,10 @@ et:
           video_min_role: Minimaalne roll
           video_min_role_description: Madalaim roll, mis võib laada. Staff on adminid
             ja moderaatorid.
+          video_role_for_posts: "Rakenda rolli postitustele"
+          video_role_for_posts_description: "Rakenduses kirjutatud teemad ja vastused."
+          video_role_for_messages: "Rakenda rolli sõnumitele ja vestlusele"
+          video_role_for_messages_description: "Rakendusest privaatsõnumites ja vestluses saadetud videod."
           video_max_size_mb: Maksimaalne faili suur kogus (MB)
           video_max_size_mb_description: Suurin videofail, mida app lubab. Kopitus
             64.

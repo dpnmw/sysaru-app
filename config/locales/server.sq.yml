@@ -18,6 +18,7 @@ sq:
       subscription_missing: Nuk u gjet abonimi. Pajisja mund të ketë riregjistruar
         pas një dalje nga kyç. Rifreskimi i listës.
       user_missing: Nxënësi nuk u gjet për këtë abonim.
+      video_role: "Ky forum lejon vetëm disa anëtarë të ngarkojnë video."
       home_slider_invalid: "Cilësimet e slider-it kryesor nuk u kuptuan."
       home_slider_style: "Zgjidh Foto të plotë ose Kartë."
       home_slider_category: "Zgjidh një kategori që ekziston."

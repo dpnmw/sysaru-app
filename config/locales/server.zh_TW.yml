@@ -15,6 +15,7 @@ zh_TW:
       config_not_found: 找不到配置條目。
       subscription_missing: 找不到訂閱。設備可能在登出後重新註冊了。正在刷新列表。
       user_missing: 找不到此訂閱的使用者。
+      video_role: "此論壇只允許特定成員上傳影片。"
       home_slider_invalid: "無法理解首頁滑桿的設定。"
       home_slider_style: "請選擇整圖或卡片。"
       home_slider_category: "請選擇一個存在的分類。"

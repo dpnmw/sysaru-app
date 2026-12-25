@@ -18,6 +18,7 @@ hu:
       subscription_missing: Nem található előfizetés. A eszköz újraregisztrált lehet
         kikijelölt után. Frissítjük a listát.
       user_missing: Nem található felhasználó ehhez az előfizetéshez.
+      video_role: "Ezen a fórumon csak bizonyos tagok tölthetnek fel videókat."
       home_slider_invalid: "A kezdőlapi csúszka beállításait nem értettük."
       home_slider_style: "Válaszd a Teljes kép vagy a Kártya lehetőséget."
       home_slider_category: "Válassz egy létező kategóriát."

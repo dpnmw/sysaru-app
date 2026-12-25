@@ -167,6 +167,10 @@ ja:
           video_upload_button_description: アプリの新規投稿画面にアップロードボタンを表示する。
           video_min_role: 最小ロール
           video_min_role_description: アップロードが可能な最低ランク。スタッフは管理者およびモデレーターです。
+          video_role_for_posts: "投稿にロールを適用"
+          video_role_for_posts_description: "アプリで書かれたトピックと返信。"
+          video_role_for_messages: "メッセージとチャットにロールを適用"
+          video_role_for_messages_description: "アプリからプライベートメッセージやチャットで送信される動画。"
           video_max_size_mb: 最大ファイルサイズ (MB)
           video_max_size_mb_description: アプリが許可する最大の動画ファイル。デフォルトは64です。
           video_allowed_extensions: 許可された拡張子

@@ -18,6 +18,7 @@ es:
       subscription_missing: Suscripción no encontrada. El dispositivo puede haberse
         vuelto a registrar después de cerrar sesión. Actualizando la lista.
       user_missing: Usuario no encontrado para esta suscripción.
+      video_role: "Este foro solo permite subir vídeos a ciertos miembros."
       home_slider_invalid: "No se entendieron los ajustes del carrusel de inicio."
       home_slider_style: "Elige imagen completa o tarjeta."
       home_slider_category: "Elige una categoría que exista."

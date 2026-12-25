@@ -200,6 +200,10 @@ ru:
           video_min_role: Минимальная роль
           video_min_role_description: Самая низкая роль, которая может загружать.
             Сотрудники — это администраторы и модераторы.
+          video_role_for_posts: "Применять роль к сообщениям"
+          video_role_for_posts_description: "Темы и ответы, написанные в приложении."
+          video_role_for_messages: "Применять роль к личным сообщениям и чату"
+          video_role_for_messages_description: "Видео, отправленные из приложения в личных сообщениях и чате."
           video_max_size_mb: Максимальный размер файла (МБ)
           video_max_size_mb_description: Самый большой видеофайл, который разрешит
             приложение. По умолчанию 64.

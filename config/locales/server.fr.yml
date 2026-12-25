@@ -18,6 +18,7 @@ fr:
       subscription_missing: Abonnement introuvable. L'appareil a peut-être été réenregistré
         après une déconnexion. Actualisation de la liste.
       user_missing: Utilisateur introuvable pour cet abonnement.
+      video_role: "Ce forum ne permet qu'à certains membres de téléverser des vidéos."
       home_slider_invalid: "Les réglages du carrousel d'accueil n'ont pas été compris."
       home_slider_style: "Choisissez image complète ou carte."
       home_slider_category: "Choisissez une catégorie qui existe."

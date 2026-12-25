@@ -18,6 +18,7 @@ pl_PL:
       subscription_missing: Subskrypcja nie znaleziona. Urządzenie mogło ponownie
         się zarejestrować po wylogowaniu. Odświeżanie listy.
       user_missing: Użytkownik nie znaleziony dla tej subskrypcji.
+      video_role: "To forum pozwala przesyłać filmy tylko wybranym członkom."
       home_slider_invalid: "Nie zrozumiano ustawień suwaka strony głównej."
       home_slider_style: "Wybierz Pełny obraz lub Kartę."
       home_slider_category: "Wybierz istniejącą kategorię."

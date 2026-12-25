@@ -18,6 +18,7 @@ lv:
       subscription_missing: Abonements neatrast. Lietotājs var būt pārisinicis pēc
         atvienošanās. Sagādājot sarakstu.
       user_missing: Šī abonements var piedarināts lietotājs neatrast.
+      video_role: "Šajā forumā video drīkst augšupielādēt tikai noteikti dalībnieki."
       home_slider_invalid: "Sākumlapas slaidrādes iestatījumi netika saprasti."
       home_slider_style: "Izvēlieties pilnu attēlu vai kartīti."
       home_slider_category: "Izvēlieties esošu kategoriju."

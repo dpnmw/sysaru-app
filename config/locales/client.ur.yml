@@ -193,6 +193,10 @@ ur:
           video_min_role: کم از کم کردار
           video_min_role_description: سب سے کم رول جو اپ لوڈ کر سکتا ہے۔ اسٹاف ایڈمنز
             اور مڈریٹرز ہیں۔
+          video_role_for_posts: "کردار کو پوسٹس پر لاگو کریں"
+          video_role_for_posts_description: "ایپ میں لکھے گئے موضوعات اور جوابات۔"
+          video_role_for_messages: "کردار کو پیغامات اور چیٹ پر لاگو کریں"
+          video_role_for_messages_description: "ایپ سے نجی پیغامات اور چیٹ میں بھیجی گئی ویڈیوز۔"
           video_max_size_mb: زیادہ سے زیادہ فائل سائز (MB)
           video_max_size_mb_description: سب سے بڑی ویڈیو فائل جو ایپ اجازت دے گی۔
             ڈیفالٹ 64 ہے۔

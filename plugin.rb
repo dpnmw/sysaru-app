@@ -73,6 +73,8 @@ after_initialize do
     ensure_auth_redirect.call if name == :sysaru_app_enabled && new_val
   end
 
+  require_relative "lib/sysaru_app/features_video_role"
+
   load File.expand_path("app/models/sysaru_app/push_subscription.rb", __dir__)
   load File.expand_path("app/controllers/sysaru_app/push_controller.rb", __dir__)
 
@@ -96,6 +98,21 @@ after_initialize do
         nil
       end
       private :sysaru_app_count_post
+    end
+  end
+
+  reloadable_patch do
+    ::UploadsController.class_eval do
+      before_action :sysaru_app_check_video_role, only: SysaruApp::FeaturesVideoRole::ACTIONS
+
+      def sysaru_app_check_video_role
+        message = SysaruApp::FeaturesVideoRole.refusal(self)
+        render_json_error(message, status: 422) if message
+      rescue StandardError => e
+        SysaruApp::FeaturesVideoRole.log_fault(e)
+        nil
+      end
+      private :sysaru_app_check_video_role
     end
   end
 

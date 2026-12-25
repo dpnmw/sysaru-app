@@ -17,6 +17,7 @@ sv:
       subscription_missing: Prenumeration hittades inte. Enheten kan ha registrerat
         sig igen efter utloggning. Uppdaterar listan.
       user_missing: Användare hittades inte för denna prenumeration.
+      video_role: "Det här forumet låter bara vissa medlemmar ladda upp videor."
       home_slider_invalid: "Inställningarna för startsidesslidern förstods inte."
       home_slider_style: "Välj Hel bild eller Kort."
       home_slider_category: "Välj en kategori som finns."

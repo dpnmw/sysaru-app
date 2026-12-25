@@ -17,6 +17,7 @@ lt:
       subscription_missing: Prenumerata nerasta. Įrenginys gali būti užregistruotas
         po išsinamdomo. Atnaujinant sąrašą.
       user_missing: Ši prenumerata nėra naudotojas.
+      video_role: "Šiame forume vaizdo įrašus gali įkelti tik tam tikri nariai."
       home_slider_invalid: "Pradžios skaidrių juostos nustatymai nesuprasti."
       home_slider_style: "Pasirinkite visą paveikslėlį arba kortelę."
       home_slider_category: "Pasirinkite esamą kategoriją."

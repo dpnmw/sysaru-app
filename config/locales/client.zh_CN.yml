@@ -167,6 +167,10 @@ zh_CN:
           video_upload_button_description: 在应用的新帖子屏幕上显示上传按钮。
           video_min_role: 最低角色
           video_min_role_description: 可能有权上传的最低角色。管理员和版主。
+          video_role_for_posts: "对帖子应用角色"
+          video_role_for_posts_description: "在应用中撰写的主题和回复。"
+          video_role_for_messages: "对消息和聊天应用角色"
+          video_role_for_messages_description: "从应用在私信和聊天中发送的视频。"
           video_max_size_mb: 最大文件大小（MB）
           video_max_size_mb_description: 应用允许的最大视频文件大小。默认为 64。
           video_allowed_extensions: 允许的扩展名

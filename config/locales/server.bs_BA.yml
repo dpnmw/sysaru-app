@@ -18,6 +18,7 @@ bs_BA:
       subscription_missing: Pretplata nije pronađena. Uređaj je možda ponovo registriran
         nakon odjave. Osvježavanje liste.
       user_missing: Korisnik nije pronađen za ovu pretplatu.
+      video_role: "Ovaj forum dozvoljava samo određenim članovima da otpremaju videe."
       home_slider_invalid: "Postavke klizača početne nisu razumljive."
       home_slider_style: "Odaberite cijelu sliku ili karticu."
       home_slider_category: "Odaberite kategoriju koja postoji."

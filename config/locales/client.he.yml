@@ -184,6 +184,10 @@ he:
           video_min_role: תפקיד מינימום
           video_min_role_description: הדרגה הנמוכה ביותר שרשאית להעלות. צוות הוא מנהלים
             ומודרים.
+          video_role_for_posts: "החלת התפקיד על פוסטים"
+          video_role_for_posts_description: "נושאים ותגובות שנכתבו באפליקציה."
+          video_role_for_messages: "החלת התפקיד על הודעות וצ'אט"
+          video_role_for_messages_description: "סרטונים שנשלחו מהאפליקציה בהודעות פרטיות ובצ'אט."
           video_max_size_mb: גודל קובץ מקסימלי (MB)
           video_max_size_mb_description: קובץ הווידאו הגדול ביותר שהאפליקציה תאפשר.
             ברירת מחדל 64.

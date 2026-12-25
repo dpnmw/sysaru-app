@@ -13,6 +13,8 @@ export default class SaFeaturesController extends Controller {
   @tracked _watchListSync = null;
   @tracked _videoThumbnails = null;
   @tracked _videoMinRole = null;
+  @tracked _videoRoleForPosts = null;
+  @tracked _videoRoleForMessages = null;
   @tracked _videoMaxSizeMb = null;
   @tracked _videoAllowedExtensions = null;
   @tracked _homeSlider = null;
@@ -34,6 +36,16 @@ export default class SaFeaturesController extends Controller {
 
   get videoMinRole() {
     return this._videoMinRole ?? this.model?.video_min_role ?? "staff";
+  }
+
+  get videoRoleForPosts() {
+    return this._videoRoleForPosts ?? this.model?.video_role_for_posts ?? true;
+  }
+
+  get videoRoleForMessages() {
+    return (
+      this._videoRoleForMessages ?? this.model?.video_role_for_messages ?? false
+    );
   }
 
   get videoMaxSizeMb() {
@@ -124,6 +136,8 @@ export default class SaFeaturesController extends Controller {
     this._watchListSync = null;
     this._videoThumbnails = null;
     this._videoMinRole = null;
+    this._videoRoleForPosts = null;
+    this._videoRoleForMessages = null;
     this._videoMaxSizeMb = null;
     this._videoAllowedExtensions = null;
     this._homeSlider = null;
@@ -222,6 +236,24 @@ export default class SaFeaturesController extends Controller {
       this._videoMinRole = newValue;
     }
     event.target.value = this.videoMinRole;
+  }
+
+  @action
+  async toggleVideoRoleForPosts(event) {
+    const newValue = !this.videoRoleForPosts;
+    if (await this.#put({ video_role_for_posts: newValue })) {
+      this._videoRoleForPosts = newValue;
+    }
+    event.target.checked = this.videoRoleForPosts;
+  }
+
+  @action
+  async toggleVideoRoleForMessages(event) {
+    const newValue = !this.videoRoleForMessages;
+    if (await this.#put({ video_role_for_messages: newValue })) {
+      this._videoRoleForMessages = newValue;
+    }
+    event.target.checked = this.videoRoleForMessages;
   }
 
   @action

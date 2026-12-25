@@ -168,6 +168,10 @@ zh_TW:
           video_upload_button_description: 在 App 的新貼文畫面上顯示上傳按鈕。
           video_min_role: 最低角色
           video_min_role_description: 允許上傳的最低角色。員工是管理員和版主。
+          video_role_for_posts: "對貼文套用角色"
+          video_role_for_posts_description: "在應用程式中撰寫的主題和回覆。"
+          video_role_for_messages: "對訊息和聊天套用角色"
+          video_role_for_messages_description: "從應用程式在私人訊息和聊天中傳送的影片。"
           video_max_size_mb: 最大檔案大小 (MB)
           video_max_size_mb_description: App 允許的最大影片檔案大小。預設為 64。
           video_allowed_extensions: 允許的副檔名

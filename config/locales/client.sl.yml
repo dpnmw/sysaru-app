@@ -196,6 +196,10 @@ sl:
           video_min_role: Minimalna vloga
           video_min_role_description: Najnižja vloga, ki lahko naloži. Nadzorniki
             so administratorji in moderatorji.
+          video_role_for_posts: "Uporabi vlogo za objave"
+          video_role_for_posts_description: "Teme in odgovori, napisani v aplikaciji."
+          video_role_for_messages: "Uporabi vlogo za sporočila in klepet"
+          video_role_for_messages_description: "Videi, poslani iz aplikacije v zasebnih sporočilih in klepetu."
           video_max_size_mb: Maksimalna velikost datoteke (MB)
           video_max_size_mb_description: Največji videoposnetek, ki ga aplikacija
             dovoljuje. Podatno 64.

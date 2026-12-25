@@ -18,6 +18,7 @@ pt_BR:
       subscription_missing: Assinatura não encontrada. O dispositivo pode ter se reenquadrado
         após um logout. Atualizando a lista.
       user_missing: Usuário não encontrado para esta assinatura.
+      video_role: "Este fórum só permite que determinados membros enviem vídeos."
       home_slider_invalid: "As configurações do carrossel da página inicial não foram entendidas."
       home_slider_style: "Escolha Imagem inteira ou Cartão."
       home_slider_category: "Escolha uma categoria que exista."

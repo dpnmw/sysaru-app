@@ -18,6 +18,7 @@ ro:
       subscription_missing: Abonamentul nu a fost găsit. Dispozitivul ar putea să
         se fi reînregistrat după deconectare. Actualizare listă.
       user_missing: Utilizator nu găsit pentru acest abonament.
+      video_role: "Acest forum permite doar anumitor membri să încarce videoclipuri."
       home_slider_invalid: "Setările slider-ului principal nu au fost înțelese."
       home_slider_style: "Alege Imagine completă sau Card."
       home_slider_category: "Alege o categorie care există."

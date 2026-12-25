@@ -202,6 +202,10 @@ sw:
           video_min_role: Jukumu la Chini
           video_min_role_description: Jukumu la chini linaloweza kupakia. Wafanyakazi
             ni wasimamizi na wadau.
+          video_role_for_posts: "Tumia jukumu kwenye machapisho"
+          video_role_for_posts_description: "Mada na majibu yaliyoandikwa kwenye programu."
+          video_role_for_messages: "Tumia jukumu kwenye ujumbe na gumzo"
+          video_role_for_messages_description: "Video zinazotumwa kutoka kwenye programu kwa ujumbe wa faragha na gumzo."
           video_max_size_mb: Ukubwa wa Faili Zaidi (MB)
           video_max_size_mb_description: Faili kubwa ya video ambayo programu itaruhusu.
             Kiwango cha chini ni 64.

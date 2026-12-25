@@ -204,6 +204,10 @@ pt:
           video_min_role: Função Mínima
           video_min_role_description: A função mais baixa que pode fazer upload. Staff
             são administradores e moderadores.
+          video_role_for_posts: "Aplicar a função às publicações"
+          video_role_for_posts_description: "Tópicos e respostas escritos na app."
+          video_role_for_messages: "Aplicar a função às mensagens e ao chat"
+          video_role_for_messages_description: "Vídeos enviados pela app em mensagens privadas e no chat."
           video_max_size_mb: Tamanho Máximo do Ficheiro (MB)
           video_max_size_mb_description: O maior ficheiro de vídeo que a app permitirá.
             Padrão 64.

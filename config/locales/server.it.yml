@@ -18,6 +18,7 @@ it:
       subscription_missing: Abbonamento non trovato. Il dispositivo potrebbe essersi
         riregistrato dopo un logout. Aggiornamento dell'elenco.
       user_missing: Utente non trovato per questo abbonamento.
+      video_role: "Questo forum consente solo a certi membri di caricare video."
       home_slider_invalid: "Le impostazioni dello slider della home non sono state capite."
       home_slider_style: "Scegli Immagine intera o Scheda."
       home_slider_category: "Scegli una categoria che esista."

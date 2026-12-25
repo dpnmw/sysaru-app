@@ -17,6 +17,8 @@ module SysaruApp
         video_upload: {
           enabled: SiteSetting.sysaru_app_video_thumbnails_enabled,
           min_role: SiteSetting.sysaru_app_video_min_role,
+          role_for_posts: SiteSetting.sysaru_app_video_role_for_posts == true,
+          role_for_messages: SiteSetting.sysaru_app_video_role_for_messages == true,
           max_size_mb: SiteSetting.sysaru_app_video_max_size_mb,
           allowed_extensions: SiteSetting.sysaru_app_video_allowed_extensions,
         },

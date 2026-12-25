@@ -199,6 +199,10 @@ te:
           video_min_role: కనిష్ట పాత్ర
           video_min_role_description: అప్‌లోడ్ చేయగల అతి తక్కువ పాత్ర. స్టాఫ్ అంటే
             అడ్మిన్‌లు మరియు మోడరేటర్లు.
+          video_role_for_posts: "పోస్టులకు పాత్రను వర్తింపజేయండి"
+          video_role_for_posts_description: "యాప్‌లో రాసిన అంశాలు మరియు సమాధానాలు."
+          video_role_for_messages: "సందేశాలు మరియు చాట్‌కు పాత్రను వర్తింపజేయండి"
+          video_role_for_messages_description: "యాప్ నుండి ప్రైవేట్ సందేశాలు మరియు చాట్‌లో పంపిన వీడియోలు."
           video_max_size_mb: గరిష్ట ఫైల్ పరిమాణం (MB)
           video_max_size_mb_description: యాప్ అనుమతించే అతిపెద్ద వీడియో ఫైల్. డిఫాల్ట్
             64.

@@ -18,6 +18,7 @@ gl:
       subscription_missing: Suscripción non atopada. O dispositivo poderá ter rexistrado
         de novo despois dun sign out. Refrescando a lista.
       user_missing: Usuario non atopado para esta suscripción.
+      video_role: "Este foro só permite subir vídeos a certos membros."
       home_slider_invalid: "Non se entenderon os axustes do control deslizante de inicio."
       home_slider_style: "Escolle imaxe completa ou tarxeta."
       home_slider_category: "Escolle unha categoría que exista."

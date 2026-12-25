@@ -18,6 +18,7 @@ cs:
       subscription_missing: Abonovanec nenalezen. Zařízení se možná znovu zaregistrovalo
         po odhlášení. Aktualizuji seznam.
       user_missing: Uživatel nenalezen pro toto předplatné.
+      video_role: "Toto fórum dovoluje nahrávat videa jen určitým členům."
       home_slider_invalid: "Nastavení slideru na úvodu nebylo srozumitelné."
       home_slider_style: "Zvolte celý obrázek nebo kartu."
       home_slider_category: "Zvolte existující kategorii."

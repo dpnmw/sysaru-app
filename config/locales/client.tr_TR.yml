@@ -196,6 +196,10 @@ tr_TR:
           video_min_role: Minimum Rol
           video_min_role_description: Yükleyebilecek en düşük rol. Personel yöneticiler
             ve moderatörlerdir.
+          video_role_for_posts: "Rolü gönderilere uygula"
+          video_role_for_posts_description: "Uygulamada yazılan konular ve yanıtlar."
+          video_role_for_messages: "Rolü mesajlara ve sohbete uygula"
+          video_role_for_messages_description: "Uygulamadan özel mesajlarda ve sohbette gönderilen videolar."
           video_max_size_mb: Maksimum Dosya Boyutu (MB)
           video_max_size_mb_description: Uygulamanın izin vereceği en büyük video
             dosyası. Varsayılan 64.

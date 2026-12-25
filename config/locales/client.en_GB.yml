@@ -187,6 +187,10 @@ en_GB:
           video_min_role: Minimum Role
           video_min_role_description: Lowest role that may upload. Staff is admins
             and moderators.
+          video_role_for_posts: "Apply Role to Posts"
+          video_role_for_posts_description: "Topics and replies written in the app."
+          video_role_for_messages: "Apply Role to Messages and Chat"
+          video_role_for_messages_description: "Videos sent from the app in private messages and chat."
           video_max_size_mb: Max File Size (MB)
           video_max_size_mb_description: Largest video file the app will allow. Default
             64.

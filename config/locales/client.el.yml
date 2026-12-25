@@ -208,6 +208,10 @@ el:
           video_min_role: Ελάχιστος Ρόλος
           video_min_role_description: Ο χαμηλότερος ρόλος που μπορεί να ανεβάσει.
             Το προσωπικό είναι οι διαχειριστές και οι moderators.
+          video_role_for_posts: "Εφαρμογή του ρόλου στις αναρτήσεις"
+          video_role_for_posts_description: "Θέματα και απαντήσεις που γράφονται στην εφαρμογή."
+          video_role_for_messages: "Εφαρμογή του ρόλου σε μηνύματα και συνομιλία"
+          video_role_for_messages_description: "Βίντεο που στέλνονται από την εφαρμογή σε προσωπικά μηνύματα και στη συνομιλία."
           video_max_size_mb: Μέγιστο Μέγεθος Αρχείου (MB)
           video_max_size_mb_description: Το μεγαλύτερο αρχείο βίντεο που επιτρέπει
             η εφαρμογή. Προεπιλογή 64.

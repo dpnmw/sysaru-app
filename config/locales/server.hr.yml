@@ -18,6 +18,7 @@ hr:
       subscription_missing: Ažiranina nije pronađen. Uređaj je možda ponovno registriran
         nakon odjave. Osvježavanje liste.
       user_missing: Korisnik nije pronađen za ovaj pretplatnički račun.
+      video_role: "Ovaj forum dopušta samo određenim članovima prijenos videozapisa."
       home_slider_invalid: "Postavke klizača početne nisu razumljive."
       home_slider_style: "Odaberite cijelu sliku ili karticu."
       home_slider_category: "Odaberite kategoriju koja postoji."

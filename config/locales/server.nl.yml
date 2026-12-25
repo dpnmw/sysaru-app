@@ -18,6 +18,7 @@ nl:
       subscription_missing: Abonnement niet gevonden. Het apparaat heeft mogelijk
         opnieuw geregistreerd na een uitloggen. Lijst vernieuwen.
       user_missing: Gebruiker niet gevonden voor dit abonnement.
+      video_role: "Op dit forum mogen alleen bepaalde leden video's uploaden."
       home_slider_invalid: "De instellingen van de startpagina-slider zijn niet begrepen."
       home_slider_style: "Kies Hele afbeelding of Kaart."
       home_slider_category: "Kies een categorie die bestaat."

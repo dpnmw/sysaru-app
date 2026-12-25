@@ -18,6 +18,7 @@ id:
       subscription_missing: Langganan tidak ditemukan. Perangkat mungkin telah mendaftar
         ulang setelah keluar. Menyegarkan daftar.
       user_missing: Pengguna tidak ditemukan untuk langganan ini.
+      video_role: "Forum ini hanya mengizinkan anggota tertentu mengunggah video."
       home_slider_invalid: "Pengaturan slider beranda tidak dipahami."
       home_slider_style: "Pilih Gambar penuh atau Kartu."
       home_slider_category: "Pilih kategori yang ada."

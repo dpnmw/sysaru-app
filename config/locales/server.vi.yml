@@ -18,6 +18,7 @@ vi:
       subscription_missing: Không tìm thấy đăng ký. Thiết bị có thể đã đăng ký lại
         sau khi đăng xuất. Đang làm mới danh sách.
       user_missing: Không tìm thấy người dùng cho đăng ký này.
+      video_role: "Diễn đàn này chỉ cho phép một số thành viên tải video lên."
       home_slider_invalid: "Không hiểu được cài đặt thanh trượt trang chủ."
       home_slider_style: "Chọn Ảnh đầy đủ hoặc Thẻ."
       home_slider_category: "Chọn một danh mục đang tồn tại."

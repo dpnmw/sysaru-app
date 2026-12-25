@@ -198,6 +198,10 @@ lt:
           video_min_role: Minimalus vaidmuo
           video_min_role_description: Žemasmas vaidmuo, kuris gali įkelti. Darbuotojai
             yra administratoriai ir moderatores.
+          video_role_for_posts: "Taikyti vaidmenį įrašams"
+          video_role_for_posts_description: "Programėlėje parašytos temos ir atsakymai."
+          video_role_for_messages: "Taikyti vaidmenį žinutėms ir pokalbiams"
+          video_role_for_messages_description: "Iš programėlės privačiose žinutėse ir pokalbiuose siunčiami vaizdo įrašai."
           video_max_size_mb: Maksimalus failo dydis (MB)
           video_max_size_mb_description: Didžiausias vaizdo įrašo failas, kurį leidžia
             appa. Greitis 64.

@@ -196,6 +196,10 @@ cs:
           video_min_role: Minimální role
           video_min_role_description: Nejnižší role, která může nahráti. Personál
             jsou administrátoři a moderátoři.
+          video_role_for_posts: "Použít roli pro příspěvky"
+          video_role_for_posts_description: "Témata a odpovědi napsané v aplikaci."
+          video_role_for_messages: "Použít roli pro zprávy a chat"
+          video_role_for_messages_description: "Videa odeslaná z aplikace v soukromých zprávách a chatu."
           video_max_size_mb: Maxivní velikost souboru (MB)
           video_max_size_mb_description: Největší videový soubor, který aplikace povolí.
             Výchozí 64.

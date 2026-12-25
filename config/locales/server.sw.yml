@@ -18,6 +18,7 @@ sw:
       subscription_missing: Usajili haupatikani. Kifaa kinaweza kujisajili tena baada
         ya kutoa simu. Kusasisha orodha.
       user_missing: Mtumiaji hajakapatikana kwa usajili huu.
+      video_role: "Jukwaa hili huruhusu wanachama fulani tu kupakia video."
       home_slider_invalid: "Mipangilio ya kitelezi cha mwanzo haikueleweka."
       home_slider_style: "Chagua Picha nzima au Kadi."
       home_slider_category: "Chagua kategoria iliyopo."

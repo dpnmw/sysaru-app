@@ -189,6 +189,10 @@ sv:
           video_min_role: Minsta roll
           video_min_role_description: Lägsta roll som får ladda upp. Personal är administratörer
             och moderatorer.
+          video_role_for_posts: "Använd rollen på inlägg"
+          video_role_for_posts_description: "Ämnen och svar som skrivs i appen."
+          video_role_for_messages: "Använd rollen på meddelanden och chatt"
+          video_role_for_messages_description: "Videor som skickas från appen i privata meddelanden och chatten."
           video_max_size_mb: Max filstorlek (MB)
           video_max_size_mb_description: Största videofil som appen tillåter. Standard
             64.

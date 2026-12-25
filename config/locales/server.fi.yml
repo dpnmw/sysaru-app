@@ -18,6 +18,7 @@ fi:
       subscription_missing: Tilauetta ei löytynyt. Laite on saattanut rekisteröityä
         uudelleen uloskirjautumisen jälkeen. Listan päivittäminen.
       user_missing: Käyttäjää ei löytynyt tälle tilaukselle.
+      video_role: "Tällä foorumilla vain tietyt jäsenet voivat ladata videoita."
       home_slider_invalid: "Etusivun liukusäätimen asetuksia ei ymmärretty."
       home_slider_style: "Valitse koko kuva tai kortti."
       home_slider_category: "Valitse olemassa oleva kategoria."

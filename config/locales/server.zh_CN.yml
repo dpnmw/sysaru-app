@@ -15,6 +15,7 @@ zh_CN:
       config_not_found: 找不到配置项。
       subscription_missing: 未找到订阅。设备可能在登出后重新注册了。正在刷新列表。
       user_missing: 找不到此订阅的用户。
+      video_role: "此论坛只允许特定成员上传视频。"
       home_slider_invalid: "无法理解首页滑块的设置。"
       home_slider_style: "请选择整图或卡片。"
       home_slider_category: "请选择一个存在的分类。"

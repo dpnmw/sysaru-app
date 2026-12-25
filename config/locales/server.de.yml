@@ -18,6 +18,7 @@ de:
       subscription_missing: Abonnement nicht gefunden. Das Gerät hat sich möglicherweise
         nach einem Abmelden neu registriert. Liste aktualisieren.
       user_missing: Benutzer für dieses Abonnement nicht gefunden.
+      video_role: "In diesem Forum dürfen nur bestimmte Mitglieder Videos hochladen."
       home_slider_invalid: "Die Einstellungen des Startseiten-Sliders wurden nicht verstanden."
       home_slider_style: "Wähle Ganzes Bild oder Karte."
       home_slider_category: "Wähle eine Kategorie, die existiert."

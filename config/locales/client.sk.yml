@@ -200,6 +200,10 @@ sk:
           video_min_role: Minimálny rol
           video_min_role_description: Najnižší rol, ktorý môže nahrať. Štaf sú administrátori
             a moderátori.
+          video_role_for_posts: "Použiť rolu na príspevky"
+          video_role_for_posts_description: "Témy a odpovede napísané v aplikácii."
+          video_role_for_messages: "Použiť rolu na správy a chat"
+          video_role_for_messages_description: "Videá odoslané z aplikácie v súkromných správach a v chate."
           video_max_size_mb: Max. veľkosť súboru (MB)
           video_max_size_mb_description: Najväčší videový súbor, ktorý aplikácia povolí.
             Predvolene 64.

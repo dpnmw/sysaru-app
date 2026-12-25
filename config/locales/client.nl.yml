@@ -197,6 +197,10 @@ nl:
           video_min_role: Minimale Rol
           video_min_role_description: Laagste rol die mag uploaden. Staff zijn admins
             en moderators.
+          video_role_for_posts: "Rol toepassen op berichten"
+          video_role_for_posts_description: "Onderwerpen en reacties die in de app zijn geschreven."
+          video_role_for_messages: "Rol toepassen op privéberichten en chat"
+          video_role_for_messages_description: "Video's die vanuit de app in privéberichten en chat worden verstuurd."
           video_max_size_mb: Max Bestandsgrootte (MB)
           video_max_size_mb_description: Grootste videobestand dat de app zal toestaan.
             Standaard 64.

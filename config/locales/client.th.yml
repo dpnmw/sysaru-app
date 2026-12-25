@@ -175,6 +175,10 @@ th:
           video_upload_button_description: แสดงปุ่มอัปโหลดบนหน้าโพสต์ใหม่ของแอป
           video_min_role: บทบาทขั้นต่ำ
           video_min_role_description: บทบาทต่ำสุดที่สามารถอัปโหลดได้ เจ้าหน้าที่คือผู้ดูแลระบบและผู้ดูแล
+          video_role_for_posts: "ใช้บทบาทกับโพสต์"
+          video_role_for_posts_description: "หัวข้อและการตอบกลับที่เขียนในแอป"
+          video_role_for_messages: "ใช้บทบาทกับข้อความและแชต"
+          video_role_for_messages_description: "วิดีโอที่ส่งจากแอปในข้อความส่วนตัวและแชต"
           video_max_size_mb: ขนาดไฟล์สูงสุด (MB)
           video_max_size_mb_description: ไฟล์วิดีโอที่ใหญ่ที่สุดที่แอปอนุญาต ค่าเริ่มต้นคือ
             64

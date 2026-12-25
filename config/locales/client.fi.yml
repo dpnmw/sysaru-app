@@ -200,6 +200,10 @@ fi:
           video_min_role: Minimirooli
           video_min_role_description: Alin rooli, jonka voi ladata. Henkilökunta on
             ylläpitäjät ja moderaattorit.
+          video_role_for_posts: "Käytä roolia viesteihin"
+          video_role_for_posts_description: "Sovelluksessa kirjoitetut aiheet ja vastaukset."
+          video_role_for_messages: "Käytä roolia yksityisviesteihin ja keskusteluun"
+          video_role_for_messages_description: "Sovelluksesta yksityisviesteissä ja keskustelussa lähetetyt videot."
           video_max_size_mb: Maksimitiedostokoko (MB)
           video_max_size_mb_description: Suurin videotiedosto, jonka sovellus sallii.
             Oletus 64.

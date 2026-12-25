@@ -197,6 +197,10 @@ uk:
           video_min_role: Мінімальна роль
           video_min_role_description: Найнижча роль, яка може завантажувати. Співробітники
             — адміністратори та модератори.
+          video_role_for_posts: "Застосовувати роль до дописів"
+          video_role_for_posts_description: "Теми й відповіді, написані в застосунку."
+          video_role_for_messages: "Застосовувати роль до повідомлень і чату"
+          video_role_for_messages_description: "Відео, надіслані із застосунку в особистих повідомленнях і чаті."
           video_max_size_mb: Максимальний розмір файлу (МБ)
           video_max_size_mb_description: Найбільший відеофайл, який дозволить додаток.
             За замовчуванням 64.

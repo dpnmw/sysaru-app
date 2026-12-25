@@ -17,6 +17,7 @@ da:
       subscription_missing: Abonnement ikke fundet. Enheden kan have genregistreret
         efter udlogning. Opdaterer listen.
       user_missing: Bruger ikke fundet for dette abonnement.
+      video_role: "Dette forum lader kun bestemte medlemmer uploade videoer."
       home_slider_invalid: "Indstillingerne for forsidesliderne blev ikke forstået."
       home_slider_style: "Vælg fuldt billede eller kort."
       home_slider_category: "Vælg en kategori, der findes."

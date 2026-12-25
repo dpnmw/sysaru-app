@@ -201,6 +201,10 @@ sq:
           video_min_role: Roli Minimal
           video_min_role_description: Roli më i ulët që mund të ngarkojë. Stafi janë
             administratorët dhe moderuesit.
+          video_role_for_posts: "Zbato rolin te postimet"
+          video_role_for_posts_description: "Temat dhe përgjigjet e shkruara në aplikacion."
+          video_role_for_messages: "Zbato rolin te mesazhet dhe biseda"
+          video_role_for_messages_description: "Video të dërguara nga aplikacioni në mesazhe private dhe në bisedë."
           video_max_size_mb: Madhësia Maksimale e Skedarit (MB)
           video_max_size_mb_description: Skedari më i madh video që mund të lejojë
             aplikacioni. Parazgjedhja 64.

@@ -18,6 +18,7 @@ sr:
       subscription_missing: Pretplata nije pronađena. Uređaj je možda ponovo registrovan
         nakon odjave. Osvežavanje liste.
       user_missing: Korisnik nije pronađen za ovu pretplatu.
+      video_role: "Овај форум дозвољава само одређеним члановима да отпремају видео снимке."
       home_slider_invalid: "Подешавања клизача почетне нису разумљива."
       home_slider_style: "Изаберите целу слику или картицу."
       home_slider_category: "Изаберите категорију која постоји."

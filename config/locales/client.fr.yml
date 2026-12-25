@@ -211,6 +211,10 @@ fr:
           video_min_role: Rôle minimum
           video_min_role_description: Le rôle le plus bas autorisé à télécharger.
             Staff signifie administrateurs et modérateurs.
+          video_role_for_posts: "Appliquer le rôle aux publications"
+          video_role_for_posts_description: "Sujets et réponses écrits dans l'application."
+          video_role_for_messages: "Appliquer le rôle aux messages et au chat"
+          video_role_for_messages_description: "Vidéos envoyées depuis l'application dans les messages privés et le chat."
           video_max_size_mb: Taille maximale du fichier (Mo)
           video_max_size_mb_description: Le plus grand fichier vidéo autorisé par
             l'application. Par défaut 64.

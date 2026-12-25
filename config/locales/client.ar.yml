@@ -188,6 +188,10 @@ ar:
           video_min_role: الدور الأدنى
           video_min_role_description: أدنى دور يمكنه التحميل. الموظفون هم المسؤولون
             والمشرفون.
+          video_role_for_posts: "تطبيق الدور على المنشورات"
+          video_role_for_posts_description: "المواضيع والردود المكتوبة في التطبيق."
+          video_role_for_messages: "تطبيق الدور على الرسائل والدردشة"
+          video_role_for_messages_description: "مقاطع الفيديو المرسلة من التطبيق في الرسائل الخاصة والدردشة."
           video_max_size_mb: الحد الأقصى لحجم الملف (ميجابايت)
           video_max_size_mb_description: أكبر ملف فيديو يسمح به التطبيق. الافتراضي
             64.

@@ -201,6 +201,10 @@ hu:
           video_min_role: Minimális Szerep
           video_min_role_description: A legalsó szerep, amely feltöltheti. A személyzet
             adminok és moderátorok.
+          video_role_for_posts: "Szerep alkalmazása a bejegyzésekre"
+          video_role_for_posts_description: "Az alkalmazásban írt témák és válaszok."
+          video_role_for_messages: "Szerep alkalmazása az üzenetekre és a csevegésre"
+          video_role_for_messages_description: "Az alkalmazásból privát üzenetben és csevegésben küldött videók."
           video_max_size_mb: Max fájlméret (MB)
           video_max_size_mb_description: A legnagyobb videófájl, amelyet az alkalmazás
             engedélyez. Alapértelmezett 64.

@@ -202,6 +202,10 @@ be:
           video_min_role: Мінімальная роля
           video_min_role_description: Ніжэйшая роля, якая можа загружаць. Падпрацоўшчыкі
             — гэта адміністратары і мадэратары.
+          video_role_for_posts: "Прымяняць ролю да паведамленняў"
+          video_role_for_posts_description: "Тэмы і адказы, напісаныя ў праграме."
+          video_role_for_messages: "Прымяняць ролю да асабістых паведамленняў і чата"
+          video_role_for_messages_description: "Відэа, адпраўленыя з праграмы ў асабістых паведамленнях і чаце."
           video_max_size_mb: Максімальны памер файла (МБ)
           video_max_size_mb_description: Найбільшы файл відэа, які будзе дазволены
             праграмай. Па замой санкт — 64.

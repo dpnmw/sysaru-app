@@ -74,6 +74,12 @@ plugins:
       - tl2
       - tl1
       - tl0
+  sysaru_app_video_role_for_posts:
+    default: true
+    hidden: true
+  sysaru_app_video_role_for_messages:
+    default: false
+    hidden: true
   sysaru_app_video_max_size_mb:
     default: 64
     hidden: true

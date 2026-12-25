@@ -196,6 +196,10 @@ bs_BA:
           video_min_role: Minimalna uloga
           video_min_role_description: Najniža uloga koja može da uploaduje. Staff
             su administratori i moderatori.
+          video_role_for_posts: "Primijeni ulogu na objave"
+          video_role_for_posts_description: "Teme i odgovori napisani u aplikaciji."
+          video_role_for_messages: "Primijeni ulogu na poruke i čat"
+          video_role_for_messages_description: "Videi poslani iz aplikacije u privatnim porukama i čatu."
           video_max_size_mb: Maksimalna veličina datoteke (MB)
           video_max_size_mb_description: Najveći video fajl koji aplikacija dozvoljava.
             Podrazumevano 64.

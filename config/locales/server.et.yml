@@ -18,6 +18,7 @@ et:
       subscription_missing: Abiandlus ei leitud. Seade võib olla uuesti registreeritud
         pärast logautumist. Loega värskendamine.
       user_missing: Abiandluse jaoks kasutaja ei leitud.
+      video_role: "See foorum lubab videoid üles laadida ainult teatud liikmetel."
       home_slider_invalid: "Avalehe slaidi sätteid ei mõistetud."
       home_slider_style: "Vali terve pilt või kaart."
       home_slider_category: "Vali olemasolev kategooria."

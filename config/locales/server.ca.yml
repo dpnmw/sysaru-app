@@ -18,6 +18,7 @@ ca:
       subscription_missing: Subscripció no trobada. El dispositi pot haver tregut
         de nou després d'un tancament de sessió. Actualitzant la llista.
       user_missing: Usuari no trobat per a aquesta subscripció.
+      video_role: "Aquest fòrum només deixa pujar vídeos a determinats membres."
       home_slider_invalid: "No s'han entès els paràmetres del control lliscant d'inici."
       home_slider_style: "Trieu imatge completa o targeta."
       home_slider_category: "Trieu una categoria que existeixi."

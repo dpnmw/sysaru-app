@@ -18,6 +18,7 @@ tr_TR:
       subscription_missing: Abonelik bulunamadı. Cihaz oturum kapatmadan sonra yeniden
         kaydolmuş olabilir. Listeyi yeniliyorum.
       user_missing: Bu abonelik için kullanıcı bulunamadı.
+      video_role: "Bu forum yalnızca belirli üyelerin video yüklemesine izin verir."
       home_slider_invalid: "Ana sayfa kaydırıcısı ayarları anlaşılamadı."
       home_slider_style: "Tam resim veya Kart seçin."
       home_slider_category: "Var olan bir kategori seçin."

@@ -201,6 +201,10 @@ ug:
           video_min_role: Минимал Роль
           video_min_role_description: Юклашиши мумкин бўлган паст мартаба. Ходимлар
             администратор ва модераторлар.
+          video_role_for_posts: "رولنى يازمىلارغا قوللىنىش"
+          video_role_for_posts_description: "ئەپتە يېزىلغان تېمىلار ۋە جاۋابلار."
+          video_role_for_messages: "رولنى ئۇچۇر ۋە پاراڭغا قوللىنىش"
+          video_role_for_messages_description: "ئەپتىن شەخسىي ئۇچۇر ۋە پاراڭدا ئەۋەتىلگەن سىنلار."
           video_max_size_mb: Максимал файл ўлчами (МБ)
           video_max_size_mb_description: Аппликациянинг рухсат берадиган энг катта
             видео файли. Дефолт 64.

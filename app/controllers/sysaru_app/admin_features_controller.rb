@@ -21,6 +21,8 @@ module SysaruApp
         watch_list_sync_enabled: SiteSetting.sysaru_app_watch_list_sync_enabled,
         video_thumbnails_enabled: SiteSetting.sysaru_app_video_thumbnails_enabled,
         video_min_role: SiteSetting.sysaru_app_video_min_role,
+        video_role_for_posts: SiteSetting.sysaru_app_video_role_for_posts == true,
+        video_role_for_messages: SiteSetting.sysaru_app_video_role_for_messages == true,
         video_max_size_mb: SiteSetting.sysaru_app_video_max_size_mb,
         video_allowed_extensions: SiteSetting.sysaru_app_video_allowed_extensions,
         home_slider: SysaruApp::HomeSlider.for_admin,
@@ -71,6 +73,16 @@ module SysaruApp
         val = params[:video_min_role].to_s
         allowed = %w[staff tl4 tl3 tl2 tl1 tl0]
         SiteSetting.sysaru_app_video_min_role = val if allowed.include?(val)
+      end
+
+      if params.key?(:video_role_for_posts)
+        SiteSetting.sysaru_app_video_role_for_posts =
+          ActiveModel::Type::Boolean.new.cast(params[:video_role_for_posts]) == true
+      end
+
+      if params.key?(:video_role_for_messages)
+        SiteSetting.sysaru_app_video_role_for_messages =
+          ActiveModel::Type::Boolean.new.cast(params[:video_role_for_messages]) == true
       end
 
       if params.key?(:video_max_size_mb)
