@@ -74,6 +74,11 @@ after_initialize do
   end
 
   require_relative "lib/sysaru_app/features_video_role"
+  require_relative "lib/sysaru_app/topic_list_reactions"
+
+  register_modifier(:include_discourse_reactions_data_on_topic_list) do |value, _user|
+    value || SysaruApp::TopicListReactions.enabled?
+  end
 
   load File.expand_path("app/models/sysaru_app/push_subscription.rb", __dir__)
   load File.expand_path("app/controllers/sysaru_app/push_controller.rb", __dir__)
