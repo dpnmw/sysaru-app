@@ -126,6 +126,7 @@ after_initialize do
 
     user = notification.user
     next unless user
+    next if user.do_not_disturb?
     next if user.seen_notification_id.to_i >= notification.id
     next unless SysaruApp::PushDirectChat.first_for?(user.id, notification)
 
