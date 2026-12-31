@@ -515,7 +515,8 @@
 }
 
 :root {
-  --sa-card-bg: light-dark(#ffffff, #1a1a1a);
+  --sa-card-bg: var(--secondary);
+  --sa-card-border: var(--primary-low);
 
   // Sysaru's two brand colours, the pair the hero gradient and the brand pill
   // already run between. Everything that used to be an arbitrary blue now
@@ -1549,7 +1550,7 @@
 
 .sa-pcard {
   border-radius: 12px;
-  border: 1px solid var(--primary-very-low);
+  border: 1px solid var(--primary-low);
   background: var(--sa-card-bg);
   overflow: hidden;
   display: flex;
