@@ -60,7 +60,23 @@ module SysaruApp
 
       result[:related_topics] = SysaruApp::RelatedTopics.for_reader
 
+      result[:membership_profiles] = membership_profiles?
+
       result
+    end
+
+    def self.pay_ready?
+      return false unless defined?(::SysaruPay)
+      return false unless SiteSetting.respond_to?(:sysaru_pay_enabled)
+      SiteSetting.sysaru_pay_enabled == true
+    rescue StandardError
+      false
+    end
+
+    def self.membership_profiles?
+      pay_ready? && SiteSetting.sysaru_app_membership_in_profiles == true
+    rescue StandardError
+      false
     end
 
     def self.vox_ready?

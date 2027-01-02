@@ -247,6 +247,17 @@ tr_TR:
             card_description: "Başlığın yanında resim. Varsayılan."
             full_title: "Tam resim"
             full_description: "Büyük bir resmin üzerinde başlık."
+          membership:
+            title: "Üyelik"
+            description: "Pay eklentisiyle üyelik satan forumlar içindir."
+            pay_on: "Pay açık"
+            pay_missing: "Pay bulunamadı"
+            needs_pay: "Pay gerekli"
+            profiles_title: "Profillerde göster"
+            profiles_description: "Üyeler kendi planlarını ve tarihini profillerinde görür. Başka kimse görmez."
+            note_pay_on: "Uygulamada fiyat ve satın alma yolu gösterilmez."
+            note_pay_missing: "Bunları kullanmak için Pay eklentisini kurun ve bir plan ekleyin."
+            learn_more: "Daha fazla bilgi"
           story_bar:
             title: Hikaye Çubuğu
             description: Ana akışın üst kısmındaki içerik üreticisi hikayeleri.

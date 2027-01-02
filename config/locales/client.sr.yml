@@ -249,6 +249,17 @@ sr:
             card_description: "Слика поред наслова. Подразумевано."
             full_title: "Цела слика"
             full_description: "Наслов преко велике слике."
+          membership:
+            title: "Чланство"
+            description: "За форуме који продају чланства помоћу додатка Pay."
+            pay_on: "Pay је укључен"
+            pay_missing: "Pay није пронађен"
+            needs_pay: "Потребан је Pay"
+            profiles_title: "Прикажи у профилима"
+            profiles_description: "Чланови виде свој план и његов датум на свом профилу. Нико други то не види."
+            note_pay_on: "Апликација не приказује цене и нема начина за куповину."
+            note_pay_missing: "Инсталирајте додатак Pay и додајте план да бисте ово користили."
+            learn_more: "Сазнајте више"
           story_bar:
             title: Story Bar
             description: Priče doprinosača na vrhu početnog feeda.

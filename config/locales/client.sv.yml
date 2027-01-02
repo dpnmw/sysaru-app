@@ -240,6 +240,17 @@ sv:
             card_description: "Bild bredvid rubriken. Standard."
             full_title: "Hel bild"
             full_description: "Rubrik över en stor bild."
+          membership:
+            title: "Medlemskap"
+            description: "För forum som säljer medlemskap med Pay-tillägget."
+            pay_on: "Pay är på"
+            pay_missing: "Pay hittades inte"
+            needs_pay: "Kräver Pay"
+            profiles_title: "Visa i profiler"
+            profiles_description: "Medlemmar ser sin egen plan och dess datum på sin profil. Ingen annan ser den."
+            note_pay_on: "Appen visar inga priser och inget sätt att köpa."
+            note_pay_missing: "Installera Pay-tillägget och lägg till en plan för att använda dessa."
+            learn_more: "Läs mer"
           story_bar:
             title: Berättelsefält
             description: Bidragsorns berättelser högst upp på startsidan.

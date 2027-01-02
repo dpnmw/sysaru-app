@@ -250,6 +250,17 @@ pt_BR:
             card_description: "Imagem ao lado do título. Padrão."
             full_title: "Imagem inteira"
             full_description: "Título sobre uma imagem grande."
+          membership:
+            title: "Assinatura"
+            description: "Para fóruns que vendem assinaturas com o plugin Pay."
+            pay_on: "Pay está ativado"
+            pay_missing: "Pay não encontrado"
+            needs_pay: "Requer o Pay"
+            profiles_title: "Mostrar nos perfis"
+            profiles_description: "Os membros veem o próprio plano e a data dele no perfil. Ninguém mais vê."
+            note_pay_on: "O app não mostra preços nem nenhuma forma de comprar."
+            note_pay_missing: "Instale o plugin Pay e adicione um plano para usar estes recursos."
+            learn_more: "Saiba mais"
           story_bar:
             title: Barra da História
             description: Histórias dos colaboradores no topo do feed inicial.

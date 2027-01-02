@@ -248,6 +248,17 @@ nl:
             card_description: "Afbeelding naast de titel. Standaard."
             full_title: "Hele afbeelding"
             full_description: "Titel over een grote afbeelding."
+          membership:
+            title: "Lidmaatschap"
+            description: "Voor forums die lidmaatschappen verkopen met de Pay-plugin."
+            pay_on: "Pay staat aan"
+            pay_missing: "Pay niet gevonden"
+            needs_pay: "Vereist Pay"
+            profiles_title: "Tonen in profielen"
+            profiles_description: "Leden zien hun eigen abonnement en de datum ervan op hun profiel. Niemand anders ziet het."
+            note_pay_on: "De app toont geen prijzen en geen manier om te kopen."
+            note_pay_missing: "Installeer de Pay-plugin en voeg een abonnement toe om deze te gebruiken."
+            learn_more: "Meer informatie"
           story_bar:
             title: Story Bar
             description: Bijdragersverhalen bovenaan de home feed.

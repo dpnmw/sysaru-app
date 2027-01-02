@@ -27,6 +27,8 @@ module SysaruApp
         video_allowed_extensions: SiteSetting.sysaru_app_video_allowed_extensions,
         home_slider: SysaruApp::HomeSlider.for_admin,
         related_topics: SysaruApp::RelatedTopics.for_admin,
+        membership_in_profiles: SiteSetting.sysaru_app_membership_in_profiles == true,
+        pay_on: SysaruApp::ConfigBuilder.pay_ready?,
       }
     end
 
@@ -98,6 +100,11 @@ module SysaruApp
                      .reject(&:blank?).uniq.join(",")
         cleaned = "mp4" if cleaned.blank?
         SiteSetting.sysaru_app_video_allowed_extensions = cleaned
+      end
+
+      if params.key?(:membership_in_profiles)
+        SiteSetting.sysaru_app_membership_in_profiles =
+          ActiveModel::Type::Boolean.new.cast(params[:membership_in_profiles]) == true
       end
 
       bump_config_version(brand_key)

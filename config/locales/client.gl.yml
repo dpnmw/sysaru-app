@@ -257,6 +257,17 @@ gl:
             card_description: "Imaxe xunto ao título. Predeterminado."
             full_title: "Imaxe completa"
             full_description: "Título sobre unha imaxe grande."
+          membership:
+            title: "Subscrición"
+            description: "Para foros que venden subscricións co complemento Pay."
+            pay_on: "Pay está activado"
+            pay_missing: "Non se atopou Pay"
+            needs_pay: "Require Pay"
+            profiles_title: "Amosar nos perfís"
+            profiles_description: "Os membros ven o seu propio plan e a súa data no seu perfil. Ninguén máis o ve."
+            note_pay_on: "A aplicación non amosa prezos nin ningunha forma de mercar."
+            note_pay_missing: "Instale o complemento Pay e engada un plan para usar isto."
+            learn_more: "Máis información"
           story_bar:
             title: Barra da Historia
             description: Contas dos contribuyentes ao longo da páxina principal.

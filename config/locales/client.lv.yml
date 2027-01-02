@@ -240,6 +240,17 @@ lv:
             card_description: "Attēls blakus virsrakstam. Noklusējums."
             full_title: "Pilns attēls"
             full_description: "Virsraksts virs liela attēla."
+          membership:
+            title: "Dalība"
+            description: "Forumiem, kas pārdod dalību ar Pay spraudni."
+            pay_on: "Pay ir ieslēgts"
+            pay_missing: "Pay nav atrasts"
+            needs_pay: "Nepieciešams Pay"
+            profiles_title: "Rādīt profilos"
+            profiles_description: "Dalībnieki savā profilā redz savu plānu un tā datumu. Neviens cits to neredz."
+            note_pay_on: "Lietotne nerāda cenas un nepiedāvā veidu, kā pirkt."
+            note_pay_missing: "Lai to izmantotu, uzstādiet Pay spraudni un pievienojiet plānu."
+            learn_more: "Uzzināt vairāk"
           story_bar:
             title: Stāstnes josla
             description: Kontributoru stāstnes virs sākuma ekrāna.

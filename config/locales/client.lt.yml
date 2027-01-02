@@ -249,6 +249,17 @@ lt:
             card_description: "Paveikslėlis šalia pavadinimo. Numatytoji."
             full_title: "Visas paveikslėlis"
             full_description: "Pavadinimas virš didelio paveikslėlio."
+          membership:
+            title: "Narystė"
+            description: "Forumams, kurie parduoda narystes naudodami Pay įskiepį."
+            pay_on: "Pay įjungtas"
+            pay_missing: "Pay nerastas"
+            needs_pay: "Reikia Pay"
+            profiles_title: "Rodyti profiliuose"
+            profiles_description: "Nariai savo profilyje mato savo planą ir jo datą. Daugiau niekas to nemato."
+            note_pay_on: "Programėlė nerodo jokių kainų ir neturi pirkimo būdo."
+            note_pay_missing: "Norėdami tai naudoti, įdiekite Pay įskiepį ir pridėkite planą."
+            learn_more: "Sužinoti daugiau"
           story_bar:
             title: Pasahitų juosta
             description: Autoriaus istorijos viršuje pagrindinėje ленtoje.

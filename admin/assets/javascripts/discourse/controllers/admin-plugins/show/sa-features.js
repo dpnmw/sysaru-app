@@ -19,6 +19,17 @@ export default class SaFeaturesController extends Controller {
   @tracked _videoAllowedExtensions = null;
   @tracked _homeSlider = null;
   @tracked _relatedTopics = null;
+  @tracked _membershipInProfiles = null;
+
+  get payOn() {
+    return this.model?.pay_on === true;
+  }
+
+  get membershipInProfiles() {
+    return (
+      this._membershipInProfiles ?? this.model?.membership_in_profiles ?? true
+    );
+  }
 
   get computedFlags() {
     return this.flags ?? this.model?.flags ?? [];
@@ -142,6 +153,7 @@ export default class SaFeaturesController extends Controller {
     this._videoAllowedExtensions = null;
     this._homeSlider = null;
     this._relatedTopics = null;
+    this._membershipInProfiles = null;
   }
 
   async #put(data) {
@@ -209,6 +221,15 @@ export default class SaFeaturesController extends Controller {
       this.flags = previous;
       event.target.value = flag.config_value ?? "";
     }
+  }
+
+  @action
+  async toggleMembershipInProfiles(event) {
+    const newValue = !this.membershipInProfiles;
+    if (await this.#put({ membership_in_profiles: newValue })) {
+      this._membershipInProfiles = newValue;
+    }
+    event.target.checked = this.membershipInProfiles;
   }
 
   @action

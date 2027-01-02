@@ -17,6 +17,8 @@ const FLAG_META = {
 
 const HIDDEN_FLAGS = ["showPostParticipants"];
 
+const PAY_LEARN_MORE_URL = "https://sysaru.com/support";
+
 function getMeta(flag) {
   return FLAG_META[flag.config_key] || { type: "text" };
 }
@@ -317,6 +319,87 @@ export default <template>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="sa-card sa-card--features sa-membership">
+        <div class="sa-card__body">
+          <div class="sa-card__header-row">
+            <h3 class="sa-card__heading"><span class="sa-card__heading-icon"><svg
+                  viewBox="0 -960 960 960"
+                ><path
+                    d="m438-338 226-226-57-57-169 169-84-84-57 57 141 141Zm42 258q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"
+                  /></svg></span>{{i18n
+                "sysaru_app.admin.features.membership.title"
+              }}</h3>
+            {{#if @controller.payOn}}
+              <span class="sa-auth-badge sa-auth-badge--on">{{i18n
+                  "sysaru_app.admin.features.membership.pay_on"
+                }}</span>
+            {{else}}
+              <span class="sa-auth-badge sa-auth-badge--none">{{i18n
+                  "sysaru_app.admin.features.membership.pay_missing"
+                }}</span>
+            {{/if}}
+          </div>
+          <p class="sa-card__description">{{i18n
+              "sysaru_app.admin.features.membership.description"
+            }}</p>
+
+          <div class="sa-fields">
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.membership.profiles_title"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.membership.profiles_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control sa-row__control--auto">
+                {{#if @controller.payOn}}
+                  <label class="sa-toggle">
+                    <input
+                      type="checkbox"
+                      aria-label={{i18n
+                        "sysaru_app.admin.features.membership.profiles_title"
+                      }}
+                      checked={{@controller.membershipInProfiles}}
+                      {{on "change" @controller.toggleMembershipInProfiles}}
+                    />
+                    <span class="sa-toggle__track"></span>
+                  </label>
+                {{else}}
+                  <span class="sa-auth-badge sa-auth-badge--need"><svg
+                      viewBox="0 -960 960 960"
+                      aria-hidden="true"
+                    ><path
+                        d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+                      /></svg>{{i18n
+                      "sysaru_app.admin.features.membership.needs_pay"
+                    }}</span>
+                {{/if}}
+              </div>
+            </div>
+          </div>
+
+          <p class="sa-row__notice sa-membership__note">
+            <svg viewBox="0 -960 960 960" aria-hidden="true"><path
+                d="M478-240q21 0 35.5-14.5T528-290q0-21-14.5-35.5T478-340q-21 0-35.5 14.5T428-290q0 21 14.5 35.5T478-240Zm-36-154h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+              /></svg>
+            <span>
+              {{#if @controller.payOn}}
+                {{i18n "sysaru_app.admin.features.membership.note_pay_on"}}
+              {{else}}
+                {{i18n "sysaru_app.admin.features.membership.note_pay_missing"}}
+                <a
+                  href={{PAY_LEARN_MORE_URL}}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{{i18n "sysaru_app.admin.features.membership.learn_more"}}</a>
+              {{/if}}
+            </span>
+          </p>
         </div>
       </div>
 

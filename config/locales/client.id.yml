@@ -250,6 +250,17 @@ id:
             card_description: "Gambar di samping judul. Bawaan."
             full_title: "Gambar penuh"
             full_description: "Judul di atas gambar besar."
+          membership:
+            title: "Keanggotaan"
+            description: "Untuk forum yang menjual keanggotaan dengan plugin Pay."
+            pay_on: "Pay aktif"
+            pay_missing: "Pay tidak ditemukan"
+            needs_pay: "Perlu Pay"
+            profiles_title: "Tampilkan di profil"
+            profiles_description: "Anggota melihat paket mereka sendiri dan tanggalnya di profil mereka. Orang lain tidak bisa melihatnya."
+            note_pay_on: "Aplikasi tidak menampilkan harga dan tidak ada cara untuk membeli."
+            note_pay_missing: "Pasang plugin Pay dan tambahkan paket untuk memakai ini."
+            learn_more: "Pelajari selengkapnya"
           story_bar:
             title: Bilah Cerita
             description: Cerita kontributor di bagian atas umpan utama.

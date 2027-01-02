@@ -254,6 +254,17 @@ sw:
             card_description: "Picha kando ya kichwa. Chaguo-msingi."
             full_title: "Picha nzima"
             full_description: "Kichwa juu ya picha kubwa."
+          membership:
+            title: "Uanachama"
+            description: "Kwa majukwaa yanayouza uanachama kwa programu-jalizi ya Pay."
+            pay_on: "Pay imewashwa"
+            pay_missing: "Pay haipatikani"
+            needs_pay: "Inahitaji Pay"
+            profiles_title: "Onyesha kwenye wasifu"
+            profiles_description: "Wanachama wanaona mpango wao na tarehe yake kwenye wasifu wao. Hakuna mtu mwingine anayeuona."
+            note_pay_on: "Programu haionyeshi bei wala njia ya kununua."
+            note_pay_missing: "Sakinisha programu-jalizi ya Pay na uongeze mpango ili utumie hizi."
+            learn_more: "Jifunze zaidi"
           story_bar:
             title: Kipindi cha Hadithi
             description: Hadithi za wachangiaji juu ya mtiririko wa nyumbani.

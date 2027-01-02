@@ -247,6 +247,17 @@ hr:
             card_description: "Slika pokraj naslova. Zadano."
             full_title: "Cijela slika"
             full_description: "Naslov preko velike slike."
+          membership:
+            title: "Članstvo"
+            description: "Za forume koji prodaju članstva pomoću dodatka Pay."
+            pay_on: "Pay je uključen"
+            pay_missing: "Pay nije pronađen"
+            needs_pay: "Potreban je Pay"
+            profiles_title: "Prikaži u profilima"
+            profiles_description: "Članovi vide svoj plan i njegov datum na svom profilu. Nitko drugi to ne vidi."
+            note_pay_on: "Aplikacija ne prikazuje cijene i nema načina za kupnju."
+            note_pay_missing: "Instalirajte dodatak Pay i dodajte plan da biste ovo koristili."
+            learn_more: "Saznajte više"
           story_bar:
             title: Trkačka linija priče
             description: Priče doprinosača na vrhu glavne vijesti.

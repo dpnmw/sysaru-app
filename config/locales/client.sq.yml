@@ -253,6 +253,17 @@ sq:
             card_description: "Foto pranë titullit. Parazgjedhja."
             full_title: "Foto e plotë"
             full_description: "Titulli mbi një foto të madhe."
+          membership:
+            title: "Anëtarësia"
+            description: "Për forumet që shesin anëtarësi me shtojcën Pay."
+            pay_on: "Pay është aktive"
+            pay_missing: "Pay nuk u gjet"
+            needs_pay: "Kërkon Pay"
+            profiles_title: "Shfaqe në profile"
+            profiles_description: "Anëtarët shohin planin e tyre dhe datën e tij në profilin e tyre. Askush tjetër nuk e sheh."
+            note_pay_on: "Aplikacioni nuk shfaq çmime dhe asnjë mënyrë për të blerë."
+            note_pay_missing: "Instaloni shtojcën Pay dhe shtoni një plan për t'i përdorur këto."
+            learn_more: "Mësoni më shumë"
           story_bar:
             title: Shkalla e Tregimit
             description: Tregimet e kontribuuesve në pjesën e sipërme të prezantimit

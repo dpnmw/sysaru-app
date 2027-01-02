@@ -18,7 +18,9 @@ module SysaruApp
       slider = config[:home_slider]
       slider_tag = slider ? Digest::SHA1.hexdigest(slider.to_json)[0, 10] : "none"
       related_tag = Digest::SHA1.hexdigest(config[:related_topics].to_json)[0, 10]
-      etag = "\"#{brand_key}-v#{version}-#{Discourse.git_version}-#{slider_tag}-#{related_tag}\""
+      membership_tag = config[:membership_profiles] ? "mp1" : "mp0"
+      etag =
+        "\"#{brand_key}-v#{version}-#{Discourse.git_version}-#{slider_tag}-#{related_tag}-#{membership_tag}\""
 
       if stale?(etag: etag, public: false)
         response.headers["Cache-Control"] = "private, max-age=0, must-revalidate"

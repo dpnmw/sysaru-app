@@ -251,6 +251,17 @@ fi:
             card_description: "Kuva otsikon vieressä. Oletus."
             full_title: "Koko kuva"
             full_description: "Otsikko ison kuvan päällä."
+          membership:
+            title: "Jäsenyys"
+            description: "Foorumeille, jotka myyvät jäsenyyksiä Pay-lisäosalla."
+            pay_on: "Pay on päällä"
+            pay_missing: "Payta ei löytynyt"
+            needs_pay: "Vaatii Payn"
+            profiles_title: "Näytä profiileissa"
+            profiles_description: "Jäsenet näkevät oman tilauksensa ja sen päivämäärän profiilissaan. Kukaan muu ei näe sitä."
+            note_pay_on: "Sovellus ei näytä hintoja eikä ostamisen tapaa."
+            note_pay_missing: "Asenna Pay-lisäosa ja lisää tilaus käyttääksesi näitä."
+            learn_more: "Lue lisää"
           story_bar:
             title: Tarinapalkki
             description: Luojien tarinat etusivun syötteen yläosassa.

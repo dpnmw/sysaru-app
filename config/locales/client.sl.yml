@@ -247,6 +247,17 @@ sl:
             card_description: "Slika ob naslovu. Privzeto."
             full_title: "Cela slika"
             full_description: "Naslov čez veliko sliko."
+          membership:
+            title: "Članstvo"
+            description: "Za forume, ki prodajajo članstva z vtičnikom Pay."
+            pay_on: "Pay je vklopljen"
+            pay_missing: "Pay ni najden"
+            needs_pay: "Zahteva Pay"
+            profiles_title: "Pokaži v profilih"
+            profiles_description: "Člani vidijo svoj paket in njegov datum v svojem profilu. Nihče drug tega ne vidi."
+            note_pay_on: "Aplikacija ne prikazuje cen in nima načina za nakup."
+            note_pay_missing: "Za uporabo namestite vtičnik Pay in dodajte paket."
+            learn_more: "Več o tem"
           story_bar:
             title: Naročna vrstica
             description: Pričastične zgodbe na vrhu domače napise.

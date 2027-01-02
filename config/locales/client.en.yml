@@ -238,6 +238,17 @@ en:
             card_description: "Picture beside the title. The default."
             full_title: "Full picture"
             full_description: "Title over a large picture."
+          membership:
+            title: "Membership"
+            description: "For forums that sell memberships with the Pay plugin."
+            pay_on: "Pay is on"
+            pay_missing: "Pay not found"
+            needs_pay: "Needs Pay"
+            profiles_title: "Show in profiles"
+            profiles_description: "Members see their own plan and its date on their Profile. Nobody else sees it."
+            note_pay_on: "The app shows no prices and no way to buy."
+            note_pay_missing: "Install the Pay plugin and add a plan to use these."
+            learn_more: "Learn more"
           story_bar:
             title: "Story Bar"
             description: "Contributor stories along the top of the home feed."

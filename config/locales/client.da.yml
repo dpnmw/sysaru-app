@@ -240,6 +240,17 @@ da:
             card_description: "Billede ved siden af titlen. Standard."
             full_title: "Fuldt billede"
             full_description: "Titel over et stort billede."
+          membership:
+            title: "Medlemskab"
+            description: "Til fora, der sælger medlemskaber med Pay-pluginet."
+            pay_on: "Pay er slået til"
+            pay_missing: "Pay blev ikke fundet"
+            needs_pay: "Kræver Pay"
+            profiles_title: "Vis i profiler"
+            profiles_description: "Medlemmer ser deres egen plan og dens dato på deres profil. Ingen andre kan se den."
+            note_pay_on: "Appen viser ingen priser og ingen måde at købe på."
+            note_pay_missing: "Installer Pay-pluginet, og tilføj en plan for at bruge disse."
+            learn_more: "Læs mere"
           story_bar:
             title: Story Bar
             description: Bidragyderhistorier øverst på hovedfoden.

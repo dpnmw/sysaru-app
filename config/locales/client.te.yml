@@ -250,6 +250,17 @@ te:
             card_description: "శీర్షిక పక్కన చిత్రం. డిఫాల్ట్."
             full_title: "పూర్తి చిత్రం"
             full_description: "పెద్ద చిత్రంపై శీర్షిక."
+          membership:
+            title: "సభ్యత్వం"
+            description: "Pay ప్లగిన్‌తో సభ్యత్వాలు అమ్మే ఫోరమ్‌ల కోసం."
+            pay_on: "Pay ఆన్‌లో ఉంది"
+            pay_missing: "Pay కనబడలేదు"
+            needs_pay: "Pay అవసరం"
+            profiles_title: "ప్రొఫైల్‌లలో చూపించు"
+            profiles_description: "సభ్యులు తమ ప్రొఫైల్‌లో తమ ప్లాన్‌ను, దాని తేదీని చూస్తారు. మరెవరూ దాన్ని చూడలేరు."
+            note_pay_on: "యాప్‌లో ధరలు గానీ, కొనే మార్గం గానీ కనబడవు."
+            note_pay_missing: "వీటిని వాడటానికి Pay ప్లగిన్‌ను ఇన్‌స్టాల్ చేసి, ఒక ప్లాన్‌ను చేర్చండి."
+            learn_more: "మరింత తెలుసుకోండి"
           story_bar:
             title: స్టోరీ బార్
             description: హోమ్ ఫీడ్‌కు పైభాగంలో సహ contributors కథలు.

@@ -246,6 +246,17 @@ et:
             card_description: "Pilt pealkirja kõrval. Vaikimisi."
             full_title: "Terve pilt"
             full_description: "Pealkiri suure pildi peal."
+          membership:
+            title: "Liikmesus"
+            description: "Foorumitele, mis müüvad liikmesusi Pay pistikprogrammiga."
+            pay_on: "Pay on sisse lülitatud"
+            pay_missing: "Pay-d ei leitud"
+            needs_pay: "Vajab Pay-d"
+            profiles_title: "Näita profiilides"
+            profiles_description: "Liikmed näevad oma profiilil oma paketti ja selle kuupäeva. Keegi teine seda ei näe."
+            note_pay_on: "Rakendus ei näita hindu ega paku ostmise võimalust."
+            note_pay_missing: "Nende kasutamiseks paigaldage Pay pistikprogramm ja lisage pakett."
+            learn_more: "Lisateave"
           story_bar:
             title: Lugude väljas
             description: Arutajate lugud esimese jälgimisainema ülaosas.

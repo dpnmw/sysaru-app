@@ -216,6 +216,17 @@ zh_CN:
             card_description: "图片在标题旁边。默认。"
             full_title: "整图"
             full_description: "标题显示在大图上方。"
+          membership:
+            title: "会员资格"
+            description: "适用于使用 Pay 插件销售会员资格的论坛。"
+            pay_on: "Pay 已开启"
+            pay_missing: "未找到 Pay"
+            needs_pay: "需要 Pay"
+            profiles_title: "在个人资料中显示"
+            profiles_description: "会员可在自己的个人资料中看到自己的方案和日期。其他人看不到。"
+            note_pay_on: "应用不显示价格，也没有购买方式。"
+            note_pay_missing: "安装 Pay 插件并添加方案后即可使用。"
+            learn_more: "了解更多"
           story_bar:
             title: 故事栏
             description: 主页信息流顶部的贡献者故事。

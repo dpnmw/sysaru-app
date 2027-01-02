@@ -247,6 +247,17 @@ fa_IR:
             card_description: "تصویر کنار عنوان. پیش‌فرض."
             full_title: "تصویر کامل"
             full_description: "عنوان روی یک تصویر بزرگ."
+          membership:
+            title: "عضویت"
+            description: "برای انجمن‌هایی که با افزونه Pay عضویت می‌فروشند."
+            pay_on: "Pay روشن است"
+            pay_missing: "Pay پیدا نشد"
+            needs_pay: "نیازمند Pay"
+            profiles_title: "نمایش در نمایه‌ها"
+            profiles_description: "اعضا طرح خود و تاریخ آن را در نمایه خود می‌بینند. هیچ‌کس دیگری آن را نمی‌بیند."
+            note_pay_on: "برنامه هیچ قیمتی و هیچ راهی برای خرید نشان نمی‌دهد."
+            note_pay_missing: "برای استفاده از این‌ها، افزونه Pay را نصب و یک طرح اضافه کنید."
+            learn_more: "بیشتر بدانید"
           story_bar:
             title: نوار داستانی
             description: داستان‌های مشارکت‌کنندگان در بالای فید اصلی.

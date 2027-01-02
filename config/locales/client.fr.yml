@@ -263,6 +263,17 @@ fr:
             card_description: "Image à côté du titre. Par défaut."
             full_title: "Image complète"
             full_description: "Titre sur une grande image."
+          membership:
+            title: "Adhésion"
+            description: "Pour les forums qui vendent des adhésions avec le plugin Pay."
+            pay_on: "Pay est activé"
+            pay_missing: "Pay introuvable"
+            needs_pay: "Nécessite Pay"
+            profiles_title: "Afficher dans les profils"
+            profiles_description: "Les membres voient leur propre formule et sa date sur leur profil. Personne d'autre ne la voit."
+            note_pay_on: "L'application n'affiche aucun prix ni aucun moyen d'acheter."
+            note_pay_missing: "Installez le plugin Pay et ajoutez une formule pour les utiliser."
+            learn_more: "En savoir plus"
           story_bar:
             title: Barre de story
             description: Histoires des contributeurs en haut du fil d'accueil.

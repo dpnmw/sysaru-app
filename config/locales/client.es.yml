@@ -265,6 +265,17 @@ es:
             card_description: "Imagen junto al título. Predeterminado."
             full_title: "Imagen completa"
             full_description: "Título sobre una imagen grande."
+          membership:
+            title: "Membresía"
+            description: "Para foros que venden membresías con el plugin Pay."
+            pay_on: "Pay está activado"
+            pay_missing: "No se encontró Pay"
+            needs_pay: "Requiere Pay"
+            profiles_title: "Mostrar en los perfiles"
+            profiles_description: "Los miembros ven su propio plan y su fecha en su perfil. Nadie más lo ve."
+            note_pay_on: "La aplicación no muestra precios ni ninguna forma de comprar."
+            note_pay_missing: "Instala el plugin Pay y añade un plan para usar esto."
+            learn_more: "Más información"
           story_bar:
             title: Barra de historias
             description: Historias de contribuyentes en la parte superior del feed

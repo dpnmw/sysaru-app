@@ -247,6 +247,17 @@ pl_PL:
             card_description: "Obraz obok tytułu. Domyślne."
             full_title: "Pełny obraz"
             full_description: "Tytuł na dużym obrazie."
+          membership:
+            title: "Członkostwo"
+            description: "Dla forów, które sprzedają członkostwa za pomocą wtyczki Pay."
+            pay_on: "Pay jest włączona"
+            pay_missing: "Nie znaleziono Pay"
+            needs_pay: "Wymaga Pay"
+            profiles_title: "Pokazuj w profilach"
+            profiles_description: "Członkowie widzą swój plan i jego datę w swoim profilu. Nikt inny tego nie widzi."
+            note_pay_on: "Aplikacja nie pokazuje cen ani sposobu zakupu."
+            note_pay_missing: "Aby z tego korzystać, zainstaluj wtyczkę Pay i dodaj plan."
+            learn_more: "Dowiedz się więcej"
           story_bar:
             title: Pasek historii
             description: Historie kontrybutorów na górze głównego strumienia.

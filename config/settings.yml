@@ -125,6 +125,9 @@ plugins:
     choices:
       - card
       - full
+  sysaru_app_membership_in_profiles:
+    default: true
+    hidden: true
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true

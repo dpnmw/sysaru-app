@@ -257,6 +257,17 @@ vi:
             card_description: "Ảnh bên cạnh tiêu đề. Mặc định."
             full_title: "Ảnh đầy đủ"
             full_description: "Tiêu đề phủ trên ảnh lớn."
+          membership:
+            title: "Tư cách thành viên"
+            description: "Dành cho diễn đàn bán tư cách thành viên bằng plugin Pay."
+            pay_on: "Pay đang bật"
+            pay_missing: "Không tìm thấy Pay"
+            needs_pay: "Cần Pay"
+            profiles_title: "Hiển thị trong hồ sơ"
+            profiles_description: "Thành viên xem gói của mình và ngày của gói trong hồ sơ của họ. Không ai khác thấy được."
+            note_pay_on: "Ứng dụng không hiển thị giá và không có cách mua."
+            note_pay_missing: "Cài plugin Pay và thêm một gói để dùng các mục này."
+            learn_more: "Tìm hiểu thêm"
           story_bar:
             title: Thanh Truyện
             description: Các câu chuyện của người đóng góp ở trên cùng của nguồn cấp

@@ -244,6 +244,17 @@ ur:
             card_description: "عنوان کے ساتھ تصویر۔ ڈیفالٹ۔"
             full_title: "پوری تصویر"
             full_description: "بڑی تصویر کے اوپر عنوان۔"
+          membership:
+            title: "رکنیت"
+            description: "ان فورمز کے لیے جو Pay پلگ ان سے رکنیت بیچتے ہیں۔"
+            pay_on: "Pay آن ہے"
+            pay_missing: "Pay نہیں ملا"
+            needs_pay: "Pay درکار ہے"
+            profiles_title: "پروفائل میں دکھائیں"
+            profiles_description: "اراکین اپنی پروفائل پر اپنا پلان اور اس کی تاریخ دیکھتے ہیں۔ کوئی اور اسے نہیں دیکھتا۔"
+            note_pay_on: "ایپ نہ کوئی قیمت دکھاتی ہے اور نہ خریدنے کا کوئی طریقہ۔"
+            note_pay_missing: "انہیں استعمال کرنے کے لیے Pay پلگ ان انسٹال کریں اور ایک پلان شامل کریں۔"
+            learn_more: "مزید جانیں"
           story_bar:
             title: کہانی بار
             description: ہوم فیڈ کے اوپر شراکت داروں کی کہانیاں۔

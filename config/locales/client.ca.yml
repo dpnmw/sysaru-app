@@ -256,6 +256,17 @@ ca:
             card_description: "Imatge al costat del títol. Per defecte."
             full_title: "Imatge completa"
             full_description: "Títol sobre una imatge gran."
+          membership:
+            title: "Subscripció"
+            description: "Per a fòrums que venen subscripcions amb el connector Pay."
+            pay_on: "Pay està activat"
+            pay_missing: "No s'ha trobat Pay"
+            needs_pay: "Cal Pay"
+            profiles_title: "Mostra als perfils"
+            profiles_description: "Els membres veuen el seu pla i la seva data al seu perfil. Ningú més no ho veu."
+            note_pay_on: "L'aplicació no mostra preus ni cap manera de comprar."
+            note_pay_missing: "Instal·leu el connector Pay i afegiu un pla per fer servir això."
+            learn_more: "Més informació"
           story_bar:
             title: Barra de càrrega
             description: Històries dels contributors al cim de la pàgina principal.

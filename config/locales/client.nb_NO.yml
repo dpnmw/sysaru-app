@@ -244,6 +244,17 @@ nb_NO:
             card_description: "Bilde ved siden av tittelen. Standard."
             full_title: "Fullt bilde"
             full_description: "Tittel over et stort bilde."
+          membership:
+            title: "Medlemskap"
+            description: "For forum som selger medlemskap med Pay-utvidelsen."
+            pay_on: "Pay er på"
+            pay_missing: "Fant ikke Pay"
+            needs_pay: "Krever Pay"
+            profiles_title: "Vis i profiler"
+            profiles_description: "Medlemmer ser sin egen plan og datoen for den på profilen sin. Ingen andre ser den."
+            note_pay_on: "Appen viser ingen priser og ingen måte å kjøpe på."
+            note_pay_missing: "Installer Pay-utvidelsen og legg til en plan for å bruke disse."
+            learn_more: "Les mer"
           story_bar:
             title: Historie-/Story-linje
             description: Bidragsyterhistorier øverst på hjemme-feeden.

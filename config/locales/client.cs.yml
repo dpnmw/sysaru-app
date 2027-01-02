@@ -247,6 +247,17 @@ cs:
             card_description: "Obrázek vedle nadpisu. Výchozí."
             full_title: "Celý obrázek"
             full_description: "Nadpis přes velký obrázek."
+          membership:
+            title: "Členství"
+            description: "Pro fóra, která prodávají členství pomocí pluginu Pay."
+            pay_on: "Pay je zapnutý"
+            pay_missing: "Pay nenalezen"
+            needs_pay: "Vyžaduje Pay"
+            profiles_title: "Zobrazit v profilech"
+            profiles_description: "Členové vidí svůj tarif a jeho datum ve svém profilu. Nikdo jiný to nevidí."
+            note_pay_on: "Aplikace neukazuje žádné ceny ani způsob nákupu."
+            note_pay_missing: "Chcete-li to používat, nainstalujte plugin Pay a přidejte tarif."
+            learn_more: "Zjistit více"
           story_bar:
             title: Story Bar
             description: Příběhy přispěvatelů v horní části hlavního kanálu.

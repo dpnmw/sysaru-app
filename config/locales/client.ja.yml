@@ -216,6 +216,17 @@ ja:
             card_description: "タイトルの横に画像を表示します。初期設定です。"
             full_title: "全面画像"
             full_description: "大きな画像の上にタイトルを表示します。"
+          membership:
+            title: "メンバーシップ"
+            description: "Payプラグインでメンバーシップを販売するフォーラム向けです。"
+            pay_on: "Payはオンです"
+            pay_missing: "Payが見つかりません"
+            needs_pay: "Payが必要"
+            profiles_title: "プロフィールに表示"
+            profiles_description: "メンバーは自分のプロフィールで自分のプランと日付を確認できます。他の人には表示されません。"
+            note_pay_on: "アプリには価格も購入方法も表示されません。"
+            note_pay_missing: "これらを使うには、Payプラグインをインストールしてプランを追加してください。"
+            learn_more: "詳しく見る"
           story_bar:
             title: ストーリーバー
             description: ホームフィード上部の貢献者のストーリー。

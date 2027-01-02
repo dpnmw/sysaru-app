@@ -253,6 +253,17 @@ hu:
             card_description: "Kép a cím mellett. Alapértelmezett."
             full_title: "Teljes kép"
             full_description: "Cím egy nagy kép fölött."
+          membership:
+            title: "Tagság"
+            description: "Olyan fórumoknak, amelyek a Pay bővítménnyel árulnak tagságot."
+            pay_on: "A Pay be van kapcsolva"
+            pay_missing: "A Pay nem található"
+            needs_pay: "Pay szükséges"
+            profiles_title: "Megjelenítés a profilokban"
+            profiles_description: "A tagok a saját profiljukon látják a csomagjukat és annak dátumát. Más nem látja."
+            note_pay_on: "Az alkalmazás nem mutat árakat, és nem kínál vásárlási lehetőséget."
+            note_pay_missing: "A használatukhoz telepítse a Pay bővítményt, és adjon hozzá egy csomagot."
+            learn_more: "További információ"
           story_bar:
             title: Történetes Sorra
             description: A kezdőoldal tetején a hozzátulintézők története.

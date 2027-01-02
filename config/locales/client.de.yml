@@ -248,6 +248,17 @@ de:
             card_description: "Bild neben dem Titel. Standard."
             full_title: "Ganzes Bild"
             full_description: "Titel über einem großen Bild."
+          membership:
+            title: "Mitgliedschaft"
+            description: "Für Foren, die Mitgliedschaften mit dem Pay-Plugin verkaufen."
+            pay_on: "Pay ist aktiv"
+            pay_missing: "Pay nicht gefunden"
+            needs_pay: "Benötigt Pay"
+            profiles_title: "In Profilen anzeigen"
+            profiles_description: "Mitglieder sehen ihren eigenen Tarif und sein Datum in ihrem Profil. Sonst sieht ihn niemand."
+            note_pay_on: "Die App zeigt keine Preise und keine Kaufmöglichkeit."
+            note_pay_missing: "Installiere das Pay-Plugin und lege einen Tarif an, um dies zu nutzen."
+            learn_more: "Mehr erfahren"
           story_bar:
             title: Story Bar
             description: Beiträge von Mitwirkenden oben im Haupt-Feed.

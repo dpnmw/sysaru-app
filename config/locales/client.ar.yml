@@ -240,6 +240,17 @@ ar:
             card_description: "صورة بجانب العنوان. الخيار الافتراضي."
             full_title: "صورة كاملة"
             full_description: "العنوان فوق صورة كبيرة."
+          membership:
+            title: "العضوية"
+            description: "للمنتديات التي تبيع العضويات باستخدام إضافة Pay."
+            pay_on: "Pay مفعّلة"
+            pay_missing: "Pay غير موجودة"
+            needs_pay: "تتطلب Pay"
+            profiles_title: "العرض في الملفات الشخصية"
+            profiles_description: "يرى الأعضاء خطتهم وتاريخها في ملفهم الشخصي. لا يراها أحد غيرهم."
+            note_pay_on: "لا يعرض التطبيق أي أسعار ولا أي طريقة للشراء."
+            note_pay_missing: "ثبّت إضافة Pay وأضف خطة لاستخدامها."
+            learn_more: "معرفة المزيد"
           story_bar:
             title: شريط القصص
             description: قصص المساهمين في الجزء العلوي من موجز الصفحة الرئيسية.

@@ -235,6 +235,17 @@ he:
             card_description: "תמונה לצד הכותרת. ברירת מחדל."
             full_title: "תמונה מלאה"
             full_description: "כותרת מעל תמונה גדולה."
+          membership:
+            title: "חברות"
+            description: "לפורומים שמוכרים חברות באמצעות התוסף Pay."
+            pay_on: "Pay פעיל"
+            pay_missing: "Pay לא נמצא"
+            needs_pay: "נדרש Pay"
+            profiles_title: "הצגה בפרופילים"
+            profiles_description: "חברים רואים את התוכנית שלהם ואת התאריך שלה בפרופיל שלהם. אף אחד אחר לא רואה אותה."
+            note_pay_on: "האפליקציה לא מציגה מחירים ולא דרך לקנות."
+            note_pay_missing: "כדי להשתמש בהן, יש להתקין את התוסף Pay ולהוסיף תוכנית."
+            learn_more: "למידע נוסף"
           story_bar:
             title: סרגל הסיפורים
             description: סיפורי תורמים בחלק העליון של פיד הבית.

@@ -252,6 +252,17 @@ sk:
             card_description: "Obrázok vedľa nadpisu. Predvolené."
             full_title: "Celý obrázok"
             full_description: "Nadpis cez veľký obrázok."
+          membership:
+            title: "Členstvo"
+            description: "Pre fóra, ktoré predávajú členstvá pomocou pluginu Pay."
+            pay_on: "Pay je zapnutý"
+            pay_missing: "Pay sa nenašiel"
+            needs_pay: "Vyžaduje Pay"
+            profiles_title: "Zobraziť v profiloch"
+            profiles_description: "Členovia vidia svoj plán a jeho dátum vo svojom profile. Nikto iný to nevidí."
+            note_pay_on: "Aplikácia nezobrazuje žiadne ceny ani spôsob nákupu."
+            note_pay_missing: "Ak to chcete používať, nainštalujte plugin Pay a pridajte plán."
+            learn_more: "Zistiť viac"
           story_bar:
             title: Story Bar
             description: Príspevky tvorcov na vrchnej časti hlavného kanála.
