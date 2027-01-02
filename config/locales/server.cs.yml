@@ -29,3 +29,6 @@ cs:
       related_topics_ai_unavailable: "Zapněte související témata v Discourse AI, abyste mohli zvolit související přes AI."
     push:
       test_body: Toto je testovací push notifikace.
+      membership_failed: "Stav vašeho členství se nepodařilo aktualizovat"
+      membership_ending: "Vaše členství končí %{date}"
+      membership_date: "%-d. %-m. %Y"

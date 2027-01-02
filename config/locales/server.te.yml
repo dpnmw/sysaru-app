@@ -29,3 +29,6 @@ te:
       related_topics_ai_unavailable: "AI సంబంధిత ఎంచుకోవడానికి Discourse AIలో సంబంధిత అంశాలను ఆన్ చేయండి."
     push:
       test_body: ఇది టెస్ట్ పుష్ నోటిఫికేషన్.
+      membership_failed: "మీ సభ్యత్వ స్థితి అప్‌డేట్ కాలేదు"
+      membership_ending: "మీ సభ్యత్వం %{date}న ముగుస్తుంది"
+      membership_date: "%-d %B %Y"

@@ -29,3 +29,6 @@ he:
       related_topics_ai_unavailable: "כדי לבחור קשורים לפי AI, הפעילו נושאים קשורים ב-Discourse AI."
     push:
       test_body: זוהי התראת Push מבחן.
+      membership_failed: "לא ניתן היה לעדכן את מצב החברות שלך"
+      membership_ending: "החברות שלך מסתיימת ב־%{date}"
+      membership_date: "%-d.%-m.%Y"

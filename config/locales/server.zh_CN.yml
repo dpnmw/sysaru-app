@@ -26,3 +26,6 @@ zh_CN:
       related_topics_ai_unavailable: "要选择 AI 相关，请在 Discourse AI 中开启相关话题。"
     push:
       test_body: 这是一条测试推送通知。
+      membership_failed: "您的会员状态更新失败"
+      membership_ending: "您的会员资格将于%{date}结束"
+      membership_date: "%Y年%-m月%-d日"

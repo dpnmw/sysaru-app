@@ -29,3 +29,6 @@ lv:
       related_topics_ai_unavailable: "Ieslēdziet saistītās tēmas Discourse AI, lai izvēlētos saistītās ar MI."
     push:
       test_body: Šī ir test padešu ziņojums.
+      membership_failed: "Neizdevās atjaunināt jūsu dalības statusu"
+      membership_ending: "Jūsu dalība beidzas %{date}"
+      membership_date: "%d.%m.%Y."

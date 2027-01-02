@@ -29,3 +29,6 @@ el:
       related_topics_ai_unavailable: "Ενεργοποιήστε τα σχετικά θέματα στο Discourse AI για να επιλέξετε σχετικά με AI."
     push:
       test_body: Αυτό είναι ένα δοκιμαστικό push ειδοποίηση.
+      membership_failed: "Η κατάσταση της συνδρομής σας δεν ενημερώθηκε"
+      membership_ending: "Η συνδρομή σας λήγει στις %{date}"
+      membership_date: "%-d/%-m/%Y"

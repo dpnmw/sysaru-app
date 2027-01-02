@@ -26,3 +26,6 @@ zh_TW:
       related_topics_ai_unavailable: "要選擇 AI 相關，請在 Discourse AI 中開啟相關主題。"
     push:
       test_body: 這是一則測試推播通知。
+      membership_failed: "您的會員狀態更新失敗"
+      membership_ending: "您的會員資格將於%{date}結束"
+      membership_date: "%Y年%-m月%-d日"

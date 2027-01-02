@@ -28,3 +28,6 @@ sv:
       related_topics_ai_unavailable: "Slå på relaterade ämnen i Discourse AI för att välja AI-relaterade."
     push:
       test_body: Detta är en test pushavisering.
+      membership_failed: "Statusen för ditt medlemskap kunde inte uppdateras"
+      membership_ending: "Ditt medlemskap slutar %{date}"
+      membership_date: "%Y-%m-%d"

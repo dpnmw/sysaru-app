@@ -29,3 +29,6 @@ sk:
       related_topics_ai_unavailable: "Zapnite súvisiace témy v Discourse AI, aby ste mohli vybrať súvisiace cez AI."
     push:
       test_body: Toto je testová push notifikácia.
+      membership_failed: "Stav vášho členstva sa nepodarilo aktualizovať"
+      membership_ending: "Vaše členstvo sa končí %{date}"
+      membership_date: "%-d. %-m. %Y"

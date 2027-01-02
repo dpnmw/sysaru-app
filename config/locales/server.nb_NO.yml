@@ -28,3 +28,6 @@ nb_NO:
       related_topics_ai_unavailable: "Slå på relaterte emner i Discourse AI for å velge AI-relaterte."
     push:
       test_body: Dette er et test push varsel.
+      membership_failed: "Statusen for medlemskapet ditt kunne ikke oppdateres"
+      membership_ending: "Medlemskapet ditt slutter %{date}"
+      membership_date: "%-d. %B %Y"

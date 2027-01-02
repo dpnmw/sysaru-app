@@ -29,3 +29,6 @@ pt:
       related_topics_ai_unavailable: "Ative os tópicos relacionados no Discourse AI para escolher Relacionados por IA."
     push:
       test_body: Esta é uma notificação push de teste.
+      membership_failed: "Não foi possível atualizar o estado da sua subscrição"
+      membership_ending: "A sua subscrição termina em %{date}"
+      membership_date: "%d/%m/%Y"

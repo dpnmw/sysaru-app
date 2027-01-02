@@ -29,3 +29,6 @@ ug:
       related_topics_ai_unavailable: "AI مۇناسىۋەتلىك تاللاش ئۈچۈن Discourse AI دا مۇناسىۋەتلىك تېمىلارنى ئېچىڭ."
     push:
       test_body: Bu sinov push bildirishnomasi.
+      membership_failed: "ئەزالىق ھالىتىڭىزنى يېڭىلىغىلى بولمىدى"
+      membership_ending: "ئەزالىقىڭىز ئاخىرلىشىدىغان چېسلا: %{date}"
+      membership_date: "%Y-%m-%d"

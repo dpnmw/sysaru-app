@@ -28,3 +28,6 @@ th:
       related_topics_ai_unavailable: "เปิดกระทู้ที่เกี่ยวข้องใน Discourse AI เพื่อเลือกเกี่ยวข้องด้วย AI"
     push:
       test_body: นี่คือการแจ้งเตือนแบบพุชทดสอบ
+      membership_failed: "อัปเดตสถานะการเป็นสมาชิกของคุณไม่สำเร็จ"
+      membership_ending: "สมาชิกภาพของคุณสิ้นสุดวันที่ %{date}"
+      membership_date: "%-d %B %Y"

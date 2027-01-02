@@ -26,3 +26,6 @@ ja:
       related_topics_ai_unavailable: "AI 関連を選ぶには、Discourse AI で関連トピックをオンにしてください。"
     push:
       test_body: これはテストプッシュ通知です。
+      membership_failed: "メンバーシップの状態を更新できませんでした"
+      membership_ending: "メンバーシップは%{date}に終了します"
+      membership_date: "%Y年%-m月%-d日"

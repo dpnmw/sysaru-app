@@ -29,3 +29,6 @@ tr_TR:
       related_topics_ai_unavailable: "Yapay zekâ ilgili seçmek için Discourse AI'da ilgili konuları açın."
     push:
       test_body: Bu bir test anlık bildirimidir.
+      membership_failed: "Üyelik durumunuz güncellenemedi"
+      membership_ending: "Üyeliğinizin bitiş tarihi: %{date}"
+      membership_date: "%-d %B %Y"

@@ -29,3 +29,6 @@ hr:
       related_topics_ai_unavailable: "Uključite povezane teme u Discourse AI da biste odabrali AI povezano."
     push:
       test_body: Ovo je test push obavijest.
+      membership_failed: "Status vašeg članstva nije se mogao ažurirati"
+      membership_ending: "Vaše članstvo istječe %{date}"
+      membership_date: "%-d. %-m. %Y."

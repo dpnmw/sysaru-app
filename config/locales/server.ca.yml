@@ -29,3 +29,6 @@ ca:
       related_topics_ai_unavailable: "Activeu els temes relacionats a Discourse AI per triar relacionats amb IA."
     push:
       test_body: Aquest és un avís push de prova.
+      membership_failed: "No s'ha pogut actualitzar l'estat de la teva subscripció"
+      membership_ending: "La teva subscripció acaba el %{date}"
+      membership_date: "%-d/%-m/%Y"

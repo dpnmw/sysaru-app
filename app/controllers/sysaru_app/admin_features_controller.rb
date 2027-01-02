@@ -29,7 +29,9 @@ module SysaruApp
         related_topics: SysaruApp::RelatedTopics.for_admin,
         membership_in_profiles: SiteSetting.sysaru_app_membership_in_profiles == true,
         members_notice: SiteSetting.sysaru_app_members_notice == true,
+        membership_alerts: SiteSetting.sysaru_app_membership_alerts == true,
         pay_on: SysaruApp::ConfigBuilder.pay_ready?,
+        push_license: SysaruApp::PushMembership.push_ready?,
       }
     end
 
@@ -111,6 +113,11 @@ module SysaruApp
       if params.key?(:members_notice)
         SiteSetting.sysaru_app_members_notice =
           ActiveModel::Type::Boolean.new.cast(params[:members_notice]) == true
+      end
+
+      if params.key?(:membership_alerts)
+        SiteSetting.sysaru_app_membership_alerts =
+          ActiveModel::Type::Boolean.new.cast(params[:membership_alerts]) == true
       end
 
       bump_config_version(brand_key)

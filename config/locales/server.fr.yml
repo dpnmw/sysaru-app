@@ -29,3 +29,6 @@ fr:
       related_topics_ai_unavailable: "Activez les sujets associés dans Discourse AI pour choisir associés par IA."
     push:
       test_body: Ceci est une notification push de test.
+      membership_failed: "L'état de votre adhésion n'a pas pu être mis à jour"
+      membership_ending: "Votre adhésion se termine le %{date}"
+      membership_date: "%d/%m/%Y"

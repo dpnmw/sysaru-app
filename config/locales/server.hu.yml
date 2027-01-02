@@ -29,3 +29,6 @@ hu:
       related_topics_ai_unavailable: "Az MI által kapcsolódó kiválasztásához kapcsold be a kapcsolódó témákat a Discourse AI-ban."
     push:
       test_body: Ez egy teszt push értesítés.
+      membership_failed: "A tagságod állapotát nem sikerült frissíteni"
+      membership_ending: "A tagságod lejár: %{date}"
+      membership_date: "%Y. %B %-d."

@@ -29,3 +29,6 @@ hy:
       related_topics_ai_unavailable: "AI-ով առնչվող ընտրելու համար միացրեք առնչվող թեմաները Discourse AI-ում։"
     push:
       test_body: Սա փորձնական մուտքային հաղորդագրություն է։
+      membership_failed: "Չհաջողվեց թարմացնել ձեր անդամակցության կարգավիճակը"
+      membership_ending: "Ձեր անդամակցությունն ավարտվում է %{date}"
+      membership_date: "%d.%m.%Y"

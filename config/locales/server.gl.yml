@@ -29,3 +29,6 @@ gl:
       related_topics_ai_unavailable: "Activa os temas relacionados en Discourse AI para escoller relacionados por IA."
     push:
       test_body: Esta é unha notificación axeita de proba.
+      membership_failed: "Non se puido actualizar o estado da túa subscrición"
+      membership_ending: "A túa subscrición remata o %{date}"
+      membership_date: "%-d/%-m/%Y"

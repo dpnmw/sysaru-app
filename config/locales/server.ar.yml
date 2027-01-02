@@ -28,3 +28,6 @@ ar:
       related_topics_ai_unavailable: "فعّل المواضيع ذات الصلة في Discourse AI لاختيار ذات صلة بالذكاء الاصطناعي."
     push:
       test_body: هذه رسالة دفع اختبارية.
+      membership_failed: "تعذر تحديث حالة عضويتك"
+      membership_ending: "تنتهي عضويتك في %{date}"
+      membership_date: "%-d %B %Y"

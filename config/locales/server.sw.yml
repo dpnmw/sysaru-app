@@ -29,3 +29,6 @@ sw:
       related_topics_ai_unavailable: "Washa mada zinazohusiana katika Discourse AI ili kuchagua Zinazohusiana kwa AI."
     push:
       test_body: Hii ni arifa ya push ya majaribio.
+      membership_failed: "Hali ya uanachama wako haikuweza kusasishwa"
+      membership_ending: "Uanachama wako unaisha tarehe %{date}"
+      membership_date: "%-d/%-m/%Y"

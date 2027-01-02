@@ -29,3 +29,6 @@ ur:
       related_topics_ai_unavailable: "AI سے متعلقہ منتخب کرنے کے لیے Discourse AI میں متعلقہ موضوعات آن کریں۔"
     push:
       test_body: یہ ایک ٹیسٹ پش نوٹیفیکیشن ہے۔
+      membership_failed: "آپ کی رکنیت کی حالت اپ ڈیٹ نہیں ہو سکی"
+      membership_ending: "آپ کی رکنیت %{date} کو ختم ہو رہی ہے"
+      membership_date: "%-d %B %Y"

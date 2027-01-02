@@ -29,3 +29,6 @@ et:
       related_topics_ai_unavailable: "Lülita Discourse AI-s seotud teemad sisse, et valida AI seotud."
     push:
       test_body: See on test tõudiseadeateade.
+      membership_failed: "Sinu liikmesuse olekut ei õnnestunud uuendada"
+      membership_ending: "Sinu liikmesus lõpeb %{date}"
+      membership_date: "%-d. %B %Y"

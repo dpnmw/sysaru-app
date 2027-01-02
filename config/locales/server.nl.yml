@@ -29,3 +29,6 @@ nl:
       related_topics_ai_unavailable: "Zet gerelateerde onderwerpen aan in Discourse AI om AI-gerelateerd te kiezen."
     push:
       test_body: Dit is een test pushmelding.
+      membership_failed: "De status van je lidmaatschap kon niet worden bijgewerkt"
+      membership_ending: "Je lidmaatschap eindigt op %{date}"
+      membership_date: "%-d %B %Y"

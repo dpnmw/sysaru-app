@@ -29,3 +29,6 @@ en_GB:
       related_topics_ai_unavailable: "Switch on related topics in Discourse AI to pick AI related."
     push:
       test_body: This is a test push notification.
+      membership_failed: "Your membership status failed to update"
+      membership_ending: "Your membership ends on %{date}"
+      membership_date: "%-d %B %Y"

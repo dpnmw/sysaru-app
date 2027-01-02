@@ -28,3 +28,6 @@ lt:
       related_topics_ai_unavailable: "Įjunkite susijusias temas Discourse AI, kad pasirinktumėte susijusias per DI."
     push:
       test_body: Tai yra išbandymai išjungimas.
+      membership_failed: "Nepavyko atnaujinti jūsų narystės būsenos"
+      membership_ending: "Jūsų narystė baigiasi %{date}"
+      membership_date: "%Y-%m-%d"

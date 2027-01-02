@@ -29,3 +29,6 @@ sl:
       related_topics_ai_unavailable: "Vklopite sorodne teme v Discourse AI, da izberete sorodno po UI."
     push:
       test_body: To je testno potisno obvestilo.
+      membership_failed: "Stanja vašega članstva ni bilo mogoče posodobiti"
+      membership_ending: "Vaše članstvo se izteče %{date}"
+      membership_date: "%-d. %-m. %Y"

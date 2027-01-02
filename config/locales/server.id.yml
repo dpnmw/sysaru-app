@@ -29,3 +29,6 @@ id:
       related_topics_ai_unavailable: "Aktifkan topik terkait di Discourse AI untuk memilih Terkait AI."
     push:
       test_body: Ini adalah notifikasi push uji coba.
+      membership_failed: "Status keanggotaan Anda gagal diperbarui"
+      membership_ending: "Keanggotaan Anda berakhir pada %{date}"
+      membership_date: "%-d %B %Y"

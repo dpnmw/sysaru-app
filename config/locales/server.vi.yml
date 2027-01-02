@@ -29,3 +29,6 @@ vi:
       related_topics_ai_unavailable: "Bật chủ đề liên quan trong Discourse AI để chọn Liên quan theo AI."
     push:
       test_body: Đây là thông báo đẩy thử nghiệm.
+      membership_failed: "Không cập nhật được trạng thái thành viên của bạn"
+      membership_ending: "Tư cách thành viên của bạn kết thúc vào %{date}"
+      membership_date: "%-d/%-m/%Y"

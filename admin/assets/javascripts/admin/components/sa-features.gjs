@@ -1,5 +1,6 @@
 import { fn, hash } from "@ember/helper";
 import { on } from "@ember/modifier";
+import { LinkTo } from "@ember/routing";
 import CategoryChooser from "discourse/select-kit/components/category-chooser";
 import { i18n } from "discourse-i18n";
 import SaPageLayout from "./sa-page-layout";
@@ -415,6 +416,49 @@ export default <template>
                 {{/if}}
               </div>
             </div>
+            <div class="sa-row">
+              <div class="sa-row__label">
+                <span class="sa-row__title">{{i18n
+                    "sysaru_app.admin.features.membership.alerts_title"
+                  }}</span>
+                <span class="sa-row__desc">{{i18n
+                    "sysaru_app.admin.features.membership.alerts_description"
+                  }}</span>
+              </div>
+              <div class="sa-row__control sa-row__control--auto">
+                {{#if @controller.alertsReady}}
+                  <label class="sa-toggle">
+                    <input
+                      type="checkbox"
+                      aria-label={{i18n
+                        "sysaru_app.admin.features.membership.alerts_title"
+                      }}
+                      checked={{@controller.membershipAlerts}}
+                      {{on "change" @controller.toggleMembershipAlerts}}
+                    />
+                    <span class="sa-toggle__track"></span>
+                  </label>
+                {{else if @controller.payOn}}
+                  <span class="sa-auth-badge sa-auth-badge--need"><svg
+                      viewBox="0 -960 960 960"
+                      aria-hidden="true"
+                    ><path
+                        d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+                      /></svg>{{i18n
+                      "sysaru_app.admin.features.membership.needs_push"
+                    }}</span>
+                {{else}}
+                  <span class="sa-auth-badge sa-auth-badge--need"><svg
+                      viewBox="0 -960 960 960"
+                      aria-hidden="true"
+                    ><path
+                        d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"
+                      /></svg>{{i18n
+                      "sysaru_app.admin.features.membership.needs_pay"
+                    }}</span>
+                {{/if}}
+              </div>
+            </div>
           </div>
 
           <p class="sa-row__notice sa-membership__note">
@@ -422,8 +466,15 @@ export default <template>
                 d="M478-240q21 0 35.5-14.5T528-290q0-21-14.5-35.5T478-340q-21 0-35.5 14.5T428-290q0 21 14.5 35.5T478-240Zm-36-154h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
               /></svg>
             <span>
-              {{#if @controller.payOn}}
+              {{#if @controller.alertsReady}}
                 {{i18n "sysaru_app.admin.features.membership.note_pay_on"}}
+              {{else if @controller.payOn}}
+                {{i18n
+                  "sysaru_app.admin.features.membership.note_push_missing"
+                }}
+                <LinkTo @route="adminPlugins.show.sa-notifications">{{i18n
+                    "sysaru_app.admin.features.membership.open_notifications"
+                  }}</LinkTo>
               {{else}}
                 {{i18n "sysaru_app.admin.features.membership.note_pay_missing"}}
                 <a

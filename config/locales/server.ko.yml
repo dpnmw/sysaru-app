@@ -26,3 +26,6 @@ ko:
       related_topics_ai_unavailable: "AI 관련을 고르려면 Discourse AI에서 관련 토픽을 켜세요."
     push:
       test_body: 테스트 푸시 알림입니다.
+      membership_failed: "멤버십 상태를 업데이트하지 못했습니다"
+      membership_ending: "멤버십이 %{date}에 종료됩니다"
+      membership_date: "%Y년 %-m월 %-d일"

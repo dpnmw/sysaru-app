@@ -29,3 +29,6 @@ be:
       related_topics_ai_unavailable: "Уключыце звязаныя тэмы ў Discourse AI, каб выбраць звязаныя праз ШІ."
     push:
       test_body: Гэта тэставае паштове апавяшчэнне.
+      membership_failed: "Не ўдалося абнавіць статус вашага сяброўства"
+      membership_ending: "Ваша сяброўства скончыцца %{date}"
+      membership_date: "%d.%m.%Y"

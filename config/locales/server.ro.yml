@@ -29,3 +29,6 @@ ro:
       related_topics_ai_unavailable: "Activează subiectele similare în Discourse AI pentru a alege Similare prin IA."
     push:
       test_body: Aceasta este o notificare push de test.
+      membership_failed: "Starea abonamentului tău nu a putut fi actualizată"
+      membership_ending: "Abonamentul tău se încheie pe %{date}"
+      membership_date: "%d.%m.%Y"

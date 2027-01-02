@@ -29,3 +29,6 @@ bg:
       related_topics_ai_unavailable: "Включете свързаните теми в Discourse AI, за да изберете свързани чрез ИИ."
     push:
       test_body: Това е тестово push известие.
+      membership_failed: "Състоянието на членството ви не успя да се обнови"
+      membership_ending: "Членството ви изтича на %{date}"
+      membership_date: "%d.%m.%Y г."

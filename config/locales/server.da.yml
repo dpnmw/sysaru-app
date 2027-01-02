@@ -28,3 +28,6 @@ da:
       related_topics_ai_unavailable: "Slå relaterede emner til i Discourse AI for at vælge AI-relateret."
     push:
       test_body: Dette er en test push-besked.
+      membership_failed: "Status for dit medlemskab kunne ikke opdateres"
+      membership_ending: "Dit medlemskab slutter den %{date}"
+      membership_date: "%-d.%-m.%Y"

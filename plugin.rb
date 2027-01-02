@@ -253,6 +253,14 @@ after_initialize do
     SysaruApp::PushDirectChat.deliver(user, payload)
   end
 
+  on(:sysaru_pay_membership_grace) do |user, details|
+    SysaruApp::PushMembership.deliver(user, :grace, details)
+  end
+
+  on(:sysaru_pay_membership_ending) do |user, details|
+    SysaruApp::PushMembership.deliver(user, :ending, details)
+  end
+
   require_relative "lib/sysaru_app/support_report"
   require_relative "lib/sysaru_app/video_thumbnail_patch"
 

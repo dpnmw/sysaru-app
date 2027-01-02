@@ -29,3 +29,6 @@ ru:
       related_topics_ai_unavailable: "Включите похожие темы в Discourse AI, чтобы выбрать похожие по ИИ."
     push:
       test_body: Это тестовое push-уведомление.
+      membership_failed: "Не удалось обновить статус вашего членства"
+      membership_ending: "Ваше членство заканчивается %{date}"
+      membership_date: "%d.%m.%Y"

@@ -29,3 +29,6 @@ pl_PL:
       related_topics_ai_unavailable: "Włącz powiązane tematy w Discourse AI, aby wybrać Powiązane przez AI."
     push:
       test_body: To jest testowe powiadomienie push.
+      membership_failed: "Nie udało się zaktualizować statusu Twojego członkostwa"
+      membership_ending: "Twoje członkostwo kończy się %{date}"
+      membership_date: "%d.%m.%Y"

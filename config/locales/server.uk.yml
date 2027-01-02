@@ -29,3 +29,6 @@ uk:
       related_topics_ai_unavailable: "Увімкніть схожі теми в Discourse AI, щоб вибрати схожі за ШІ."
     push:
       test_body: Це тестове push сповіщення.
+      membership_failed: "Не вдалося оновити статус вашого членства"
+      membership_ending: "Ваше членство закінчується %{date}"
+      membership_date: "%d.%m.%Y"

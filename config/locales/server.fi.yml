@@ -29,3 +29,6 @@ fi:
       related_topics_ai_unavailable: "Ota liittyvät aiheet käyttöön Discourse AI:ssa valitaksesi tekoälyn liittämät."
     push:
       test_body: Tämä on testipush-ilmoitus.
+      membership_failed: "Jäsenyytesi tilaa ei voitu päivittää"
+      membership_ending: "Jäsenyytesi päättyy %{date}"
+      membership_date: "%-d.%-m.%Y"

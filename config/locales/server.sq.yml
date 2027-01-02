@@ -29,3 +29,6 @@ sq:
       related_topics_ai_unavailable: "Aktivizo temat e lidhura në Discourse AI për të zgjedhur Të lidhura me AI."
     push:
       test_body: Kjo është një njoftim push test.
+      membership_failed: "Gjendja e anëtarësisë suaj nuk u përditësua"
+      membership_ending: "Anëtarësia juaj përfundon më %{date}"
+      membership_date: "%-d.%-m.%Y"

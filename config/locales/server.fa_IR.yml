@@ -29,3 +29,6 @@ fa_IR:
       related_topics_ai_unavailable: "برای انتخاب مرتبط با هوش مصنوعی، موضوع‌های مرتبط را در Discourse AI روشن کنید."
     push:
       test_body: این یک اعلان پوش آزمایشی است.
+      membership_failed: "وضعیت عضویت شما به‌روزرسانی نشد"
+      membership_ending: "عضویت شما در %{date} به پایان می‌رسد"
+      membership_date: "%-d %B %Y"
