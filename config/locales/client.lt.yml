@@ -257,6 +257,8 @@ lt:
             needs_pay: "Reikia Pay"
             profiles_title: "Rodyti profiliuose"
             profiles_description: "Nariai savo profilyje mato savo planą ir jo datą. Daugiau niekas to nemato."
+            notice_title: "Pranešimas „tik nariams“"
+            notice_description: "Praneša, kai kategorijoje rašyti gali tik nariai. Be kainos ir be nuorodos."
             note_pay_on: "Programėlė nerodo jokių kainų ir neturi pirkimo būdo."
             note_pay_missing: "Norėdami tai naudoti, įdiekite Pay įskiepį ir pridėkite planą."
             learn_more: "Sužinoti daugiau"

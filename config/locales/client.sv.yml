@@ -248,6 +248,8 @@ sv:
             needs_pay: "Kräver Pay"
             profiles_title: "Visa i profiler"
             profiles_description: "Medlemmar ser sin egen plan och dess datum på sin profil. Ingen annan ser den."
+            notice_title: "Notis om endast för medlemmar"
+            notice_description: "Talar om när bara medlemmar kan skriva i en kategori. Inget pris och ingen länk."
             note_pay_on: "Appen visar inga priser och inget sätt att köpa."
             note_pay_missing: "Installera Pay-tillägget och lägg till en plan för att använda dessa."
             learn_more: "Läs mer"

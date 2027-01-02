@@ -265,6 +265,8 @@ vi:
             needs_pay: "Cần Pay"
             profiles_title: "Hiển thị trong hồ sơ"
             profiles_description: "Thành viên xem gói của mình và ngày của gói trong hồ sơ của họ. Không ai khác thấy được."
+            notice_title: "Thông báo chỉ dành cho thành viên"
+            notice_description: "Cho biết khi chỉ thành viên mới được đăng trong một danh mục. Không có giá và không có liên kết."
             note_pay_on: "Ứng dụng không hiển thị giá và không có cách mua."
             note_pay_missing: "Cài plugin Pay và thêm một gói để dùng các mục này."
             learn_more: "Tìm hiểu thêm"

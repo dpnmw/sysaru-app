@@ -261,6 +261,8 @@ hu:
             needs_pay: "Pay szükséges"
             profiles_title: "Megjelenítés a profilokban"
             profiles_description: "A tagok a saját profiljukon látják a csomagjukat és annak dátumát. Más nem látja."
+            notice_title: "„Csak tagoknak” értesítés"
+            notice_description: "Jelzi, ha egy kategóriában csak tagok írhatnak. Ár és hivatkozás nélkül."
             note_pay_on: "Az alkalmazás nem mutat árakat, és nem kínál vásárlási lehetőséget."
             note_pay_missing: "A használatukhoz telepítse a Pay bővítményt, és adjon hozzá egy csomagot."
             learn_more: "További információ"

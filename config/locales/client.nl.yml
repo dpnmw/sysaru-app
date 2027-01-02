@@ -256,6 +256,8 @@ nl:
             needs_pay: "Vereist Pay"
             profiles_title: "Tonen in profielen"
             profiles_description: "Leden zien hun eigen abonnement en de datum ervan op hun profiel. Niemand anders ziet het."
+            notice_title: "Melding ‘alleen voor leden’"
+            notice_description: "Geeft aan wanneer alleen leden in een categorie kunnen plaatsen. Geen prijs en geen link."
             note_pay_on: "De app toont geen prijzen en geen manier om te kopen."
             note_pay_missing: "Installeer de Pay-plugin en voeg een abonnement toe om deze te gebruiken."
             learn_more: "Meer informatie"

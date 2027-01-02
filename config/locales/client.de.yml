@@ -256,6 +256,8 @@ de:
             needs_pay: "Benötigt Pay"
             profiles_title: "In Profilen anzeigen"
             profiles_description: "Mitglieder sehen ihren eigenen Tarif und sein Datum in ihrem Profil. Sonst sieht ihn niemand."
+            notice_title: "Hinweis „Nur für Mitglieder“"
+            notice_description: "Zeigt an, wenn in einer Kategorie nur Mitglieder schreiben können. Ohne Preis und ohne Link."
             note_pay_on: "Die App zeigt keine Preise und keine Kaufmöglichkeit."
             note_pay_missing: "Installiere das Pay-Plugin und lege einen Tarif an, um dies zu nutzen."
             learn_more: "Mehr erfahren"

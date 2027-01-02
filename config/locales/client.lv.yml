@@ -248,6 +248,8 @@ lv:
             needs_pay: "Nepieciešams Pay"
             profiles_title: "Rādīt profilos"
             profiles_description: "Dalībnieki savā profilā redz savu plānu un tā datumu. Neviens cits to neredz."
+            notice_title: "Paziņojums „tikai dalībniekiem”"
+            notice_description: "Pasaka, kad kategorijā rakstīt var tikai dalībnieki. Bez cenas un bez saites."
             note_pay_on: "Lietotne nerāda cenas un nepiedāvā veidu, kā pirkt."
             note_pay_missing: "Lai to izmantotu, uzstādiet Pay spraudni un pievienojiet plānu."
             learn_more: "Uzzināt vairāk"

@@ -246,6 +246,8 @@ en:
             needs_pay: "Needs Pay"
             profiles_title: "Show in profiles"
             profiles_description: "Members see their own plan and its date on their Profile. Nobody else sees it."
+            notice_title: "Members only notice"
+            notice_description: "Says when only members can post in a category. No price and no link."
             note_pay_on: "The app shows no prices and no way to buy."
             note_pay_missing: "Install the Pay plugin and add a plan to use these."
             learn_more: "Learn more"

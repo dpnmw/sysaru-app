@@ -224,6 +224,8 @@ zh_CN:
             needs_pay: "需要 Pay"
             profiles_title: "在个人资料中显示"
             profiles_description: "会员可在自己的个人资料中看到自己的方案和日期。其他人看不到。"
+            notice_title: "仅限会员提示"
+            notice_description: "当分类中只有会员可以发帖时给出提示。不显示价格，也没有链接。"
             note_pay_on: "应用不显示价格，也没有购买方式。"
             note_pay_missing: "安装 Pay 插件并添加方案后即可使用。"
             learn_more: "了解更多"

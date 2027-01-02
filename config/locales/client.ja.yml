@@ -224,6 +224,8 @@ ja:
             needs_pay: "Payが必要"
             profiles_title: "プロフィールに表示"
             profiles_description: "メンバーは自分のプロフィールで自分のプランと日付を確認できます。他の人には表示されません。"
+            notice_title: "メンバー限定のお知らせ"
+            notice_description: "カテゴリに投稿できるのがメンバーだけの場合に知らせます。価格もリンクも表示しません。"
             note_pay_on: "アプリには価格も購入方法も表示されません。"
             note_pay_missing: "これらを使うには、Payプラグインをインストールしてプランを追加してください。"
             learn_more: "詳しく見る"

@@ -265,6 +265,8 @@ gl:
             needs_pay: "Require Pay"
             profiles_title: "Amosar nos perfís"
             profiles_description: "Os membros ven o seu propio plan e a súa data no seu perfil. Ninguén máis o ve."
+            notice_title: "Aviso de só membros"
+            notice_description: "Indica cando só os membros poden publicar nunha categoría. Sen prezo nin ligazón."
             note_pay_on: "A aplicación non amosa prezos nin ningunha forma de mercar."
             note_pay_missing: "Instale o complemento Pay e engada un plan para usar isto."
             learn_more: "Máis información"

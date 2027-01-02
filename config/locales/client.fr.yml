@@ -271,6 +271,8 @@ fr:
             needs_pay: "Nécessite Pay"
             profiles_title: "Afficher dans les profils"
             profiles_description: "Les membres voient leur propre formule et sa date sur leur profil. Personne d'autre ne la voit."
+            notice_title: "Avis réservé aux membres"
+            notice_description: "Indique quand seuls les membres peuvent publier dans une catégorie. Ni prix ni lien."
             note_pay_on: "L'application n'affiche aucun prix ni aucun moyen d'acheter."
             note_pay_missing: "Installez le plugin Pay et ajoutez une formule pour les utiliser."
             learn_more: "En savoir plus"

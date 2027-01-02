@@ -264,6 +264,8 @@ pt:
             needs_pay: "Requer o Pay"
             profiles_title: "Mostrar nos perfis"
             profiles_description: "Os membros veem o seu próprio plano e a respetiva data no perfil. Mais ninguém o vê."
+            notice_title: "Aviso de apenas membros"
+            notice_description: "Indica quando só os membros podem publicar numa categoria. Sem preço e sem ligação."
             note_pay_on: "A aplicação não mostra preços nem qualquer forma de comprar."
             note_pay_missing: "Instale o plugin Pay e adicione um plano para usar isto."
             learn_more: "Saber mais"

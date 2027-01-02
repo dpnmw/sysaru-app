@@ -255,6 +255,8 @@ tr_TR:
             needs_pay: "Pay gerekli"
             profiles_title: "Profillerde göster"
             profiles_description: "Üyeler kendi planlarını ve tarihini profillerinde görür. Başka kimse görmez."
+            notice_title: "Yalnızca üyeler bildirimi"
+            notice_description: "Bir kategoride yalnızca üyelerin gönderi paylaşabildiğini belirtir. Fiyat ve bağlantı yoktur."
             note_pay_on: "Uygulamada fiyat ve satın alma yolu gösterilmez."
             note_pay_missing: "Bunları kullanmak için Pay eklentisini kurun ve bir plan ekleyin."
             learn_more: "Daha fazla bilgi"

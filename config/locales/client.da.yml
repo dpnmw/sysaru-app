@@ -248,6 +248,8 @@ da:
             needs_pay: "Kræver Pay"
             profiles_title: "Vis i profiler"
             profiles_description: "Medlemmer ser deres egen plan og dens dato på deres profil. Ingen andre kan se den."
+            notice_title: "Besked om kun for medlemmer"
+            notice_description: "Fortæller, når kun medlemmer kan skrive i en kategori. Ingen pris og intet link."
             note_pay_on: "Appen viser ingen priser og ingen måde at købe på."
             note_pay_missing: "Installer Pay-pluginet, og tilføj en plan for at bruge disse."
             learn_more: "Læs mere"

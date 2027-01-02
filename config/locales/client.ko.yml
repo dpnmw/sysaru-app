@@ -232,6 +232,8 @@ ko:
             needs_pay: "Pay 필요"
             profiles_title: "프로필에 표시"
             profiles_description: "회원은 자신의 프로필에서 자신의 요금제와 날짜를 봅니다. 다른 사람은 볼 수 없습니다."
+            notice_title: "회원 전용 안내"
+            notice_description: "카테고리에 회원만 글을 쓸 수 있을 때 알려 줍니다. 가격과 링크는 없습니다."
             note_pay_on: "앱에는 가격도 구매 방법도 표시되지 않습니다."
             note_pay_missing: "이 기능을 사용하려면 Pay 플러그인을 설치하고 요금제를 추가하세요."
             learn_more: "자세히 알아보기"

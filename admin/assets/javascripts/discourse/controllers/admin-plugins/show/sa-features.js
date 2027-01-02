@@ -20,6 +20,7 @@ export default class SaFeaturesController extends Controller {
   @tracked _homeSlider = null;
   @tracked _relatedTopics = null;
   @tracked _membershipInProfiles = null;
+  @tracked _membersNotice = null;
 
   get payOn() {
     return this.model?.pay_on === true;
@@ -29,6 +30,10 @@ export default class SaFeaturesController extends Controller {
     return (
       this._membershipInProfiles ?? this.model?.membership_in_profiles ?? true
     );
+  }
+
+  get membersNotice() {
+    return this._membersNotice ?? this.model?.members_notice ?? true;
   }
 
   get computedFlags() {
@@ -154,6 +159,7 @@ export default class SaFeaturesController extends Controller {
     this._homeSlider = null;
     this._relatedTopics = null;
     this._membershipInProfiles = null;
+    this._membersNotice = null;
   }
 
   async #put(data) {
@@ -230,6 +236,15 @@ export default class SaFeaturesController extends Controller {
       this._membershipInProfiles = newValue;
     }
     event.target.checked = this.membershipInProfiles;
+  }
+
+  @action
+  async toggleMembersNotice(event) {
+    const newValue = !this.membersNotice;
+    if (await this.#put({ members_notice: newValue })) {
+      this._membersNotice = newValue;
+    }
+    event.target.checked = this.membersNotice;
   }
 
   @action

@@ -255,6 +255,8 @@ pl_PL:
             needs_pay: "Wymaga Pay"
             profiles_title: "Pokazuj w profilach"
             profiles_description: "Członkowie widzą swój plan i jego datę w swoim profilu. Nikt inny tego nie widzi."
+            notice_title: "Informacja „tylko dla członków”"
+            notice_description: "Informuje, kiedy w kategorii mogą pisać tylko członkowie. Bez ceny i bez linku."
             note_pay_on: "Aplikacja nie pokazuje cen ani sposobu zakupu."
             note_pay_missing: "Aby z tego korzystać, zainstaluj wtyczkę Pay i dodaj plan."
             learn_more: "Dowiedz się więcej"

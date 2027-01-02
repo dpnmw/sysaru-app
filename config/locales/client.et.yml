@@ -254,6 +254,8 @@ et:
             needs_pay: "Vajab Pay-d"
             profiles_title: "Näita profiilides"
             profiles_description: "Liikmed näevad oma profiilil oma paketti ja selle kuupäeva. Keegi teine seda ei näe."
+            notice_title: "Teade „ainult liikmetele“"
+            notice_description: "Ütleb, kui kategoorias saavad postitada ainult liikmed. Ilma hinna ja lingita."
             note_pay_on: "Rakendus ei näita hindu ega paku ostmise võimalust."
             note_pay_missing: "Nende kasutamiseks paigaldage Pay pistikprogramm ja lisage pakett."
             learn_more: "Lisateave"

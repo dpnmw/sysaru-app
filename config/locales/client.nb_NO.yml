@@ -252,6 +252,8 @@ nb_NO:
             needs_pay: "Krever Pay"
             profiles_title: "Vis i profiler"
             profiles_description: "Medlemmer ser sin egen plan og datoen for den på profilen sin. Ingen andre ser den."
+            notice_title: "Varsel om kun for medlemmer"
+            notice_description: "Sier fra når bare medlemmer kan skrive i en kategori. Ingen pris og ingen lenke."
             note_pay_on: "Appen viser ingen priser og ingen måte å kjøpe på."
             note_pay_missing: "Installer Pay-utvidelsen og legg til en plan for å bruke disse."
             learn_more: "Les mer"

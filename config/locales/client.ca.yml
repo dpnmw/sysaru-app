@@ -264,6 +264,8 @@ ca:
             needs_pay: "Cal Pay"
             profiles_title: "Mostra als perfils"
             profiles_description: "Els membres veuen el seu pla i la seva data al seu perfil. Ningú més no ho veu."
+            notice_title: "Avís de només membres"
+            notice_description: "Indica quan només els membres poden publicar en una categoria. Sense preu ni enllaç."
             note_pay_on: "L'aplicació no mostra preus ni cap manera de comprar."
             note_pay_missing: "Instal·leu el connector Pay i afegiu un pla per fer servir això."
             learn_more: "Més informació"

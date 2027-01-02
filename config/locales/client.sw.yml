@@ -262,6 +262,8 @@ sw:
             needs_pay: "Inahitaji Pay"
             profiles_title: "Onyesha kwenye wasifu"
             profiles_description: "Wanachama wanaona mpango wao na tarehe yake kwenye wasifu wao. Hakuna mtu mwingine anayeuona."
+            notice_title: "Ilani ya wanachama pekee"
+            notice_description: "Inaeleza wakati ambapo wanachama pekee wanaweza kuchapisha katika kategoria. Hakuna bei wala kiungo."
             note_pay_on: "Programu haionyeshi bei wala njia ya kununua."
             note_pay_missing: "Sakinisha programu-jalizi ya Pay na uongeze mpango ili utumie hizi."
             learn_more: "Jifunze zaidi"

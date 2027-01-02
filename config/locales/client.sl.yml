@@ -255,6 +255,8 @@ sl:
             needs_pay: "Zahteva Pay"
             profiles_title: "Pokaži v profilih"
             profiles_description: "Člani vidijo svoj paket in njegov datum v svojem profilu. Nihče drug tega ne vidi."
+            notice_title: "Obvestilo »samo za člane«"
+            notice_description: "Pove, kdaj lahko v kategoriji objavljajo samo člani. Brez cene in brez povezave."
             note_pay_on: "Aplikacija ne prikazuje cen in nima načina za nakup."
             note_pay_missing: "Za uporabo namestite vtičnik Pay in dodajte paket."
             learn_more: "Več o tem"

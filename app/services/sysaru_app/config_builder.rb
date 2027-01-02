@@ -61,6 +61,7 @@ module SysaruApp
       result[:related_topics] = SysaruApp::RelatedTopics.for_reader
 
       result[:membership_profiles] = membership_profiles?
+      result[:membership_notice_categories] = membership_notice_categories(guardian || Guardian.new)
 
       result
     end
@@ -77,6 +78,47 @@ module SysaruApp
       pay_ready? && SiteSetting.sysaru_app_membership_in_profiles == true
     rescue StandardError
       false
+    end
+
+    def self.membership_notice_categories(guardian)
+      return [] unless pay_ready? && SiteSetting.sysaru_app_members_notice == true
+
+      mappings =
+        ::SysaruPay::CategoryAccess.mappings.select { |m| m["mode"] == "read_only_preview" }
+      return [] if mappings.empty?
+
+      visible = Category.secured(guardian).where(id: mappings.map { |m| m["category_id"] })
+      permissions =
+        CategoryGroup
+          .where(category_id: visible.select(:id))
+          .pluck(:category_id, :group_id, :permission_type)
+          .group_by(&:first)
+          .transform_values { |rows| rows.to_h { |_, group_id, type| [group_id, type] } }
+      return [] if permissions.empty?
+
+      plan_groups =
+        ::SysaruPay::Plan
+          .where(id: mappings.flat_map { |m| m["plan_ids"] })
+          .where.not(group_id: nil)
+          .pluck(:id, :group_id)
+          .to_h
+
+      in_force =
+        mappings.select do |mapping|
+          groups = permissions[mapping["category_id"]]
+          next false unless groups
+          if groups[Group::AUTO_GROUPS[:everyone]] != CategoryGroup.permission_types[:readonly]
+            next false
+          end
+
+          mapping["plan_ids"].any? do |plan_id|
+            groups[plan_groups[plan_id]] == CategoryGroup.permission_types[:full]
+          end
+        end
+
+      in_force.map { |m| m["category_id"] }.uniq.sort
+    rescue StandardError
+      []
     end
 
     def self.vox_ready?

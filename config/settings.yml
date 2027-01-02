@@ -128,6 +128,9 @@ plugins:
   sysaru_app_membership_in_profiles:
     default: true
     hidden: true
+  sysaru_app_members_notice:
+    default: true
+    hidden: true
   sysaru_app_telemetry_enabled:
     default: true
     hidden: true

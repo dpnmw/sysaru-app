@@ -225,6 +225,8 @@ zh_TW:
             needs_pay: "需要 Pay"
             profiles_title: "在個人檔案中顯示"
             profiles_description: "會員可在自己的個人檔案中看到自己的方案和日期。其他人看不到。"
+            notice_title: "僅限會員提示"
+            notice_description: "當分類中只有會員可以發文時給出提示。不顯示價格，也沒有連結。"
             note_pay_on: "應用程式不顯示價格，也沒有購買方式。"
             note_pay_missing: "安裝 Pay 外掛並新增方案後即可使用。"
             learn_more: "了解更多"
