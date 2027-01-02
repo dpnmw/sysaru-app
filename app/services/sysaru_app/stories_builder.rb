@@ -27,6 +27,7 @@ module SysaruApp
       return { contributors: [] } if hot_topics.empty?
 
       category_names = Category.pluck(:id, :name).to_h
+      @locked_ids = SysaruApp::MembershipLocks.locked_ids(hot_topics.map(&:id))
 
       grouped = hot_topics.group_by(&:user_id)
       ordered_user_ids = hot_topics.map(&:user_id).uniq.first(story_count)
@@ -51,6 +52,10 @@ module SysaruApp
       end.compact
 
       { contributors: contributors }
+    end
+
+    def settled?
+      !@unsettled
     end
 
     private
@@ -92,14 +97,16 @@ module SysaruApp
 
     def serialize_topic(topic, category_names)
       first_post = topic.first_post
-      cooked = first_post&.cooked || ""
+      locked = @locked_ids.include?(topic.id)
+      cooked = SysaruApp::MembershipLocks.public_cooked(first_post, locked)
+      note_unsettled(cooked, locked)
       video_info = extract_video_info(cooked)
-      image_url = topic.image_url.presence || first_image_in(cooked)
+      image_url = topic_image(topic, cooked, locked) || first_image_in(cooked)
 
       {
         id: topic.id,
         title: topic.title,
-        excerpt: topic.excerpt.to_s,
+        excerpt: locked ? public_excerpt(first_post, cooked) : topic.excerpt.to_s,
         image_url: absolute_url(image_url),
         video_url: video_info[:video_url],
         youtube_id: video_info[:youtube_id],
@@ -110,6 +117,35 @@ module SysaruApp
         slug: topic.slug,
         category_name: category_names[topic.category_id],
       }
+    end
+
+    def topic_image(topic, cooked, locked)
+      url = topic.image_url.presence
+      return url unless locked && url
+
+      sha1 = topic.image_upload&.sha1
+      return if sha1.blank?
+
+      url if [sha1, Upload.base62_sha1(sha1)].any? { |name| cooked.include?(name) }
+    end
+
+    def public_excerpt(first_post, cooked)
+      return "" if cooked.blank?
+
+      Post.excerpt(
+        cooked,
+        SiteSetting.topic_excerpt_maxlength,
+        strip_links: true,
+        strip_images: true,
+        post: first_post,
+      ).to_s
+    end
+
+    def note_unsettled(cooked, locked)
+      return unless SysaruApp::MembershipLocks.available?
+
+      noted = cooked.include?(SysaruApp::MembershipLocks::NOTE_CLASS)
+      @unsettled = true if locked ? cooked.scan("<p").size < 2 : noted
     end
 
     def extract_video_info(cooked)

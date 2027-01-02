@@ -262,7 +262,13 @@ after_initialize do
   end
 
   require_relative "lib/sysaru_app/support_report"
+  require_relative "lib/sysaru_app/membership_locks"
   require_relative "lib/sysaru_app/video_thumbnail_patch"
+  require_relative "app/jobs/onceoff/sysaru_app_locked_topic_pictures"
+
+  on(:post_process_cooked) do |doc, post|
+    SysaruApp::VideoThumbnailPatch.show_to_readers(doc, post)
+  end
 
   require_relative "app/jobs/scheduled/sysaru_heartbeat"
 rescue StandardError, ScriptError => e
